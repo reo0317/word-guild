@@ -87,12 +87,18 @@ function opening(step = 0, replay = false) {
       <small aria-hidden="true">${step + 1} / ${OPENING.length}　タップで${last ? (replay ? 'もどる' : 'はじめる') : '次へ'}</small>
     </button>`;
   const finish = () => {
+    view.onclick = null;
     if (replay === 'map') { guild.open(); return; }
     if (replay) { title(); return; }
     music.sfx('stamp'); guild.open({first: true});
   };
-  view.querySelector('#kp-skip').onclick = finish;
-  view.querySelector('#kp-next').onclick = () => (last ? finish() : opening(step + 1, replay));
+  view.querySelector('#kp-skip').onclick = event => { event.stopPropagation(); finish(); };
+  // 絵のどこを押しても次へ（「タップで次へ」の表示どおり）
+  view.onclick = event => {
+    if (!view.classList.contains('kp-opening') || event.target.closest('#kp-skip')) return;
+    view.onclick = null;
+    if (last) finish(); else opening(step + 1, replay);
+  };
 }
 
 // 地図の郵便局を押すと、はじまりの物語を見返して地図へ戻る。

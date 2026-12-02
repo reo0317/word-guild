@@ -967,6 +967,8 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
       await presentCinema('playGateOpen', {ward:openedWard}, () => Promise.resolve());
     };
     const nextGate = after.wards.find(w => w.gate === 'open');
+    // 手紙を読み終えたその場で、再配達（夜にまれびとが来る）へ誘う。地図の家から入るのと同じ。
+    const nightOffer = !returning && newlyRead && Boolean(lampNow?.done ?? (lampNow && lampNow.got === lampNow.total));
     const gateNext = !after.fog && nextGate;
     const primary = returning ? '地図へ' : after.fog ? '霧を<br>払う' : nextGate ? `${nextGate.ch}区の<br>門へ` : 'つぎの<br>石段へ';
     const daily = quest.progress.daily;
@@ -1004,6 +1006,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
         ${waxButton({label: primary, id: 'gq-again', cls: !returning && after.fog ? 'fog' : ''})}
         ${mapButton({kind: 'album', label: '切手帳', id: 'gq-album'})}
         ${nextGate && !gateNext ? fab({icon: 'gate', label: `${nextGate.ch}区の門`, cls: 'glow', attrs: 'id="gq-gate"'}) : ''}
+        ${nightOffer ? fab({icon: 'moon', label: '夜の再配達', cls: 'glow', attrs: 'id="gq-night"'}) : ''}
       </div>`;
     bindMapButtonImages(view);
     bindInfo(view, daily);
@@ -1011,6 +1014,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     $('#gq-guild').onclick = returning ? () => startQuest() : showMap;
     $('#gq-album').onclick = () => openAlbumAt(lvEnd ? shelf : after.here?.shelf);
     if ($('#gq-gate')) $('#gq-gate').onclick = () => startQuest({gate: nextGate.ch});
+    if ($('#gq-night')) $('#gq-night').onclick = () => startQuest({mode: 'return', shelf});
 
     const res = $('#gq-res');
     const openZoom = info => {
@@ -1082,9 +1086,13 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
       steps.push(() => {
         const token = sessionToken;
         const scene = sceneFor(scenes, shelf);
+        // 色つきの紙芝居がある場面は、封筒の演出では文字の札を出さず、演出のあとに紙芝居を流す
+        const kamiScene = Boolean(scene && sceneCards(kami, scene));
+        let fellBack = false;
         void presentCinema('playLetterComplete', {
-          letter: lvEnd, scene, ward: byId.get(lvEnd.lines[0]?.ids[0])?.ch ?? 1, base: '',
+          letter: lvEnd, scene: kamiScene ? null : scene, ward: byId.get(lvEnd.lines[0]?.ids[0])?.ch ?? 1, base: '',
         }, async () => {
+          fellBack = true;
           const furo = artFile('fuurouStamp');
           env.hidden = false;
           env.innerHTML = `${envelopeScene(furo)}${nextLetter ? `<div class="gq-next-env"><svg viewBox="0 0 54 36" aria-hidden="true"><rect x="2" y="3" width="50" height="30" rx="3" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="2"/><path d="M3 5l24 17L51 5" fill="none" stroke="var(--ink)" stroke-width="2"/></svg><span>${esc(nextLetter.from ?? '')} → ${esc(nextLetter.to ?? '')}</span></div>` : ''}`;
@@ -1096,6 +1104,8 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
           env.scrollIntoView({block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth'});
           await new Promise(resolve => setTimeout(resolve, reducedMotion() ? 0 : 4400));
           if (token === sessionToken && scene) await presentScene(scene);
+        }).then(async () => {
+          if (token === sessionToken && kamiScene && !fellBack) await presentScene(scene);
         }).then(() => { if (token === sessionToken) return onComplete?.(); });
       });
     } else steps.push(() => { void onComplete?.(); });
