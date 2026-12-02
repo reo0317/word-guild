@@ -1,0 +1,7 @@
+{
+  "name": "kiribare-post",
+  "productName": "霧晴れ郵便局",
+  "version": "1.0.0",
+  "description": "なぞって届ける英単語",
+  "main": "main.js"
+}
