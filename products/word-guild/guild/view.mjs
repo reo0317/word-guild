@@ -1133,6 +1133,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
 
   // first: 最初の配達（保存なしの最初だけ）。地図を通らず配達から始め、終わると地図へ。
   async function open({first = false} = {}) {
+    void prepareSpeech().catch(() => {}); // 声の準備を先に始めて、最初の配達の「準備中…」を短くする
     stopSession();
     setScreen('guild');
     view.className = 'gq gq-home';
