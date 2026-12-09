@@ -39,6 +39,8 @@ export function rollCredits(view, title, done) {
         <p>${esc(CREDITS.author)}</p>
         <p>${esc(CREDITS.license.name)}</p>
         ${[...CREDITS.assets].map(line => `<p>${esc(line)}</p>`).join('')}
+        <h2>制作</h2>
+        <p>Reo</p>
         <p class="gq-ending-thanks">遊んでくれて、ありがとう。</p>
         <h2>おわり</h2>
       </div>
