@@ -10,7 +10,7 @@
  },
  "cards": [
   {
-   "bg": "cbg-lighthouse",
+   "bg": "cbg-lighthouse--night-dark",
    "who": [
     {
      "part": "cpuppet-tsumugi-1",
@@ -27,7 +27,7 @@
    "icon": []
   },
   {
-   "bg": "cbg-lighthouse",
+   "bg": "cbg-lighthouse--night-dark",
    "who": [
     {
      "part": "cpuppet-tsumugi-3",
@@ -44,7 +44,7 @@
    "icon": []
   },
   {
-   "bg": "cbg-lighthouse",
+   "bg": "cbg-lighthouse--night-dark",
    "who": [
     {
      "part": "cpuppet-tsumugi-3",
@@ -61,7 +61,7 @@
    "icon": []
   },
   {
-   "bg": "cbg-lighthouse",
+   "bg": "cbg-lighthouse--night-dark",
    "who": [
     {
      "part": "cpuppet-tsumugi-1",
@@ -78,7 +78,7 @@
    "icon": []
   },
   {
-   "bg": "cbg-lighthouse",
+   "bg": "cbg-lighthouse--lamp-lit",
    "who": [
     {
      "part": "cpuppet-tsumugi-3",
@@ -95,7 +95,7 @@
    "icon": []
   },
   {
-   "bg": "cbg-cape",
+   "bg": "cbg-cape--dawn-clear",
    "who": [
     {
      "part": "cpuppet-tsumugi-3",
@@ -111,7 +111,7 @@
    "icon": []
   },
   {
-   "bg": "cbg-office",
+   "bg": "cbg-office--morning-sun",
    "who": [
     {
      "part": "cpuppet-mina-2",
@@ -138,7 +138,7 @@
    "icon": []
   },
   {
-   "bg": "cbg-office",
+   "bg": "cbg-office--morning-sun",
    "who": [
     {
      "part": "cpuppet-tsumugi-2",
