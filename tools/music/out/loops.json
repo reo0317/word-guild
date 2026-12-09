@@ -14,5 +14,9 @@
   "rare": {
     "file": "rare.m4a",
     "loopEnd": 51.2
+  },
+  "boss": {
+    "file": "boss.m4a",
+    "loopEnd": 64.0
   }
 }

@@ -20,12 +20,12 @@ SPRITES = ['tsumugi-normal', 'tsumugi-joy', 'fuurou-normal', 'fuurou-stamp',
            'tsumugi-ask', 'tsumugi-read', 'tsumugi-side-walk', 'tsumugi-surprise', 'tsumugi-worry',
            'hatori-cap', 'hatori-give', 'hatori-side', 'hatori-stern', 'fuurou-fly', 'fuurou-hoot', 'fuurou-side',
            'hatori-normal', 'hatori-smile',
-           'shimi', 'keshikasu', 'nijimi', 'hokoridama', 'atenashi', 'oshimi']
+           'shimi', 'keshikasu', 'nijimi', 'hokoridama', 'atenashi', 'oshimi', 'boss-blank', 'boss-blank-2']
 # 紙魚の体（意味の分類16種）
 SPRITES += [f'body-{c}' for c in ('money', 'work', 'person', 'time', 'place', 'move', 'food', 'doc',
                                     'goods', 'tool', 'nature', 'body', 'mind', 'number', 'action', 'state')]
 HOUSES = [f'house-{i}' for i in range(1, 57)]  # 地図の家（手紙の宛先）。192px の透過 webp
-WIDE = ['post-office'] + [f'ward-{i}' for i in range(1, 7)]
+WIDE = ['post-office', 'boss-arena'] + [f'ward-{i}' for i in range(1, 7)]
 TALL = ['open-2', 'open-3']
 
 

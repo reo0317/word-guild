@@ -1,0 +1,163 @@
+{
+ "note": "tools/kami-layout.py が scene-57.md から作った組み立て表。",
+ "sizes": {
+  "adult": 560,
+  "girl": 480,
+  "teen": 480,
+  "child": 400,
+  "bird": 220,
+  "owl": 300
+ },
+ "cards": [
+  {
+   "bg": "cbg-lighthouse",
+   "who": [
+    {
+     "part": "cpuppet-tsumugi-1",
+     "x": 0.3,
+     "h": "girl"
+    },
+    {
+     "part": "cpuppet-blank-2",
+     "x": 0.7,
+     "h": "adult",
+     "flip": true
+    }
+   ],
+   "icon": []
+  },
+  {
+   "bg": "cbg-lighthouse",
+   "who": [
+    {
+     "part": "cpuppet-tsumugi-3",
+     "x": 0.3,
+     "h": "girl"
+    },
+    {
+     "part": "cpuppet-blank-2",
+     "x": 0.7,
+     "h": "adult",
+     "flip": true
+    }
+   ],
+   "icon": []
+  },
+  {
+   "bg": "cbg-lighthouse",
+   "who": [
+    {
+     "part": "cpuppet-tsumugi-3",
+     "x": 0.3,
+     "h": "girl"
+    },
+    {
+     "part": "cpuppet-shirase-1",
+     "x": 0.7,
+     "h": "adult",
+     "flip": true
+    }
+   ],
+   "icon": []
+  },
+  {
+   "bg": "cbg-lighthouse",
+   "who": [
+    {
+     "part": "cpuppet-tsumugi-1",
+     "x": 0.3,
+     "h": "girl"
+    },
+    {
+     "part": "cpuppet-shirase-2",
+     "x": 0.7,
+     "h": "adult",
+     "flip": true
+    }
+   ],
+   "icon": []
+  },
+  {
+   "bg": "cbg-lighthouse",
+   "who": [
+    {
+     "part": "cpuppet-tsumugi-3",
+     "x": 0.28,
+     "h": "girl"
+    },
+    {
+     "part": "cpuppet-shirase-3",
+     "x": 0.68,
+     "h": "adult",
+     "flip": true
+    }
+   ],
+   "icon": []
+  },
+  {
+   "bg": "cbg-cape",
+   "who": [
+    {
+     "part": "cpuppet-tsumugi-3",
+     "x": 0.3,
+     "h": "girl"
+    },
+    {
+     "part": "cpuppet-fuurou-6",
+     "x": 0.55,
+     "h": "owl"
+    }
+   ],
+   "icon": []
+  },
+  {
+   "bg": "cbg-office",
+   "who": [
+    {
+     "part": "cpuppet-mina-2",
+     "x": 0.22,
+     "h": "adult"
+    },
+    {
+     "part": "cpuppet-riku-5",
+     "x": 0.4,
+     "h": "child"
+    },
+    {
+     "part": "cpuppet-aoi-2",
+     "x": 0.58,
+     "h": "adult"
+    },
+    {
+     "part": "cpuppet-hatori-4",
+     "x": 0.82,
+     "h": "adult",
+     "flip": true
+    }
+   ],
+   "icon": []
+  },
+  {
+   "bg": "cbg-office",
+   "who": [
+    {
+     "part": "cpuppet-tsumugi-2",
+     "x": 0.32,
+     "h": "girl"
+    },
+    {
+     "part": "cpuppet-fuurou-1",
+     "x": 0.5,
+     "h": "owl"
+    },
+    {
+     "part": "cpuppet-hatori-4",
+     "x": 0.72,
+     "h": "adult",
+     "flip": true
+    }
+   ],
+   "icon": []
+  }
+ ]
+}
