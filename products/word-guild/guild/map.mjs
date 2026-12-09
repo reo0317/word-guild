@@ -1,3 +1,4 @@
+import {bossUnlocked} from './boss.mjs';
 import {MAP_ART, GATE_RECTS, GATE_ARCHES} from '../art/map-art.mjs';
 import HOUSE_DOORS from '../data/house-doors.json' with {type: 'json'};
 import {isRestored} from './srs.mjs';
@@ -404,9 +405,14 @@ export function renderMap(view, ctx) {
   // 1区の手前の郵便局。押すと「はじまりの物語」を見返せる。
   const post = bb('gq-bb-post', 14, 0, `<div class="gq-post" role="button" tabindex="0" data-story aria-label="郵便局：はじまりの物語を見る"><img class="gq-post-art" src="art/post-front.webp" alt="" width="256" height="256" decoding="async">
     <div class="gq-guide">${artBox('hatoriSmile', 'gq-face-hatori')}${map.dueCount ? `<span class="gq-due-badge" aria-label="戻ってきた紙魚 ${map.dueCount} 匹"><b>${map.dueCount}</b></span>` : ''}</div></div>`);
-  const lighthouse = bb('gq-bb-top', roadEnd, 0, `<div class="gq-top-block" role="img" aria-label="道の終点の灯台">${night.complete ? '<span class="gq-full-stars" aria-label="夜の切手がすべてそろいました">✦ ⋆ ✧ ⋆ ✦</span>' : ''}<img src="art/lighthouse.webp" data-lighthouse alt="" width="600" height="600" decoding="async"></div>`);
+  const unlocked = bossUnlocked(progress);
+  const lit = unlocked && progress.ending != null;
+  const towerArt = `${night.complete ? '<span class="gq-full-stars" aria-label="夜の切手がすべてそろいました">✦ ⋆ ✧ ⋆ ✦</span>' : ''}<img src="art/lighthouse.webp" data-lighthouse alt="" width="600" height="600" decoding="async">`;
+  const lighthouse = bb('gq-bb-top', roadEnd, 0, unlocked
+    ? `<button type="button" class="gq-top-block gq-boss-door" data-boss-door aria-label="${lit ? '灯台：灯がともっている' : '灯台へ'}"${lit ? ' aria-haspopup="dialog"' : ''}>${towerArt}</button>`
+    : `<div class="gq-top-block" role="img" aria-label="道の終点の灯台">${towerArt}</div>`);
   // 灯台と同じ座標に光を置き、霧より前の層で描く。
-  const lighthouseLight = bb('gq-bb-light', roadEnd, 0, '<div class="gq-top-block" aria-hidden="true"><i class="gq-lighthouse-beam"></i><i class="gq-lighthouse-lamp"></i></div>');
+  const lighthouseLight = bb('gq-bb-light', roadEnd, 0, `<div class="gq-top-block${lit ? ' lit' : ''}" aria-hidden="true"><i class="gq-lighthouse-beam"></i><i class="gq-lighthouse-lamp"></i></div>`);
 
   const skies = [...new Set(map.wards.map(w => w.ch))].map(ch => `<div class="gq-sky-art" data-ward="${ch}">${artBox(`ward${Math.min(ch, 6)}`, 'gq-sky-img')}${night.wards[ch]?.complete ? constellation(ch) : ''}</div>`).join('');
   // カメラの先にある区を調べるための、区ごとの始まりの y
@@ -471,6 +477,8 @@ export function renderMap(view, ctx) {
     storyDoor.onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openStory(); } };
   }
   bindMapButtonImages(view);
+  const bossDoor = view.querySelector('[data-boss-door]');
+  if (bossDoor) bossDoor.onclick = on.lighthouse;
   const tower = view.querySelector('[data-lighthouse]');
   if (tower) tower.onerror = () => { tower.onerror = null; tower.src = 'art/house-48.webp'; };
 

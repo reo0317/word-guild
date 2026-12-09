@@ -75,6 +75,20 @@ test('lazy context, exact loop, gains, same-scene reuse and decoded cache', asyn
   assert.equal(ctx.decodes, 2);
 });
 
+test('boss loops at 64 seconds and falls back through big to delivery', async () => {
+  for (const [available, loopEnd, requested] of [
+    ['boss', 64, ['boss']],
+    ['big', 53.760, ['boss', 'big']],
+    ['delivery', 80, ['boss', 'big', 'delivery']],
+  ]) {
+    const {music, instances, urls} = setup(url => response(url.endsWith(`/${available}.m4a`)));
+    music.resume();
+    await music.play('boss');
+    assert.equal(instances[0].sources[0].loopEnd, loopEnd);
+    assert.deepEqual(urls.map(url => url.split('/').at(-1)), requested.map(scene => `${scene}.m4a`));
+  }
+});
+
 test('big 404 falls back to cached delivery; big uses its own loop length', async () => {
   const {music, instances, urls} = setup(url => response(!url.endsWith('/big.m4a')));
   music.resume();

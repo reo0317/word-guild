@@ -3,6 +3,7 @@ import {generateBoard, matchWord, spelling} from './board.mjs';
 import {grade, gradeReturn, isDue, isBig, isRestored, fitsGroup, groupWords} from './srs.mjs';
 import {applyOutcome, streakNow} from './daily.mjs';
 import {rollRare} from './rare.mjs';
+import {advanceBlanks, emptyBlanks} from './boss.mjs';
 import {emptyProgress} from './store.mjs';
 
 export const HEARTS = 5;
@@ -47,6 +48,7 @@ export class Quest {
     this.enter(0, groups[0]);
   }
 
+  get isBoss() { return this.mode === 'boss'; }
   get total() { return this.groups.length; }
   get isRevenge() { return !this.isNight && this.index >= this.total; }
   // 互換のため残す（非推奨）。
@@ -63,6 +65,7 @@ export class Quest {
     this.letters = board.letters;
     this.paths = board.paths;
     this.idle = 0;
+    if (this.isBoss) this.blanks = emptyBlanks();
     this.phase = 'entering';
   }
 
@@ -80,7 +83,7 @@ export class Quest {
       } else if (this.mode === 'return' && !this.nightChecked && !this.isRevenge && this.openNight()) {
         // おまけは通常の配達と別に採点する。
       } else {
-        if (!this.isRevenge && this.mode !== 'arrival') {
+        if (!this.isRevenge && !this.isBoss && this.mode !== 'arrival') {
           const words = this.pickRevenge();
           this.revengeGroups = fitsGroup(words) && words.length ? [words] : groupWords(words);
         }
@@ -130,6 +133,7 @@ export class Quest {
       this.results.set(slot.word.id, RESULT_BY_HINT[slot.hint]);
     }
     this.idle = 0;
+    if (this.isBoss) this.blanks = emptyBlanks();
     const cleared = this.unsolved.length === 0;
     if (cleared) this.phase = 'defeated';
     return {word: slot.word, text: slot.text, cleared};
@@ -147,10 +151,15 @@ export class Quest {
   hint(id) { return this.applyHint(id, 1); }
   teach(id) { return this.applyHint(id, 2); }
 
-  // 戻り値は起きたことの配列：{type:'attack', word} / {type:'retreat'}
-  advance(ms) {
+  // 戻り値は起きたことの配列：白紙・攻撃・逃走・撤退。
+  advance(ms, {blanking = true} = {}) {
     const events = [];
     if ((this.tutorial && this.results.size === 0) || this.phase !== 'battle' || !(ms > 0)) return events;
+    if (this.isBoss && blanking) {
+      const previous = this.blanks.cells;
+      this.blanks = advanceBlanks(this.blanks, ms, this.letters.length, this.rand);
+      if (this.blanks.cells !== previous) events.push({type: 'blank'});
+    }
     this.idle += ms;
     if (this.isNight) {
       if (this.idle >= this.idleLimit) {
@@ -207,9 +216,11 @@ export class Quest {
     const sealed = this.mode === 'return' && !retreated && this.hearts === HEARTS
       && !this.usedHelp && !this.wrong && this.groups.flat().length === 12
       && this.groups.flat().every(word => this.results.get(word.id) === 'clean');
+    const firstVictory = this.isBoss && !retreated && this.startProgress.ending == null;
     const progress = {
       ...this.startProgress,
       words, rares, rare: this.rareRoll,
+      ending: firstVictory ? this.today : this.startProgress.ending ?? null,
       seals: sealed ? [...new Set([...(this.startProgress.seals ?? []), this.shelf])]
         : [...(this.startProgress.seals ?? [])],
       quests: this.startProgress.quests + 1,
@@ -233,7 +244,7 @@ export class Quest {
     const applied = applyOutcome(progress, {retreated, entries}, this.today);
     this.progress = applied.progress;
     this.outcome = {
-      retreated, entries: [...entries, ...rareEntries], sealed, mode: this.mode,
+      retreated, entries: [...entries, ...rareEntries], sealed, mode: this.mode, firstVictory,
       dailyDone: applied.dailyDone,
       streakUp: applied.streakUp,
       daily: this.progress.daily,

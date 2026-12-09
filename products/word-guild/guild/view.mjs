@@ -4,9 +4,11 @@ import {isRestored} from './srs.mjs';
 import {Trace} from './trace.mjs';
 import {artBox, artFile} from './art.mjs';
 import {loadWords} from './words.mjs';
+import {bossUnlocked, pickBossBoards} from './boss.mjs';
+import {loadEnding, rollCredits} from './ending.mjs';
 import {Quest, HEARTS} from './quest.mjs';
 import {pickSession, pickReturn, groupWords, fitsGroup, todayNumber, SESSION_SIZE} from './srs.mjs';
-import {loadProgress, saveProgress} from './store.mjs';
+import {emptyProgress, loadProgress, saveProgress} from './store.mjs';
 import {COLS, spelling} from './board.mjs';
 import {buildMap, accessibleWords, gateWords, gateArrivalWords, separateSpecs} from './stages.mjs';
 import {letterView, clipParts, loadScenes, letterWeights} from './story.mjs';
@@ -58,6 +60,8 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
   let story = {v: 1, letters: []}; // 物語の英文。data/story.json が無い・一部の街灯だけでも遊べる
   let storyLoaded = false;
   let scenes = null;
+  let bossIntroSeen = false;
+  let bossAnimationUntil = 0;
   let kami = null; // 紙芝居の台本（data/kamishibai.json）。無ければボタンを出さない
   let presentationClose = null;
   let progress = loadProgress(storage).progress;
@@ -135,7 +139,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
   function persist(next) {
     progress = next;
     setSpeechEnabled(progress.settings.speech !== false);
-    if (!saveProgress(storage, next) && !dev) saveFailed = true;
+    if (!dev && !saveProgress(storage, next)) saveFailed = true;
   }
 
   // ---------- 紙魚の絵 ----------
@@ -275,6 +279,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
       warn: saveFailed ? '保存できません。この起動中はプレイできます。' : '',
       on: {
         go: () => startQuest(),
+        lighthouse: openLighthouse,
         gate: ch => startQuest({gate: ch}),
         lamp: shelf => openLetterPop(map, shelf),
         album: () => openAlbumAt(map.here?.shelf),
@@ -285,6 +290,59 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
       },
     });
     bgm('post');
+  }
+
+  function openLighthouse() {
+    if (!bossUnlocked(progress)) return;
+    if (progress.ending == null) { void approachBoss(); return; }
+    popEl?.remove();
+    const pop = document.createElement('div');
+    pop.className = 'gq-pop gq-lighthouse-pop';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-modal', 'true');
+    pop.setAttribute('aria-label', '灯台');
+    pop.innerHTML = `<div class="gq-pop-card"><div class="gq-pop-acts">
+      ${waxButton({label: 'もう一度<br>対決する', id: 'gq-boss-again'})}
+      ${waxButton({label: 'エンディング<br>を見る', id: 'gq-ending-replay', cls: 'return'})}
+      ${fab({icon: 'close', label: 'とじる', caption: false, attrs: 'data-act="close"'})}
+    </div></div>`;
+    const close = () => {
+      pop.remove();
+      popEl = null;
+      $('[data-boss-door]')?.focus({preventScroll: true});
+    };
+    pop.onclick = event => { if (event.target === pop || event.target.closest('[data-act="close"]')) close(); };
+    pop.onkeydown = event => { if (event.key === 'Escape') close(); };
+    view.append(pop);
+    popEl = pop;
+    $('#gq-boss-again').onclick = () => { close(); startQuest({mode: 'boss'}); };
+    $('#gq-ending-replay').onclick = () => { close(); void playEnding(); };
+    $('#gq-boss-again').focus({preventScroll: true});
+  }
+
+  async function approachBoss() {
+    if (bossIntroSeen || progress.ending != null) { startQuest({mode: 'boss'}); return; }
+    bossIntroSeen = true;
+    onMap = false;
+    stopSession();
+    const token = sessionToken;
+    const scene = sceneFor(scenes, 56);
+    if (scene) await presentScene(scene);
+    if (token === sessionToken) startQuest({mode: 'boss'});
+  }
+
+  async function playEnding() {
+    onMap = false;
+    stopSession();
+    const token = sessionToken;
+    bgm('post');
+    view.className = 'gq gq-ending';
+    view.innerHTML = artBox('key', 'gq-ending-art');
+    const ending = await loadEnding();
+    if (token !== sessionToken) return;
+    if (ending) await presentScene({shelf: 57, title: ending.title, lines: ending.lines});
+    if (token !== sessionToken) return;
+    presentationClose = rollCredits(view, ending?.title, showMap);
   }
 
   // ---------- 配達 ----------
@@ -317,19 +375,25 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     const rolled = rollDaily(progress, words, today);
     if (rolled !== progress) persist(rolled);
     const gate = Number.isInteger(opts.gate) ? opts.gate : null;
+    const boss = opts.mode === 'boss';
     const returning = opts.mode === 'return';
     const map = buildMap(words, progress, today);
+    if (boss && !bossUnlocked(progress)) return;
     if (returning && !lampOf(map, opts.shelf)?.done) return;
-    const groups = opts.arrival ? (fitsGroup(opts.arrival) ? [opts.arrival] : groupWords(opts.arrival)) : returning ? pickReturn(words, progress, today, opts.shelf, Math.random) : gate !== null
+    const groups = boss ? pickBossBoards(words, progress) : opts.arrival ? (fitsGroup(opts.arrival) ? [opts.arrival] : groupWords(opts.arrival)) : returning ? pickReturn(words, progress, today, opts.shelf, Math.random) : gate !== null
       ? groupWords(gateWords(words, progress, gate), Math.random)
       : pickSession(accessibleWords(words, map), progress, today, SESSION_SIZE, Math.random, progress.settings.fresh);
+    if (boss && !groups.length) {
+      void paperPresentation('<h2>灯台</h2><p>各区の言葉を取り戻してから来てください。</p>');
+      return;
+    }
     const ward = opts.arrival ? opts.arrival[0].ch : returning ? words.find(word => word.shelf === opts.shelf)?.ch ?? 1 : gate ?? map.here?.ch ?? 1;
     questWard = ward;
     stopSession();
     dealt = new Map();
     lastClip = null;
-    quest = new Quest(groups, {rand: Math.random, progress, today, save: persist, gate, mode: opts.arrival ? 'arrival' : returning ? 'return' : 'normal', shelf: opts.shelf, rares, map, tutorial});
-    currentLetter = deliveryLetter(story, groups, quest.startProgress);
+    quest = new Quest(groups, {rand: Math.random, progress, today, save: persist, gate, mode: boss ? 'boss' : opts.arrival ? 'arrival' : returning ? 'return' : 'normal', shelf: opts.shelf, rares, map, tutorial});
+    currentLetter = boss ? null : deliveryLetter(story, groups, quest.startProgress);
     lineLights = deliveryLineLights(currentLetter, quest.startProgress);
     setScreen('guild-quest');
     renderBoard();
@@ -341,6 +405,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
   }
 
   function topLabel() {
+    if (quest.isBoss) return `白紙卿 ${quest.index + 1}/${quest.total}`;
     if (quest.isNight) return '✦ 夜の盤面';
     if (quest.isRevenge) return '再戦';
     return `${quest.index + 1}/${quest.total}${quest.isBig ? ' 大物' : ''}`;
@@ -363,6 +428,11 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
 
   // 盤面ごとに画面を組み直す。盤面の中の更新は paint* で行い、なぞり中の DOM は壊さない。
   function renderBoard() {
+    const boss = quest.isBoss;
+    const finalBoard = quest.index === quest.total - 1;
+    const line = boss ? story.blank?.find(row => row.ch === quest.index + 1) : null;
+    const intro = boss && (finalBoard || line);
+    bossAnimationUntil = 0;
     trace?.cancel();
     trace = new Trace(quest.letters);
     // 同じ盤面の紙魚は、インクか模様が重ならないようにする（種族と区が同じなら、インクを分ける）。
@@ -370,21 +440,22 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     quest.slots.forEach((slot, i) => dealt.set(slot.word.id, dealtSpecs[i]));
     strikes = [];
     picking = null;
-    const announceBig = quest.isBig && !quest.isRevenge && !quest.isNight;
+    const announceBig = !boss && quest.isBig && !quest.isRevenge && !quest.isNight;
     message = announceBig ? '大物！' : '';
     const coach = tutorial && quest.index === 0
       ? `<div class="gq-coach">${artBox('hatori', 'gq-coach-face')}<b>ハトリ局長</b>${COACH}</div>` : '';
-    view.className = `gq gq-quest gq-ch${questWard}${coach ? ' gq-tutor' : ''}${quest.isNight ? ' gq-night' : ''}`;
+    view.className = `gq gq-quest gq-ch${questWard}${coach ? ' gq-tutor' : ''}${quest.isNight ? ' gq-night' : ''}${boss ? ' gq-boss' : ''}`;
     view.innerHTML = `
       <div class="gq-top"><span class="gq-hearts" id="gq-hearts"></span><b id="gq-label"></b><span class="gq-delivery-ring" id="gq-delivery-ring" role="img" hidden></span><span class="gq-timer" aria-hidden="true"><i id="gq-timer"></i></span><span class="gq-tally" id="gq-tally" role="img"></span><button type="button" class="gq-quit" id="gq-quit" aria-label="やめる"><span aria-hidden="true">✕</span></button></div>
       ${quest.isNight ? `<span id="gq-night-home" class="gq-night-home" aria-label="街灯${quest.shelf}の家">⌂<i>✦</i></span>` : ''}
       <div class="gq-story" id="gq-story" hidden aria-hidden="true"></div>
       <div class="gq-arena" id="gq-arena">
         <div class="gq-arena-clip">
-          ${artBox(`ward${questWard}`, 'gq-arena-bg')}
-          <i class="gq-tint" aria-hidden="true"></i>
+          ${artBox(boss ? 'bossArena' : `ward${questWard}`, 'gq-arena-bg')}
+          ${boss ? artBox(finalBoard ? 'bossBlank2' : 'bossBlank', 'gq-boss-portrait') : '<i class="gq-tint" aria-hidden="true"></i>'}
         </div>
-        <div class="gq-mons arriving${quest.isBig ? ' solo-big' : ''}" id="gq-mons">${quest.slots.map(monMarkup).join('')}</div>
+        ${boss ? '<span class="gq-boss-seals" id="gq-boss-seals" role="img"></span>' : `<div class="gq-mons arriving${quest.isBig ? ' solo-big' : ''}" id="gq-mons">${quest.slots.map(monMarkup).join('')}</div>`}
+        ${intro ? `<div class="gq-boss-line" id="gq-boss-line">${finalBoard ? '<b>ツムギ</b>「読んでください」' : `<span lang="en">${esc(line.en)}</span><span>${esc(line.ja)}</span>`}</div>` : ''}
         <ul class="gq-clues" id="gq-clues"></ul>
       </div>
       ${coach}
@@ -407,13 +478,14 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     bindBoard();
     paintAll();
     if (lastClip) { showClip(lastClip, true); lastClip = null; } // 盤面を取り切った語の行は、次の盤面でも少し残す
-    bgm(announceBig ? 'big' : quest.isNight ? 'rare' : 'delivery'); // まれびとの夜の盤面は専用の曲
+    bgm(boss ? 'boss' : announceBig ? 'big' : quest.isNight ? 'rare' : 'delivery'); // まれびとの夜の盤面は専用の曲
     const svg = $('#gq-seals');
     observer?.disconnect();
     observer = new ResizeObserver(drawSeals);
     observer.observe(svg);
     if (announceBig) later(800, () => { message = ''; paintInput(); });
-    later(ENTER_MS, () => {
+    later(intro ? 2800 : ENTER_MS, () => {
+      $('#gq-boss-line')?.remove();
       quest.next(); // entering → battle
       if (tutorial && quest.index === 0) quest.slots[0].tutorialHint = true; // 最初の配達：1語目にヒント1
       $('#gq-board')?.classList.remove('entering');
@@ -472,22 +544,30 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
       const delta = Math.min(now - lastFrame, MAX_FRAME_MS);
       lastFrame = now;
       if (document.hidden || !quest || quest.phase !== 'battle') return;
-      handleEvents(quest.advance(delta));
+      const blanking = trace.pointer === null && lastFrame - delta >= bossAnimationUntil;
+      handleEvents(quest.advance(delta, {blanking}));
       paintTimer();
     };
     frameId = requestAnimationFrame(tick);
   }
 
+  function holdBlanking(ms) {
+    bossAnimationUntil = Math.max(bossAnimationUntil, performance.now() + ms);
+  }
+
   function handleEvents(events) {
     for (const event of events) {
-      if (event.type === 'attack') {
+      if (event.type === 'blank') {
+        paintBoard();
+      } else if (event.type === 'attack') {
+        if (quest.isBoss && !reducedMotion()) holdBlanking(400);
         sfx('attack');
         const target = event.word ? monOf(event.word.id) : null;
         if (target) pulse(target, 'lunge');
         else view.querySelectorAll('.gq-mon:not(.solved)').forEach(mon => pulse(mon, 'lunge'));
         pulse($('#gq-board'), 'shake');
         pulse($('#gq-hearts'), 'lost');
-        message = 'こうげき！ ♥ −1';
+        message = event.hearts === 0 && quest.isBoss ? '霧に押し戻された' : 'こうげき！ ♥ −1';
         later(2200, () => { message = ''; paintInput(); });
         paintAll();
       } else if (event.type === 'escape') {
@@ -538,6 +618,13 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     hearts.setAttribute('aria-label', `ハート ${HEARTS} 個中 ${quest.hearts} 個`);
     hearts.innerHTML = Array.from({length: HEARTS}, (_, i) =>
       `<i class="${i < quest.hearts ? 'on' : 'off'}">♥</i>`).join('');
+    const seals = $('#gq-boss-seals');
+    if (seals) {
+      const count = quest.index + Number(quest.phase === 'defeated');
+      seals.setAttribute('aria-label', `封蝋 ${count} / ${quest.total}`);
+      seals.innerHTML = Array.from({length: quest.total}, (_, i) =>
+        `<i class="${i < count ? 'pressed' : ''}">${i < count ? '〒' : ''}</i>`).join('');
+    }
     const tally = $('#gq-tally');
     tally.setAttribute('aria-label', `切手 ${stampCount()} 枚`);
     tally.innerHTML = `<i class="gq-tally-icon"></i><b>${stampCount()}</b>`;
@@ -587,6 +674,18 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
       if (slot.hint >= 2) path.forEach((cell, i) => route.set(cell, i));
     }
     cells.forEach((button, i) => {
+      if (quest.isBoss) {
+        const blank = quest.blanks.cells.includes(i);
+        const wasBlank = button.classList.contains('blank');
+        if (blank !== wasBlank) {
+          const letter = blank ? '' : quest.letters[i];
+          const label = `行${Math.floor(i / COLS) + 1}列${i % COLS + 1}`;
+          button.classList.toggle('blank', blank);
+          button.querySelector('.letter').textContent = letter;
+          button.setAttribute('aria-label', `${label} ${letter || '白紙'}`);
+          if (!blank && !reducedMotion()) pulse(button, 'ink-return');
+        }
+      }
       button.classList.toggle('hint-first', first.has(i));
       button.classList.toggle('hint-route', route.has(i));
       button.classList.toggle('active', trace.path.includes(i));
@@ -599,7 +698,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     if (!line) return;
     line.classList.toggle('is-message', !trace.text);
     if (trace.text) line.textContent = trace.text;
-    else if (picking) line.textContent = `${picking === 'hint' ? 'ヒント' : 'おしえて'} ▾ 紙魚をタップ`;
+    else if (picking) line.textContent = `${picking === 'hint' ? 'ヒント' : 'おしえて'} ▾ ${quest.isBoss ? 'お題' : '紙魚'}をタップ`;
     else line.textContent = message || '↑ ↓ ← →';
     $('#gq-hint').setAttribute('aria-pressed', picking === 'hint');
     $('#gq-teach').setAttribute('aria-pressed', picking === 'teach');
@@ -743,7 +842,11 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     if (text === null || !quest) return;
     const result = quest.answer(text);
     if (!result) {
-      if (text.length > 1) { pulse($('#gq-text'), 'wrong'); sfx('wrong'); }
+      if (text.length > 1) {
+        pulse($('#gq-text'), 'wrong');
+        sfx('wrong');
+        if (quest.isBoss && !reducedMotion()) holdBlanking(400);
+      }
       paintBoard();
       paintInput();
       return;
@@ -756,8 +859,9 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     pulse($('#gq-board'), 'correct');
     resolveMon(quest.slots.find(slot => slot.word.id === result.word.id));
     const clean = quest.slots.find(slot => slot.word.id === result.word.id).hint === 0;
-    if (clean) showClip(result.word.id);
-    if (clean && result.cleared && clipParts(story, result.word.id, 17)) lastClip = result.word.id;
+    if (quest.isBoss && !reducedMotion()) holdBlanking(Math.max(650, path.length * 55 + 220));
+    if (clean && !quest.isBoss) showClip(result.word.id);
+    if (clean && !quest.isBoss && result.cleared && clipParts(story, result.word.id, 17)) lastClip = result.word.id;
     paintAll();
     if (result.cleared) defeat();
   }
@@ -819,7 +923,15 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
   async function presentScene(scene) {
     const cards = sceneCards(kami, scene);
     if (!cards) return paperPresentation(sceneCardHtml(scene));
-    await playCards(view, kami, cards);
+    const playback = playCards(view, kami, cards);
+    const dialog = view.querySelector('.kami-player');
+    const close = () => { if (dialog?.open) dialog.close(); };
+    presentationClose = close;
+    try {
+      await playback;
+    } finally {
+      if (presentationClose === close) presentationClose = null;
+    }
   }
 
   async function paperPresentation(html) {
@@ -889,6 +1001,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
 
   function showResults() {
     if (!quest || !quest.outcome) return;
+    if (quest.outcome.firstVictory) { void playEnding(); return; }
     const completed = quest;
     if (newlyOpenedGate(quest.startProgress, quest.progress, quest.gate) && !quest.arrivalShown) {
       quest.arrivalShown = true;
@@ -909,6 +1022,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     }
     const {outcome} = quest;
     const returning = quest.mode === 'return';
+    const boss = quest.isBoss;
     const today = quest.today;
     const before = buildMap(words, quest.startProgress, today);
     const after = buildMap(words, quest.progress, today);
@@ -948,7 +1062,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     // 今の1通。逃げた語は、配達の前の状態のまま（新しい語なら霧のまま）で、紙魚の顔が乗る。
     const fledIds = new Set(outcome.entries.filter(e => !e.stamped).map(e => e.word.id));
     const endProgress = quest.progress;
-    const shelf = returning ? quest.shelf : pickLetterShelf(outcome, after, quest.startProgress, endProgress, today);
+    const shelf = boss ? null : returning ? quest.shelf : pickLetterShelf(outcome, after, quest.startProgress, endProgress, today);
     const lvStart = shelf === null ? null : letterAt(shelf, quest.startProgress, today);
     const lvEnd = shelf === null ? null : letterAt(shelf, endProgress, today);
     const lampNow = shelf === null ? null : lamps(after).get(shelf);
@@ -970,7 +1084,8 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     // 手紙を読み終えたその場で、再配達（夜にまれびとが来る）へ誘う。地図の家から入るのと同じ。
     const nightOffer = !returning && newlyRead && Boolean(lampNow?.done ?? (lampNow && lampNow.got === lampNow.total));
     const gateNext = !after.fog && nextGate;
-    const primary = returning ? '地図へ' : after.fog ? '霧を<br>払う' : nextGate ? `${nextGate.ch}区の<br>門へ` : 'つぎの<br>石段へ';
+    const lighthouseNext = gateOpened && openedWard === 6;
+    const primary = returning || boss ? '地図へ' : lighthouseNext ? '灯台へ' : after.fog ? '霧を<br>払う' : nextGate ? `${nextGate.ch}区の<br>門へ` : 'つぎの<br>石段へ';
     const daily = quest.progress.daily;
     const brief = dailyBrief(daily);
     const tomorrow = after.tomorrow;
@@ -979,7 +1094,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
 
     view.className = 'gq gq-result';
     view.innerHTML = `
-      <div class="gq-result-head">${artBox(outcome.retreated ? 'tsumugi' : 'tsumugiJoy')}<h2 class="gq-title">${outcome.retreated ? 'おつかれさま' : '配達完了！'}</h2>${outcome.sealed ? '<span class="gq-return-seal" aria-label="無傷の消印">〒</span>' : ''}${artBox(outcome.retreated ? 'fuurou' : 'fuurouStamp', 'art-owl')}</div>
+      <div class="gq-result-head">${artBox(outcome.retreated ? 'tsumugi' : 'tsumugiJoy')}<h2 class="gq-title">${boss ? (outcome.retreated ? '押し戻された' : '対決に勝った！') : outcome.retreated ? 'おつかれさま' : '配達完了！'}</h2>${outcome.sealed ? '<span class="gq-return-seal" aria-label="無傷の消印">〒</span>' : ''}${artBox(outcome.retreated ? 'fuurou' : 'fuurouStamp', 'art-owl')}</div>
       <div class="gq-res-scroll" id="gq-res">
         ${lvStart ? `<section class="gq-res-sec gq-letter-sec" style="--d:.05s">
           <div id="gq-paper">${letterHtml(lvStart, paperOpts(lvStart))}</div>
@@ -1002,16 +1117,16 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
         </section>
       </div>
       <div class="gq-dock gq-result-dock">
-        ${returning ? fab({icon: 'next', label: 'つぎの石段へ', attrs: 'id="gq-guild"'}) : mapButton({kind: 'road', label: '地図へ', id: 'gq-guild'})}
-        ${waxButton({label: primary, id: 'gq-again', cls: !returning && after.fog ? 'fog' : ''})}
+        ${boss ? '' : returning ? fab({icon: 'next', label: 'つぎの石段へ', attrs: 'id="gq-guild"'}) : mapButton({kind: 'road', label: '地図へ', id: 'gq-guild'})}
+        ${waxButton({label: primary, id: 'gq-again', cls: !returning && !boss && !lighthouseNext && after.fog ? 'fog' : ''})}
         ${mapButton({kind: 'album', label: '切手帳', id: 'gq-album'})}
         ${nextGate && !gateNext ? fab({icon: 'gate', label: `${nextGate.ch}区の門`, cls: 'glow', attrs: 'id="gq-gate"'}) : ''}
         ${nightOffer ? fab({icon: 'moon', label: '夜の再配達', cls: 'glow', attrs: 'id="gq-night"'}) : ''}
       </div>`;
     bindMapButtonImages(view);
     bindInfo(view, daily);
-    $('#gq-again').onclick = () => returning ? showMap() : (after.fog || !nextGate ? startQuest() : startQuest({gate: nextGate.ch}));
-    $('#gq-guild').onclick = returning ? () => startQuest() : showMap;
+    $('#gq-again').onclick = () => returning || boss ? showMap() : lighthouseNext ? void approachBoss() : (after.fog || !nextGate ? startQuest() : startQuest({gate: nextGate.ch}));
+    if ($('#gq-guild')) $('#gq-guild').onclick = returning ? () => startQuest() : showMap;
     $('#gq-album').onclick = () => openAlbumAt(lvEnd ? shelf : after.here?.shelf);
     if ($('#gq-gate')) $('#gq-gate').onclick = () => startQuest({gate: nextGate.ch});
     if ($('#gq-night')) $('#gq-night').onclick = () => startQuest({mode: 'return', shelf});
@@ -1085,7 +1200,8 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     if (newlyRead) {
       steps.push(() => {
         const token = sessionToken;
-        const scene = sceneFor(scenes, shelf);
+        // 56通目の場面は、6区の門を開けて灯台へ進むときに流す。
+        const scene = shelf === 56 ? null : sceneFor(scenes, shelf);
         // 色つきの紙芝居がある場面は、封筒の演出では文字の札を出さず、演出のあとに紙芝居を流す
         const kamiScene = Boolean(scene && sceneCards(kami, scene));
         let fellBack = false;
@@ -1132,7 +1248,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
   // ---------- 入口 ----------
 
   // first: 最初の配達（保存なしの最初だけ）。地図を通らず配達から始め、終わると地図へ。
-  async function open({first = false} = {}) {
+  async function open({first = false, boss = false} = {}) {
     void prepareSpeech().catch(() => {}); // 声の準備を先に始めて、最初の配達の「準備中…」を短くする
     stopSession();
     setScreen('guild');
@@ -1182,7 +1298,13 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
       $('#gq-title').onclick = exit;
       return;
     }
-    if (first) startQuest({first: true});
+    if (dev && boss) {
+      const today = todayNumber();
+      bossIntroSeen = true;
+      progress = {...emptyProgress(), gates: [1, 2, 3, 4, 5, 6],
+        words: Object.fromEntries(words.map(word => [word.id, {box: 3, due: today + 3, seen: 1, restored: true}]))};
+      enterQuest({mode: 'boss'});
+    } else if (first) startQuest({first: true});
     else showMap();
   }
 

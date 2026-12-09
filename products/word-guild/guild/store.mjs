@@ -5,7 +5,7 @@ const BACKUP_KEY = `${STORAGE_KEY}.backup`;
 export function emptyProgress() {
   return {v: 1, words: {}, quests: 0, lastDay: 0,
     settings: {fresh: 4, speech: true}, streak: {count: 0, last: 0, best: 0},
-    daily: null, dailyDays: [], dailyDone: 0, exportDay: 0, gates: [],
+    daily: null, dailyDays: [], dailyDone: 0, exportDay: 0, gates: [], ending: null,
     rares: {}, rare: {miss: 0, day: 0, met: []}, seals: []};
 }
 
@@ -34,6 +34,7 @@ function additionalFields(value) {
   const daily = value.daily;
   return {
     seals: shelves(value.seals),
+    ending: isCount(value.ending) ? value.ending : null,
     rare: {miss: Number.isInteger(value.rare?.miss) && value.rare.miss >= 0 && value.rare.miss <= 3 ? value.rare.miss : 0,
       day: isCount(value.rare?.day) ? value.rare.day : 0, met: shelves(value.rare?.met)},
     gates: Array.isArray(value.gates) && value.gates.every(gate => Number.isInteger(gate) && gate >= 1 && gate <= 6) && new Set(value.gates).size === value.gates.length ? [...value.gates] : [],

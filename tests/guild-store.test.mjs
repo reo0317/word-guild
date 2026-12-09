@@ -132,12 +132,14 @@ test('控えは元の文字列を保存し、読み戻せる。保存本体は�
 test('門の保存は旧形式と互換で、壊れた配列は既定値になる', () => {
   const old = serializeProgress(emptyProgress());
   delete old.gates;
+  delete old.ending;
   assert.deepEqual(validateProgress(old).gates, []);
   const oldJson = JSON.stringify(old);
   let hash = 0x811c9dc5;
   for (let i = 0; i < oldJson.length; i++) hash = Math.imul(hash ^ oldJson.charCodeAt(i), 0x01000193);
   const oldExport = `WG1.${btoa(oldJson).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '')}.${(hash >>> 0).toString(16).padStart(8, '0')}`;
   assert.deepEqual(importText(oldExport).progress.gates, []);
+  assert.equal(importText(oldExport).progress.ending, null);
   for (const gates of [null, [0], [7], [1, 1], [1, '2'], [1.5]]) {
     assert.deepEqual(validateProgress({...old, gates}).gates, []);
   }
@@ -158,3 +160,16 @@ test('読みあげ設定は旧保存ではオン、オフは書出し・読込�
  assert.deepEqual(p.dailyDays,[119,120]);
  assert.deepEqual(validateProgress(serializeProgress(p)).dailyDays,[119,120]);
  });
+
+test('初勝利の日は保存と書き出しを往復し、旧形式は未クリアになる', () => {
+  const legacy = {v: 1, words: {}};
+  assert.equal(validateProgress(legacy).ending, null);
+  for (const ending of [-1, 1.5, '20000', false, null]) {
+    assert.equal(validateProgress({...legacy, ending}).ending, null);
+  }
+  const progress = {...emptyProgress(), ending: 20000};
+  const storage = memory();
+  assert.equal(saveProgress(storage, progress), true);
+  assert.deepEqual(loadProgress(storage).progress, progress);
+  assert.deepEqual(importText(exportText(progress)).progress, progress);
+});

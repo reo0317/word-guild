@@ -7,6 +7,7 @@ const product = new URL('../products/word-guild/', import.meta.url);
 const readData = name => JSON.parse(readFileSync(new URL(`data/${name}.json`, product), 'utf8'));
 const script = readData('kamishibai');
 const { scenes } = readData('scenes');
+const ending = readData('ending');
 const { letters } = readData('story');
 const scenery = new Set(['post-front']);
 const pendingArt = name => /^(tsumugi-(side-walk|back|read|surprise|ask|worry)$|hatori-(side|cap|give|stern)$|fuurou-(hoot|side|fly)$)/.test(name);
@@ -60,7 +61,7 @@ test('kamishibai cards reference existing backgrounds, character art and SVG pro
 test('kamishibai scene cards match scene lines', () => {
   assert.equal(script.scenes[1].length, 3);
   for (const [shelf, cards] of Object.entries(script.scenes)) {
-    const scene = scenes.find(entry => entry.shelf === Number(shelf));
+    const scene = Number(shelf) === ending.shelf ? ending : scenes.find(entry => entry.shelf === Number(shelf));
     assert.ok(scene, `No scene for shelf ${shelf}`);
     assert.equal(cards.length, scene.lines.length);
   }

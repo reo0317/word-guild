@@ -104,5 +104,6 @@ function opening(step = 0, replay = false) {
 // 地図の郵便局を押すと、はじまりの物語を見返して地図へ戻る。
 window.addEventListener('wg:story', () => opening(0, 'map'));
 
-if (params.get('guild') === '1') guild.open();
+if (params.get('dev') === '1' && location.hash === '#boss') guild.open({boss: true});
+else if (params.get('guild') === '1') guild.open();
 else title();
