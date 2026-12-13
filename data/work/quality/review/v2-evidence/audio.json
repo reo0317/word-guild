@@ -1,0 +1,112 @@
+{
+  "post": {
+    "stream": {
+      "codec_name": "aac",
+      "sample_rate": "44100",
+      "channels": 2,
+      "duration": "80.640000",
+      "bit_rate": "161816"
+    },
+    "loop_s": 80.64,
+    "decoded_s": 80.64290249433107,
+    "music_samples": 3556224,
+    "decoded_samples": 3556352,
+    "LUFS": -13.9,
+    "LRA_LU": 9.2,
+    "true_peak_dBTP": -2.4,
+    "rms_dBFS": -17.14,
+    "first_20ms_rms_dBFS": -14.83,
+    "last_20ms_rms_dBFS": -30.38,
+    "seam_delta_dBFS": -30.43,
+    "seam_delta_percentile": 77.4474,
+    "ordinary_step_p99_dBFS": -20.22
+  },
+  "delivery": {
+    "stream": {
+      "codec_name": "aac",
+      "sample_rate": "44100",
+      "channels": 2,
+      "duration": "80.000000",
+      "bit_rate": "162417"
+    },
+    "loop_s": 80.0,
+    "decoded_s": 80.01596371882086,
+    "music_samples": 3528000,
+    "decoded_samples": 3528704,
+    "LUFS": -13.9,
+    "LRA_LU": 11.5,
+    "true_peak_dBTP": -2.3,
+    "rms_dBFS": -17.2,
+    "first_20ms_rms_dBFS": -21.18,
+    "last_20ms_rms_dBFS": -34.18,
+    "seam_delta_dBFS": -42.07,
+    "seam_delta_percentile": 14.7905,
+    "ordinary_step_p99_dBFS": -21.21
+  },
+  "big": {
+    "stream": {
+      "codec_name": "aac",
+      "sample_rate": "44100",
+      "channels": 2,
+      "duration": "53.760000",
+      "bit_rate": "161848"
+    },
+    "loop_s": 53.76,
+    "decoded_s": 53.777414965986395,
+    "music_samples": 2370816,
+    "decoded_samples": 2371584,
+    "LUFS": -14.1,
+    "LRA_LU": 9.9,
+    "true_peak_dBTP": -1.7,
+    "rms_dBFS": -16.79,
+    "first_20ms_rms_dBFS": -16.69,
+    "last_20ms_rms_dBFS": -45.15,
+    "seam_delta_dBFS": -39.29,
+    "seam_delta_percentile": 37.0653,
+    "ordinary_step_p99_dBFS": -21.64
+  },
+  "rare": {
+    "stream": {
+      "codec_name": "aac",
+      "sample_rate": "44100",
+      "channels": 2,
+      "duration": "51.200000",
+      "bit_rate": "168111"
+    },
+    "loop_s": 51.2,
+    "decoded_s": 51.2,
+    "music_samples": 2257920,
+    "decoded_samples": 2257920,
+    "LUFS": -13.9,
+    "LRA_LU": 10.5,
+    "true_peak_dBTP": -1.7,
+    "rms_dBFS": -15.91,
+    "first_20ms_rms_dBFS": -25.23,
+    "last_20ms_rms_dBFS": -29.04,
+    "seam_delta_dBFS": -34.62,
+    "seam_delta_percentile": 44.1679,
+    "ordinary_step_p99_dBFS": -17.15
+  },
+  "boss": {
+    "stream": {
+      "codec_name": "aac",
+      "sample_rate": "44100",
+      "channels": 2,
+      "duration": "64.000000",
+      "bit_rate": "161283"
+    },
+    "loop_s": 64.0,
+    "decoded_s": 64.01741496598639,
+    "music_samples": 2822400,
+    "decoded_samples": 2823168,
+    "LUFS": -14.0,
+    "LRA_LU": 5.7,
+    "true_peak_dBTP": -2.5,
+    "rms_dBFS": -16.82,
+    "first_20ms_rms_dBFS": -15.02,
+    "last_20ms_rms_dBFS": -16.2,
+    "seam_delta_dBFS": -29.32,
+    "seam_delta_percentile": 85.3069,
+    "ordinary_step_p99_dBFS": -22.51
+  }
+}

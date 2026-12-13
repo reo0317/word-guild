@@ -1,0 +1,2238 @@
+TAP version 13
+# Subtest: 56ページ、各25枚で、街灯の番号順に並ぶ
+ok 1 - 56ページ、各25枚で、街灯の番号順に並ぶ
+  ---
+  duration_ms: 1.080223
+  type: 'test'
+  ...
+# Subtest: 区ごとにページが束なる（6区、街灯は 6+10×5）
+ok 2 - 区ごとにページが束なる（6区、街灯は 6+10×5）
+  ---
+  duration_ms: 0.181154
+  type: 'test'
+  ...
+# Subtest: ページの進み具合は習熟度から決まる（影・仮刷り・本刷り・金ぶち）
+ok 3 - ページの進み具合は習熟度から決まる（影・仮刷り・本刷り・金ぶち）
+  ---
+  duration_ms: 0.365178
+  type: 'test'
+  ...
+# Subtest: 最初に開くページ：指定の街灯、なければ最初の未完のページ
+ok 4 - 最初に開くページ：指定の街灯、なければ最初の未完のページ
+  ---
+  duration_ms: 5.331857
+  type: 'test'
+  ...
+# Subtest: ページ番号は範囲に収まる
+ok 5 - ページ番号は範囲に収まる
+  ---
+  duration_ms: 0.119232
+  type: 'test'
+  ...
+# Subtest: 設定：書き出し → 読み込みで同じ進捗、要約が並ぶ、エラーの文がある
+ok 6 - 設定：書き出し → 読み込みで同じ進捗、要約が並ぶ、エラーの文がある
+  ---
+  duration_ms: 1.670225
+  type: 'test'
+  ...
+# Subtest: 切手だけ：通常とまれびとを区・街灯順に集め、未収集を除く
+ok 7 - 切手だけ：通常とまれびとを区・街灯順に集め、未収集を除く
+  ---
+  duration_ms: 0.377665
+  type: 'test'
+  ...
+# Subtest: 全切手は未取得も含め1680枚、街灯ごとに通常25枚と夜5枚
+ok 8 - 全切手は未取得も含め1680枚、街灯ごとに通常25枚と夜5枚
+  ---
+  duration_ms: 6.649135
+  type: 'test'
+  ...
+# Subtest: 切手番号は小型・拡大・影とも街灯内の順番、夜は1〜5
+ok 9 - 切手番号は小型・拡大・影とも街灯内の順番、夜は1〜5
+  ---
+  duration_ms: 3.745666
+  type: 'test'
+  ...
+# Subtest: 種1〜500で、3語の経路が盤面内・隣接・重複なし・文字一致
+ok 10 - 種1〜500で、3語の経路が盤面内・隣接・重複なし・文字一致
+  ---
+  duration_ms: 23.691664
+  type: 'test'
+  ...
+# Subtest: 合計24文字の3語（8+8+8）と、17文字の1語が置ける
+ok 11 - 合計24文字の3語（8+8+8）と、17文字の1語が置ける
+  ---
+  duration_ms: 10.278953
+  type: 'test'
+  ...
+# Subtest: 同じ語でも、種が違えば盤面の配置が変わる
+ok 12 - 同じ語でも、種が違えば盤面の配置が変わる
+  ---
+  duration_ms: 0.352732
+  type: 'test'
+  ...
+# Subtest: 同じ種なら同じ盤面になる
+ok 13 - 同じ種なら同じ盤面になる
+  ---
+  duration_ms: 0.599377
+  type: 'test'
+  ...
+# Subtest: 42文字を超える語は置けず、例外を投げる
+ok 14 - 42文字を超える語は置けず、例外を投げる
+  ---
+  duration_ms: 0.175139
+  type: 'test'
+  ...
+# Subtest: matchWord は未回答の語とだけ一致し、別経路の同じ綴りも正解にする
+ok 15 - matchWord は未回答の語とだけ一致し、別経路の同じ綴りも正解にする
+  ---
+  duration_ms: 0.200512
+  type: 'test'
+  ...
+# Subtest: Trace は生成した盤面の経路をなぞると語の綴りを返し、一歩戻しで取り消せる
+ok 16 - Trace は生成した盤面の経路をなぞると語の綴りを返し、一歩戻しで取り消せる
+  ---
+  duration_ms: 0.136574
+  type: 'test'
+  ...
+# Subtest: spelling は英字だけの小文字にする
+ok 17 - spelling は英字だけの小文字にする
+  ---
+  duration_ms: 0.122218
+  type: 'test'
+  ...
+# Subtest: 6区の門が灯台を開く
+ok 18 - 6区の門が灯台を開く
+  ---
+  duration_ms: 0.524997
+  type: 'test'
+  ...
+# Subtest: 区ごとの復元済みの短い語を習熟度順に選び、最後は大物にする
+ok 19 - 区ごとの復元済みの短い語を習熟度順に選び、最後は大物にする
+  ---
+  duration_ms: 7.494082
+  type: 'test'
+  ...
+# Subtest: 白紙は4秒ごとに異なるマスを選び、最大12マスで止まる
+ok 20 - 白紙は4秒ごとに異なるマスを選び、最大12マスで止まる
+  ---
+  duration_ms: 0.284619
+  type: 'test'
+  ...
+# Subtest: 白紙をなぞっても正解し、白紙の時計は停止と正解でリセットできる
+ok 21 - 白紙をなぞっても正解し、白紙の時計は停止と正解でリセットできる
+  ---
+  duration_ms: 7.205847
+  type: 'test'
+  ...
+# Subtest: 対決は7枚で終わり、初勝利だけ日を保存する。撤退では保存しない
+ok 22 - 対決は7枚で終わり、初勝利だけ日を保存する。撤退では保存しない
+  ---
+  duration_ms: 4.196863
+  type: 'test'
+  ...
+# Subtest: chapterStatus：章は6つで、棚の数は 6・10・10・10・10・10
+ok 23 - chapterStatus：章は6つで、棚の数は 6・10・10・10・10・10
+  ---
+  duration_ms: 2.847171
+  type: 'test'
+  ...
+# Subtest: 最初は章1だけが開いていて、現在の章は章1
+ok 24 - 最初は章1だけが開いていて、現在の章は章1
+  ---
+  duration_ms: 0.606951
+  type: 'test'
+  ...
+# Subtest: 章の全棚が灯ると次の章が開く。1棚でも欠けると開かない
+ok 25 - 章の全棚が灯ると次の章が開く。1棚でも欠けると開かない
+  ---
+  duration_ms: 1.4956
+  type: 'test'
+  ...
+# Subtest: 全章が灯ると現在の章は章6。前の章が欠けたままなら先の章は開かない
+ok 26 - 全章が灯ると現在の章は章6。前の章が欠けたままなら先の章は開かない
+  ---
+  duration_ms: 0.668052
+  type: 'test'
+  ...
+# Subtest: クレジットは data/LICENSE-DATA.md と同じ名前・URL・著作者・変更点を含む
+ok 27 - クレジットは data/LICENSE-DATA.md と同じ名前・URL・著作者・変更点を含む
+  ---
+  duration_ms: 6.437943
+  type: 'test'
+  ...
+# Subtest: chara.json は1,400語すべてと、まれびと280語（r で始まる id）を持ち、値は16種か空（空は8語）
+ok 28 - chara.json は1,400語すべてと、まれびと280語（r で始まる id）を持ち、値は16種か空（空は8語）
+  ---
+  duration_ms: 2.250738
+  type: 'test'
+  ...
+# Subtest: 各分類は20語以上で、全体の40%を超える分類はない
+ok 29 - 各分類は20語以上で、全体の40%を超える分類はない
+  ---
+  duration_ms: 0.312993
+  type: 'test'
+  ...
+# Subtest: 設計値は語ごとに決まっていて、値の範囲が正しい
+ok 30 - 設計値は語ごとに決まっていて、値の範囲が正しい
+  ---
+  duration_ms: 17.328964
+  type: 'test'
+  ...
+# Subtest: 種族：分類があれば分類、空なら既存5種、13文字以上は oshimi（綴りは英字のみ）
+ok 31 - 種族：分類があれば分類、空なら既存5種、13文字以上は oshimi（綴りは英字のみ）
+  ---
+  duration_ms: 8.691471
+  type: 'test'
+  ...
+# Subtest: 持ち物は分類の小物と重ならない
+ok 32 - 持ち物は分類の小物と重ならない
+  ---
+  duration_ms: 3.40726
+  type: 'test'
+  ...
+# Subtest: ページ（25語）の中で、種族・持ち物・インク・模様の組が重ならず、1,400語に odd と rare がない
+ok 33 - ページ（25語）の中で、種族・持ち物・インク・模様の組が重ならず、1,400語に odd と rare がない
+  ---
+  duration_ms: 7.778767
+  type: 'test'
+  ...
+# Subtest: stampState：出会う前は影、1〜2は仮刷り、3〜4は本刷り、5は金ぶち
+ok 34 - stampState：出会う前は影、1〜2は仮刷り、3〜4は本刷り、5は金ぶち
+  ---
+  duration_ms: 0.196958
+  type: 'test'
+  ...
+# Subtest: 体の絵のファイルが art/ にある（16分類と既存5種と大物）
+ok 35 - 体の絵のファイルが art/ にある（16分類と既存5種と大物）
+  ---
+  duration_ms: 10.247198
+  type: 'test'
+  ...
+# Subtest: SVG：共有定義は1回、紙魚は状態ごとに作れて、目を重ねない
+ok 36 - SVG：共有定義は1回、紙魚は状態ごとに作れて、目を重ねない
+  ---
+  duration_ms: 1.709879
+  type: 'test'
+  ...
+# Subtest: まれびとの仮刷りが参照するフィルターが共有定義にある
+ok 37 - まれびとの仮刷りが参照するフィルターが共有定義にある
+  ---
+  duration_ms: 0.305162
+  type: 'test'
+  ...
+# Subtest: 任意の場面データを読み込み、街灯で探す。未配置・壊れたデータは場面なし
+ok 38 - 任意の場面データを読み込み、街灯で探す。未配置・壊れたデータは場面なし
+  ---
+  duration_ms: 1.527954
+  type: 'test'
+  ...
+# Subtest: 今回 gates に入った区だけを演出し、戻った行と今回の位置を渡す
+ok 39 - 今回 gates に入った区だけを演出し、戻った行と今回の位置を渡す
+  ---
+  duration_ms: 0.689988
+  type: 'test'
+  ...
+# Subtest: 演出の完了を待ち、モジュール・関数の欠落や再生失敗は代わりの紙へ進む
+ok 40 - 演出の完了を待ち、モジュール・関数の欠落や再生失敗は代わりの紙へ進む
+  ---
+  duration_ms: 0.349981
+  type: 'test'
+  ...
+# Subtest: 画面を離れたあとは遅れて読み込まれても演出も紙も出さない
+ok 41 - 画面を離れたあとは遅れて読み込まれても演出も紙も出さない
+  ---
+  duration_ms: 0.086302
+  type: 'test'
+  ...
+# Subtest: 場面の紙は題と各行をエスケープする。場面なしなら空
+ok 42 - 場面の紙は題と各行をエスケープする。場面なしなら空
+  ---
+  duration_ms: 0.109721
+  type: 'test'
+  ...
+# Subtest: revenge：期限の語を clean か hint で答えたときだけ数える
+ok 43 - revenge：期限の語を clean か hint で答えたときだけ数える
+  ---
+  duration_ms: 0.883947
+  type: 'test'
+  ...
+# Subtest: fresh：新出の語は taught も数える。復習の語は数えない
+ok 44 - fresh：新出の語は taught も数える。復習の語は数えない
+  ---
+  duration_ms: 0.137654
+  type: 'test'
+  ...
+# Subtest: clean：ヒントなしの語だけ数える
+ok 45 - clean：ヒントなしの語だけ数える
+  ---
+  duration_ms: 0.082381
+  type: 'test'
+  ...
+# Subtest: finish：撤退せず終えたときだけ1回
+ok 46 - finish：撤退せず終えたときだけ1回
+  ---
+  duration_ms: 0.079614
+  type: 'test'
+  ...
+# Subtest: 大物は revenge・fresh・clean で2体分、finish では1回
+ok 47 - 大物は revenge・fresh・clean で2体分、finish では1回
+  ---
+  duration_ms: 0.220165
+  type: 'test'
+  ...
+# Subtest: goal で止まり、達成は1日1回だけ dailyDone を増やす
+ok 48 - goal で止まり、達成は1日1回だけ dailyDone を増やす
+  ---
+  duration_ms: 0.103202
+  type: 'test'
+  ...
+# Subtest: 日付が違う依頼・依頼なしは数えない。引数は書き換えない
+ok 49 - 日付が違う依頼・依頼なしは数えない。引数は書き換えない
+  ---
+  duration_ms: 0.15613
+  type: 'test'
+  ...
+# Subtest: rollDaily：同じ日は変わらず、違う日は新しい依頼
+ok 50 - rollDaily：同じ日は変わらず、違う日は新しい依頼
+  ---
+  duration_ms: 0.416583
+  type: 'test'
+  ...
+# Subtest: rollDaily：出せない種類は選ばず、日番号で順に替わる
+ok 51 - rollDaily：出せない種類は選ばず、日番号で順に替わる
+  ---
+  duration_ms: 0.908972
+  type: 'test'
+  ...
+# Subtest: rollDaily：fresh の goal は settings.fresh の2倍
+ok 52 - rollDaily：fresh の goal は settings.fresh の2倍
+  ---
+  duration_ms: 0.267507
+  type: 'test'
+  ...
+# Subtest: 連続日数：初回・同日・翌日・2日空き・未回答だけ
+ok 53 - 連続日数：初回・同日・翌日・2日空き・未回答だけ
+  ---
+  duration_ms: 0.168803
+  type: 'test'
+  ...
+# Subtest: streakNow：昨日までなら count、それより前なら0
+ok 54 - streakNow：昨日までなら count、それより前なら0
+  ---
+  duration_ms: 0.108837
+  type: 'test'
+  ...
+# Subtest: DAILY_TEXT：種類ごとの文面
+ok 55 - DAILY_TEXT：種類ごとの文面
+  ---
+  duration_ms: 1.173771
+  type: 'test'
+  ...
+# Subtest: 依頼達成日は一度だけ保存し、直近14日より古い日を落とす
+ok 56 - 依頼達成日は一度だけ保存し、直近14日より古い日を落とす
+  ---
+  duration_ms: 0.22622
+  type: 'test'
+  ...
+# Subtest: 語彙は1,400語：基本語150（b）のあとに TSL 1,250語（t）が続く
+ok 57 - 語彙は1,400語：基本語150（b）のあとに TSL 1,250語（t）が続く
+  ---
+  duration_ms: 2.297034
+  type: 'test'
+  ...
+# Subtest: 必須項目（w・ja・pos・ex・exJa）がそろっていて、rank は整数
+ok 58 - 必須項目（w・ja・pos・ex・exJa）がそろっていて、rank は整数
+  ---
+  duration_ms: 3.402189
+  type: 'test'
+  ...
+# Subtest: TSL の rank は id の番号と同じ、基本語の rank は小さい順
+ok 59 - TSL の rank は id の番号と同じ、基本語の rank は小さい順
+  ---
+  duration_ms: 0.264945
+  type: 'test'
+  ...
+# Subtest: ja は全角10文字以内で、重複がない
+ok 60 - ja は全角10文字以内で、重複がない
+  ---
+  duration_ms: 0.905185
+  type: 'test'
+  ...
+# Subtest: 盤面の綴りは英小文字のみ2〜17文字で、重複がない（既知の1組を除く）
+ok 61 - 盤面の綴りは英小文字のみ2〜17文字で、重複がない（既知の1組を除く）
+  ---
+  duration_ms: 0.88088
+  type: 'test'
+  ...
+# Subtest: 13文字以上の語は38語（1語だけの盤面になる）
+ok 62 - 13文字以上の語は38語（1語だけの盤面になる）
+  ---
+  duration_ms: 0.31174
+  type: 'test'
+  ...
+# Subtest: 章と棚：基本語は章1・棚1〜6、TSL は250語ずつ章2〜6・棚7〜56、棚は25語ずつ
+ok 63 - 章と棚：基本語は章1・棚1〜6、TSL は250語ずつ章2〜6・棚7〜56、棚は25語ずつ
+  ---
+  duration_ms: 3.817739
+  type: 'test'
+  ...
+# Subtest: ex は見出し語 w を含む（大文字小文字は区別しない）
+ok 64 - ex は見出し語 w を含む（大文字小文字は区別しない）
+  ---
+  duration_ms: 0.637952
+  type: 'test'
+  ...
+# Subtest: validateWords は形の違うデータを拒否する
+ok 65 - validateWords は形の違うデータを拒否する
+  ---
+  duration_ms: 0.816826
+  type: 'test'
+  ...
+# Subtest: 依頼・霧・明日の説明をクリックとキー操作で開き、×で閉じたら元へ戻す
+ok 66 - 依頼・霧・明日の説明をクリックとキー操作で開き、×で閉じたら元へ戻す
+  ---
+  duration_ms: 1.258726
+  type: 'test'
+  ...
+# Subtest: 説明の見出しと本文をHTMLとして解釈しない
+ok 67 - 説明の見出しと本文をHTMLとして解釈しない
+  ---
+  duration_ms: 0.15693
+  type: 'test'
+  ...
+# Subtest: 郵便局・導入の道・地図ボタンは容量内でprecacheに入る
+ok 68 - 郵便局・導入の道・地図ボタンは容量内でprecacheに入る
+  ---
+  duration_ms: 4.921368
+  type: 'test'
+  ...
+# Subtest: 4つの地図ボタンは絵・代替SVG・ラベル・おすすめの点を保つ
+ok 69 - 4つの地図ボタンは絵・代替SVG・ラベル・おすすめの点を保つ
+  ---
+  duration_ms: 0.557865
+  type: 'test'
+  ...
+# Subtest: 郵便局から1区開始までだけ0区の道になり、物語と足元の案内を保つ
+ok 70 - 郵便局から1区開始までだけ0区の道になり、物語と足元の案内を保つ
+  ---
+  duration_ms: 4.087461
+  type: 'test'
+  ...
+# Subtest: 1区の入口は郵便局と石段の間にあり、門の足元で道を切り替える
+ok 71 - 1区の入口は郵便局と石段の間にあり、門の足元で道を切り替える
+  ---
+  duration_ms: 0.297612
+  type: 'test'
+  ...
+# Subtest: 行の逆投影はスマホの縦横とカメラ移動後も元の位置へ戻る
+ok 72 - 行の逆投影はスマホの縦横とカメラ移動後も元の位置へ戻る
+  ---
+  duration_ms: 1.828176
+  type: 'test'
+  ...
+# Subtest: 遠くほど縮小段階を上げ、門の足元で2区を切り替える
+ok 73 - 遠くほど縮小段階を上げ、門の足元で2区を切り替える
+  ---
+  duration_ms: 1.380932
+  type: 'test'
+  ...
+# Subtest: G0の道と門だけを書き出し、容量制限に収まる
+ok 74 - G0の道と門だけを書き出し、容量制限に収まる
+  ---
+  duration_ms: 5.161739
+  type: 'test'
+  ...
+# Subtest: 小物の並びは再現でき、連続する種類を避ける
+ok 75 - 小物の並びは再現でき、連続する種類を避ける
+  ---
+  duration_ms: 0.381252
+  type: 'test'
+  ...
+# Subtest: 全6区の書き出し画像は容量制限と合計1.2MBを守る
+ok 76 - 全6区の書き出し画像は容量制限と合計1.2MBを守る
+  ---
+  duration_ms: 1.219924
+  type: 'test'
+  ...
+# Subtest: 全区の門は家と同じ指数で遠方ほど小さくなり、開いた扉は開口内に留まる
+ok 77 - 全区の門は家と同じ指数で遠方ほど小さくなり、開いた扉は開口内に留まる
+  ---
+  duration_ms: 4.063021
+  type: 'test'
+  ...
+# Subtest: 56軒すべての宛先に実在する絵がある
+ok 78 - 56軒すべての宛先に実在する絵がある
+  ---
+  duration_ms: 7.497152
+  type: 'test'
+  ...
+# Subtest: 家は左右交互で、霧・5段階の色・完成・点灯・金を進捗から描き、手紙を開く
+ok 79 - 家は左右交互で、霧・5段階の色・完成・点灯・金を進捗から描き、手紙を開く
+  ---
+  duration_ms: 22.262101
+  type: 'test'
+  ...
+# Subtest: 一定幅の世界座標の道を投影すると遠いほど細くなる
+ok 80 - 一定幅の世界座標の道を投影すると遠いほど細くなる
+  ---
+  duration_ms: 1.84852
+  type: 'test'
+  ...
+# Subtest: 6区の原画の消失点がスマホ縦横の投影と一致し、背景の左右に隙間を作らない
+ok 81 - 6区の原画の消失点がスマホ縦横の投影と一致し、背景の左右に隙間を作らない
+  ---
+  duration_ms: 0.354546
+  type: 'test'
+  ...
+# Subtest: ツムギは初期位置で100pxを保ち、スクロールで道と同じ逆距離比で縮小・拡大する
+ok 82 - ツムギは初期位置で100pxを保ち、スクロールで道と同じ逆距離比で縮小・拡大する
+  ---
+  duration_ms: 0.226197
+  type: 'test'
+  ...
+# Subtest: 描画とスクロールにもツムギの遠近縮尺と背景の補正を適用する
+ok 83 - 描画とスクロールにもツムギの遠近縮尺と背景の補正を適用する
+  ---
+  duration_ms: 129.960529
+  type: 'test'
+  ...
+# Subtest: 左右の手前の極値は大きく振れ、道の外縁が10%まで近づく
+ok 84 - 左右の手前の極値は大きく振れ、道の外縁が10%まで近づく
+  ---
+  duration_ms: 0.194845
+  type: 'test'
+  ...
+# Subtest: 前進中も道は画面内に収まり、家は余白の広い道の外側に置く
+ok 85 - 前進中も道は画面内に収まり、家は余白の広い道の外側に置く
+  ---
+  duration_ms: 18.531568
+  type: 'test'
+  ...
+# Subtest: 家の境目は24%のグラデーションで、未配達と全着色は端まで描き分ける
+ok 86 - 家の境目は24%のグラデーションで、未配達と全着色は端まで描き分ける
+  ---
+  duration_ms: 6.166247
+  type: 'test'
+  ...
+# Subtest: 縮尺の上下限・灯台の霧・一定の道の振幅
+ok 87 - 縮尺の上下限・灯台の霧・一定の道の振幅
+  ---
+  duration_ms: 0.38302
+  type: 'test'
+  ...
+# Subtest: 現在地から10石段より遠い灯台は描かない
+ok 88 - 現在地から10石段より遠い灯台は描かない
+  ---
+  duration_ms: 0.086528
+  type: 'test'
+  ...
+# Subtest: 楕円の霞を使わず、道と物を最後の30%で同じ透明度にする
+ok 89 - 楕円の霞を使わず、道と物を最後の30%で同じ透明度にする
+  ---
+  duration_ms: 1.687273
+  type: 'test'
+  ...
+# Subtest: スマホ幅で道の点列は打ち切り距離を超えず、画面の間隔は2px未満
+ok 90 - スマホ幅で道の点列は打ち切り距離を超えず、画面の間隔は2px未満
+  ---
+  duration_ms: 37.06349
+  type: 'test'
+  ...
+# Subtest: 吹き出しは中央より左のツムギの右、中央以降のツムギの左に出す
+ok 91 - 吹き出しは中央より左のツムギの右、中央以降のツムギの左に出す
+  ---
+  duration_ms: 0.255985
+  type: 'test'
+  ...
+# Subtest: 打ち切り地点まで世界座標の sin の振幅を保つ
+ok 92 - 打ち切り地点まで世界座標の sin の振幅を保つ
+  ---
+  duration_ms: 0.321202
+  type: 'test'
+  ...
+# Subtest: 家と門に重ならない位置へ出し、小さいツムギでは隠す
+ok 93 - 家と門に重ならない位置へ出し、小さいツムギでは隠す
+  ---
+  duration_ms: 0.288436
+  type: 'test'
+  ...
+# Subtest: 今日の依頼は全文と進捗を表示し、印と達成表示を保つ
+ok 94 - 今日の依頼は全文と進捗を表示し、印と達成表示を保つ
+  ---
+  duration_ms: 11.213627
+  type: 'test'
+  ...
+# Subtest: 56軒の玄関を道側へ向け、中央の玄関と飾りは反転しない
+ok 95 - 56軒の玄関を道側へ向け、中央の玄関と飾りは反転しない
+  ---
+  duration_ms: 3.14357
+  type: 'test'
+  ...
+# Subtest: 灯台は終点近くの残り石段数と全完了で表示する（DOM不要）
+ok 96 - 灯台は終点近くの残り石段数と全完了で表示する（DOM不要）
+  ---
+  duration_ms: 0.310609
+  type: 'test'
+  ...
+# Subtest: 門が開いた地図の封蝋から門の配達へ進む
+ok 97 - 門が開いた地図の封蝋から門の配達へ進む
+  ---
+  duration_ms: 4.345955
+  type: 'test'
+  ...
+# Subtest: 霧の案内は再描画・保存後も一度だけで、晴れたら次の霧で案内する
+ok 98 - 霧の案内は再描画・保存後も一度だけで、晴れたら次の霧で案内する
+  ---
+  duration_ms: 0.187048
+  type: 'test'
+  ...
+# Subtest: 霧の地図を描いた次のフレームで案内を開き、再描画では追加しない
+ok 99 - 霧の地図を描いた次のフレームで案内を開き、再描画では追加しない
+  ---
+  duration_ms: 5.910041
+  type: 'test'
+  ...
+# Subtest: 依頼達成日の金の消印は通常の消印と区別され、連続日数に依存しない
+ok 100 - 依頼達成日の金の消印は通常の消印と区別され、連続日数に依存しない
+  ---
+  duration_ms: 0.178594
+  type: 'test'
+  ...
+# Subtest: lazy context, exact loop, gains, same-scene reuse and decoded cache
+ok 101 - lazy context, exact loop, gains, same-scene reuse and decoded cache
+  ---
+  duration_ms: 2.870475
+  type: 'test'
+  ...
+# Subtest: boss loops at 64 seconds and falls back through big to delivery
+ok 102 - boss loops at 64 seconds and falls back through big to delivery
+  ---
+  duration_ms: 0.438681
+  type: 'test'
+  ...
+# Subtest: big 404 falls back to cached delivery; big uses its own loop length
+ok 103 - big 404 falls back to cached delivery; big uses its own loop length
+  ---
+  duration_ms: 0.427866
+  type: 'test'
+  ...
+# Subtest: only latest pending scene starts, including repeated pending requests
+ok 104 - only latest pending scene starts, including repeated pending requests
+  ---
+  duration_ms: 0.338273
+  type: 'test'
+  ...
+# Subtest: disable stops music, mutes effects and reenable restores requested scene
+ok 105 - disable stops music, mutes effects and reenable restores requested scene
+  ---
+  duration_ms: 0.689733
+  type: 'test'
+  ...
+# Subtest: stop or disable cancels pending playback
+ok 106 - stop or disable cancels pending playback
+  ---
+  duration_ms: 0.3171
+  type: 'test'
+  ...
+# Subtest: missing APIs and failed fetch/decode never reject
+ok 107 - missing APIs and failed fetch/decode never reject
+  ---
+  duration_ms: 1.797802
+  type: 'test'
+  ...
+# Subtest: returning to the active scene invalidates another pending scene
+ok 108 - returning to the active scene invalidates another pending scene
+  ---
+  duration_ms: 0.268135
+  type: 'test'
+  ...
+# Subtest: decode failure for big also falls back to delivery
+ok 109 - decode failure for big also falls back to delivery
+  ---
+  duration_ms: 0.384529
+  type: 'test'
+  ...
+# Subtest: first gesture synchronously creates, resumes and unlocks once; both gestures stay captured
+ok 110 - first gesture synchronously creates, resumes and unlocks once; both gestures stay captured
+  ---
+  duration_ms: 0.533652
+  type: 'test'
+  ...
+# Subtest: interrupted context retries on next tap and recreates latest music after automatic resume is refused
+ok 111 - interrupted context retries on next tap and recreates latest music after automatic resume is refused
+  ---
+  duration_ms: 0.461553
+  type: 'test'
+  ...
+# Subtest: sound off ignores gestures and lifecycle recovery, then enabling unlocks synchronously
+ok 112 - sound off ignores gestures and lifecycle recovery, then enabling unlocks synchronously
+  ---
+  duration_ms: 0.269913
+  type: 'test'
+  ...
+# Subtest: stopped source is recreated on a tap without changing the requested scene
+ok 113 - stopped source is recreated on a tap without changing the requested scene
+  ---
+  duration_ms: 0.184373
+  type: 'test'
+  ...
+# Subtest: lifecycle notifications before the first gesture keep context creation lazy
+ok 114 - lifecycle notifications before the first gesture keep context creation lazy
+  ---
+  duration_ms: 0.121364
+  type: 'test'
+  ...
+# Subtest: precache enumerates deployed resources and version matches their contents
+ok 115 - precache enumerates deployed resources and version matches their contents
+  ---
+  duration_ms: 2910.821136
+  type: 'test'
+  ...
+# Subtest: manifest paths stay relative; id belongs to T5 integration
+ok 116 - manifest paths stay relative; id belongs to T5 integration
+  ---
+  duration_ms: 0.862302
+  type: 'test'
+  ...
+# T5 pending: add manifest id "./"
+# Subtest: worker waits for explicit update and cleans only old shell caches
+ok 117 - worker waits for explicit update and cleans only old shell caches
+  ---
+  duration_ms: 16.665417
+  type: 'test'
+  ...
+# Subtest: worker bypasses audio, Range, foreign origins and non-GET; navigation uses scoped shell
+ok 118 - worker bypasses audio, Range, foreign origins and non-GET; navigation uses scoped shell
+  ---
+  duration_ms: 1.27516
+  type: 'test'
+  ...
+# Subtest: 全区の道・門をオフライン用リストに含める
+ok 119 - 全区の道・門をオフライン用リストに含める
+  ---
+  duration_ms: 324.400962
+  type: 'test'
+  ...
+# Subtest: 入場中は進まず、next() で戦闘が始まる。誤答に罰はない
+ok 120 - 入場中は進まず、next() で戦闘が始まる。誤答に罰はない
+  ---
+  duration_ms: 1.937193
+  type: 'test'
+  ...
+# Subtest: 正解で語が解決し、idle が0に戻り、3語で撃破になる
+ok 121 - 正解で語が解決し、idle が0に戻り、3語で撃破になる
+  ---
+  duration_ms: 1.155181
+  type: 'test'
+  ...
+# Subtest: 15秒で攻撃：ハート-1、ヒントが最小の未回答語に+1、idle が戻る
+ok 122 - 15秒で攻撃：ハート-1、ヒントが最小の未回答語に+1、idle が戻る
+  ---
+  duration_ms: 0.272011
+  type: 'test'
+  ...
+# Subtest: ヒント・おしえては1／2にそろえ、下げない
+ok 123 - ヒント・おしえては1／2にそろえ、下げない
+  ---
+  duration_ms: 0.15078
+  type: 'test'
+  ...
+# Subtest: ハート0で撤退し、回答済みの語だけが採点されて保存される
+ok 124 - ハート0で撤退し、回答済みの語だけが採点されて保存される
+  ---
+  duration_ms: 0.657517
+  type: 'test'
+  ...
+# Subtest: 撤退の結果に、まだ出ていない盤面の語は含まれない
+ok 125 - 撤退の結果に、まだ出ていない盤面の語は含まれない
+  ---
+  duration_ms: 0.164235
+  type: 'test'
+  ...
+# Subtest: 撤退しない終了では missed を足さない
+ok 126 - 撤退しない終了では missed を足さない
+  ---
+  duration_ms: 0.341009
+  type: 'test'
+  ...
+# Subtest: 一度の大きな advance でも、ハート0で止まり保存は1回だけ
+ok 127 - 一度の大きな advance でも、ハート0で止まり保存は1回だけ
+  ---
+  duration_ms: 0.150746
+  type: 'test'
+  ...
+# Subtest: 全語 clean ならリベンジなしで結果へ。語の結果は hint 0/1/2 に対応する
+ok 128 - 全語 clean ならリベンジなしで結果へ。語の結果は hint 0/1/2 に対応する
+  ---
+  duration_ms: 0.795606
+  type: 'test'
+  ...
+# Subtest: リベンジ盤面：clean 以外の語を最大3語、taught を優先して出す
+ok 129 - リベンジ盤面：clean 以外の語を最大3語、taught を優先して出す
+  ---
+  duration_ms: 1.243041
+  type: 'test'
+  ...
+# Subtest: 大物を含む再戦は盤面を分け、選ばれた3語すべてを出す
+ok 130 - 大物を含む再戦は盤面を分け、選ばれた3語すべてを出す
+  ---
+  duration_ms: 1.087377
+  type: 'test'
+  ...
+# Subtest: リベンジでの結果は習熟度を変えない（ヒントなしで解いても、教わったまま）
+ok 131 - リベンジでの結果は習熟度を変えない（ヒントなしで解いても、教わったまま）
+  ---
+  duration_ms: 0.423703
+  type: 'test'
+  ...
+# Subtest: リベンジ中の撤退でも、最初の結果で保存される
+ok 132 - リベンジ中の撤退でも、最初の結果で保存される
+  ---
+  duration_ms: 0.347671
+  type: 'test'
+  ...
+# Subtest: 結果の分類：新出 clean（知ってた）・復習 clean（正解）・ヒント・教わった
+ok 133 - 結果の分類：新出 clean（知ってた）・復習 clean（正解）・ヒント・教わった
+  ---
+  duration_ms: 0.409886
+  type: 'test'
+  ...
+# Subtest: finish：追加項目を落とさず、entries に due と big が付く
+ok 134 - finish：追加項目を落とさず、entries に due と big が付く
+  ---
+  duration_ms: 0.47654
+  type: 'test'
+  ...
+# Subtest: 大物の盤面は25秒で攻撃し、isBig と idleLimit が切り替わる
+ok 135 - 大物の盤面は25秒で攻撃し、isBig と idleLimit が切り替わる
+  ---
+  duration_ms: 0.14662
+  type: 'test'
+  ...
+# Subtest: 撤退でも依頼と連続日数が動く
+ok 136 - 撤退でも依頼と連続日数が動く
+  ---
+  duration_ms: 0.139142
+  type: 'test'
+  ...
+# Subtest: 依頼の達成は outcome.dailyDone に出る
+ok 137 - 依頼の達成は outcome.dailyDone に出る
+  ---
+  duration_ms: 0.182909
+  type: 'test'
+  ...
+# Subtest: リベンジ盤面の結果は依頼に数えない
+ok 138 - リベンジ盤面の結果は依頼に数えない
+  ---
+  duration_ms: 0.177375
+  type: 'test'
+  ...
+# Subtest: 門の配達は完了時だけ開き、通常どおり速達と連続日数に数える
+ok 139 - 門の配達は完了時だけ開き、通常どおり速達と連続日数に数える
+  ---
+  duration_ms: 0.604126
+  type: 'test'
+  ...
+# Subtest: 門の先の1回戦は通常採点で保存し、ヒントでも再戦しない
+ok 140 - 門の先の1回戦は通常採点で保存し、ヒントでも再戦しない
+  ---
+  duration_ms: 0.151559
+  type: 'test'
+  ...
+# Subtest: 初回の説明ヒントは採点に含めず、最初の正解まで時計を止める
+ok 141 - 初回の説明ヒントは採点に含めず、最初の正解まで時計を止める
+  ---
+  duration_ms: 0.088662
+  type: 'test'
+  ...
+# Subtest: まれびと280語の id・棚・NGSL順位・綴り・必須欄と例句
+ok 142 - まれびと280語の id・棚・NGSL順位・綴り・必須欄と例句
+  ---
+  duration_ms: 7.243905
+  type: 'test'
+  ...
+# Subtest: 全280語の1語盤面が種1〜300で生成できる
+ok 143 - 全280語の1語盤面が種1〜300で生成できる
+  ---
+  duration_ms: 234.3198
+  type: 'test'
+  ...
+# Subtest: 追伸56行の括弧順id・担当5語・語数・許可語
+ok 144 - 追伸56行の括弧順id・担当5語・語数・許可語
+  ---
+  duration_ms: 15.332817
+  type: 'test'
+  ...
+# Subtest: 検査は重複綴り・空例句・順位違いを拒否し、空分類は警告にする
+ok 145 - 検査は重複綴り・空例句・順位違いを拒否し、空分類は警告にする
+  ---
+  duration_ms: 3.930664
+  type: 'test'
+  ...
+# Subtest: 追伸検査はid順の誤り・未許可語・対象語不足・不正括弧を拒否する
+ok 146 - 追伸検査はid順の誤り・未許可語・対象語不足・不正括弧を拒否する
+  ---
+  duration_ms: 28.293131
+  type: 'test'
+  ...
+# Subtest: 夜の訪問：完成した家のみ、連続日数で1〜3軒、56軒すべてへ巡回
+ok 147 - 夜の訪問：完成した家のみ、連続日数で1〜3軒、56軒すべてへ巡回
+  ---
+  duration_ms: 97.523181
+  type: 'test'
+  ...
+# Subtest: 夜の訪問：期限の家が先、期限前の5語だけなら候補から外れる
+ok 148 - 夜の訪問：期限の家が先、期限前の5語だけなら候補から外れる
+  ---
+  duration_ms: 4.343602
+  type: 'test'
+  ...
+# Subtest: ふいの出会い：外れるたびに確率が上がり4回目は必ず会える
+ok 149 - ふいの出会い：外れるたびに確率が上がり4回目は必ず会える
+  ---
+  duration_ms: 11.166234
+  type: 'test'
+  ...
+# Subtest: ✦ はその日一度確定、逃げても同日に再訪可、翌日は確定権が戻る
+ok 150 - ✦ はその日一度確定、逃げても同日に再訪可、翌日は確定権が戻る
+  ---
+  duration_ms: 3.77318
+  type: 'test'
+  ...
+# Subtest: まれびとの採点・逃走・抽選は通常語、現在地、門、戻り霧を動かさない
+ok 151 - まれびとの採点・逃走・抽選は通常語、現在地、門、戻り霧を動かさない
+  ---
+  duration_ms: 4.378636
+  type: 'test'
+  ...
+# Subtest: 夜の切手：街灯5枚・区・全体の完成と金ぶちを別に数える
+ok 152 - 夜の切手：街灯5枚・区・全体の完成と金ぶちを別に数える
+  ---
+  duration_ms: 1.148294
+  type: 'test'
+  ...
+# Subtest: 戻り道の4盤面後に夜、誤答・25秒の逃走でハートは減らない
+ok 153 - 戻り道の4盤面後に夜、誤答・25秒の逃走でハートは減らない
+  ---
+  duration_ms: 4.070538
+  type: 'test'
+  ...
+# Subtest: 夜のヒントは逃走・切手未取得、ヒントなしなら夜の切手だけが増える
+ok 154 - 夜のヒントは逃走・切手未取得、ヒントなしなら夜の切手だけが増える
+  ---
+  duration_ms: 23.25865
+  type: 'test'
+  ...
+# Subtest: 通常配達やハート切れには夜が開かず、戻り道の再戦は夜の後
+ok 155 - 通常配達やハート切れには夜が開かず、戻り道の再戦は夜の後
+  ---
+  duration_ms: 9.432439
+  type: 'test'
+  ...
+# Subtest: まれびとの分類の体に星と金縁を刷り、通常語には刷らない
+ok 156 - まれびとの分類の体に星と金縁を刷り、通常語には刷らない
+  ---
+  duration_ms: 3.853582
+  type: 'test'
+  ...
+# Subtest: 夜の切手帳は6区280枠、集めた家の追伸を読む
+ok 157 - 夜の切手帳は6区280枠、集めた家の追伸を読む
+  ---
+  duration_ms: 37.442427
+  type: 'test'
+  ...
+# Subtest: 夜だけ途中で閉じても通常配達と消印を失わない
+ok 158 - 夜だけ途中で閉じても通常配達と消印を失わない
+  ---
+  duration_ms: 3.102007
+  type: 'test'
+  ...
+# Subtest: ヒント・おしえて後は再戦の無援助正解だけが語を戻す。採点は初回のまま
+ok 159 - ヒント・おしえて後は再戦の無援助正解だけが語を戻す。採点は初回のまま
+  ---
+  duration_ms: 4.589276
+  type: 'test'
+  ...
+# Subtest: 古い保存は復元済みで、再びヒントを使っても戻った語を失わない
+ok 160 - 古い保存は復元済みで、再びヒントを使っても戻った語を失わない
+  ---
+  duration_ms: 0.243929
+  type: 'test'
+  ...
+# Subtest: 25語の復元で手紙・街灯・石段・切手帳が完成する。習熟度だけでは完成しない
+ok 161 - 25語の復元で手紙・街灯・石段・切手帳が完成する。習熟度だけでは完成しない
+  ---
+  duration_ms: 1.047657
+  type: 'test'
+  ...
+# Subtest: 戻り道は指定した家の既出12語だけを選び、期限・箱・最終日・idの順で優先する
+ok 162 - 戻り道は指定した家の既出12語だけを選び、期限・箱・最終日・idの順で優先する
+  ---
+  duration_ms: 7.272991
+  type: 'test'
+  ...
+# Subtest: 期限前は正解で箱と期限を据え置き、逃げても箱は守って期限だけ今日にする
+ok 163 - 期限前は正解で箱と期限を据え置き、逃げても箱は守って期限だけ今日にする
+  ---
+  duration_ms: 0.21574
+  type: 'test'
+  ...
+# Subtest: 戻り道の採点で箱・現在地・門・完成した手紙を後退させない
+ok 164 - 戻り道の採点で箱・現在地・門・完成した手紙を後退させない
+  ---
+  duration_ms: 3.308179
+  type: 'test'
+  ...
+# Subtest: 夜の保存と消印は古い v:1 を読み、書出し・バックアップでも保持する
+ok 165 - 夜の保存と消印は古い v:1 を読み、書出し・バックアップでも保持する
+  ---
+  duration_ms: 1.483449
+  type: 'test'
+  ...
+# Subtest: 壊れた夜の状態だけを捨て、有効な未知idを残す
+ok 166 - 壊れた夜の状態だけを捨て、有効な未知idを残す
+  ---
+  duration_ms: 0.121633
+  type: 'test'
+  ...
+# Subtest: 戻り道Quest：12語の無傷・ヒントなしで消印、地図と門を変えず速達・日数は数える
+ok 167 - 戻り道Quest：12語の無傷・ヒントなしで消印、地図と門を変えず速達・日数は数える
+  ---
+  duration_ms: 5.644657
+  type: 'test'
+  ...
+# Subtest: 戻り道Quest：ヒント・誤答・失ったハートのどれでも無傷の消印は付かない
+ok 168 - 戻り道Quest：ヒント・誤答・失ったハートのどれでも無傷の消印は付かない
+  ---
+  duration_ms: 1.558149
+  type: 'test'
+  ...
+# Subtest: 戻り道Quest：ヒントで逃げた未復元の語も再戦のヒントなし正解で戻る
+ok 169 - 戻り道Quest：ヒントで逃げた未復元の語も再戦のヒントなし正解で戻る
+  ---
+  duration_ms: 1.1293
+  type: 'test'
+  ...
+# Subtest: 戻り道Quest：撤退で逃げた出題済み語は箱を下げず今日の期限へ、未出題語は据え置き
+ok 170 - 戻り道Quest：撤退で逃げた出題済み語は箱を下げず今日の期限へ、未出題語は据え置き
+  ---
+  duration_ms: 0.461995
+  type: 'test'
+  ...
+# Subtest: まれびとのヒント逃走と復元済みの印は書出し・読み込み後も区別する
+ok 171 - まれびとのヒント逃走と復元済みの印は書出し・読み込み後も区別する
+  ---
+  duration_ms: 0.403189
+  type: 'test'
+  ...
+# Subtest: 解錠は操作内で一度、cancel 後50ms待ち、最新の語だけ読む
+ok 172 - 解錠は操作内で一度、cancel 後50ms待ち、最新の語だけ読む
+  ---
+  duration_ms: 0.802886
+  type: 'test'
+  ...
+# Subtest: 声の遅延読込、失敗と無反応の再作成、古い発話の失敗を無視
+ok 173 - 声の遅延読込、失敗と無反応の再作成、古い発話の失敗を無視
+  ---
+  duration_ms: 0.462792
+  type: 'test'
+  ...
+# Subtest: 準備はen-USの遅延読込と解錠発話の開始を待つ
+ok 174 - 準備はen-USの遅延読込と解錠発話の開始を待つ
+  ---
+  duration_ms: 0.277871
+  type: 'test'
+  ...
+# Subtest: 声がない・解錠が無反応でも3秒で先へ進む
+ok 175 - 声がない・解錠が無反応でも3秒で先へ進む
+  ---
+  duration_ms: 0.151117
+  type: 'test'
+  ...
+# Subtest: 読みあげ停止は待機中の発話も取り消す
+ok 176 - 読みあげ停止は待機中の発話も取り消す
+  ---
+  duration_ms: 0.124843
+  type: 'test'
+  ...
+# Subtest: 話しはじめた長い発話は、見張りで最初からやり直さない
+ok 177 - 話しはじめた長い発話は、見張りで最初からやり直さない
+  ---
+  duration_ms: 100.345665
+  type: 'test'
+  ...
+# Subtest: 英語の音声を品質、定番名、地域の順で選ぶ
+ok 178 - 英語の音声を品質、定番名、地域の順で選ぶ
+  ---
+  duration_ms: 0.372972
+  type: 'test'
+  ...
+# Subtest: 新出：clean は習熟度3・3日後、hint は最低1・当日、taught は1・当日
+ok 179 - 新出：clean は習熟度3・3日後、hint は最低1・当日、taught は1・当日
+  ---
+  duration_ms: 1.065712
+  type: 'test'
+  ...
+# Subtest: 復習の clean は +1 で、間隔は 箱1→当日 2→1日 3→3日 4→7日 5→21日
+ok 180 - 復習の clean は +1 で、間隔は 箱1→当日 2→1日 3→3日 4→7日 5→21日
+  ---
+  duration_ms: 0.186848
+  type: 'test'
+  ...
+# Subtest: 復習の hint は据え置き（最低1）・当日、taught は1・当日
+ok 181 - 復習の hint は据え置き（最低1）・当日、taught は1・当日
+  ---
+  duration_ms: 0.234536
+  type: 'test'
+  ...
+# Subtest: 期限は due <= 今日。日番号は現地時間の日付で切り替わる
+ok 182 - 期限は due <= 今日。日番号は現地時間の日付で切り替わる
+  ---
+  duration_ms: 0.099717
+  type: 'test'
+  ...
+# Subtest: pickSession（初回）：新出が12語、重複なし、棚と id の順
+ok 183 - pickSession（初回）：新出が12語、重複なし、棚と id の順
+  ---
+  duration_ms: 6.755707
+  type: 'test'
+  ...
+# Subtest: pickSession：期限語を古い順に最大6、新出6、不足は新出で補う
+ok 184 - pickSession：期限語を古い順に最大6、新出6、不足は新出で補う
+  ---
+  duration_ms: 0.984641
+  type: 'test'
+  ...
+# Subtest: pickSession：期限語が少ないと新出で埋め、新出も尽きたら習熟度の低い順
+ok 185 - pickSession：期限語が少ないと新出で埋め、新出も尽きたら習熟度の低い順
+  ---
+  duration_ms: 2.004966
+  type: 'test'
+  ...
+# Subtest: groupWords：1組は3語以下かつ30文字以下。乱数を渡しても条件は同じ
+ok 186 - groupWords：1組は3語以下かつ30文字以下。乱数を渡しても条件は同じ
+  ---
+  duration_ms: 0.246657
+  type: 'test'
+  ...
+# Subtest: shelfStatus：全語が箱3以上で灯り、全語が箱5で金色
+ok 187 - shelfStatus：全語が箱3以上で灯り、全語が箱5で金色
+  ---
+  duration_ms: 0.916574
+  type: 'test'
+  ...
+# Subtest: 期限前の clean は習熟度も期限も変えず、seen だけ増える
+ok 188 - 期限前の clean は習熟度も期限も変えず、seen だけ増える
+  ---
+  duration_ms: 0.23892
+  type: 'test'
+  ...
+# Subtest: groupWords：13文字以上は1語だけの組、組の合計は30文字以下
+ok 189 - groupWords：13文字以上は1語だけの組、組の合計は30文字以下
+  ---
+  duration_ms: 0.237633
+  type: 'test'
+  ...
+# Subtest: groupWords：組は文字数の少ない順で、長い語が1枚目に集まらない
+ok 190 - groupWords：組は文字数の少ない順で、長い語が1枚目に集まらない
+  ---
+  duration_ms: 0.159405
+  type: 'test'
+  ...
+# Subtest: groupWords：先に ceil(語数/3) 組を作って配る（短い語は4組に均等）
+ok 191 - groupWords：先に ceil(語数/3) 組を作って配る（短い語は4組に均等）
+  ---
+  duration_ms: 0.078698
+  type: 'test'
+  ...
+# Subtest: pickSession：期限語が20語以上でも新出を3語残し、不足は復習で埋める
+ok 192 - pickSession：期限語が20語以上でも新出を3語残し、不足は復習で埋める
+  ---
+  duration_ms: 0.411258
+  type: 'test'
+  ...
+# Subtest: pickSession：盤面の綴りが同じ語は1クエストに2つ入れない
+ok 193 - pickSession：盤面の綴りが同じ語は1クエストに2つ入れない
+  ---
+  duration_ms: 0.157908
+  type: 'test'
+  ...
+# Subtest: pickSession：fresh が 4／6／8 のとき期限語の上限は 6／6／4
+ok 194 - pickSession：fresh が 4／6／8 のとき期限語の上限は 6／6／4
+  ---
+  duration_ms: 0.384331
+  type: 'test'
+  ...
+# Subtest: isBig：13文字以上
+ok 195 - isBig：13文字以上
+  ---
+  duration_ms: 0.050811
+  type: 'test'
+  ...
+# Subtest: pickSession：大物は1クエストに1語まで（新出・期限・穴埋めのどの段でも）
+ok 196 - pickSession：大物は1クエストに1語まで（新出・期限・穴埋めのどの段でも）
+  ---
+  duration_ms: 0.245914
+  type: 'test'
+  ...
+# Subtest: groupWords：大物の組がいちばん最後
+ok 197 - groupWords：大物の組がいちばん最後
+  ---
+  duration_ms: 0.141357
+  type: 'test'
+  ...
+# Subtest: 同じ訳の語は同じ配達に入らず、霧でも新出3語を含む
+ok 198 - 同じ訳の語は同じ配達に入らず、霧でも新出3語を含む
+  ---
+  duration_ms: 0.168895
+  type: 'test'
+  ...
+# Subtest: 地図：280石段・56街灯、語順を保ち各街灯内で5語ずつ
+ok 199 - 地図：280石段・56街灯、語順を保ち各街灯内で5語ずつ
+  ---
+  duration_ms: 3.978933
+  type: 'test'
+  ...
+# Subtest: 今いる場所：部分通過、穴、街灯・区の境目、全通過
+ok 200 - 今いる場所：部分通過、穴、街灯・区の境目、全通過
+  ---
+  duration_ms: 8.192384
+  type: 'test'
+  ...
+# Subtest: 切手と街灯：保存状態で通過し、習熟度3で点灯・5で金
+ok 201 - 切手と街灯：保存状態で通過し、習熟度3で点灯・5で金
+  ---
+  duration_ms: 3.628417
+  type: 'test'
+  ...
+# Subtest: 戻り霧：19匹では晴れ、20匹から霧。期限順の顔3つと明日期限の全ID
+ok 202 - 戻り霧：19匹では晴れ、20匹から霧。期限順の顔3つと明日期限の全ID
+  ---
+  duration_ms: 9.399081
+  type: 'test'
+  ...
+# Subtest: 門：全石段通過で出現、点灯不要、未通過なら門の手前に止まる
+ok 203 - 門：全石段通過で出現、点灯不要、未通過なら門の手前に止まる
+  ---
+  duration_ms: 5.56852
+  type: 'test'
+  ...
+# Subtest: 同じ盤面の紙魚：種族と区が同じならインクを分ける。他は変えない
+ok 204 - 同じ盤面の紙魚：種族と区が同じならインクを分ける。他は変えない
+  ---
+  duration_ms: 0.468835
+  type: 'test'
+  ...
+# Subtest: 門の12語：対象区だけ、習熟度→期限→元の順。入力を変更しない
+ok 205 - 門の12語：対象区だけ、習熟度→期限→元の順。入力を変更しない
+  ---
+  duration_ms: 4.209268
+  type: 'test'
+  ...
+# Subtest: 空の語データも扱える
+ok 206 - 空の語データも扱える
+  ---
+  duration_ms: 0.124952
+  type: 'test'
+  ...
+# Subtest: 開門後は次区の最初の石段の新出3語だけ
+ok 207 - 開門後は次区の最初の石段の新出3語だけ
+  ---
+  duration_ms: 0.36404
+  type: 'test'
+  ...
+# Subtest: 門を通るまで次の区の語を配達に入れない
+ok 208 - 門を通るまで次の区の語を配達に入れない
+  ---
+  duration_ms: 2.635658
+  type: 'test'
+  ...
+# Subtest: 門でも同じ訳の語は同じ配達に入れない
+ok 209 - 門でも同じ訳の語は同じ配達に入れない
+  ---
+  duration_ms: 0.221146
+  type: 'test'
+  ...
+# Subtest: 保存したものを読み戻せる。キーは既存の保存と別
+ok 210 - 保存したものを読み戻せる。キーは既存の保存と別
+  ---
+  duration_ms: 2.123337
+  type: 'test'
+  ...
+# Subtest: 何も保存されていなければ空の進捗
+ok 211 - 何も保存されていなければ空の進捗
+  ---
+  duration_ms: 0.17535
+  type: 'test'
+  ...
+# Subtest: 壊れた値・古い形でも例外を出さず、空の進捗で始める
+ok 212 - 壊れた値・古い形でも例外を出さず、空の進捗で始める
+  ---
+  duration_ms: 13.261015
+  type: 'test'
+  ...
+# Subtest: 壊れた語の状態だけを捨て、残りは使う
+ok 213 - 壊れた語の状態だけを捨て、残りは使う
+  ---
+  duration_ms: 0.253085
+  type: 'test'
+  ...
+# Subtest: 保存不可・読み取り不可の storage でも例外を出さない
+ok 214 - 保存不可・読み取り不可の storage でも例外を出さない
+  ---
+  duration_ms: 0.218937
+  type: 'test'
+  ...
+# Subtest: M1・M2 の保存に追加項目の既定値を補う
+ok 215 - M1・M2 の保存に追加項目の既定値を補う
+  ---
+  duration_ms: 0.173101
+  type: 'test'
+  ...
+# Subtest: 追加項目を個別に検証し、使える値を残す
+ok 216 - 追加項目を個別に検証し、使える値を残す
+  ---
+  duration_ms: 1.448645
+  type: 'test'
+  ...
+# Subtest: 1,400語と全追加項目を書き出し・読み込みでき、空白と改行を許す
+ok 217 - 1,400語と全追加項目を書き出し・読み込みでき、空白と改行を許す
+  ---
+  duration_ms: 19.49025
+  type: 'test'
+  ...
+# Subtest: 読み込みの失敗を分類し、例外を出さない
+ok 218 - 読み込みの失敗を分類し、例外を出さない
+  ---
+  duration_ms: 0.692345
+  type: 'test'
+  ...
+# Subtest: 控えは元の文字列を保存し、読み戻せる。保存本体は変更しない
+ok 219 - 控えは元の文字列を保存し、読み戻せる。保存本体は変更しない
+  ---
+  duration_ms: 0.403179
+  type: 'test'
+  ...
+# Subtest: 門の保存は旧形式と互換で、壊れた配列は既定値になる
+ok 220 - 門の保存は旧形式と互換で、壊れた配列は既定値になる
+  ---
+  duration_ms: 0.414302
+  type: 'test'
+  ...
+# Subtest: 読みあげ設定は旧保存ではオン、オフは書出し・読込みで保つ
+ok 221 - 読みあげ設定は旧保存ではオン、オフは書出し・読込みで保つ
+  ---
+  duration_ms: 0.089209
+  type: 'test'
+  ...
+# Subtest: 達成日を検証し、旧保存は空配列、書き戻しと復元でも保持する
+ok 222 - 達成日を検証し、旧保存は空配列、書き戻しと復元でも保持する
+  ---
+  duration_ms: 0.103002
+  type: 'test'
+  ...
+# Subtest: 初勝利の日は保存と書き出しを往復し、旧形式は未クリアになる
+ok 223 - 初勝利の日は保存と書き出しを往復し、旧形式は未クリアになる
+  ---
+  duration_ms: 0.137917
+  type: 'test'
+  ...
+# 見本5行の検査: 通1: 80語、後の区の語 0 通1 行3: 1文 16語（上限14） / 通1 行5: 1文 17語（上限14）
+# Subtest: 物語：parseLine は原文を保ち、複合語・アクセント・括弧の不正を扱う
+ok 224 - 物語：parseLine は原文を保ち、複合語・アクセント・括弧の不正を扱う
+  ---
+  duration_ms: 0.757063
+  type: 'test'
+  ...
+# Subtest: 物語：規則変化、e/y/子音、大小文字。不規則形と派生語を拒否
+ok 225 - 物語：規則変化、e/y/子音、大小文字。不規則形と派生語を拒否
+  ---
+  duration_ms: 0.486084
+  type: 'test'
+  ...
+# Subtest: 物語：gone/thin/ink/worn と可読性。box0 も一度出会えば消さない
+ok 226 - 物語：gone/thin/ink/worn と可読性。box0 も一度出会えば消さない
+  ---
+  duration_ms: 1.984484
+  type: 'test'
+  ...
+# Subtest: 物語：id 索引と表示形を保持した半角34字までの切り抜き
+ok 227 - 物語：id 索引と表示形を保持した半角34字までの切り抜き
+  ---
+  duration_ms: 0.636908
+  type: 'test'
+  ...
+# Subtest: 物語検査：56通280行1400語を全件検査、欠落・重複・割当・活用・語数・許可語・記号・訳
+ok 228 - 物語検査：56通280行1400語を全件検査、欠落・重複・割当・活用・語数・許可語・記号・訳
+  ---
+  duration_ms: 63.564487
+  type: 'test'
+  ...
+# Subtest: 物語検査：後の区の語の数と上限、括弧外の対象語重複
+ok 229 - 物語検査：後の区の語の数と上限、括弧外の対象語重複
+  ---
+  duration_ms: 7.934067
+  type: 'test'
+  ...
+# Subtest: 物語：allow 初版の上限と見本5行の検査が実行できる
+ok 230 - 物語：allow 初版の上限と見本5行の検査が実行できる
+  ---
+  duration_ms: 6.663474
+  type: 'test'
+  ...
+# Subtest: 物語：本番データの全件検査
+ok 231 - 物語：本番データの全件検査
+  ---
+  duration_ms: 28.535553
+  type: 'test'
+  ...
+# Subtest: 物語：clipParts は語を分けて返し、clipFor と同じ文になる
+ok 232 - 物語：clipParts は語を分けて返し、clipFor と同じ文になる
+  ---
+  duration_ms: 0.443159
+  type: 'test'
+  ...
+# Subtest: 結果の手紙は未回答の新出を数えない
+ok 233 - 結果の手紙は未回答の新出を数えない
+  ---
+  duration_ms: 0.351273
+  type: 'test'
+  ...
+# Subtest: CATWからTへ戻るとCAT、さらに戻して短縮、滞留無効
+ok 234 - CATWからTへ戻るとCAT、さらに戻して短縮、滞留無効
+  ---
+  duration_ms: 0.749625
+  type: 'test'
+  ...
+# Subtest: 直前以外の再訪は追加、別指・非隣接・斜め・キャンセル
+ok 235 - 直前以外の再訪は追加、別指・非隣接・斜め・キャンセル
+  ---
+  duration_ms: 0.572232
+  type: 'test'
+  ...
+# Subtest: 共有定義は画面の入れ替えから独立し、繰り返し要求しても一つ
+ok 236 - 共有定義は画面の入れ替えから独立し、繰り返し要求しても一つ
+  ---
+  duration_ms: 13.051375
+  type: 'test'
+  ...
+# Subtest: 切手帳は画面内に共有定義を重複挿入しない
+ok 237 - 切手帳は画面内に共有定義を重複挿入しない
+  ---
+  duration_ms: 7.012717
+  type: 'test'
+  ...
+# Subtest: お手伝いは個別の線画と名前を持つ通常のボタン
+ok 238 - お手伝いは個別の線画と名前を持つ通常のボタン
+  ---
+  duration_ms: 0.249516
+  type: 'test'
+  ...
+# Subtest: 再戦のヒント・おしえては通常と同じ逃走で、切手を作らない
+ok 239 - 再戦のヒント・おしえては通常と同じ逃走で、切手を作らない
+  ---
+  duration_ms: 0.705501
+  type: 'test'
+  ...
+# Subtest: 再戦のヒントなし正解も切手数に加え、手紙の行を表示し、切手を飛ばす
+ok 240 - 再戦のヒントなし正解も切手数に加え、手紙の行を表示し、切手を飛ばす
+  ---
+  duration_ms: 0.332991
+  type: 'test'
+  ...
+# Subtest: 通常と再戦のヒントなし撃破は切手、通常のヒント使用は逃走
+ok 241 - 通常と再戦のヒントなし撃破は切手、通常のヒント使用は逃走
+  ---
+  duration_ms: 0.334083
+  type: 'test'
+  ...
+# Subtest: 手紙の弧は順番によらず、その行の全語が restored になった時だけ灯る
+ok 242 - 手紙の弧は順番によらず、その行の全語が restored になった時だけ灯る
+  ---
+  duration_ms: 0.32739
+  type: 'test'
+  ...
+# Subtest: 配達の通は新出語が多い街灯。再配達・夜も元の組から選び、英文が無ければ隠す
+ok 243 - 配達の通は新出語が多い街灯。再配達・夜も元の組から選び、英文が無ければ隠す
+  ---
+  duration_ms: 0.194673
+  type: 'test'
+  ...
+# Subtest: 行が完成した時だけ音と短い点灯演出。reduced-motion では即時点灯
+ok 244 - 行が完成した時だけ音と短い点灯演出。reduced-motion では即時点灯
+  ---
+  duration_ms: 0.487738
+  type: 'test'
+  ...
+# Subtest: 地図の札は専用のSVG輪郭と名前を持ち、設定だけに書き出しの朱点を付けられる
+ok 245 - 地図の札は専用のSVG輪郭と名前を持ち、設定だけに書き出しの朱点を付けられる
+  ---
+  duration_ms: 0.574057
+  type: 'test'
+  ...
+# Subtest: 1400語すべてが自分の単語の絵を使い、同じ絵を共有しない（c1-001-b 形式も受け付ける）
+ok 246 - 1400語すべてが自分の単語の絵を使い、同じ絵を共有しない（c1-001-b 形式も受け付ける）
+  ---
+  duration_ms: 11.654243
+  type: 'test'
+  ...
+# Subtest: まれびとの絵を夜色と星で刷り、切手の種別を保つ
+ok 247 - まれびとの絵を夜色と星で刷り、切手の種別を保つ
+  ---
+  duration_ms: 1.691745
+  type: 'test'
+  ...
+# Subtest: 意味の絵を優先し、持ち物と模様を付けず、分類の体にも戻れる
+ok 248 - 意味の絵を優先し、持ち物と模様を付けず、分類の体にも戻れる
+  ---
+  duration_ms: 0.717755
+  type: 'test'
+  ...
+# Subtest: tint 0〜3 はそれぞれ別の刷りを使い、共有定義に実際の別配色がある
+ok 249 - tint 0〜3 はそれぞれ別の刷りを使い、共有定義に実際の別配色がある
+  ---
+  duration_ms: 1.853811
+  type: 'test'
+  ...
+# Subtest: 起動時の読み込みは待機し、未配置や通信失敗でも分類の体で動く
+ok 250 - 起動時の読み込みは待機し、未配置や通信失敗でも分類の体で動く
+  ---
+  duration_ms: 2.164822
+  type: 'test'
+  ...
+# Subtest: ビルドは全区を読み、webp のある語だけ出力する
+ok 251 - ビルドは全区を読み、webp のある語だけ出力する
+  ---
+  duration_ms: 45.67868
+  type: 'test'
+  ...
+# Subtest: 配信する wordart.json の全参照に書き出した webp がある
+ok 252 - 配信する wordart.json の全参照に書き出した webp がある
+  ---
+  duration_ms: 91.870031
+  type: 'test'
+  ...
+# Subtest: 影絵の絵コンテが全通そろっている
+ok 253 - 影絵の絵コンテが全通そろっている
+  ---
+  duration_ms: 1.772637
+  type: 'test'
+  ...
+# Subtest: letter-01.md のカードが原文と対象語を保つ
+ok 254 - letter-01.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 19.293065
+  type: 'test'
+  ...
+# Subtest: letter-02.md のカードが原文と対象語を保つ
+ok 255 - letter-02.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.4396
+  type: 'test'
+  ...
+# Subtest: letter-03.md のカードが原文と対象語を保つ
+ok 256 - letter-03.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.28911
+  type: 'test'
+  ...
+# Subtest: letter-04.md のカードが原文と対象語を保つ
+ok 257 - letter-04.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.320878
+  type: 'test'
+  ...
+# Subtest: letter-05.md のカードが原文と対象語を保つ
+ok 258 - letter-05.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.862657
+  type: 'test'
+  ...
+# Subtest: letter-06.md のカードが原文と対象語を保つ
+ok 259 - letter-06.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.369524
+  type: 'test'
+  ...
+# Subtest: letter-07.md のカードが原文と対象語を保つ
+ok 260 - letter-07.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.334618
+  type: 'test'
+  ...
+# Subtest: letter-08.md のカードが原文と対象語を保つ
+ok 261 - letter-08.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.497953
+  type: 'test'
+  ...
+# Subtest: letter-09.md のカードが原文と対象語を保つ
+ok 262 - letter-09.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.445087
+  type: 'test'
+  ...
+# Subtest: letter-10.md のカードが原文と対象語を保つ
+ok 263 - letter-10.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.231136
+  type: 'test'
+  ...
+# Subtest: letter-11.md のカードが原文と対象語を保つ
+ok 264 - letter-11.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.211148
+  type: 'test'
+  ...
+# Subtest: letter-12.md のカードが原文と対象語を保つ
+ok 265 - letter-12.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.165124
+  type: 'test'
+  ...
+# Subtest: letter-13.md のカードが原文と対象語を保つ
+ok 266 - letter-13.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.182815
+  type: 'test'
+  ...
+# Subtest: letter-14.md のカードが原文と対象語を保つ
+ok 267 - letter-14.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.16356
+  type: 'test'
+  ...
+# Subtest: letter-15.md のカードが原文と対象語を保つ
+ok 268 - letter-15.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.321046
+  type: 'test'
+  ...
+# Subtest: letter-16.md のカードが原文と対象語を保つ
+ok 269 - letter-16.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.305301
+  type: 'test'
+  ...
+# Subtest: letter-17.md のカードが原文と対象語を保つ
+ok 270 - letter-17.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.364617
+  type: 'test'
+  ...
+# Subtest: letter-18.md のカードが原文と対象語を保つ
+ok 271 - letter-18.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.271754
+  type: 'test'
+  ...
+# Subtest: letter-19.md のカードが原文と対象語を保つ
+ok 272 - letter-19.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.190405
+  type: 'test'
+  ...
+# Subtest: letter-20.md のカードが原文と対象語を保つ
+ok 273 - letter-20.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.163748
+  type: 'test'
+  ...
+# Subtest: letter-21.md のカードが原文と対象語を保つ
+ok 274 - letter-21.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.1718
+  type: 'test'
+  ...
+# Subtest: letter-22.md のカードが原文と対象語を保つ
+ok 275 - letter-22.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.156165
+  type: 'test'
+  ...
+# Subtest: letter-23.md のカードが原文と対象語を保つ
+ok 276 - letter-23.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.160277
+  type: 'test'
+  ...
+# Subtest: letter-24.md のカードが原文と対象語を保つ
+ok 277 - letter-24.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.486656
+  type: 'test'
+  ...
+# Subtest: letter-25.md のカードが原文と対象語を保つ
+ok 278 - letter-25.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.169913
+  type: 'test'
+  ...
+# Subtest: letter-26.md のカードが原文と対象語を保つ
+ok 279 - letter-26.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.143355
+  type: 'test'
+  ...
+# Subtest: letter-27.md のカードが原文と対象語を保つ
+ok 280 - letter-27.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.139623
+  type: 'test'
+  ...
+# Subtest: letter-28.md のカードが原文と対象語を保つ
+ok 281 - letter-28.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.281079
+  type: 'test'
+  ...
+# Subtest: letter-29.md のカードが原文と対象語を保つ
+ok 282 - letter-29.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.452491
+  type: 'test'
+  ...
+# Subtest: letter-30.md のカードが原文と対象語を保つ
+ok 283 - letter-30.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.315563
+  type: 'test'
+  ...
+# Subtest: letter-31.md のカードが原文と対象語を保つ
+ok 284 - letter-31.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.5267
+  type: 'test'
+  ...
+# Subtest: letter-32.md のカードが原文と対象語を保つ
+ok 285 - letter-32.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.517844
+  type: 'test'
+  ...
+# Subtest: letter-33.md のカードが原文と対象語を保つ
+ok 286 - letter-33.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.877984
+  type: 'test'
+  ...
+# Subtest: letter-34.md のカードが原文と対象語を保つ
+ok 287 - letter-34.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.307867
+  type: 'test'
+  ...
+# Subtest: letter-35.md のカードが原文と対象語を保つ
+ok 288 - letter-35.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.318276
+  type: 'test'
+  ...
+# Subtest: letter-36.md のカードが原文と対象語を保つ
+ok 289 - letter-36.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.287615
+  type: 'test'
+  ...
+# Subtest: letter-37.md のカードが原文と対象語を保つ
+ok 290 - letter-37.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.31618
+  type: 'test'
+  ...
+# Subtest: letter-38.md のカードが原文と対象語を保つ
+ok 291 - letter-38.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.196464
+  type: 'test'
+  ...
+# Subtest: letter-39.md のカードが原文と対象語を保つ
+ok 292 - letter-39.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.178086
+  type: 'test'
+  ...
+# Subtest: letter-40.md のカードが原文と対象語を保つ
+ok 293 - letter-40.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.159591
+  type: 'test'
+  ...
+# Subtest: letter-41.md のカードが原文と対象語を保つ
+ok 294 - letter-41.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.266951
+  type: 'test'
+  ...
+# Subtest: letter-42.md のカードが原文と対象語を保つ
+ok 295 - letter-42.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.195835
+  type: 'test'
+  ...
+# Subtest: letter-43.md のカードが原文と対象語を保つ
+ok 296 - letter-43.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.166984
+  type: 'test'
+  ...
+# Subtest: letter-44.md のカードが原文と対象語を保つ
+ok 297 - letter-44.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.280911
+  type: 'test'
+  ...
+# Subtest: letter-45.md のカードが原文と対象語を保つ
+ok 298 - letter-45.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.200435
+  type: 'test'
+  ...
+# Subtest: letter-46.md のカードが原文と対象語を保つ
+ok 299 - letter-46.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.237286
+  type: 'test'
+  ...
+# Subtest: letter-47.md のカードが原文と対象語を保つ
+ok 300 - letter-47.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.441544
+  type: 'test'
+  ...
+# Subtest: letter-48.md のカードが原文と対象語を保つ
+ok 301 - letter-48.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.216045
+  type: 'test'
+  ...
+# Subtest: letter-49.md のカードが原文と対象語を保つ
+ok 302 - letter-49.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.170302
+  type: 'test'
+  ...
+# Subtest: letter-50.md のカードが原文と対象語を保つ
+ok 303 - letter-50.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.166913
+  type: 'test'
+  ...
+# Subtest: letter-51.md のカードが原文と対象語を保つ
+ok 304 - letter-51.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.135198
+  type: 'test'
+  ...
+# Subtest: letter-52.md のカードが原文と対象語を保つ
+ok 305 - letter-52.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.127764
+  type: 'test'
+  ...
+# Subtest: letter-53.md のカードが原文と対象語を保つ
+ok 306 - letter-53.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.128501
+  type: 'test'
+  ...
+# Subtest: letter-54.md のカードが原文と対象語を保つ
+ok 307 - letter-54.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.141022
+  type: 'test'
+  ...
+# Subtest: letter-55.md のカードが原文と対象語を保つ
+ok 308 - letter-55.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.229455
+  type: 'test'
+  ...
+# Subtest: letter-56.md のカードが原文と対象語を保つ
+ok 309 - letter-56.md のカードが原文と対象語を保つ
+  ---
+  duration_ms: 0.147744
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居の背景差分は既存の背景を元にする
+ok 310 - カラー紙芝居の背景差分は既存の背景を元にする
+  ---
+  duration_ms: 2.235786
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 01 初日の手引き
+ok 311 - カラー紙芝居 01 初日の手引き
+  ---
+  duration_ms: 123.491568
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 02 チョークの朝市
+ok 312 - カラー紙芝居 02 チョークの朝市
+  ---
+  duration_ms: 0.521739
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 03 つけの帳面
+ok 313 - カラー紙芝居 03 つけの帳面
+  ---
+  duration_ms: 0.541852
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 04 湾の向こうへ
+ok 314 - カラー紙芝居 04 湾の向こうへ
+  ---
+  duration_ms: 0.255638
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 05 白いカード
+ok 315 - カラー紙芝居 05 白いカード
+  ---
+  duration_ms: 0.207363
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 06 七日目の引き出し
+ok 316 - カラー紙芝居 06 七日目の引き出し
+  ---
+  duration_ms: 0.280313
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 07 十時の集まり
+ok 317 - カラー紙芝居 07 十時の集まり
+  ---
+  duration_ms: 0.206357
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 08 名前のない上着
+ok 318 - カラー紙芝居 08 名前のない上着
+  ---
+  duration_ms: 0.371394
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 09 古いラベル
+ok 319 - カラー紙芝居 09 古いラベル
+  ---
+  duration_ms: 0.473655
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 10 二十年前の秋
+ok 320 - カラー紙芝居 10 二十年前の秋
+  ---
+  duration_ms: 0.28677
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 11 無料のちらし
+ok 321 - カラー紙芝居 11 無料のちらし
+  ---
+  duration_ms: 0.228354
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 12 消えた褒め言葉
+ok 322 - カラー紙芝居 12 消えた褒め言葉
+  ---
+  duration_ms: 1.07843
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 13 数字のない請求書
+ok 323 - カラー紙芝居 13 数字のない請求書
+  ---
+  duration_ms: 0.378638
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 14 消えないインク
+ok 324 - カラー紙芝居 14 消えないインク
+  ---
+  duration_ms: 0.228764
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 15 契約済みの札
+ok 325 - カラー紙芝居 15 契約済みの札
+  ---
+  duration_ms: 0.190271
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 16 九番倉庫へ
+ok 326 - カラー紙芝居 16 九番倉庫へ
+  ---
+  duration_ms: 0.175492
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 17 署名のない箱
+ok 327 - カラー紙芝居 17 署名のない箱
+  ---
+  duration_ms: 0.204791
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 18 岬を照らすライト
+ok 328 - カラー紙芝居 18 岬を照らすライト
+  ---
+  duration_ms: 0.195955
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 19 軽すぎる箱
+ok 329 - カラー紙芝居 19 軽すぎる箱
+  ---
+  duration_ms: 0.180893
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 20 足もとの掲示
+ok 330 - カラー紙芝居 20 足もとの掲示
+  ---
+  duration_ms: 0.212195
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 21 白い給料袋
+ok 331 - カラー紙芝居 21 白い給料袋
+  ---
+  duration_ms: 0.254692
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 22 あの夜の前まで
+ok 332 - カラー紙芝居 22 あの夜の前まで
+  ---
+  duration_ms: 0.172313
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 23 名前のない火
+ok 333 - カラー紙芝居 23 名前のない火
+  ---
+  duration_ms: 0.159942
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 24 岬の小さな火
+ok 334 - カラー紙芝居 24 岬の小さな火
+  ---
+  duration_ms: 0.160382
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 25 港を去った船
+ok 335 - カラー紙芝居 25 港を去った船
+  ---
+  duration_ms: 0.157487
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 26 九番の中身
+ok 336 - カラー紙芝居 26 九番の中身
+  ---
+  duration_ms: 0.240072
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 27 窓口の番号札
+ok 337 - カラー紙芝居 27 窓口の番号札
+  ---
+  duration_ms: 0.208138
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 28 白い棚の奥
+ok 338 - カラー紙芝居 28 白い棚の奥
+  ---
+  duration_ms: 0.225015
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 29 新しい出発
+ok 339 - カラー紙芝居 29 新しい出発
+  ---
+  duration_ms: 0.206302
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 30 小さな字の条項
+ok 340 - カラー紙芝居 30 小さな字の条項
+  ---
+  duration_ms: 0.183452
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 31 九対一
+ok 341 - カラー紙芝居 31 九対一
+  ---
+  duration_ms: 0.191028
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 32 署名の主
+ok 342 - カラー紙芝居 32 署名の主
+  ---
+  duration_ms: 0.1945
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 33 同じ筆跡
+ok 343 - カラー紙芝居 33 同じ筆跡
+  ---
+  duration_ms: 0.182647
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 34 ロッカーの設計図
+ok 344 - カラー紙芝居 34 ロッカーの設計図
+  ---
+  duration_ms: 0.212619
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 35 一軒ずつ
+ok 345 - カラー紙芝居 35 一軒ずつ
+  ---
+  duration_ms: 0.189611
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 36 初めての発言
+ok 346 - カラー紙芝居 36 初めての発言
+  ---
+  duration_ms: 0.207728
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 37 404号室
+ok 347 - カラー紙芝居 37 404号室
+  ---
+  duration_ms: 0.235582
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 38 局長の口ぐせ
+ok 348 - カラー紙芝居 38 局長の口ぐせ
+  ---
+  duration_ms: 0.207875
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 39 ガムのついたカード
+ok 349 - カラー紙芝居 39 ガムのついたカード
+  ---
+  duration_ms: 0.185061
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 40 日焼けした客
+ok 350 - カラー紙芝居 40 日焼けした客
+  ---
+  duration_ms: 0.211308
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 41 赤い蝋
+ok 351 - カラー紙芝居 41 赤い蝋
+  ---
+  duration_ms: 0.181712
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 42 遠い町から
+ok 352 - カラー紙芝居 42 遠い町から
+  ---
+  duration_ms: 0.182648
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 43 最上階の苦情
+ok 353 - カラー紙芝居 43 最上階の苦情
+  ---
+  duration_ms: 0.2008
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 44 広間の証言
+ok 354 - カラー紙芝居 44 広間の証言
+  ---
+  duration_ms: 0.609252
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 45 チェックアウト
+ok 355 - カラー紙芝居 45 チェックアウト
+  ---
+  duration_ms: 0.202973
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 46 一番下の引き出し
+ok 356 - カラー紙芝居 46 一番下の引き出し
+  ---
+  duration_ms: 0.18584
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 47 岬への道
+ok 357 - カラー紙芝居 47 岬への道
+  ---
+  duration_ms: 0.160276
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 48 二十年前のまま
+ok 358 - カラー紙芝居 48 二十年前のまま
+  ---
+  duration_ms: 0.175116
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 49 灯台守の誇り
+ok 359 - カラー紙芝居 49 灯台守の誇り
+  ---
+  duration_ms: 0.159682
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 50 岬の小さな火
+ok 360 - カラー紙芝居 50 岬の小さな火
+  ---
+  duration_ms: 0.152456
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 51 最初の紙魚
+ok 361 - カラー紙芝居 51 最初の紙魚
+  ---
+  duration_ms: 0.158709
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 52 消した跡
+ok 362 - カラー紙芝居 52 消した跡
+  ---
+  duration_ms: 0.158292
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 53 二百十三人の署名
+ok 363 - カラー紙芝居 53 二百十三人の署名
+  ---
+  duration_ms: 0.160859
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 54 町長のおわび
+ok 364 - カラー紙芝居 54 町長のおわび
+  ---
+  duration_ms: 0.181382
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 55 二十年目の封書
+ok 365 - カラー紙芝居 55 二十年目の封書
+  ---
+  duration_ms: 0.160808
+  type: 'test'
+  ...
+# Subtest: カラー紙芝居 56 戸口まで
+ok 366 - カラー紙芝居 56 戸口まで
+  ---
+  duration_ms: 0.181407
+  type: 'test'
+  ...
+# Subtest: kamishibai character art has a normal height and alpha bounds
+ok 367 - kamishibai character art has a normal height and alpha bounds
+  ---
+  duration_ms: 1.629719
+  type: 'test'
+  ...
+# Subtest: kamishibai cards reference existing backgrounds, character art and SVG props
+ok 368 - kamishibai cards reference existing backgrounds, character art and SVG props
+  ---
+  duration_ms: 0.412546
+  type: 'test'
+  ...
+# Subtest: kamishibai scene cards match scene lines
+ok 369 - kamishibai scene cards match scene lines
+  ---
+  duration_ms: 0.246554
+  type: 'test'
+  ...
+# Subtest: kamishibai letter pictures and captions follow the full letter in order
+ok 370 - kamishibai letter pictures and captions follow the full letter in order
+  ---
+  duration_ms: 7.287469
+  type: 'test'
+  ...
+# Subtest: kamishibai taps and keys switch cards immediately
+ok 371 - kamishibai taps and keys switch cards immediately
+  ---
+  duration_ms: 4.317324
+  type: 'test'
+  ...
+1..371
+# tests 371
+# suites 0
+# pass 371
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3546.002922

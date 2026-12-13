@@ -1,0 +1,23 @@
+{"event":"shot","detail":["61-map24",1158]}
+{"event":"shot","detail":["62-third",2844]}
+{"event":"trace","detail":{"no":"1/4","ids":["b0030","b0025","b0036"],"word":"PLACE","path":[3,10,9,2,1]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0025","b0036"],"word":"CALL","path":[20,19,26,25]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0036"],"word":"TRY","path":[16,17,18]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0029","b0032","b0028"],"word":"CHANGE","path":[31,38,39,32,33,34]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0032","b0028"],"word":"FEEL","path":[0,1,8,9]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0028"],"word":"MAN","path":[3,10,11]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0033","b0027","b0026"],"word":"WRITE","path":[8,1,0,7,14]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0027","b0026"],"word":"LIFE","path":[36,35,28,21]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0026"],"word":"SHOW","path":[11,4,5,12]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0035","b0034","b0031"],"word":"GREAT","path":[22,15,16,17,24]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0034","b0031"],"word":"SAME","path":[4,5,12,19]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0031"],"word":"LONG","path":[3,2,1,0]}}
+{"event":"shot","detail":["63-filled",15837]}
+{"event":"shot","detail":["64-cinema-0",17493]}
+{"event":"visible","detail":[0," anyway.\n\nIn a day, you will find a way to do it. Furo and all you need are at the back.\n\nIf a child asks what the fog means, tell the truth. Last rule: never call me about the bottom drawer.\n\nタップで閉じる"]}
+{"event":"shot","detail":["64-cinema-1",18759]}
+{"event":"visible","detail":[1," anyway.\n\nIn a day, you will find a way to do it. Furo and all you need are at the back.\n\nIf a child asks what the fog means, tell the truth. Last rule: never call me about the bottom drawer.\n\nタップで閉じる"]}
+{"event":"shot","detail":["64-cinema-2",20029]}
+{"event":"visible","detail":[2," anyway.\n\nIn a day, you will find a way to do it. Furo and all you need are at the back.\n\nIf a child asks what the fog means, tell the truth. Last rule: never call me about the bottom drawer.\n\nタップで閉じる"]}
+{"event":"shot","detail":["64-cinema-3",21289]}
+{"event":"visible","detail":[3," anyway.\n\nIn a day, you will find a way to do it. Furo and all you need are at the back.\n\nIf a child asks what the fog means, tell the truth. Last rule: never call me about the bottom drawer.\n\nタップで閉じる"]}

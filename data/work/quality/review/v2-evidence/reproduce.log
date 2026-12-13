@@ -1,0 +1,31 @@
+{"event":"version","detail":"158.0.8127.88"}
+{"event":"opening","detail":{"trial":1,"label":"2 / 3　タップで次へ"}}
+{"event":"shot","detail":["30-first-tap",581]}
+{"event":"shot","detail":["31-timed",5037]}
+{"event":"voices","detail":0}
+{"event":"opening-events","detail":[[108.6,"DOM","kp kp-title////"],[195.3,"speak",""],[216.4,"audio start","AudioBufferSourceNode",0.000022675736961451248,0,"running",0],[217.2,"pointerup","kp-start"],[217.4,"speech error","","synthesis-failed"],[222.6,"click captured","kp-start"],[234.7,"DOM","kp kp-opening/1 / 3　タップで次へ///"],[237,"DOM","kp kp-opening/2 / 3　タップで次へ///"],[237.3,"after bubbling","2 / 3　タップで次へ"],[405.3,"audio start","AudioBufferSourceNode",80.64,80.64,"running",0],[627.8,"pointerup","kp-skip"],[628.8,"click captured","kp-skip"],[630,"audio start","OscillatorNode","sine",null,"running",0],[630.3,"audio start","AudioBufferSourceNode",0.06501133786848072,0,"running",0],[631.5,"DOM","gq gq-home////"],[3673,"DOM","gq gq-quest gq-ch1 gq-tutor//gq-board entering/↑ ↓ ← →/0"],[3970,"audio start","AudioBufferSourceNode",80,80,"running",0],[4646.8,"DOM","gq gq-quest gq-ch1 gq-tutor//gq-board/↑ ↓ ← →/0"]]}
+{"event":"opening","detail":{"trial":2,"label":"2 / 3　タップで次へ"}}
+{"event":"opening","detail":{"trial":3,"label":"2 / 3　タップで次へ"}}
+{"event":"opening","detail":{"trial":4,"label":"2 / 3　タップで次へ"}}
+{"event":"opening","detail":{"trial":5,"label":"2 / 3　タップで次へ"}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0006","b0009","b0011"],"word":"GOOD","path":[1,0,7,8]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0009","b0011"],"word":"COME","path":[12,13,6,5]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0011"],"word":"USE","path":[4,3,10]}}
+{"event":"shot","detail":["32-reload-defeated",4094]}
+{"event":"before reload","detail":["gq-board correct crumbling","3","1/4"]}
+{"event":"reload","detail":{"timing":"defeated","label":"はじめる","progress":{"v":1,"words":{},"rares":{},"quests":0,"lastDay":0,"seals":[],"ending":null,"rare":{"miss":0,"day":0,"met":[]},"gates":[],"settings":{"fresh":4,"speech":false},"streak":{"count":0,"last":0,"best":0},"daily":{"day":20800,"kind":"fresh","goal":8,"count":0,"done":false},"dailyDays":[],"dailyDone":0,"exportDay":0}}}
+{"event":"shot","detail":["33-reloaded-defeated",151]}
+{"event":"trace","detail":{"no":"1/4","ids":["b0006","b0009","b0011"],"word":"GOOD","path":[1,0,7,8]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0009","b0011"],"word":"COME","path":[12,13,6,5]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0011"],"word":"USE","path":[4,3,10]}}
+{"event":"shot","detail":["32-reload-entering",3510]}
+{"event":"before reload","detail":["gq-board entering","3","2/4"]}
+{"event":"reload","detail":{"timing":"entering","label":"はじめる","progress":{"v":1,"words":{},"rares":{},"quests":0,"lastDay":0,"seals":[],"ending":null,"rare":{"miss":0,"day":0,"met":[]},"gates":[],"settings":{"fresh":4,"speech":false},"streak":{"count":0,"last":0,"best":0},"daily":{"day":20800,"kind":"fresh","goal":8,"count":0,"done":false},"dailyDays":[],"dailyDone":0,"exportDay":0}}}
+{"event":"shot","detail":["33-reloaded-entering",77]}
+{"event":"trace","detail":{"no":"1/4","ids":["b0006","b0009","b0011"],"word":"GOOD","path":[1,0,7,8]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0009","b0011"],"word":"COME","path":[12,13,6,5]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0011"],"word":"USE","path":[4,3,10]}}
+{"event":"shot","detail":["32-reload-battle",4517]}
+{"event":"before reload","detail":["gq-board","3","2/4"]}
+{"event":"reload","detail":{"timing":"battle","label":"つづきから","progress":{"v":1,"words":{"b0006":[3,20803,1,true],"b0009":[3,20803,1,true],"b0011":[3,20803,1,true]},"rares":{},"quests":1,"lastDay":20800,"seals":[],"ending":null,"rare":{"miss":0,"day":0,"met":[]},"gates":[],"settings":{"fresh":4,"speech":false},"streak":{"count":1,"last":20800,"best":1},"daily":{"day":20800,"kind":"fresh","goal":8,"count":3,"done":false},"dailyDays":[],"dailyDone":0,"exportDay":0}}}
+{"event":"shot","detail":["33-reloaded-battle",92]}

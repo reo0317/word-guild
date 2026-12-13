@@ -1,0 +1,17 @@
+{"event":"trace","detail":{"no":"1/4","ids":["b0008","b0012","b0005"],"word":"YEAR","path":[21,28,29,22]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0012","b0005"],"word":"LOOK","path":[26,33,34,41]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0005"],"word":"SEE","path":[14,7,0]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0003","b0006","b0011"],"word":"THINK","path":[23,24,17,18,25]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0006","b0011"],"word":"GOOD","path":[4,11,10,9]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0011"],"word":"USE","path":[35,36,37]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0010","b0004","b0009"],"word":"WORK","path":[6,5,4,3]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0004","b0009"],"word":"TIME","path":[18,11,10,9]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0009"],"word":"COME","path":[14,7,0,1]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0007","b0002","b0001"],"word":"PEOPLE","path":[40,39,38,37,30,29]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0002","b0001"],"word":"KNOW","path":[23,22,21,28]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0001"],"word":"SAY","path":[3,10,11]}}
+{"event":"shot","detail":["50-tab1-map",13631]}
+{"event":"before","detail":{"v":1,"words":{"b0008":[3,20803,1,true],"b0012":[3,20803,1,true],"b0005":[3,20803,1,true],"b0003":[3,20803,1,true],"b0006":[3,20803,1,true],"b0011":[3,20803,1,true],"b0010":[3,20803,1,true],"b0004":[3,20803,1,true],"b0009":[3,20803,1,true],"b0007":[3,20803,1,true],"b0002":[3,20803,1,true],"b0001":[3,20803,1,true]},"rares":{},"quests":1,"lastDay":20800,"seals":[],"ending":null,"rare":{"miss":0,"day":0,"met":[]},"gates":[],"settings":{"fresh":4,"speech":false},"streak":{"count":1,"last":20800,"best":1},"daily":{"day":20800,"kind":"fresh","goal":8,"count":8,"done":true},"dailyDays":[20800],"dailyDone":1,"exportDay":0}}
+{"event":"after","detail":{"v":1,"words":{},"rares":{},"quests":0,"lastDay":0,"seals":[],"ending":null,"rare":{"miss":0,"day":0,"met":[]},"gates":[],"settings":{"fresh":4,"speech":true},"streak":{"count":0,"last":0,"best":0},"daily":null,"dailyDays":[],"dailyDone":0,"exportDay":0}}
+{"event":"shot","detail":["52-tab1-reload",348]}
+{"event":"after-reload","detail":{"v":1,"words":{},"rares":{},"quests":0,"lastDay":0,"seals":[],"ending":null,"rare":{"miss":0,"day":0,"met":[]},"gates":[],"settings":{"fresh":4,"speech":true},"streak":{"count":0,"last":0,"best":0},"daily":null,"dailyDays":[],"dailyDone":0,"exportDay":0}}

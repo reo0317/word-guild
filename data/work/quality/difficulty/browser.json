@@ -1,0 +1,55 @@
+{
+  "browser": "158.0.8127.88",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "routeLength": 3,
+  "records": [
+    {
+      "action": "開始",
+      "ms": 1,
+      "label": "白紙卿 1/7",
+      "hearts": "ハート 5 個中 5 個",
+      "cells": 42,
+      "blanks": 0,
+      "solved": 0
+    },
+    {
+      "action": "白紙出現",
+      "ms": 3875,
+      "label": "白紙卿 1/7",
+      "hearts": "ハート 5 個中 5 個",
+      "cells": 42,
+      "blanks": 1,
+      "solved": 0
+    },
+    {
+      "action": "始点を4.3秒押したまま",
+      "ms": 8192,
+      "label": "白紙卿 1/7",
+      "hearts": "ハート 5 個中 5 個",
+      "cells": 42,
+      "blanks": 1,
+      "solved": 0
+    },
+    {
+      "action": "おしえての経路を正解",
+      "ms": 8226,
+      "label": "白紙卿 1/7",
+      "hearts": "ハート 5 個中 5 個",
+      "cells": 42,
+      "blanks": 0,
+      "solved": 1
+    },
+    {
+      "action": "次の正解なしでハート減少",
+      "ms": 23573,
+      "label": "白紙卿 1/7",
+      "hearts": "ハート 5 個中 4 個",
+      "cells": 42,
+      "blanks": 3,
+      "solved": 1
+    }
+  ]
+}
