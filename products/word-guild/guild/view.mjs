@@ -8,7 +8,7 @@ import {bossUnlocked, pickBossBoards} from './boss.mjs';
 import {loadEnding, rollCredits} from './ending.mjs';
 import {Quest, HEARTS} from './quest.mjs';
 import {pickSession, pickReturn, groupWords, fitsGroup, todayNumber, SESSION_SIZE} from './srs.mjs';
-import {emptyProgress, loadProgress, saveProgress} from './store.mjs';
+import {emptyProgress, loadProgress, saveProgress, validateProgress, STORAGE_KEY} from './store.mjs';
 import {COLS, spelling} from './board.mjs';
 import {buildMap, accessibleWords, gateWords, gateArrivalWords, separateSpecs} from './stages.mjs';
 import {letterView, clipParts, loadScenes, letterWeights} from './story.mjs';
@@ -65,6 +65,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
   let kami = null; // 紙芝居の台本（data/kamishibai.json）。無ければボタンを出さない
   let presentationClose = null;
   let progress = loadProgress(storage).progress;
+  let knownRaw = readRaw(); // 最後に読んだ・書いた保存の文字列。別タブの書き込みを見分ける
   setSpeechEnabled(progress.settings.speech !== false);
   let saveFailed = false;
   let updateReady = false;
@@ -136,10 +137,32 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     timers.push(setTimeout(() => { if (token === sessionToken) callback(); }, ms));
   }
 
+  function readRaw() {
+    try { return storage?.getItem(STORAGE_KEY) ?? null; } catch { return null; }
+  }
+
+  // 別のタブが保存を書き換えていたら、そちらを今の進捗にする（古い進捗で上書きしない）。
+  function refreshProgress() {
+    if (dev || !storage) return false;
+    const raw = readRaw();
+    if (raw === knownRaw) return false;
+    knownRaw = raw;
+    if (raw === null) return false;
+    try { progress = validateProgress(JSON.parse(raw)); } catch { return false; }
+    setSpeechEnabled(progress.settings.speech !== false);
+    return true;
+  }
+
   function persist(next) {
     progress = next;
     setSpeechEnabled(progress.settings.speech !== false);
     if (!dev && !saveProgress(storage, next)) saveFailed = true;
+    if (!dev) knownRaw = readRaw();
+  }
+
+  function updateSettings(patch) {
+    refreshProgress();
+    persist({...progress, settings: {...progress.settings, ...patch}});
   }
 
   // ---------- 紙魚の絵 ----------
@@ -247,6 +270,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
       words, tags, rares, postscript, progress, storage, dev, music, today: todayNumber(), story: story.letters.length ? story : null, scenes, kami,
       back: showMap, speak,
       onProgress: next => { persist(next); },
+      updateSettings,
       ...extra,
     };
   }
@@ -265,6 +289,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
 
   function showMap() {
     stopSession();
+    refreshProgress();
     setScreen('guild');
     onMap = true;
     const today = todayNumber();
@@ -369,6 +394,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
   }
 
   function enterQuest(opts = {}) {
+    refreshProgress();
     tutorial = opts.first === true;
     onMap = false;
     const today = todayNumber();
@@ -392,7 +418,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     stopSession();
     dealt = new Map();
     lastClip = null;
-    quest = new Quest(groups, {rand: Math.random, progress, today, save: persist, gate, mode: boss ? 'boss' : opts.arrival ? 'arrival' : returning ? 'return' : 'normal', shelf: opts.shelf, rares, map, tutorial});
+    quest = new Quest(groups, {rand: Math.random, progress, today, save: persist, latest: () => { refreshProgress(); return progress; }, gate, mode: boss ? 'boss' : opts.arrival ? 'arrival' : returning ? 'return' : 'normal', shelf: opts.shelf, rares, map, tutorial});
     currentLetter = boss ? null : deliveryLetter(story, groups, quest.startProgress);
     lineLights = deliveryLineLights(currentLetter, quest.startProgress);
     setScreen('guild-quest');
@@ -646,7 +672,9 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
       : `<b>${esc(word.ja)}${words.some(other => other.id !== word.id && other.ja === word.ja) ? ` · ${esc(text[0].toUpperCase())}…` : ''}</b>`;
     const tail = slot.solved
       ? '<span class="gq-check" aria-label="解決済み">✓</span>'
-      : `<span class="gq-dots" aria-label="${text.length}文字">${'<i></i>'.repeat(Math.min(text.length, 12))}</span>`;
+      : text.length > 12
+        ? `<span class="gq-dots gq-count" aria-label="${text.length}文字">${text.length}文字</span>`
+        : `<span class="gq-dots" aria-label="${text.length}文字">${'<i></i>'.repeat(text.length)}</span>`;
     const pickable = picking && !slot.solved;
     const classes = ['gq-clue', `pos-${word.pos}`, slot.solved ? 'solved' : '', pickable ? 'pickable' : '']
       .filter(Boolean).join(' ');
@@ -1314,8 +1342,18 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
   });
 
   // 画面を閉じるときも、戦闘中で回答済みの語があれば保存する。
+  // 撃破・入場の演出中も同じ。全ての盤面を解き終えていれば、届けた配達として保存する。
   window.addEventListener('pagehide', () => {
-    if (quest && quest.phase === 'battle' && quest.results.size > 0) { quest.finish(true); hiddenFinish = true; }
+    if (!quest || quest.phase === 'finished' || quest.results.size === 0) return;
+    const allAnswered = quest.groups.flat().every(word => quest.results.has(word.id));
+    quest.finish(!allAnswered);
+    hiddenFinish = true;
+  });
+
+  // 別のタブで進んだら、地図などにいるときは表示も新しい進捗にする。
+  window.addEventListener('storage', event => {
+    if (event.key !== STORAGE_KEY && event.key !== null) return;
+    if (refreshProgress() && onMap && words) showMap();
   });
 
   // 戻る（bfcache）で復元されたとき、pagehide が終わらせた配達は結果へ移す。
@@ -1325,7 +1363,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     if (quest && quest.phase === 'finished') showResults();
   });
 
-  return {open, speechEnabled: () => progress.settings.speech !== false, setSpeech(on) { persist({...progress, settings: {...progress.settings, speech: on}}); }, hasProgress: () => progress.quests > 0 || Object.keys(progress.words).length > 0};
+  return {open, speechEnabled: () => progress.settings.speech !== false, setSpeech(on) { updateSettings({speech: on}); }, hasProgress: () => { refreshProgress(); return progress.quests > 0 || Object.keys(progress.words).length > 0; }};
 }
 
 function stampState(state) { return isRestored(state) ? rawStampState(state) : 'shadow'; }

@@ -96,15 +96,15 @@ export function openSettings(container, deps = {}) {
   $('#gs-speech').onclick = () => {
     progress.settings.speech = progress.settings.speech === false;
     setSpeechEnabled(progress.settings.speech);
-    if (writable) saveProgress(storage, progress);
-    deps.onProgress?.(progress);
+    if (deps.updateSettings) deps.updateSettings({speech: progress.settings.speech});
+    else { if (writable) saveProgress(storage, progress); deps.onProgress?.(progress); }
     $('#gs-speech').textContent = progress.settings.speech ? 'オン' : 'オフ';
     $('#gs-speech').setAttribute('aria-pressed', progress.settings.speech);
   };
   container.querySelectorAll('[data-fresh]').forEach(button => { button.onclick = () => {
     progress.settings.fresh = Number(button.dataset.fresh);
-    if (writable) saveProgress(storage, progress);
-    deps.onProgress?.(progress);
+    if (deps.updateSettings) deps.updateSettings({fresh: progress.settings.fresh});
+    else { if (writable) saveProgress(storage, progress); deps.onProgress?.(progress); }
     container.querySelectorAll('[data-fresh]').forEach(b => b.setAttribute('aria-pressed', b === button));
   }; });
   $('#gs-apply').onclick = () => applyUpdate();

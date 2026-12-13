@@ -61,7 +61,8 @@ function title() {
     if (!soundOn) music.stop();
     paintSound();
   };
-  view.querySelector('#kp-start').onclick = () => {
+  view.querySelector('#kp-start').onclick = event => {
+    event.stopPropagation(); // 同じタップでオープニングの1枚目を送らない
     unlockSound();
     if (returning) guild.open();
     else opening();

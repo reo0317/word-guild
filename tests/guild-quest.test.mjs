@@ -365,3 +365,16 @@ test('初回の説明ヒントは採点に含めず、最初の正解まで時�
   assert.ok(quest.restoredIds.has(words[0].id));
   assert.equal(quest.advance(IDLE_LIMIT)[0].type, 'attack');
 });
+
+test('配達中に別のタブが保存していたら、その進捗の上に今回の結果を重ねる', () => {
+  const other = {...emptyProgress(), quests: 5, words: {x1: {box: 3, due: TODAY + 3, seen: 2, restored: true}}};
+  const saved = [];
+  const quest = new Quest(groups, {rand: mulberry32(1), progress: emptyProgress(), today: TODAY, save: p => saved.push(p), latest: () => other});
+  start(quest);
+  solve(quest);
+  quest.finish(true);
+  const result = saved.at(-1);
+  assert.equal(result.quests, 6, '別タブの便数に1便足す');
+  assert.ok(result.words.x1, '別タブで覚えた語を消さない');
+  assert.ok(result.words.w0, '今回の語も入る');
+});

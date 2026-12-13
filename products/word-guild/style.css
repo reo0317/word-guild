@@ -169,7 +169,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .gq-clue-main small{font-size:10px;color:var(--pos-o);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .gq-spell{letter-spacing:0;font-family:Arial,system-ui,sans-serif;white-space:nowrap}
 .gq-clue-main b.gq-spell{display:block;-webkit-line-clamp:unset;font-size:12px;overflow-wrap:anywhere;white-space:normal}
-.gq-dots{display:flex;gap:2px;flex-shrink:0;justify-content:center}.gq-dots i{width:6px;height:6px;border-radius:50%;background:var(--fog)}
+.gq-dots{display:flex;gap:2px;flex-shrink:0;justify-content:center}.gq-count{font-size:11px;font-weight:700;color:var(--fog);letter-spacing:.02em;line-height:1}.gq-dots i{width:6px;height:6px;border-radius:50%;background:var(--fog)}
 .gq-check{color:var(--seal);font-weight:900;font-size:15px;line-height:1}
 .gq-clue.solved{background:var(--lamp-lt)}
 .gq-clue.pickable{cursor:pointer;outline:3px solid var(--lamp);outline-offset:1px;animation:gq-pick .8s ease-in-out infinite alternate}

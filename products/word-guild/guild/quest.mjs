@@ -19,7 +19,7 @@ const REVENGE_ORDER = {taught: 0, hint: 1};
 // phase: entering（入場中） / battle / defeated（撃破の演出中） / finished
 export class Quest {
   // groups は pickSession の戻り値（語オブジェクトの組の配列）。
-  constructor(groups, {rand = Math.random, progress = emptyProgress(), today = 0, save = () => {}, gate = null, mode = 'normal', shelf = null, rares = [], map = null, tutorial = false} = {}) {
+  constructor(groups, {rand = Math.random, progress = emptyProgress(), today = 0, save = () => {}, latest = () => null, gate = null, mode = 'normal', shelf = null, rares = [], map = null, tutorial = false} = {}) {
     this.groups = groups;
     this.tutorial = tutorial;
     this.mode = mode;
@@ -38,6 +38,7 @@ export class Quest {
     this.progress = progress;
     this.today = today;
     this.save = save;
+    this.latest = latest; // 別タブで進んだ最新の進捗（無ければ null）
     this.gate = mode !== 'return' && Number.isInteger(gate) && gate >= 1 && gate <= 6 ? gate : null;
     this.hearts = HEARTS;
     this.restoredIds = new Set(); // 今回ヒントなしで答えた語（再戦を含む）
@@ -189,6 +190,8 @@ export class Quest {
     if (this.isNight) retreated = false;
     this.retreated = retreated;
     this.phase = 'finished';
+    // 配達の間に別のタブが保存していたら、その上に今回の結果を重ねる。
+    try { const fresh = this.latest(); if (fresh) this.startProgress = fresh; } catch { /* 古い進捗のまま採点する */ }
     const words = {...this.startProgress.words};
     const entries = [];
     for (const word of this.groups.flat()) {
