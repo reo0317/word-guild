@@ -1,0 +1,51 @@
+{"event":"trace","detail":{"no":"1/5","ids":["t0852","t0851"],"word":"CHAIRPERSON","path":[36,35,28,21,22,15,16,9,8,1,0]}}
+{"event":"trace","detail":{"no":"1/5","ids":["t0851"],"word":"BLANKET","path":[40,39,32,33,34,27,26]}}
+{"event":"trace","detail":{"no":"2/5","ids":["t0846","t0850","t0847"],"word":"APPROXIMATE","path":[2,1,0,7,14,15,16,9,10,3,4]}}
+{"event":"trace","detail":{"no":"2/5","ids":["t0850","t0847"],"word":"BIOLOGY","path":[26,33,40,39,32,25,18]}}
+{"event":"trace","detail":{"no":"2/5","ids":["t0847"],"word":"AWAIT","path":[27,20,19,12,11]}}
+{"event":"trace","detail":{"no":"3/5","ids":["t0853","t0854","t0843"],"word":"CHARITABLE","path":[15,14,21,28,29,36,37,30,23,16]}}
+{"event":"trace","detail":{"no":"3/5","ids":["t0854","t0843"],"word":"CHECKUP","path":[2,3,10,17,18,19,26]}}
+{"event":"trace","detail":{"no":"3/5","ids":["t0843"],"word":"TIMELY","path":[41,34,33,32,25,24]}}
+{"event":"trace","detail":{"no":"4/5","ids":["t0848","t0849","t0845"],"word":"BARBECUE","path":[19,26,27,20,13,12,11,18]}}
+{"event":"trace","detail":{"no":"4/5","ids":["t0849","t0845"],"word":"BEGINNER","path":[35,36,29,30,23,16,9,10]}}
+{"event":"trace","detail":{"no":"4/5","ids":["t0845"],"word":"AMENITY","path":[40,41,34,33,32,25,24]}}
+{"event":"shot","detail":["116-big",16351]}
+{"event":"length","detail":["5/5 大物",["t0842"],12,"17文字"]}
+{"event":"trace","detail":{"no":"5/5 大物","ids":["t0842"],"word":"TELECOMMUNICATION","path":[30,29,36,35,28,21,14,15,22,23,16,9,8,1,2,3,4]}}
+{"event":"shot","detail":["117-big-trace",18066]}
+{"event":"shot","detail":["118-big-fade",18407]}
+{"event":"frames","detail":[{"elapsed":16.4,"opacity":"0","delay":"0.935s","container":"1"},{"elapsed":32.7,"opacity":"0","delay":"0.935s","container":"0.961546"},{"elapsed":49.3,"opacity":"0","delay":"0.935s","container":"0.887539"},{"elapsed":65.9,"opacity":"0","delay":"0.935s","container":"0.779305"},{"elapsed":82.8,"opacity":"0","delay":"0.935s","container":"0.653688"},{"elapsed":99.3,"opacity":"0","delay":"0.935s","container":"0.531977"},{"elapsed":118.7,"opacity":"0","delay":"0.935s","container":"0.42412"},{"elapsed":132.7,"opacity":"0","delay":"0.935s","container":"0.333425"},{"elapsed":149.4,"opacity":"0","delay":"0.935s","container":"0.258559"},{"elapsed":166.1,"opacity":"0","delay":"0.935s","container":"0.197587"},{"elapsed":182.8,"opacity":"0","delay":"0.935s","container":"0.147889"},{"elapsed":199.4,"opacity":"0","delay":"0.935s","container":"0.107462"},{"elapsed":216,"opacity":"0","delay":"0.935s","container":"0.0751708"},{"elapsed":232.7,"opacity":"0","delay":"0.935s","container":"0.0499717"},{"elapsed":250,"opacity":"0","delay":"0.935s","container":"0.0306209"},{"elapsed":266,"opacity":"0","delay":"0.935s","container":"0.0165238"},{"elapsed":282.6,"opacity":"0","delay":"0.935s","container":"0.007097"},{"elapsed":299.3,"opacity":"0","delay":"0.935s","container":"0.00171044"},{"elapsed":316,"opacity":"0","delay":"0.935s","container":"0"},{"elapsed":332.7,"opacity":"0","delay":"0.935s","container":"0"},{"elapsed":349.3,"opacity":"0","delay":"0.935s","container":"0"},{"elapsed":366.1,"opacity":"0","delay":"0.935s","container":"0"},{"elapsed":382.6,"opacity":"0","delay":"0.935s","container":"0"},{"elapsed":399.3,"opacity":"0","delay":"0.935s","container":"0"},{"elapsed":415.9,"opacity":"0","delay":"0.935s","container":"0"},{"elapsed":432.6,"opacity":"0","delay":"0.935s","container":"0"},{"elapsed":449.3,"opacity":"0","delay":"0.935s","container":"0"},{"elapsed":465.9,"opacity":"0","delay":"0.935s","container":"0"},{"elapsed":482.5,"opacity":"0","delay":"0.935s","container":"0"},{"elapsed":499.3,"opacity":"0","delay":"0.935s","container":"0"},{"elapsed":516,"opacity":"0","delay":"0.935s","container":"0"},{"elapsed":532.5,"opacity":"0","delay":"0.935s","container":"0"},{"elapsed":549.1,"opacity":"0","delay":"0.935s","container":"0"},{"elapsed":589.3,"removed":true}]}
+{"event":"big-BGM","detail":[[407.9,"audio start","AudioBufferSourceNode",80.64,80.64,"running",0],[710.1,"audio start","AudioBufferSourceNode",80,80,"running",0],[14911.2,"audio start","AudioBufferSourceNode",53.76,53.76,"running",0],[18658.4,"audio start","AudioBufferSourceNode",80.64,80.64,"running",0]]}
+{"event":"trace","detail":{"no":"白紙卿 1/7","ids":["b0001","b0002","b0003"],"word":"SAY","path":[21,28,29]}}
+{"event":"trace","detail":{"no":"白紙卿 1/7","ids":["b0002","b0003"],"word":"KNOW","path":[1,0,7,8]}}
+{"event":"trace","detail":{"no":"白紙卿 1/7","ids":["b0003"],"word":"THINK","path":[27,20,13,6,5]}}
+{"event":"trace","detail":{"no":"白紙卿 2/7","ids":["t0001","t0002","t0003"],"word":"MISTER","path":[27,26,19,18,11,10]}}
+{"event":"trace","detail":{"no":"白紙卿 2/7","ids":["t0002","t0003"],"word":"VACATION","path":[29,28,35,36,37,38,31,24]}}
+{"event":"trace","detail":{"no":"白紙卿 2/7","ids":["t0003"],"word":"CLIENT","path":[1,0,7,8,9,16]}}
+{"event":"trace","detail":{"no":"白紙卿 3/7","ids":["t0251","t0252","t0253"],"word":"SELDOM","path":[12,13,6,5,4,3]}}
+{"event":"trace","detail":{"no":"白紙卿 3/7","ids":["t0252","t0253"],"word":"SIGNATURE","path":[22,23,16,17,10,9,8,15,14]}}
+{"event":"trace","detail":{"no":"白紙卿 3/7","ids":["t0253"],"word":"WORLDWIDE","path":[37,36,29,30,31,24,25,18,11]}}
+{"event":"trace","detail":{"no":"白紙卿 4/7","ids":["t0501","t0502","t0503"],"word":"LAWN","path":[26,19,18,25]}}
+{"event":"trace","detail":{"no":"白紙卿 4/7","ids":["t0502","t0503"],"word":"MICROSCOPE","path":[13,12,11,4,3,10,17,16,15,8]}}
+{"event":"trace","detail":{"no":"白紙卿 4/7","ids":["t0503"],"word":"MISLEAD","path":[22,29,30,37,38,31,32]}}
+{"event":"trace","detail":{"no":"白紙卿 5/7","ids":["t0751","t0752","t0753"],"word":"ADVISORY","path":[13,6,5,12,19,18,17,10]}}
+{"event":"trace","detail":{"no":"白紙卿 5/7","ids":["t0752","t0753"],"word":"ASLEEP","path":[11,4,3,2,1,8]}}
+{"event":"trace","detail":{"no":"白紙卿 5/7","ids":["t0753"],"word":"AUTHENTIC","path":[26,25,32,33,40,39,38,31,30]}}
+{"event":"trace","detail":{"no":"白紙卿 6/7","ids":["t1001","t1002","t1003"],"word":"PASTRY","path":[2,3,4,5,12,19]}}
+{"event":"trace","detail":{"no":"白紙卿 6/7","ids":["t1002","t1003"],"word":"PERSONALIZE","path":[36,29,22,15,14,7,0,1,8,9,10]}}
+{"event":"trace","detail":{"no":"白紙卿 6/7","ids":["t1003"],"word":"POORLY","path":[25,18,17,24,23,16]}}
+{"event":"trace","detail":{"no":"白紙卿 7/7","ids":["t0074"],"word":"IDENTIFICATION","path":[31,30,29,36,37,38,39,32,33,34,27,26,25,18]}}
+{"event":"card","detail":[1,"1 / 8"]}
+{"event":"card","detail":[2,"2 / 8"]}
+{"event":"card","detail":[3,"3 / 8"]}
+{"event":"card","detail":[4,"4 / 8"]}
+{"event":"shot","detail":["119-card-4",44831]}
+{"event":"card","detail":[5,"5 / 8"]}
+{"event":"card","detail":[6,"6 / 8"]}
+{"event":"card","detail":[7,"7 / 8"]}
+{"event":"card","detail":[8,"8 / 8"]}
+{"event":"shot","detail":["119-card-8",47130]}
+{"event":"shot","detail":["120-credits",48343]}
+{"event":"shot","detail":["121-back",50329]}
+{"event":"boss-BGM","detail":[[3626.2,"audio start","AudioBufferSourceNode",64,64,"running",0],[42424.1,"audio start","AudioBufferSourceNode",80.64,80.64,"running",0]]}
+{"event":"dev-storage","detail":null}

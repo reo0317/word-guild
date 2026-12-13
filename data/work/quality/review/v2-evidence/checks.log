@@ -1,0 +1,42 @@
+{"event":"initial","detail":{"quests":13,"count":153,"gates":[1],"speech":false,"keys":["wordGuild.progress.v1"]}}
+{"event":"trace","detail":{"no":"1/4","ids":["t0007","t0014","t0009"],"word":"RESERVATION","path":[9,8,1,2,3,4,11,10,17,24,31]}}
+{"event":"trace","detail":{"no":"1/4","ids":["t0014","t0009"],"word":"REFUND","path":[34,33,32,25,26,27]}}
+{"event":"trace","detail":{"no":"1/4","ids":["t0009"],"word":"FAX","path":[28,35,36]}}
+{"event":"trace","detail":{"no":"2/4","ids":["t0011","t0005","t0006"],"word":"SINCERELY","path":[6,13,20,27,34,33,26,19,18]}}
+{"event":"trace","detail":{"no":"2/4","ids":["t0005","t0006"],"word":"AIRPORT","path":[29,36,37,38,39,40,41]}}
+{"event":"trace","detail":{"no":"2/4","ids":["t0006"],"word":"MEMO","path":[0,7,14,21]}}
+{"event":"trace","detail":{"no":"3/4","ids":["t0012","t0008","t0004"],"word":"SOMETIME","path":[40,39,38,37,30,23,16,15]}}
+{"event":"trace","detail":{"no":"3/4","ids":["t0008","t0004"],"word":"LOGICAL","path":[2,1,0,7,14,21,22]}}
+{"event":"trace","detail":{"no":"3/4","ids":["t0004"],"word":"EBOOK","path":[26,33,32,25,18]}}
+{"event":"trace","detail":{"no":"4/4","ids":["t0013","t0010","t0015"],"word":"SUPERVISOR","path":[37,38,31,24,23,30,29,22,21,28]}}
+{"event":"trace","detail":{"no":"4/4","ids":["t0010","t0015"],"word":"OCLOCK","path":[33,32,25,26,19,20]}}
+{"event":"trace","detail":{"no":"4/4","ids":["t0015"],"word":"GOODS","path":[7,0,1,2,3]}}
+{"event":"shot","detail":["98-latest",16841]}
+{"event":"latest","detail":{"quests":14,"count":165,"gates":[1],"speech":false,"keys":["wordGuild.progress.v1"]}}
+{"event":"stale-tab-toggle","detail":{"quests":13,"count":153,"gates":[1],"speech":true,"keys":["wordGuild.progress.v1"]}}
+{"event":"shot","detail":["99-reverted",1239]}
+{"event":"reload","detail":{"quests":13,"count":153,"gates":[1],"speech":true,"keys":["wordGuild.progress.v1"]}}
+{"event":"shot","detail":["100-reduced",1856]}
+{"event":"before","detail":[["gq-mon","1","また来る"],["gq-mon","1","また来る"],["gq-mon","1","また来る"]]}
+{"event":"trace","detail":{"no":"1/4","ids":["b0010","b0009","b0001"],"word":"WORK","path":[12,11,18,19]}}
+{"event":"shot","detail":["101-reduced",3124]}
+{"event":"after","detail":[["gq-mon solved stamped","1","また来る"],["gq-mon","1","また来る"],["gq-mon","1","また来る"]]}
+{"event":"shot","detail":["102-normal",4021]}
+{"event":"normal","detail":[["gq-mon solved stamped","0","また来る"],["gq-mon","0","また来る"],["gq-mon","0","また来る"]]}
+{"event":"trace","detail":{"no":"1/4","ids":["b0002","b0012","b0001"],"word":"KNOW","path":[24,23,22,21]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0012","b0001"],"word":"LOOK","path":[31,32,25,24]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0001"],"word":"SAY","path":[17,16,9]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0003","b0006","b0005"],"word":"THINK","path":[1,0,7,14,21]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0006","b0005"],"word":"GOOD","path":[16,23,30,37]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0005"],"word":"SEE","path":[39,40,33]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0009","b0010","b0004"],"word":"COME","path":[12,13,6,5]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0010","b0004"],"word":"WORK","path":[29,28,21,22]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0004"],"word":"TIME","path":[3,10,9,16]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0007","b0008","b0011"],"word":"PEOPLE","path":[37,38,39,32,31,24]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0008","b0011"],"word":"YEAR","path":[41,40,33,34]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0011"],"word":"USE","path":[12,11,18]}}
+{"event":"shot","detail":["103-night",15306]}
+{"event":"night","detail":[["#view","♥\n♥\n♥\n♥\n♥\n✦ 夜の盤面","rgb(248, 231, 182)","rgb(21, 31, 57)","16px"],["#gq-hint span","ヒント","rgb(31, 42, 68)","rgba(0, 0, 0, 0)","12px"],["#gq-teach span","おしえて","rgb(31, 42, 68)","rgba(0, 0, 0, 0)","12px"],["#gq-text","↑ ↓ ← →","rgb(122, 118, 106)","rgba(0, 0, 0, 0)","13px"]]}
+{"event":"shot","detail":["104-typing",15737]}
+{"event":"trace","detail":{"no":"✦ 夜の盤面","ids":["r0001"],"word":"ENVELOPE","path":[9,16,17,10,11,4,5,12]}}
+{"event":"audio-scenes","detail":[[455.5,"audio start","AudioBufferSourceNode",80.64,80.64,"running",0],[1762,"audio start","AudioBufferSourceNode",80,80,"running",0],[13610,"audio start","AudioBufferSourceNode",51.2,51.2,"running",0],[17275.7,"audio start","AudioBufferSourceNode",80.64,80.64,"running",0]]}

@@ -1,13 +1,22 @@
-node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
-
-page.evaluate: TypeError: doc?.addEventListener is not a function
-    at createMusic (http://localhost:8018/products/word-guild/guild/music.mjs:147:57)
-    at eval (eval at evaluate (:311:30), <anonymous>:9:16)
-    at async <anonymous>:337:30
-    at /home/user/word-guild/data/work/quality/review/v2-evidence/sound.mjs:4:30 {
-  log: []
-}
-
-Node.js v22.23.5
+{"event":"offline-sfx","detail":{"stamp":{"duration_ms":130,"peak_dBFS":-5.19,"rms_dBFS":-19.82},"attack":{"duration_ms":240,"peak_dBFS":-10.42,"rms_dBFS":-25.2},"crumble":{"duration_ms":280,"peak_dBFS":-12.54,"rms_dBFS":-27.54},"lamp":{"duration_ms":390,"peak_dBFS":-15.62,"rms_dBFS":-27.11},"wrong":{"duration_ms":120,"peak_dBFS":-18.55,"rms_dBFS":-30.59},"stamp+crumble+lamp":{"duration_ms":390,"peak_dBFS":-2.57,"rms_dBFS":-21.73}}}
+{"event":"pointerup","detail":{"at_ms":5298.2,"DOM":"gq gq-quest gq-ch1 gq-tutor//gq-board/↑ ↓ ← →/0","start_ms":0.7,"DOM_ms":1.5,"speech_ms":null,"sources":["sine"]}}
+{"event":"pointerup","detail":{"at_ms":6633.8,"DOM":"gq gq-quest gq-ch1 gq-tutor//gq-board correct/come · 来る/0","start_ms":1,"DOM_ms":5.8,"speech_ms":53.8,"sources":["sine",0.06501133786848072]}}
+{"event":"pointerup","detail":{"at_ms":8285.6,"DOM":"gq gq-quest gq-ch1 gq-tutor//gq-board correct/year · 年/0","start_ms":1,"DOM_ms":4.1,"speech_ms":51.4,"sources":["sine",0.06501133786848072]}}
+{"event":"pointerup","detail":{"at_ms":23881.7,"DOM":"gq gq-quest gq-ch1 gq-tutor//gq-board correct crumbling/say · 言う/0","start_ms":0.9,"DOM_ms":5.2,"speech_ms":51.2,"sources":["sine",0.06501133786848072,0.28002267573696143]}}
+{"event":"pointerup","detail":{"at_ms":26331.3,"DOM":"gq gq-quest gq-ch1//gq-board correct/think · 考える/1","start_ms":0.7,"DOM_ms":7.2,"speech_ms":51.1,"sources":["sine",0.06501133786848072]}}
+{"event":"pointerup","detail":{"at_ms":26849.5,"DOM":"gq gq-quest gq-ch1//gq-board correct/time · 時間/2","start_ms":0.8,"DOM_ms":4.3,"speech_ms":51.1,"sources":["sine",0.06501133786848072]}}
+{"event":"pointerup","detail":{"at_ms":27265.6,"DOM":"gq gq-quest gq-ch1//gq-board correct crumbling/use · 使う/3","start_ms":0.9,"DOM_ms":6.5,"speech_ms":54.6,"sources":["sine",0.06501133786848072,0.28002267573696143]}}
+{"event":"pointerup","detail":{"at_ms":29564.2,"DOM":"gq gq-quest gq-ch1//gq-board correct/good · 良い/4","start_ms":0.6,"DOM_ms":4.1,"speech_ms":50.9,"sources":["sine",0.06501133786848072]}}
+{"event":"pointerup","detail":{"at_ms":30081.4,"DOM":"gq gq-quest gq-ch1//gq-board correct/look · 見る（目を向ける）/5","start_ms":0.8,"DOM_ms":4.4,"speech_ms":51.1,"sources":["sine",0.06501133786848072]}}
+{"event":"pointerup","detail":{"at_ms":30599.4,"DOM":"gq gq-quest gq-ch1//gq-board correct crumbling/work · 働く/6","start_ms":1,"DOM_ms":7.3,"speech_ms":51.2,"sources":["sine",0.06501133786848072,0.28002267573696143]}}
+{"event":"pointerup","detail":{"at_ms":33097.4,"DOM":"gq gq-quest gq-ch1//gq-board correct/people · 人々/7","start_ms":0.7,"DOM_ms":4.3,"speech_ms":51,"sources":["sine",0.06501133786848072]}}
+{"event":"pointerup","detail":{"at_ms":33615,"DOM":"gq gq-quest gq-ch1//gq-board correct/know · 知っている/8","start_ms":0.6,"DOM_ms":4.1,"speech_ms":51,"sources":["sine",0.06501133786848072]}}
+{"event":"pointerup","detail":{"at_ms":34032.2,"DOM":"gq gq-quest gq-ch1//gq-board correct crumbling/see · 見る/9","start_ms":1.1,"DOM_ms":7.3,"speech_ms":52.1,"sources":["sine",0.06501133786848072,0.28002267573696143]}}
+{"event":"pointerup","detail":{"at_ms":36747.4,"DOM":"gq gq-quest gq-ch1//gq-board correct/year · 年/10","start_ms":0.5,"DOM_ms":4.8,"speech_ms":51.4,"sources":["sine",0.06501133786848072]}}
+{"event":"pointerup","detail":{"at_ms":37348.4,"DOM":"gq gq-quest gq-ch1//gq-board correct/come · 来る/11","start_ms":0.8,"DOM_ms":4.3,"speech_ms":51,"sources":["sine",0.06501133786848072,"sine","sine","sine"]}}
+{"event":"pointerup","detail":{"at_ms":37816,"DOM":"gq gq-quest gq-ch1//gq-board correct crumbling/say · 言う/12","start_ms":0.8,"DOM_ms":6.5,"speech_ms":52.2,"sources":["sine",0.06501133786848072,"sine","sine","sine",0.28002267573696143]}}
+{"event":"audio","detail":{"n":15,"min":0.5,"median":0.8,"max":1.1}}
+{"event":"display","detail":{"n":15,"min":4.1,"median":4.8,"max":7.3}}
+{"event":"speech","detail":{"n":15,"min":50.9,"median":51.2,"max":54.6}}
+{"event":"attack","detail":[[23297.4,"audio start","OscillatorNode","triangle",null,"running",0],[23300,"DOM","gq gq-quest gq-ch1 gq-tutor//gq-board shake/こうげき！ ♥ −1/0"]]}
+{"event":"BGM","detail":[[537,"audio start","AudioBufferSourceNode",80.64,80.64,"running",0],[3567.3,"audio start","AudioBufferSourceNode",80,80,"running",0],[38578.1,"audio start","AudioBufferSourceNode",80.64,80.64,"running",0]]}

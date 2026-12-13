@@ -1,0 +1,33 @@
+{"event":"trace","detail":{"no":"1/4","ids":["b0009","b0004","b0005"],"word":"COME","path":[6,5,4,11]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0004","b0005"],"word":"TIME","path":[36,35,28,21]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0005"],"word":"SEE","path":[15,16,17]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0003","b0012","b0001"],"word":"THINK","path":[41,40,33,32,31]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0012","b0001"],"word":"LOOK","path":[10,3,2,9]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0001"],"word":"SAY","path":[18,19,26]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0002","b0006","b0010"],"word":"KNOW","path":[39,38,37,30]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0006","b0010"],"word":"GOOD","path":[16,17,18,25]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0010"],"word":"WORK","path":[15,8,9,2]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0007","b0008","b0011"],"word":"PEOPLE","path":[31,24,17,18,11,12]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0008","b0011"],"word":"YEAR","path":[20,19,26,33]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0011"],"word":"USE","path":[28,35,36]}}
+{"event":"shot","detail":["105-final-reload",12207]}
+{"event":"reload-before","detail":["4/4","gq-board correct crumbling","12"]}
+{"event":"shot","detail":["106-reset",687]}
+{"event":"reload-after","detail":{"v":1,"words":{},"rares":{},"quests":0,"lastDay":0,"seals":[],"ending":null,"rare":{"miss":0,"day":0,"met":[]},"gates":[],"settings":{"fresh":4,"speech":false},"streak":{"count":0,"last":0,"best":0},"daily":{"day":20800,"kind":"fresh","goal":8,"count":0,"done":false},"dailyDays":[],"dailyDone":0,"exportDay":0}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0030","b0025","b0036"],"word":"PLACE","path":[3,10,9,2,1]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0025","b0036"],"word":"CALL","path":[20,19,26,25]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0036"],"word":"TRY","path":[16,17,18]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0029","b0032","b0028"],"word":"CHANGE","path":[31,38,39,32,33,34]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0032","b0028"],"word":"FEEL","path":[0,1,8,9]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0028"],"word":"MAN","path":[3,10,11]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0033","b0027","b0026"],"word":"WRITE","path":[8,1,0,7,14]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0027","b0026"],"word":"LIFE","path":[36,35,28,21]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0026"],"word":"SHOW","path":[11,4,5,12]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0035","b0034","b0031"],"word":"GREAT","path":[22,15,16,17,24]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0034","b0031"],"word":"SAME","path":[4,5,12,19]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0031"],"word":"LONG","path":[3,2,1,0]}}
+{"event":"shot","detail":["107-letter",14696]}
+{"event":"shot","detail":["108-wax",18733]}
+{"event":"shot","detail":["109-light",21022]}
+{"event":"shot","detail":["110-lit",22503]}
+{"event":"cinema","detail":{"cue":{"present":13850.5,"hit":18592.7,"lit":20892.7,"close":21795.5},"events":[[9383.7,"DOM","gq gq-quest gq-ch1//gq-board entering/↑ ↓ ← →/9"],[10381.4,"DOM","gq gq-quest gq-ch1//gq-board/↑ ↓ ← →/9"],[10728.2,"DOM","gq gq-quest gq-ch1//gq-board/G/9"],[10793.6,"DOM","gq gq-quest gq-ch1//gq-board/GR/9"],[10860.1,"DOM","gq gq-quest gq-ch1//gq-board/GRE/9"],[10926.9,"DOM","gq gq-quest gq-ch1//gq-board/GREA/9"],[10993.6,"DOM","gq gq-quest gq-ch1//gq-board/GREAT/9"],[11044,"pointerup","gq-board"],[11044.7,"audio start","OscillatorNode","sine",null,"running",0],[11044.7,"audio start","AudioBufferSourceNode",0.06501133786848072,0,"running",0],[11048.1,"DOM","gq gq-quest gq-ch1//gq-board correct/great · 素晴らしい/10"],[11183.6,"DOM","gq gq-quest gq-ch1//gq-board correct/S/10"],[11260.3,"DOM","gq gq-quest gq-ch1//gq-board correct/SA/10"],[11293.3,"DOM","gq gq-quest gq-ch1//gq-board/SA/10"],[11326.9,"DOM","gq gq-quest gq-ch1//gq-board/SAM/10"],[11393.5,"DOM","gq gq-quest gq-ch1//gq-board/SAME/10"],[11444.5,"pointerup","gq-board"],[11445.2,"audio start","OscillatorNode","sine",null,"running",0],[11445.4,"audio start","AudioBufferSourceNode",0.06501133786848072,0,"running",0],[11448.7,"DOM","gq gq-quest gq-ch1//gq-board correct/same · 同じ/11"],[11579.4,"DOM","gq gq-quest gq-ch1//gq-board correct/L/11"],[11643.5,"DOM","gq gq-quest gq-ch1//gq-board correct/LO/11"],[11693.2,"DOM","gq gq-quest gq-ch1//gq-board/LO/11"],[11710.1,"DOM","gq gq-quest gq-ch1//gq-board/LON/11"],[11776.9,"DOM","gq gq-quest gq-ch1//gq-board/LONG/11"],[11829.2,"pointerup","gq-board"],[11829.9,"audio start","OscillatorNode","sine",null,"running",0],[11830,"audio start","AudioBufferSourceNode",0.06501133786848072,0,"running",0],[11832.2,"audio start","OscillatorNode","sine",null,"running",0],[11832.2,"audio start","OscillatorNode","sine",null,"running",0.07499999999999929],[11832.2,"audio start","OscillatorNode","sine",null,"running",0.15000000000000036],[11833.5,"audio start","AudioBufferSourceNode",0.28002267573696143,0,"running",0],[11836,"DOM","gq gq-quest gq-ch1//gq-board correct crumbling/long · 長い/12"],[12077,"DOM","gq gq-quest gq-ch1//gq-board crumbling/long · 長い/12"],[12396.3,"audio start","OscillatorNode","sine",null,"running",0],[12396.4,"audio start","OscillatorNode","sine",null,"running",0.07499999999999929],[12396.4,"audio start","OscillatorNode","sine",null,"running",0.15000000000000036],[12409.3,"audio start","AudioBufferSourceNode",80.64,80.64,"running",0],[12409.4,"DOM","gq gq-result////"]]}}

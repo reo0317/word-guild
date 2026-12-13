@@ -2,6 +2,22 @@
 import json, subprocess, runpy
 from pathlib import Path
 import numpy as np
+from PIL import Image
+
+def luminance(rgb):
+    a=rgb/255
+    return np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4) @ [.2126,.7152,.0722]
+
+def contrast(img,script):
+    # 文字の中心と余白を字幕の設計画像から抽出し、色はデコードした映像から採る。
+    ref=np.asarray(m['caption'](*script[1:]).resize((540,150),Image.Resampling.BOX))
+    ratios=[]
+    for a,b in [(844,890),(898,932)]:
+        mask=ref[a-810:b-810,:,0]
+        y=luminance(img[a:b])
+        ratios.append((np.median(y[mask>245])+.05)/(np.median(y[mask<25])+.05))
+    return ratios
+
 root=Path(__file__).resolve().parent
 m=runpy.run_path(str(root/'howto-edit.py'))
 work=m['work']
@@ -17,6 +33,11 @@ def check(name,tag,samples):
     movie=root/f'v2-{name}.mp4'
     info=json.loads((work/f'{name}.json').read_text())
     t=info['timeline']
+    streams=json.loads(subprocess.check_output(['ffprobe','-v','error','-of','json','-show_streams',movie]))['streams']
+    v,a=streams
+    assert (v['codec_name'],v['pix_fmt'],v['width'],v['height'],v['r_frame_rate'])==('h264','yuv420p',1080,1920,'25/1')
+    assert a['codec_name']=='aac' and int(v['nb_frames'])==len(t)
+    assert all(abs(float(stream['duration'])-len(t)/25)<.04 for stream in streams)
     selected=sorted({t.index(n) for n in samples})
     extract(movie,tag,selected)
     print(tag,[(n,n/25) for n in selected])
@@ -32,7 +53,9 @@ def check(name,tag,samples):
             xx,yy=np.floor(c+unit*r*s).astype(int)
             return img[yy,xx].astype(float).T
         r,g,b=sample(18.75)
-        return ((r-g>64)&(r-b>64)&(sample(16).min(axis=0)>168)).mean()
+        match=(r-g>64)&(r-b>64)&(sample(16).min(axis=0)>168)
+        # 「はじめる」の白文字と赤地を円と誤認しないよう、直径の両端で判定する。
+        return float((match[:36]&match[36:]).mean())
     rings=[];edges=[];actions=[];last=None;colours=[]
     with subprocess.Popen(cmd,stdout=subprocess.PIPE) as proc:
         for i,n in enumerate(t):
@@ -48,13 +71,14 @@ def check(name,tag,samples):
                 edges.append((score(img,t[i-1],last),i))
                 print('  接触',actions[-1],i-1,'離す',i)
             if i in info['times'][:-1]:
-                colours.append([img[a:b].reshape(-1,3).max(axis=0) for a,b in [(844,890),(898,932)]])
+                colours.append(contrast(img,info['script'][info['times'].index(i)]))
             prev,last=img,dot
         assert proc.stdout.read()==b'' and proc.wait()==0
     print('印ありのコマ数',len(rings),'最小一致率・コマ',min(rings),'印の前後の最大一致率・コマ',max(edges))
-    print('各字幕開始時の見出し・本文のRGB最大値の下限',np.min(colours,axis=0))
+    print('各字幕開始時の見出し・本文の最小コントラスト比',np.min(colours,axis=0))
     print('字幕秒数',np.diff(info['times'])/25)
+    assert np.min(colours)>7 and min(np.diff(info['times']))>=75
     assert min(rings)[0]>.80 and max(edges)[0]<.20
 extract(root/'v1-操作動画.mp4','v1',[50,700,1000])
-check('操作動画','full',[40,78,158,240,284,319,349,385,423,469,488,489,530,562,585,615,656,691,722,756,792,817,838,892,963,1022,1063,1116,1200,1280,1338,1410,1460,1498,1550,1652,1762,1806,1863,1884,1916,1917,1950])
-check('簡易版','short',[40,236,284,349,430,461,488,489,529,585,615,657,1116,1200])
+check('操作動画','full',[40,74,75,78,120,158,240,284,319,349,385,423,469,488,489,530,562,585,615,656,691,722,756,792,817,838,844,892,963,1022,1063,1075,1116,1200,1266,1280,1338,1410,1460,1498,1550,1652,1762,1806,1863,1884,1916,1917,1950])
+check('簡易版','short',[40,236,284,349,430,461,488,489,385,423,529,1116,1200])

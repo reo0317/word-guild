@@ -1,0 +1,22 @@
+{"perDay":1,"fresh":4,"assist":0,"quests":459,"totalBoards":1938,"nRetrace":0,"fog":442,"gates":[{"gate":1,"day":33,"trip":33,"due":24},{"gate":2,"day":117,"trip":117,"due":247},{"gate":3,"day":201,"trip":201,"due":497},{"gate":4,"day":285,"trip":285,"due":747},{"gate":5,"day":369,"trip":369,"due":994},{"gate":6,"day":454,"trip":454,"due":1245}],"history":[{"trip":1,"day":1,"dueBefore":0,"restored":12,"seen":12,"newInMain":12,"restoredThisTrip":12,"dueAfter":0,"oldestLateDays":0},{"trip":3,"day":3,"dueBefore":0,"restored":36,"seen":36,"newInMain":12,"restoredThisTrip":12,"dueAfter":0,"oldestLateDays":0},{"trip":7,"day":7,"dueBefore":21,"restored":54,"seen":54,"newInMain":3,"restoredThisTrip":3,"dueAfter":12,"oldestLateDays":1},{"trip":14,"day":14,"dueBefore":36,"restored":87,"seen":87,"newInMain":3,"restoredThisTrip":3,"dueAfter":27,"oldestLateDays":1},{"trip":30,"day":30,"dueBefore":21,"restored":144,"seen":144,"newInMain":3,"restoredThisTrip":3,"dueAfter":12,"oldestLateDays":1},{"trip":60,"day":60,"dueBefore":78,"restored":234,"seen":234,"newInMain":3,"restoredThisTrip":3,"dueAfter":69,"oldestLateDays":5},{"trip":90,"day":90,"dueBefore":168,"restored":324,"seen":324,"newInMain":3,"restoredThisTrip":3,"dueAfter":159,"oldestLateDays":12},{"trip":91,"day":91,"dueBefore":168,"restored":327,"seen":327,"newInMain":3,"restoredThisTrip":3,"dueAfter":159,"oldestLateDays":13},{"trip":180,"day":180,"dueBefore":434,"restored":592,"seen":592,"newInMain":3,"restoredThisTrip":3,"dueAfter":425,"oldestLateDays":35},{"trip":300,"day":300,"dueBefore":785,"restored":948,"seen":948,"newInMain":3,"restoredThisTrip":3,"dueAfter":776,"oldestLateDays":64},{"trip":365,"day":365,"dueBefore":984,"restored":1143,"seen":1143,"newInMain":3,"restoredThisTrip":3,"dueAfter":975,"oldestLateDays":80},{"trip":400,"day":400,"dueBefore":1093,"restored":1246,"seen":1246,"newInMain":3,"restoredThisTrip":3,"dueAfter":1084,"oldestLateDays":89},{"trip":450,"day":450,"dueBefore":1237,"restored":1396,"seen":1396,"newInMain":3,"restoredThisTrip":3,"dueAfter":1228,"oldestLateDays":102},{"trip":454,"day":454,"dueBefore":1245,"restored":1400,"seen":1400,"newInMain":0,"restoredThisTrip":0,"dueAfter":1233,"oldestLateDays":103}]}
+{"event":"shot","detail":["111-fog",1339]}
+{"event":"shot","detail":["112-before",2274]}
+{"event":"112-before","detail":["霧が晴れるまで 紙魚あと149匹","321\n/1400","霧を\n払う"]}
+{"event":"trace","detail":{"no":"1/4","ids":["t0174","t0173","b0093"],"word":"OVERNIGHT","path":[28,35,36,37,38,39,32,31,30]}}
+{"event":"trace","detail":{"no":"1/4","ids":["t0173","b0093"],"word":"INQUIRE","path":[41,34,27,26,25,18,11]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0093"],"word":"WORD","path":[16,9,8,7]}}
+{"event":"trace","detail":{"no":"2/4","ids":["t0126","t0124","b0091"],"word":"CALENDAR","path":[1,8,9,2,3,10,11,12]}}
+{"event":"trace","detail":{"no":"2/4","ids":["t0124","b0091"],"word":"RENOVATE","path":[31,30,23,24,25,32,33,34]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0091"],"word":"OPEN","path":[7,14,21,22]}}
+{"event":"trace","detail":{"no":"3/4","ids":["t0172","t0076","b0092"],"word":"INNOVATIVE","path":[41,34,27,20,19,26,33,32,25,24]}}
+{"event":"trace","detail":{"no":"3/4","ids":["t0076","b0092"],"word":"DEPART","path":[35,28,29,22,23,30]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0092"],"word":"ORDER","path":[17,10,3,2,1]}}
+{"event":"trace","detail":{"no":"4/4","ids":["t0077","t0078","t0125"],"word":"RESCHEDULE","path":[19,20,27,34,33,40,39,38,37,30]}}
+{"event":"trace","detail":{"no":"4/4","ids":["t0078","t0125"],"word":"TACTIC","path":[14,7,8,9,16,15]}}
+{"event":"trace","detail":{"no":"4/4","ids":["t0125"],"word":"SUNNY","path":[22,21,28,35,36]}}
+{"event":"shot","detail":["113-after",17707]}
+{"event":"113-after","detail":["霧が晴れるまで 紙魚あと140匹","324\n/1400","霧を\n払う"]}
+{"event":"shot","detail":["114-next",2267]}
+{"event":"114-next","detail":["霧が晴れるまで 紙魚あと149匹","324\n/1400","霧を\n払う"]}
+{"event":"shot","detail":["115-year",2240]}
+{"event":"115-year","detail":["霧が晴れるまで 紙魚あと965匹","1140\n/1400","霧を\n払う"]}
