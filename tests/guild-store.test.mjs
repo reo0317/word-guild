@@ -52,11 +52,11 @@ test('M1・M2 の保存に追加項目の既定値を補う', () => {
 });
 
 test('追加項目を個別に検証し、使える値を残す', () => {
-  const valid = {...emptyProgress(), settings: {fresh: 8, speech: true}, streak: {count: 3, last: 20, best: 5},
+  const valid = {...emptyProgress(), settings: {fresh: 4, speech: true}, streak: {count: 3, last: 20, best: 5},
     daily: {day: 20, kind: 'fresh', goal: 16, count: 2, done: false}, dailyDone: 7, exportDay: 19};
   assert.deepEqual(validateProgress(serializeProgress(valid)), valid);
-  for (const fresh of [4, 6, 8]) {
-    assert.equal(validateProgress({...serializeProgress(valid), settings: {fresh}}).settings.fresh, fresh);
+  for (const fresh of [4, 6, 8]) { // 新出数は4に固定
+    assert.equal(validateProgress({...serializeProgress(valid), settings: {fresh}}).settings.fresh, 4);
   }
   for (const key of ['settings', 'streak', 'daily', 'dailyDone', 'exportDay']) {
     for (const bad of [null, 'bad', -1, 1.5, {}]) {
@@ -75,7 +75,7 @@ test('追加項目を個別に検証し、使える値を残す', () => {
 });
 
 test('1,400語と全追加項目を書き出し・読み込みでき、空白と改行を許す', () => {
-  const progress = {...emptyProgress(), quests: 100, lastDay: 20000, settings: {fresh: 6, speech: true},
+  const progress = {...emptyProgress(), quests: 100, lastDay: 20000, settings: {fresh: 4, speech: true},
     streak: {count: 4, last: 20000, best: 12},
     daily: {day: 20000, kind: 'clean', goal: 10, count: 10, done: true}, dailyDone: 15, exportDay: 20000};
   for (let i = 0; i < 1400; i++) progress.words[`b${String(i).padStart(4, '0')}`] = {box: i % 6, due: 20001, seen: 10};

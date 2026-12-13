@@ -71,7 +71,6 @@ export function openSettings(container, deps = {}) {
       <p class="note" id="gs-voice" hidden></p>
       <details><summary>声をもっと自然にするには</summary><p>iPhone の 設定 → アクセシビリティ → 読み上げコンテンツ → 声 → English で、「拡張」や「プレミアム」の声を追加してください。</p></details>
     </section>
-    <section><h3>1回の配達で出会う新しい単語</h3><div class="gs-fresh" role="group" aria-label="新しい単語の数">${[[4,'🌱 すくなめ'],[6,'🌿 ふつう'],[8,'🌳 たくさん']].map(([n,label]) => `<button type="button" class="gs-ticket" data-fresh="${n}" aria-pressed="${progress.settings.fresh === n}">${label}</button>`).join('')}</div></section>
     <section id="gs-update" hidden><p>新しい版があります。</p><div class="row">${waxButton({label: '更新', id: 'gs-apply'})}</div></section>
     <div class="row gs-footer"><button class="text-button" type="button" id="gs-credits">クレジット</button><button class="text-button" type="button" id="gs-back">地図へ</button></div>`;
 
@@ -101,12 +100,6 @@ export function openSettings(container, deps = {}) {
     $('#gs-speech').textContent = progress.settings.speech ? 'オン' : 'オフ';
     $('#gs-speech').setAttribute('aria-pressed', progress.settings.speech);
   };
-  container.querySelectorAll('[data-fresh]').forEach(button => { button.onclick = () => {
-    progress.settings.fresh = Number(button.dataset.fresh);
-    if (deps.updateSettings) deps.updateSettings({fresh: progress.settings.fresh});
-    else { if (writable) saveProgress(storage, progress); deps.onProgress?.(progress); }
-    container.querySelectorAll('[data-fresh]').forEach(b => b.setAttribute('aria-pressed', b === button));
-  }; });
   $('#gs-apply').onclick = () => applyUpdate();
   $('#gs-credits').onclick = () => {
     release(); // 古い設定の更新通知の購読を解除してから移る
