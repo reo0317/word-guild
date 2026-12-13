@@ -1,0 +1,34 @@
+{"event":"shot","detail":["66-pop",1929]}
+{"event":"trace","detail":{"no":"1/4","ids":["b0002","b0012","b0001"],"word":"KNOW","path":[24,23,22,21]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0012","b0001"],"word":"LOOK","path":[31,32,25,24]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0001"],"word":"SAY","path":[17,16,9]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0003","b0006","b0005"],"word":"THINK","path":[1,0,7,14,21]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0006","b0005"],"word":"GOOD","path":[16,23,30,37]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0005"],"word":"SEE","path":[39,40,33]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0009","b0010","b0004"],"word":"COME","path":[12,13,6,5]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0010","b0004"],"word":"WORK","path":[29,28,21,22]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0004"],"word":"TIME","path":[3,10,9,16]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0007","b0008","b0011"],"word":"PEOPLE","path":[37,38,39,32,31,24]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0008","b0011"],"word":"YEAR","path":[41,40,33,34]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0011"],"word":"USE","path":[12,11,18]}}
+{"event":"shot","detail":["68-night-clean",16122]}
+{"event":"trace","detail":{"no":"✦ 夜の盤面","ids":["r0001"],"word":"ENVELOPE","path":[9,16,17,10,11,4,5,12]}}
+{"event":"shot","detail":["69-night-result-clean",19470]}
+{"event":"end","detail":{"trial":"clean","seals":[1],"rares":{"r0001":[3,20803,1,true]},"quests":4,"letters":25}}
+{"event":"shot","detail":["67-single",2977]}
+{"event":"trace","detail":{"no":"1/4","ids":["b0002","b0012","b0001"],"word":"KNOW","path":[24,23,22,21]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0012","b0001"],"word":"LOOK","path":[31,32,25,24]}}
+{"event":"trace","detail":{"no":"1/4","ids":["b0001"],"word":"SAY","path":[17,16,9]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0003","b0006","b0005"],"word":"THINK","path":[1,0,7,14,21]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0006","b0005"],"word":"GOOD","path":[16,23,30,37]}}
+{"event":"trace","detail":{"no":"2/4","ids":["b0005"],"word":"SEE","path":[39,40,33]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0009","b0010","b0004"],"word":"COME","path":[12,13,6,5]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0010","b0004"],"word":"WORK","path":[29,28,21,22]}}
+{"event":"trace","detail":{"no":"3/4","ids":["b0004"],"word":"TIME","path":[3,10,9,16]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0007","b0008","b0011"],"word":"PEOPLE","path":[37,38,39,32,31,24]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0008","b0011"],"word":"YEAR","path":[41,40,33,34]}}
+{"event":"trace","detail":{"no":"4/4","ids":["b0011"],"word":"USE","path":[12,11,18]}}
+{"event":"shot","detail":["68-night-single",15770]}
+{"event":"trace","detail":{"no":"✦ 夜の盤面","ids":["r0001"],"word":"ENVELOPE","path":[9,16,17,10,11,4,5,12]}}
+{"event":"shot","detail":["69-night-result-single",19076]}
+{"event":"end","detail":{"trial":"single","seals":[],"rares":{"r0001":[3,20803,1,true]},"quests":4,"letters":25}}

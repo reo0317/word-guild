@@ -11,3 +11,20 @@
 {"event":"trace","detail":{"no":"白紙卿 3/7","ids":["t0251","t0252","t0253"],"word":"SELDOM","path":[33,40,39,32,25,24]}}
 {"event":"trace","detail":{"no":"白紙卿 3/7","ids":["t0252","t0253"],"word":"SIGNATURE","path":[38,31,30,23,16,15,14,7,8]}}
 {"event":"trace","detail":{"no":"白紙卿 3/7","ids":["t0253"],"word":"WORLDWIDE","path":[12,5,6,13,20,27,26,19,18]}}
+{"event":"trace","detail":{"no":"白紙卿 4/7","ids":["t0501","t0502","t0503"],"word":"LAWN","path":[21,28,35,36]}}
+{"event":"trace","detail":{"no":"白紙卿 4/7","ids":["t0502","t0503"],"word":"MICROSCOPE","path":[27,34,33,26,19,12,11,18,17,16]}}
+{"event":"trace","detail":{"no":"白紙卿 4/7","ids":["t0503"],"word":"MISLEAD","path":[31,30,23,22,15,8,7]}}
+{"event":"trace","detail":{"no":"白紙卿 5/7","ids":["t0751","t0752","t0753"],"word":"ADVISORY","path":[30,29,22,21,14,15,16,17]}}
+{"event":"trace","detail":{"no":"白紙卿 5/7","ids":["t0752","t0753"],"word":"ASLEEP","path":[30,23,24,25,32,33]}}
+{"event":"trace","detail":{"no":"白紙卿 5/7","ids":["t0753"],"word":"AUTHENTIC","path":[12,13,20,27,34,41,40,39,38]}}
+{"event":"shot","detail":["56-boss-six",33791]}
+{"event":"trace","detail":{"no":"白紙卿 6/7","ids":["t1001","t1002","t1003"],"word":"PASTRY","path":[22,29,30,23,24,31]}}
+{"event":"trace","detail":{"no":"白紙卿 6/7","ids":["t1002","t1003"],"word":"PERSONALIZE","path":[36,35,28,21,14,7,0,1,2,9,10]}}
+{"event":"trace","detail":{"no":"白紙卿 6/7","ids":["t1003"],"word":"POORLY","path":[18,19,20,13,12,11]}}
+{"event":"shot","detail":["57-last-line",40153]}
+{"event":"last","detail":{"word":"identification","dots":12,"aria":"14文字"}}
+{"event":"shot","detail":["58-last",42640]}
+{"event":"trace","detail":{"no":"白紙卿 7/7","ids":["t0074"],"word":"IDENTIFICATION","path":[9,8,15,22,29,30,31,38,37,36,35,28,21,14]}}
+{"event":"shot","detail":["59-long-trace",44286]}
+{"event":"shot","detail":["60-end",46154]}
+{"event":"ending","detail":["×\n☝\n最後の紙魚が消えると、白紙卿の手もとには二通の手紙だけが残った。\n1 / 8",null]}
