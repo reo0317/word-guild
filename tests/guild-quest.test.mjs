@@ -378,3 +378,12 @@ test('配達中に別のタブが保存していたら、その進捗の上に�
   assert.ok(result.words.x1, '別タブで覚えた語を消さない');
   assert.ok(result.words.w0, '今回の語も入る');
 });
+
+test('1マスだけ触れて離したのは誤答に数えない（2文字以上は数える）', () => {
+  const {quest} = newQuest();
+  start(quest);
+  quest.answer('B');
+  assert.equal(quest.wrong, false);
+  quest.answer('ZZ');
+  assert.equal(quest.wrong, true);
+});

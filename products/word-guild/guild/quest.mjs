@@ -125,7 +125,7 @@ export class Quest {
   answer(text) {
     if (this.phase !== 'battle') return null;
     const match = matchWord(text, this.unsolved.map(slot => slot.text));
-    if (!match) { if (!this.isNight) this.wrong = true; return null; }
+    if (!match) { if (!this.isNight && text.length > 1) this.wrong = true; return null; } // 1マスだけ触れて離したのは誤答にしない
     const slot = this.slotFor(match);
     slot.solved = true;
     if (slot.hint === 0) this.restoredIds.add(slot.word.id);
