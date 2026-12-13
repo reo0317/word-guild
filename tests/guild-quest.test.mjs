@@ -387,3 +387,14 @@ test('1マスだけ触れて離したのは誤答に数えない（2文字以上
   quest.answer('ZZ');
   assert.equal(quest.wrong, true);
 });
+
+test('霧の配達を届け終えると、その日の霧が晴れる（撤退では晴れない）', () => {
+  for (const [retreat, expected] of [[false, TODAY], [true, 0]]) {
+    const saved = [];
+    const quest = new Quest(groups, {rand: mulberry32(1), progress: emptyProgress(), today: TODAY, save: p => saved.push(p), fog: true});
+    start(quest);
+    solve(quest);
+    quest.finish(retreat);
+    assert.equal(saved.at(-1).fogDay, expected);
+  }
+});

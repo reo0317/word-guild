@@ -47,7 +47,7 @@ export function buildMap(words, progress, today) {
   const dueWords = words.filter(w => isDue(state(w), today))
     .sort((a, b) => state(a).due - state(b).due || a.shelf - b.shelf || a.id.localeCompare(b.id));
   const result = {wards, here, next, due: dueWords.slice(0, 3).map(w => w.id), dueCount: dueWords.length,
-    fog: dueWords.length >= HEAVY_DUE,
+    fog: dueWords.length >= HEAVY_DUE && progress.fogDay !== today,
     tomorrow: words.filter(w => state(w)?.due === today + 1).map(w => w.id)};
   return result;
 }

@@ -6,7 +6,7 @@ export const CLEAN_GOAL = 10;
 export const FINISH_GOAL = 2;
 export const DAILY_KINDS = ['revenge', 'fresh', 'clean']; // 選ぶ順（「配達を2回」は難しいので出さない）
 
-const freshGoal = progress => (progress.settings?.fresh ?? 4) * 2;
+const freshGoal = () => 6; // 新しい語は1回の配達で3語なので、2回分
 
 // 決める時点で出せる種類を表の順に返す。
 function availableKinds(progress, words, today) {

@@ -10,7 +10,8 @@ export const NEW_PER_SESSION = 5;
 export const GROUP_SIZE = 3;
 export const GROUP_LETTERS = 30;
 export const SOLO_LETTERS = 13; // この文字数以上の語は1語だけの盤面
-export const HEAVY_DUE = 20; // 期限の語がこれ以上たまったら新出を3語残す
+export const HEAVY_DUE = 12; // 期限の語がこれ以上たまったら、その日の最初の配達に霧が出る（12語すべて復習）
+export const FRESH_MIN = 3; // 霧の配達以外は、新しい語を少なくとも3語入れる
 export const LIT_BOX = 3; // 棚が灯る習熟度
 
 // 盤面用の綴りが SOLO_LETTERS 以上の語。1クエストに1語まで。
@@ -75,13 +76,12 @@ export function groupWords(words, rand = null) {
 }
 
 // progress.words は {id: {box, due, seen}}。戻り値は 3語ずつの組の配列。
-export function pickSession(words, progress, today, size = SESSION_SIZE, rand = null, fresh = NEW_PER_SESSION) {
+export function pickSession(words, progress, today, size = SESSION_SIZE, rand = null, fog = false) {
   const state = word => progress.words[word.id];
-  const maxDue = Math.min(6, Math.max(0, size - fresh));
+  const maxDue = fog ? size : Math.max(0, size - FRESH_MIN);
   const dueAll = words
     .filter(word => isDue(state(word), today))
     .sort((a, b) => state(a).due - state(b).due || byShelfThenId(a, b));
-  const heavy = dueAll.length >= HEAVY_DUE; // 期限が多いときも新出3語を残す
   const picked = [];
   const taken = new Set();
   const meanings = new Set();
@@ -103,7 +103,7 @@ export function pickSession(words, progress, today, size = SESSION_SIZE, rand = 
   };
   let dueTaken = 0;
   for (const word of dueAll) {
-    if (dueTaken >= (heavy ? Math.max(0, size - 3) : maxDue)) break;
+    if (dueTaken >= maxDue) break;
     if (add(word)) dueTaken++;
   }
   const unseen = words.filter(word => !state(word)).sort(byShelfThenId);

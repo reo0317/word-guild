@@ -233,7 +233,7 @@ export function infoDialog(title, text, ovals = false) {
 export function bindInfo(view, daily) {
   const descriptions = [
     ['.gq-daily[role="button"]', '今日の依頼', '毎日ひとつ、おまけの依頼が出ます。配達しながら達成すると印がつきます。依頼は日ごとに変わります。' + (daily ? `\n\n${DAILY_TEXT(daily)}　${Math.min(daily.count, daily.goal)}/${daily.goal}` : '')],
-    ['.gq-fog-count', '霧の配達', '戻ってきた紙魚が増えると霧が出ます。霧の配達では前に会った言葉を多めに届けます。戻ってきた紙魚があと何匹で霧が晴れるかを表示しています。楕円は霧の濃さです。'],
+    ['.gq-fog-count', '霧の配達', '戻ってきた紙魚がたまると、その日の最初の配達に霧が出ます。霧の配達は12匹すべてが前に会った言葉です。届け終えると、その日は霧が晴れます。楕円は霧の濃さです。'],
     ['.gq-tomorrow', '明日戻ってくる紙魚', '前に倒した紙魚は、忘れかけたころに戻ってきます。ここに並ぶのは明日戻ってくる紙魚と、その数です。'],
   ];
   for (const [selector, title, text] of descriptions) {
@@ -450,7 +450,7 @@ export function renderMap(view, ctx) {
           <path class="edge" id="gq-r-edge"/><path class="center" id="gq-r-center"/>
         </svg>
         ${nodes}${herePanel}${post}${lighthouse}${lighthouseLight}
-        ${map.fog ? `<span class="gq-fog-count" role="button" tabindex="0">${'<i></i>'.repeat(Math.min(6, Math.ceil(map.dueCount / 9)))}霧が晴れるまで 紙魚あと${Math.max(1, map.dueCount - HEAVY_DUE + 1)}匹</span><i class="gq-fogband" aria-hidden="true" style="--d:${fogDensity.toFixed(2)}"></i>` : ''}
+        ${map.fog ? `<span class="gq-fog-count" role="button" tabindex="0">${'<i></i>'.repeat(Math.min(6, Math.ceil(map.dueCount / 9)))}霧が晴れるまで 紙魚あと${Math.min(12, map.dueCount)}匹</span><i class="gq-fogband" aria-hidden="true" style="--d:${fogDensity.toFixed(2)}"></i>` : ''}
       </div>
     </div></div>
     <div class="gq-map-foot">

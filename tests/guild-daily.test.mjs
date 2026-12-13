@@ -87,15 +87,15 @@ test('rollDaily：出せない種類は選ばず、日番号で順に替わる',
   for (let d = 0; d < 6; d++) assert.ok(['clean'].includes(rollDaily(seen, words, TODAY + d).daily.kind));
   // 未出題が goal に足りないと fresh は出ない
   const few = emptyProgress();
-  words.slice(0, 33).forEach(w => { few.words[w.id] = {box: 3, due: TODAY + 9, seen: 1}; });
+  words.slice(0, 35).forEach(w => { few.words[w.id] = {box: 3, due: TODAY + 9, seen: 1}; });
   for (let d = 0; d < 6; d++) assert.notEqual(rollDaily(few, words, TODAY + d).daily.kind, 'fresh');
 });
 
-test('rollDaily：fresh の goal は settings.fresh の2倍', () => {
+test('rollDaily：fresh の goal は6語（新出3語×2回）', () => {
   const p = {...emptyProgress(), settings: {fresh: 6}};
   for (let d = 0; d < 6; d++) {
     const daily = rollDaily(p, words, TODAY + d).daily;
-    if (daily.kind === 'fresh') assert.equal(daily.goal, 12);
+    if (daily.kind === 'fresh') assert.equal(daily.goal, 6);
   }
   const kinds = new Set([0, 1, 2].map(d => rollDaily(p, words, 30000 + d).daily.kind));
   assert.ok(kinds.has('fresh'));

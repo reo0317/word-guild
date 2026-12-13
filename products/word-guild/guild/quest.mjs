@@ -19,7 +19,7 @@ const REVENGE_ORDER = {taught: 0, hint: 1};
 // phase: entering（入場中） / battle / defeated（撃破の演出中） / finished
 export class Quest {
   // groups は pickSession の戻り値（語オブジェクトの組の配列）。
-  constructor(groups, {rand = Math.random, progress = emptyProgress(), today = 0, save = () => {}, latest = () => null, gate = null, mode = 'normal', shelf = null, rares = [], map = null, tutorial = false} = {}) {
+  constructor(groups, {rand = Math.random, progress = emptyProgress(), today = 0, save = () => {}, latest = () => null, fog = false, gate = null, mode = 'normal', shelf = null, rares = [], map = null, tutorial = false} = {}) {
     this.groups = groups;
     this.tutorial = tutorial;
     this.mode = mode;
@@ -38,6 +38,7 @@ export class Quest {
     this.progress = progress;
     this.today = today;
     this.save = save;
+    this.fog = fog; // 霧の配達。届け終えるとその日の霧が晴れる
     this.latest = latest; // 別タブで進んだ最新の進捗（無ければ null）
     this.gate = mode !== 'return' && Number.isInteger(gate) && gate >= 1 && gate <= 6 ? gate : null;
     this.hearts = HEARTS;
@@ -227,6 +228,7 @@ export class Quest {
       seals: sealed ? [...new Set([...(this.startProgress.seals ?? []), this.shelf])]
         : [...(this.startProgress.seals ?? [])],
       quests: this.startProgress.quests + 1,
+      fogDay: this.fog && !retreated ? this.today : this.startProgress.fogDay ?? 0,
       lastDay: this.today,
       gates: !retreated && this.gate !== null
         ? [...new Set([...(this.startProgress.gates ?? []), this.gate])]

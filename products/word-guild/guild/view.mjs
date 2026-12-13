@@ -406,9 +406,10 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     const map = buildMap(words, progress, today);
     if (boss && !bossUnlocked(progress)) return;
     if (returning && !lampOf(map, opts.shelf)?.done) return;
+    const fogRun = Boolean(map.fog) && !boss && !returning && !opts.arrival && gate === null; // その日最初の霧の配達
     const groups = boss ? pickBossBoards(words, progress) : opts.arrival ? (fitsGroup(opts.arrival) ? [opts.arrival] : groupWords(opts.arrival)) : returning ? pickReturn(words, progress, today, opts.shelf, Math.random) : gate !== null
       ? groupWords(gateWords(words, progress, gate), Math.random)
-      : pickSession(accessibleWords(words, map), progress, today, SESSION_SIZE, Math.random, progress.settings.fresh);
+      : pickSession(accessibleWords(words, map), progress, today, SESSION_SIZE, Math.random, fogRun);
     if (boss && !groups.length) {
       void paperPresentation('<h2>灯台</h2><p>各区の言葉を取り戻してから来てください。</p>');
       return;
@@ -418,7 +419,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     stopSession();
     dealt = new Map();
     lastClip = null;
-    quest = new Quest(groups, {rand: Math.random, progress, today, save: persist, latest: () => { refreshProgress(); return progress; }, gate, mode: boss ? 'boss' : opts.arrival ? 'arrival' : returning ? 'return' : 'normal', shelf: opts.shelf, rares, map, tutorial});
+    quest = new Quest(groups, {rand: Math.random, progress, today, save: persist, fog: fogRun, latest: () => { refreshProgress(); return progress; }, gate, mode: boss ? 'boss' : opts.arrival ? 'arrival' : returning ? 'return' : 'normal', shelf: opts.shelf, rares, map, tutorial});
     currentLetter = boss ? null : deliveryLetter(story, groups, quest.startProgress);
     lineLights = deliveryLineLights(currentLetter, quest.startProgress);
     setScreen('guild-quest');
