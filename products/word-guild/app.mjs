@@ -2,7 +2,7 @@
 // 局・配達・結果は guild/view.mjs、絵の表は guild/art.mjs、音は guild/music.mjs。
 import {mountGuild} from './guild/view.mjs';
 import {createMusic} from './guild/music.mjs';
-import {artBox} from './guild/art.mjs';
+import {artBox, artFile} from './guild/art.mjs';
 
 const view = document.querySelector('#view');
 const params = new URLSearchParams(location.search);
@@ -36,6 +36,8 @@ function title() {
   try { soundOn = localStorage.getItem(SOUND_KEY) !== 'off'; } catch {}
   const returning = guild.hasProgress();
   music.play('post');
+  // オープニングの2・3枚目を先に読んでおく（めくったときに絵が白いままにならないように）
+  if (!returning) for (const name of ['open2', 'open3']) { const img = new Image(); img.decoding = 'async'; img.src = artFile(name); }
   view.className = 'kp kp-title';
   view.innerHTML = `
     ${artBox('key', 'kp-key')}
