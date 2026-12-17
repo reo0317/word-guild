@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>霧晴れ郵便局 企画書</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root { --ink: #1f2a44; --paper: #f3ead8; --paper2: #fbf6ea; --seal: #c8462f; --fog: #9fb3bf; --gold: #f2b84b; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #888; }
+  body { font-family: "IPAPGothic", "IPAGothic", sans-serif; color: var(--ink); }
+  .page { width: 297mm; height: 210mm; background: var(--paper); position: relative; overflow: hidden; page-break-after: always; padding: 14mm 16mm; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+  h1 { margin: 0; font-size: 44pt; letter-spacing: .08em; }
+  h2 { margin: 0 0 6mm; font-size: 22pt; letter-spacing: .04em; display: flex; align-items: baseline; gap: 4mm; }
+  h2 small { font-size: 11pt; color: var(--seal); letter-spacing: .1em; }
+  h3 { margin: 0 0 2mm; font-size: 13.5pt; color: var(--seal); }
+  p { margin: 0 0 2.5mm; font-size: 11pt; line-height: 1.7; }
+  .no { position: absolute; right: 12mm; bottom: 8mm; font-size: 9pt; color: #8a7f6a; }
+  .rule { height: 1.2mm; background: var(--ink); border-radius: 1mm; margin: 0 0 6mm; width: 30mm; }
+  .phone { border: 1.6mm solid var(--ink); border-radius: 5mm; overflow: hidden; background: #fff; box-shadow: 0 1.5mm 0 #1f2a4433; }
+  .phone img { display: block; width: 100%; }
+  .row { display: flex; gap: 7mm; align-items: flex-start; }
+  .grow { flex: 1; min-width: 0; }
+  .card { background: var(--paper2); border: .4mm solid #b9ab90; border-radius: 3mm; padding: 5mm 6mm; }
+  .tag { display: inline-block; background: var(--ink); color: var(--paper); border-radius: 10mm; padding: .6mm 3.5mm; font-size: 9.5pt; margin: 0 1.5mm 1.5mm 0; }
+  .num { font-size: 30pt; font-weight: bold; color: var(--seal); line-height: 1; }
+  .num small { font-size: 11pt; color: var(--ink); font-weight: normal; margin-left: 1mm; }
+  .step { display: flex; flex-direction: column; align-items: center; gap: 3mm; flex: 1; }
+  .step .phone { width: 58mm; }
+  .step b { font-size: 12.5pt; }
+  .step .n { width: 9mm; height: 9mm; border-radius: 50%; background: var(--seal); color: #fff; display: grid; place-items: center; font-weight: bold; }
+  .arrow { align-self: center; font-size: 22pt; color: var(--fog); }
+  ul { margin: 0; padding-left: 5mm; } li { font-size: 11pt; line-height: 1.7; margin-bottom: 1.2mm; }
+</style>
+</head>
+<body>
+
+<!-- 1 表紙 -->
+<section class="page" style="padding:0;flex-direction:row">
+  <img src="img/key.jpg" style="height:210mm;width:auto;display:block">
+  <div style="flex:1;padding:24mm 18mm;display:flex;flex-direction:column;justify-content:center">
+    <p style="color:var(--seal);font-size:13pt;letter-spacing:.2em;margin-bottom:4mm">SQUARE ENIX GAME CONTEST 2026 応募作品</p>
+    <h1>霧晴れ郵便局</h1>
+    <p style="font-size:16pt;margin:3mm 0 12mm">なぞって届ける英単語</p>
+    <p style="font-size:18pt;line-height:1.8;font-weight:bold">霧に消えた手紙の言葉を、<br>文字の盤面をなぞって取り戻す。</p>
+    <p style="font-size:12pt;margin-top:6mm">港町の新人配達員ツムギになって、56通の手紙を届ける物語パズル。<br>遊ぶうちに、1,400の英単語が身についていく。</p>
+    <div style="margin-top:12mm">
+      <span class="tag">物語パズル</span><span class="tag">1人用</span><span class="tag">iPhone（Safari）</span><span class="tag">Windows</span><span class="tag">日本語＋英語</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ひとことで・遊びの流れ -->
+<section class="page">
+  <h2>遊びの流れ<small>HOW TO PLAY</small></h2><div class="rule"></div>
+  <div class="row" style="align-items:flex-start;flex:1">
+    <div class="step"><span class="n">1</span><div class="phone"><img src="img/board-trace.jpg"></div><b>日本語のお題を見て、盤面をなぞる</b><p style="font-size:10pt;text-align:center">7×6の文字盤を、縦横にとなりの文字へなぞって英単語を作る。1枚の盤面に3語が隠れている。</p></div>
+    <span class="arrow">▶</span>
+    <div class="step"><span class="n">2</span><div class="phone"><img src="img/result.jpg"></div><b>手紙の霧が晴れて、言葉が戻る</b><p style="font-size:10pt;text-align:center">取り戻した単語が、英文の手紙の中に1語ずつ濃く戻る。文の中で意味がわかる。</p></div>
+    <span class="arrow">▶</span>
+    <div class="step"><span class="n">3</span><div class="phone"><img src="img/kami-color.jpg"></div><b>1通を読み終えると、紙芝居が届く</b><p style="font-size:10pt;text-align:center">手紙が届いた先で何が起きたかを、紙芝居で見せる。次の手紙と坂の上の家が待っている。</p></div>
+  </div>
+  <span class="no">2</span>
+</section>
+
+<!-- 3 新規性・独創性 -->
+<section class="page">
+  <h2>新しいところ<small>NOVELTY / ORIGINALITY</small></h2><div class="rule"></div>
+  <div class="row" style="flex:1">
+    <div class="grow" style="display:flex;flex-direction:column;gap:5mm">
+      <div class="card"><h3>単語を「覚える」のではなく、手紙に「戻す」</h3><p>正解した単語は、単語帳に並ぶのではなく、霧で消えた手紙の文の中に戻る。1通は英文5行。読める行が増えるたびに、宛先の人の事情や町の謎が少しずつ見えてくる。単語はいつも文の中で出会う。</p></div>
+      <div class="card"><h3>1語に1体、言葉を食べる「紙魚（しみ）」</h3><p>霧の正体は、紙とインクの魔物・紙魚。1,400語のすべてに、その語の意味を絵にした紙魚がいる（say は口を開け、price は値札を持つ）。倒した紙魚は切手になって切手帳に集まり、絵を見れば意味を思い出せる。</p></div>
+      <div class="card"><h3>3語が隠れた文字盤</h3><p>1枚の盤面に3語の道が隠れていて、ほかの文字はまぎらわしい並びになっている。綴りを思い出しながら道を探す、パズルとしての手ごたえがある。</p></div>
+    </div>
+    <div style="width:118mm;display:flex;flex-direction:column;gap:4mm">
+      <img src="img/monsters.jpg" style="width:100%;border-radius:3mm;border:.4mm solid #b9ab90">
+      <p style="font-size:9.5pt">上段：ふつうの語の紙魚（say, price, warehouse …）／下段：夜にだけ来る「まれびと」（envelope, platform …）</p>
+      <div class="phone" style="width:56mm;align-self:center"><img src="img/album.jpg"></div>
+    </div>
+  </div>
+  <span class="no">3</span>
+</section>
+
+<!-- 4 娯楽性 -->
+<section class="page">
+  <h2>続けたくなるしかけ<small>ENTERTAINMENT</small></h2><div class="rule"></div>
+  <div class="row" style="flex:1">
+    <div class="grow" style="display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-content:start">
+      <div class="card"><h3>56通の物語</h3><p>港町ヨスガの6つの区を、坂の下から灯台まで上っていく。局長のメモ、市場の掲示、少年の日記、ホテルの台帳 … 手紙ごとに書き手と文体が変わる。町を包む霧と「白紙卿」の正体へつながる。</p></div>
+      <div class="card"><h3>手紙ごとの紙芝居</h3><p>影絵の紙芝居558枚（手紙の英文をそのまま場面にした）と、色つきの紙芝居223枚（手紙が届いたあとの出来事）。読み終えた手紙は、いつでも紙芝居で見返せる。</p></div>
+      <div class="card"><h3>夜の再配達と「まれびと」</h3><p>読み終えた手紙をもう一度届けると、夜の盤面に珍しい語の魔物「まれびと」（280体）が現れる。専用の曲が流れる。集めきると家に星がそろう。</p></div>
+      <div class="card"><h3>大物・門・毎日の速達</h3><p>長い語は大きな「大物」として出てくる。区の境の門を開けると次の区へ。毎日の「速達」（ヒントなしで10語）と連続日数が、明日も来る理由になる。</p></div>
+    </div>
+    <div style="display:flex;gap:4mm;align-items:flex-start">
+      <div class="phone" style="width:62mm"><img src="img/map.jpg"></div>
+      <div class="phone" style="width:62mm"><img src="img/kami-shadow.jpg"></div>
+    </div>
+  </div>
+  <span class="no">4</span>
+</section>
+
+<!-- 5 身につく仕組み -->
+<section class="page">
+  <h2>英単語が身につく仕組み<small>LEARNING</small></h2><div class="rule"></div>
+  <div class="row" style="flex:1">
+    <div class="grow" style="display:flex;flex-direction:column;gap:4mm">
+      <div class="card"><h3>思い出す間隔を伸ばしていく（間隔反復）</h3><p>単語ごとに★1〜5の習熟度を持ち、ヒントなしで正解するたびに次に出る日を先へ延ばす。まちがえた語・教わった語はすぐまた出る。毎回の配達は「今日の復習」と「新しい語」を自動で混ぜる（新しい語の数は設定で選べる）。</p></div>
+      <div class="card"><h3>日本語 → 英語を「自分で作る」</h3><p>選択肢から選ぶのではなく、日本語のお題から綴りを自分でなぞって作る。思い出す力（再生）を使うので記憶に残りやすい。</p></div>
+      <div class="card"><h3>文の中で出会う・耳でも聞く</h3><p>どの語も、手紙の英文と例句の中に置かれている。英文はいつでも読みあげられ、行をタップすると和訳が出る。</p></div>
+      <div class="card"><h3>つまずいても進める</h3><p>「ヒント」で頭文字、「おしえて」で答えを見られる。罰はなく、その語は少しあとにもう一度出る。</p></div>
+    </div>
+    <div style="width:70mm;display:flex;flex-direction:column;gap:3mm">
+      <div class="phone"><img src="img/letter.jpg"></div>
+      <p style="font-size:9.5pt">英文の手紙。点線の語が取り戻した語。スピーカーで読みあげ、映写機のボタンで紙芝居。</p>
+    </div>
+  </div>
+  <span class="no">5</span>
+</section>
+
+<!-- 6 ボリューム -->
+<section class="page">
+  <h2>中身の量<small>VOLUME</small></h2><div class="rule"></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;margin-bottom:7mm">
+    <div class="card"><div class="num">1,400<small>語</small></div><p>TOEIC・一般の頻出語（TSL／NGSL）。全語に和訳・例句・紙魚の絵</p></div>
+    <div class="card"><div class="num">280<small>体</small></div><p>夜にだけ来る「まれびと」（やや難しい語）</p></div>
+    <div class="card"><div class="num">56<small>通</small></div><p>物語の手紙（英文280行と和訳、追伸56行）</p></div>
+    <div class="card"><div class="num">781<small>枚</small></div><p>紙芝居（影絵558枚＋色つき223枚）</p></div>
+    <div class="card"><div class="num">6<small>区</small></div><p>坂の下から灯台まで。区ごとに地図・門・家56軒</p></div>
+    <div class="card"><div class="num">4<small>曲</small></div><p>局・配達・大物・まれびと。すべて自作</p></div>
+    <div class="card"><div class="num">364<small>件</small></div><p>自動テストで盤面・保存・物語の整合を毎回確認</p></div>
+    <div class="card"><div class="num">2<small>環境</small></div><p>iPhone の Safari（ホーム画面に追加で全画面）と Windows</p></div>
+  </div>
+  <div class="row" style="justify-content:center;gap:6mm">
+    <div class="phone" style="width:36mm"><img src="img/title.jpg"></div>
+    <div class="phone" style="width:36mm"><img src="img/opening.jpg"></div>
+    <div class="phone" style="width:36mm"><img src="img/letters.jpg"></div>
+    <div class="phone" style="width:36mm"><img src="img/kami-color2.jpg"></div>
+  </div>
+  <span class="no">6</span>
+</section>
+
+<!-- 7 今後 -->
+<section class="page">
+  <h2>このあとの展開<small>ROADMAP</small></h2><div class="rule"></div>
+  <div class="row" style="flex:1">
+    <div class="grow" style="display:flex;flex-direction:column;gap:5mm">
+      <div class="card"><h3>スマホのアプリとして配信</h3><p>iPhone・Android のアプリにして配信する。最初の区を無料で遊べ、続きを買い切りで開ける形を考えている（学習アプリで多い月額課金はとらない）。</p></div>
+      <div class="card"><h3>物語の結末：白紙卿との対決</h3><p>灯台にたどり着いたあと、言葉を白紙に戻そうとする白紙卿との最後の配達。56通で集めた言葉がそのまま武器になる。</p></div>
+      <div class="card"><h3>単語セットを差しかえて広げる</h3><p>盤面・紙魚・手紙のしくみは、単語の一覧と物語の文を差しかえれば別の単語集にも使える。英検・中学英語・ビジネス英語、ほかの言語へ。</p></div>
+      <div class="card"><h3>学校・家庭で</h3><p>毎日5分の配達で続けられる。紙芝居と物語があるので、英語が苦手な人でも「続きを読みたい」で続く。</p></div>
+    </div>
+    <div style="width:74mm"><img src="img/key.jpg" style="width:100%;border-radius:3mm"></div>
+  </div>
+  <span class="no">7</span>
+</section>
+
+<!-- 8 制作体制 -->
+<section class="page">
+  <h2>制作体制とAIの利用<small>TEAM / AI USE</small></h2><div class="rule"></div>
+  <div class="row" style="flex:1">
+    <div class="grow card">
+      <h3>個人制作。AIを道具として使い、遊びの決定と仕上げは人が行った</h3>
+      <ul>
+        <li><b>企画・遊びの設計</b>：題名、集める遊び、まれびと、紙芝居の見せ方などの方向と採否は制作者が決め、案出しに Claude（Anthropic）を使用。</li>
+        <li><b>コード</b>：Claude と Codex CLI（OpenAI）が書き、制作者が実機で確認して修正を指示。</li>
+        <li><b>絵</b>：OpenAI の画像生成をもとに制作。切り抜き・合成・位置合わせは自作のスクリプト。破綻の指摘と選定は制作者。</li>
+        <li><b>物語の英文・和訳・例句</b>：Claude が執筆し、別のAIで点検。筋と人物は制作者が決定。</li>
+        <li><b>曲</b>：Claude が楽譜をプログラムで書き、FluidSynth と FluidR3_GM（MIT License）で音にした。音声生成AIは使っていない。</li>
+        <li><b>読みあげ</b>：端末の音声合成（録音・音声生成AIは不使用）。</li>
+      </ul>
+      <p style="margin-top:3mm;font-size:10pt">詳しい一覧は別紙「AI利用一覧」。応募要項の AI 利用ガイドラインに沿って申告する。</p>
+    </div>
+    <div class="card" style="width:96mm">
+      <h3>素材の権利</h3>
+      <ul>
+        <li>単語の一覧：TOEIC Service List 1.2／New General Service List 1.2（© Dr. Charles Browne、CC BY-SA 4.0）。手を加えた語彙データも同じ条件で公開。</li>
+        <li>曲の音色：FluidR3_GM サウンドフォント（© Frank Wen、MIT License）。</li>
+        <li>字体：端末の標準フォント（同梱なし）。</li>
+        <li>上記以外（コード・絵・曲・物語）は本作のオリジナル。</li>
+      </ul>
+    </div>
+  </div>
+  <span class="no">8</span>
+</section>
+
+</body>
+</html>

@@ -1,6 +1,6 @@
 // 霧晴れ郵便局の Windows 版（Electron）。ゲーム本体（products/word-guild）を app:// で配り、縦長の窓で開く。
 // ES モジュールと fetch を file:// で使えないため、専用のスキームを登録する。
-const {app, BrowserWindow, protocol, net, Menu, screen} = require('electron');
+const {app, BrowserWindow, protocol, net, Menu, screen, session} = require('electron');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 
@@ -18,6 +18,11 @@ function createWindow() {
     webPreferences: {contextIsolation: true, sandbox: true},
   });
   win.loadURL('app://game/index.html');
+  // 保存（localStorage）を早めにディスクへ書く。強制終了や電源断でも進捗を失いにくくする。
+  const flush = () => { try { session.defaultSession.flushStorageData(); } catch { /* 次の機会に書く */ } };
+  win.on('blur', flush);
+  win.on('close', flush);
+  setInterval(flush, 15000);
 }
 
 app.whenReady().then(() => {
@@ -31,4 +36,5 @@ app.whenReady().then(() => {
   createWindow();
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
 });
+app.on('before-quit', () => { try { session.defaultSession.flushStorageData(); } catch { /* 終了は続ける */ } });
 app.on('window-all-closed', () => app.quit());
