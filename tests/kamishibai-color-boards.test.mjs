@@ -106,3 +106,18 @@ for (const { shelf, title, lines } of scenes) {
     }
   });
 }
+
+test('紙芝居の先読みは、使う絵を重複なく実在のファイルから読む', async () => {
+  const {warmCards, sceneCards} = await import('../products/word-guild/guild/kami-play.mjs');
+  const {readFileSync, existsSync} = await import('node:fs');
+  const {fileURLToPath} = await import('node:url');
+  const kami = JSON.parse(readFileSync(new URL('../products/word-guild/data/kamishibai.json', import.meta.url)));
+  const ending = JSON.parse(readFileSync(new URL('../products/word-guild/data/ending.json', import.meta.url)));
+  const urls = [];
+  class FakeImage { set src(url) { urls.push(url); } }
+  const cards = sceneCards(kami, {shelf: 57, lines: ending.lines});
+  assert.equal(cards.length, 8);
+  assert.equal(warmCards([...cards, cards[0]], FakeImage), 8);
+  assert.ok(urls.every(url => existsSync(fileURLToPath(url))));
+  assert.equal(warmCards(null, FakeImage), 0);
+});

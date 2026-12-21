@@ -10,13 +10,20 @@ export const words = JSON.parse(fs.readFileSync(G + 'words.json', 'utf8'))
 export const wait = ms => new Promise(r => setTimeout(r, ms))
 
 export async function open({ progress = null, seed = 7, suffix = '', today = null } = {}) {
-  const b = await chromium.launch()
+  const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] })
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block', locale: 'ja-JP' })
   const p = await ctx.newPage()
   p.setDefaultTimeout(30000)
   p.on('pageerror', e => console.log('pageerror', e.message))
   await p.addInitScript(({ progress, seed }) => {
-    localStorage.setItem('kiriharePost.sound', 'off')
+    localStorage.setItem('kiriharePost.sound', 'on')
+    // ゲームの出す音（曲と効果音）をそのまま録る
+    const Native = window.AudioContext
+    window.AudioContext = class extends Native { constructor(...a) { super(...a); window.__ctx = this; window.__tap = this.createMediaStreamDestination() } }
+    const connect = AudioNode.prototype.connect
+    AudioNode.prototype.connect = function (to, ...a) { if (to === this.context.destination && window.__tap) connect.call(this, window.__tap); return connect.call(this, to, ...a) }
+    window.__recStart = () => new Promise(ok => { const m = window.__mr = new MediaRecorder(window.__tap.stream, { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 192000 }); window.__chunks = []; m.ondataavailable = e => window.__chunks.push(e.data); m.onstart = () => ok(Date.now() / 1000); m.start(1000) })
+    window.__recStop = () => new Promise(ok => { const m = window.__mr; m.onstop = () => { const f = new FileReader(); f.onload = () => ok(f.result.split(',')[1]); f.readAsDataURL(new Blob(window.__chunks)) }; m.stop() })
     if (progress && !sessionStorage.getItem('seeded')) { localStorage.setItem('wordGuild.progress.v1', JSON.stringify(progress)); sessionStorage.setItem('seeded', '1') }
     let s = seed >>> 0
     Math.random = () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
@@ -36,7 +43,7 @@ export async function open({ progress = null, seed = 7, suffix = '', today = nul
     })
   }, { progress, seed })
   const cdp = await ctx.newCDPSession(p)
-  let frames = [], dir = null, events = []
+  let frames = [], dir = null, events = [], audioT = 0
   cdp.on('Page.screencastFrame', async f => {
     cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {})
     if (!dir) return
@@ -49,13 +56,17 @@ export async function open({ progress = null, seed = 7, suffix = '', today = nul
     async start(name) {
       dir = path.join(import.meta.dirname, 'clips', name); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true })
       frames = []; events = []
+      // 音を出せる状態にしてから録り始める（タイトルからでも曲が鳴る）
+      await p.evaluate(() => document.dispatchEvent(new Event('pointerdown'))); await wait(1200)
+      audioT = await p.evaluate(() => window.__recStart())
       await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 780, maxHeight: 1688, everyNthFrame: 1 })
     },
     mark(label) { events.push({ label, t: Date.now() / 1000 }) },
     async stop() {
       events.push({ label: 'end', t: Date.now() / 1000 })
       await cdp.send('Page.stopScreencast'); await wait(300)
-      fs.writeFileSync(path.join(dir, 'frames.json'), JSON.stringify({ frames, events }))
+      fs.writeFileSync(path.join(dir, 'audio.webm'), Buffer.from(await p.evaluate(() => window.__recStop()), 'base64'))
+      fs.writeFileSync(path.join(dir, 'frames.json'), JSON.stringify({ frames, events, audioT }))
       const d = dir; dir = null; return d
     },
     async close() { await b.close() },
@@ -65,7 +76,7 @@ export async function open({ progress = null, seed = 7, suffix = '', today = nul
   await p.goto(URL0 + '?guild=1'); await p.evaluate(s => localStorage.setItem('wordGuild.progress.v1', s), JSON.stringify(warmProg))
   await p.goto(URL0 + '?guild=1'); await wait(5000)
   await p.evaluate(async () => { for (const f of ['art/key-visual.webp', 'art/open-2.webp', 'art/open-3.webp']) await fetch(f) })
-  await p.evaluate(s => { localStorage.clear(); localStorage.setItem('kiriharePost.sound', 'off'); if (s) localStorage.setItem('wordGuild.progress.v1', s) }, progress ? JSON.stringify(progress) : '')
+  await p.evaluate(s => { localStorage.clear(); localStorage.setItem('kiriharePost.sound', 'on'); if (s) localStorage.setItem('wordGuild.progress.v1', s) }, progress ? JSON.stringify(progress) : '')
   await p.goto(URL0 + suffix)
   return rec
 }
@@ -97,11 +108,12 @@ export async function trace(p, id, { think = 900, per = 170 } = {}) {
 export const unsolved = p => p.locator('.gq-clue:not(.solved)').evaluateAll(es => es.map(e => e.dataset.id))
 export const ready = p => p.waitForSelector('#gq-board:not(.entering):not(.crumbling)', { timeout: 60000 })
 export async function tap(p, sel, hold = 160) {
-  const r = await p.locator(sel).first().boundingBox()
+  let r = null; for (let i = 0; i < 30 && !r; i++) { r = await p.locator(sel).first().boundingBox({ timeout: 1000 }).catch(() => null); if (!r) await wait(200) }
   await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.mouse.down(); await wait(hold); await p.mouse.up()
 }
 // 配達を最後まで（再戦を含む）。opts.help = {id: 'hint'|'teach'}
 export async function playDelivery(p, { help = {}, think = 900 } = {}) {
+  await p.waitForSelector('#gq-board', { timeout: 15000 }).catch(() => {})
   for (let guard = 0; guard < 40; guard++) {
     let res = null
     for (let t = 0; t < 300 && !res; t++) {

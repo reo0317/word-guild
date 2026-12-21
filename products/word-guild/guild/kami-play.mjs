@@ -25,6 +25,14 @@ export function sceneCards(kami, scene) {
   return cards.map((card, i) => ({...card, caption: scene.lines[i]}));
 }
 
+// 紙芝居の絵を先に読んでおく（始まりの「読み込み中…」を見せない）。読めなくても紙芝居の側で扱う。
+export function warmCards(cards, ImageClass = globalThis.Image) {
+  if (!ImageClass) return 0;
+  const names = new Set((cards ?? []).flatMap(card => [card.pic ?? card.bg, ...(card.parts ?? []).map(part => part.art)]).filter(Boolean));
+  for (const name of names) new ImageClass().src = new URL(`../art/${name}.webp`, import.meta.url).href;
+  return names.size;
+}
+
 export function playCards(container, kami, cards) {
   return playKamishibai(container, {cards, sizes: kami?.sizes, trim: kami?.trim});
 }

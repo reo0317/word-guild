@@ -1,56 +1,95 @@
-# 収録した各場面(clips/sN)を、横1920x1080の応募用プレイ動画にまとめる。
-import json, subprocess, os
-D=os.path.dirname(os.path.abspath(__file__)); C=D+'/clips'; O=D+'/out'
-A='/home/user/word-guild/products/word-guild/audio/'
-F='/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf'
-# 章: (場面, 開始, 終了, 曲, [(章内の秒, 見出し, 説明)])
-CH=[
- ('s1',0,79,'post',[(0,'霧晴れ郵便局','霧で文字が消えた手紙を、\n英単語を取り戻して届けるゲーム。'),
-                    (16,'日本語のお題 → なぞって英単語','7×6の盤面に3語の道が隠れている。\n縦横にとなりの文字へなぞる。\n魔物（紙魚）が近づく前に答える。'),
-                    (58,'手紙に言葉が戻る','取り戻した単語が英文の手紙に\n1語ずつ戻り、切手帳に集まる。')]),
- ('s2',0,126,'delivery',[(0,'霧の日は復習から','前に会った言葉がたまると霧が出る。\nその日最初の配達は復習12語。'),
-                    (48,'霧が晴れたら新しい言葉','ふだんの配達は復習9語＋新しい3語。\n間隔反復で、忘れかけた頃に再登場。'),
-                    (58,'ヒントと「おしえて」','ヒントは最初の1文字、\n「おしえて」は道をまるごと見せる。\n教わった語は結果の後にもう一度。'),
-                    (119,'切手帳','1,400語がそれぞれ1枚の切手。\n覚えた度合いで切手が育つ。')]),
- ('s4',0,60,'big',[(0,'区の門','区の言葉を集めると門が開く。\n門の配達は、その区の総まとめ。'),
-                   (36,'白紙卿のカード','門を開けるたびに、敵の名刺に\n一行ずつ言葉が書き足される。'),
-                   (47,'新しい区へ','6つの区と灯台。\n区ごとに町の景色と言葉が変わる。')]),
- ('s5',0,68,'rare',[(0,'読み終えた手紙','手紙の英文は、取り戻した語で\n読めるようになっていく。'),
-                    (13,'夜の再配達','読み終えた家へもう一度届けると、\n最後に夜の盤面が開くことがある。'),
-                    (52,'まれびと','夜にだけ来る珍しい語の魔物。\n280体を集める寄り道。')]),
- ('s7',0,158,'boss',[(0,'灯台の白紙卿','すべての区を越えると、灯台で\n手紙を白紙にする白紙卿と対決。'),
-                     (17,'7枚の盤面','時間がたつと盤面の文字が\n白紙に戻っていく。'),
-                     (106,'エンディング','紙芝居で物語の結末を見せ、\nスタッフロールへ。')]),
+# 収録した各場面(clips/sN：画面の連番と、ゲームが出した音)を、横1920x1080の応募用プレイ動画にまとめる。
+# 使い方: python3 edit.py          全部を作る
+#         python3 edit.py plan     章の時刻だけを出す
+import json, os, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+D = os.path.dirname(os.path.abspath(__file__)); C = D + '/clips'; O = D + '/out'; P = O + '/parts'
+MUSIC = '/home/user/word-guild/products/word-guild/audio/delivery.m4a'
+OUT = O + '/霧晴れ郵便局_プレイ動画.mp4'
+FPS = 60
+VOICE = '※ 英語の読みあげは端末の音声を使うため、この収録には入っていません'
+
+# (章, 場面, 開始, 終了, 見出し, 説明, 注)  章が '' のものは冒頭のまとめ（曲を1本通す）
+CUTS = [
+ ('', 's1', 17.6, 21.6, 'なぞって、英単語。', '日本語を見て、文字の盤面から\n綴りの道を探す。', ''),
+ ('', 's1', 63.2, 66.8, '言葉が、手紙に戻る。', '霧に消えた英文が、\n1語ずつ読めるようになる。', ''),
+ ('', 's3', 43.2, 48.0, '一通が、届く。', '封をして、霧を晴らして、\n窓に灯をともす。', ''),
+ ('', 's5', 46.2, 49.6, '夜にだけ、来る客。', '280体の「まれびと」。', ''),
+ ('', 's7', 23.0, 27.6, '言葉を白紙にする敵。', '灯台で待つ、白紙卿。', ''),
+ ('', 's1', 0.2, 3.6, '霧晴れ郵便局', 'なぞって届ける英単語', '実際のゲーム画面とゲームの音をそのまま収録しています'),
+
+ ('1　はじめての配達', 's1', 3.7, 17.2, '港町に、霧が出た', '看板も帳簿も宛名も、霧に消えた。\n新人配達員ツムギが、\n言葉を取り戻しに坂を上る。', ''),
+ ('1　はじめての配達', 's1', 17.2, 62.4, 'お題は日本語。\n答えは指でなぞる', '7×6の盤面に、3つの英単語が隠れている。\n上下左右にとなりの文字へなぞる。\n答えた魔物（紙魚）は切手になる。', VOICE),
+ ('1　はじめての配達', 's1', 62.4, 83.4, '取り戻した言葉が\n手紙に帰る', '答えた単語が、英文の手紙に戻る。\n「あと何語で届くか」がわかり、\n次の配達に出たくなる。', ''),
+
+ ('2　一通が届く', 's3', 27.6, 35.6, 'あと1枚の盤面', '3回目の配達。\nこの手紙の最後の言葉を取り戻す。', ''),
+ ('2　一通が届く', 's3', 35.6, 48.6, '封をして、霧が晴れる', 'フクロウのフウロウが封蝋を押し、\n届け先の窓に灯がともる。', ''),
+ ('2　一通が届く', 's3', 48.6, 65.8, '手紙のあとに、紙芝居', '56通の手紙と紙芝居で、\n町の人たちと霧の正体が見えてくる。', ''),
+
+ ('3　霧の日とふだんの日', 's2', 0.0, 44.6, '復習がたまると、\n霧が出る', '忘れかけた言葉がたまった日は、\n町が霧に包まれる。\n最初の配達で取り戻すと晴れる。\n復習そのものが、物語の遊びになる。', ''),
+ ('3　霧の日とふだんの日', 's2', 44.6, 58.0, '霧が晴れた', 'ふだんの配達は、\n復習9語と新しい3語。\n一度に覚える量を増やしすぎない。', ''),
+ ('3　霧の日とふだんの日', 's2', 58.0, 79.0, '迷ったら\nヒントと「おしえて」', 'ヒントは最初の1文字。\n「おしえて」は道をまるごと見せる。\n教わった言葉は、最後にもう一度出る。', ''),
+ ('3　霧の日とふだんの日', 's2', 111.0, 133.8, 'もう一度、自分の力で', '助けを借りた言葉と再戦。\n自力でなぞれたら、切手が手に入る。', ''),
+ ('3　霧の日とふだんの日', 's2', 133.8, 140.2, '切手帳', '1,400語すべてに、\n意味を絵にした切手がある。', ''),
+
+ ('4　区の門', 's4', 0.0, 12.0, '区の言葉を集めたら、\n門へ', '門の配達は、その区の総まとめ。\nヒントなしで通り抜けよう。', ''),
+ ('4　区の門', 's4', 30.0, 53.6, '残された名刺', '門が開くたび、敵の名刺に\n1行ずつ言葉が足されていく。\n6つの区を越えた先が、灯台。', ''),
+
+ ('5　夜の再配達', 's5', 0.0, 12.0, '読み終えた家へ、\nもう一度', '届け終えた手紙も終わりではない。\n再配達で言葉を確かめる。', ''),
+ ('5　夜の再配達', 's5', 40.0, 58.4, '夜の盤面、まれびと', '再配達の最後に、夜の盤面が\n開くことがある。\n少し難しい言葉を持つ、珍しい客。', ''),
+
+ ('6　白紙卿', 's7', 0.0, 'battle', '灯台の扉', 'すべての手紙を届け終えると、\n灯台への道が開く。', ''),
+ ('6　白紙卿', 's7', 'battle', 'won', '盤面が、白紙になる', '時間がたつと文字が消えていく。\n消えたマスもなぞれる。\n綴りを覚えていれば、必ず解ける。\n覚えた言葉が、武器になる。', ''),
+ ('6　白紙卿', 's7', 'won', 'credits', '結末', '白紙卿の正体と、最後の一通。\n（この先は物語の結末です）', ''),
+ ('6　白紙卿', 's7', 'credits', 'end', '霧晴れ郵便局', 'なぞって届ける英単語', ''),
 ]
-def esc(s): return s.replace('\\','\\\\').replace("'","\u2019").replace(':','\\:').replace(',','\\,')
-parts=[]
-for i,(sg,a,b,mus,caps) in enumerate(CH):
-    d=json.load(open(f'{C}/{sg}/frames.json')); fr=d['frames']; t0=fr[0]['t']
-    sel=[f for f in fr if a<=f['t']-t0<=b]
-    lst=f'{O}/{sg}.ffconcat'
-    with open(lst,'w') as fh:
+
+data = {s: json.load(open(f'{C}/{s}/frames.json')) for s in {c[1] for c in CUTS}}
+def at(seg, v):
+    if not isinstance(v, str): return v
+    d = data[seg]; return next(e['t'] for e in d['events'] if e['label'] == v) - d['frames'][0]['t']
+cuts = [(ch, s, at(s, a), at(s, b) - (0.3 if b == 'end' else 0), h, t, n) for ch, s, a, b, h, t, n in CUTS]
+if 'plan' in sys.argv:
+    x = 0
+    for c in cuts: print(f'{int(x//60)}:{x%60:04.1f}', c[0] or '冒頭', '/', c[4].replace('\n', ''), f'{c[3]-c[2]:.1f}s'); x += c[3] - c[2]
+    print('計', f'{int(x//60)}:{x%60:04.1f}'); sys.exit()
+
+os.makedirs(P, exist_ok=True)
+json.dump([{'no': c[0], 'head': c[4].replace('\n', '<br>'), 'text': c[5], 'note': c[6], 'big': c[4] == '霧晴れ郵便局'} for c in cuts], open(P + '/cards.json', 'w'))
+subprocess.run(['node', D + '/cards.mjs', P + '/cards.json', P], check=True)
+
+run = lambda a: subprocess.run(['ffmpeg', '-y', '-v', 'error', *a], check=True)
+def part(i):
+    ch, seg, a, b, *_ = cuts[i]; d = data[seg]; fr = d['frames']; t0 = fr[0]['t']
+    n = round((b - a) * FPS); dur = n / FPS
+    first = max((k for k, f in enumerate(fr) if f['t'] - t0 <= a), default=0)
+    sel = [f for k, f in enumerate(fr) if k >= first and f['t'] - t0 <= b]
+    with open(f'{P}/{i}.ffconcat', 'w') as fh:
         fh.write('ffconcat version 1.0\n')
-        for j,f in enumerate(sel):
-            nxt=sel[j+1]['t'] if j+1<len(sel) else f['t']+1/30
-            fh.write(f"file '{f['file']}'\nduration {max(0.001,nxt-f['t']):.4f}\n")
+        for j, f in enumerate(sel):
+            start = max(f['t'] - t0, a); end = sel[j + 1]['t'] - t0 if j + 1 < len(sel) else b + 1
+            fh.write(f"file '{f['file']}'\nduration {max(.001, end - start):.5f}\n")
         fh.write(f"file '{sel[-1]['file']}'\n")
-    dur=b-a; dt=[]
-    for k,(s,h,txt) in enumerate(caps):
-        e=caps[k+1][0] if k+1<len(caps) else dur
-        en=f"enable='between(t,{s},{e})'"
-        big = i==0 and k==0
-        dt.append(f"drawtext=fontfile={F}:text='{esc(h)}':fontsize={96 if big else 56}:fontcolor=0xf3ead8:x=1010:y={330 if big else 380}:{en}")
-        if big: dt.append(f"drawtext=fontfile={F}:text='なぞって届ける英単語':fontsize=40:fontcolor=0xf2b84b:x=1014:y=460:{en}")
-        dt.append(f"drawtext=fontfile={F}:text='{esc(txt)}':fontsize=34:line_spacing=18:fontcolor=0xc9d3d9:x=1014:y={560 if big else 480}:{en}")
-    dt.append(f"drawtext=fontfile={F}:text='{i+1} / {len(CH)}':fontsize=26:fontcolor=0x8090a0:x=1014:y=980")
-    vf=(f"fps=30,scale=-2:1000:flags=lanczos,pad=1920:1080:430:40:color=0x1f2a44,{','.join(dt)},"
-        f"fade=t=in:st=0:d=0.5,fade=t=out:st={dur-0.5}:d=0.5,format=yuv420p")
-    af=f"atrim=0:{dur},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=1,afade=t=out:st={dur-1.5}:d=1.5,volume=0.7"
-    out=f'{O}/ch{i}.mp4'
-    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',lst,'-stream_loop','-1','-i',A+mus+'.m4a',
-        '-filter_complex',f"[0:v]{vf}[v];[1:a]{af}[a]",'-map','[v]','-map','[a]','-t',str(dur),
-        '-c:v','libx264','-preset','medium','-crf','20','-c:a','aac','-b:a','192k','-ar','44100',out],check=True)
-    parts.append(out); print('done',out,flush=True)
-open(O+'/list.txt','w').write(''.join(f"file '{p}'\n" for p in parts))
-subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',O+'/list.txt','-c','copy',O+'/霧晴れ郵便局_プレイ動画.mp4'],check=True)
-print(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration,size','-of','csv=p=0',O+'/霧晴れ郵便局_プレイ動画.mp4'],capture_output=True,text=True).stdout)
+    starts = i == 0 or cuts[i - 1][0] != ch or not ch       # 章の頭と終わりだけ暗転する
+    ends = i == len(cuts) - 1 or (cuts[i + 1][0] != ch and bool(ch))
+    fade = (f',fade=t=in:st=0:d={.12 if not ch else .4}' if starts else '') + (f',fade=t=out:st={dur - .4}:d=.4' if ends else '')
+    run(['-f', 'concat', '-safe', '0', '-i', f'{P}/{i}.ffconcat', '-loop', '1', '-framerate', str(FPS), '-i', f'{P}/card-{i}.png', '-filter_complex',
+         f'[0:v]fps={FPS},scale=462:1000:flags=lanczos,pad=1920:1080:326:40:color=0x1f2a44,setsar=1[g];[g][1:v]overlay=shortest=0:format=auto{fade},format=yuv420p[v]',
+         '-map', '[v]', '-frames:v', str(n), '-threads', '2', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-video_track_timescale', '15360', f'{P}/{i}.mp4'])
+    # 音：同じ場面が続く所はそのままつなぎ、飛ぶ所だけ短くぼかす
+    off = a - (d['audioT'] - t0)
+    joined = lambda x, y: x >= 0 and y < len(cuts) and cuts[x][0] == cuts[y][0] and cuts[x][1] == cuts[y][1] and abs(cuts[x][3] - cuts[y][2]) < .01
+    fi = '' if joined(i - 1, i) else ',afade=t=in:st=0:d=.25'; fo = '' if joined(i, i + 1) else f',afade=t=out:st={dur - .35}:d=.35'
+    if ch: run(['-i', f'{C}/{seg}/audio.webm', '-af', f'aresample=48000:async=1:first_pts=0,atrim={max(0, off):.4f}:{max(0, off) + dur:.4f},asetpts=PTS-STARTPTS,apad=whole_dur={dur:.5f},atrim=0:{dur:.5f}{fi}{fo}', '-ac', '2', '-ar', '48000', f'{P}/{i}.wav'])
+    return dur
+with ThreadPoolExecutor(2) as ex: durs = list(ex.map(part, range(len(cuts))))
+
+# 冒頭のまとめは曲を1本通す
+intro = [i for i, c in enumerate(cuts) if not c[0]]; total = sum(durs[i] for i in intro)
+run(['-i', MUSIC, '-af', f'atrim=0:{total:.5f},asetpts=PTS-STARTPTS,afade=t=in:d=.3,afade=t=out:st={total - 1.6}:d=1.6,volume=-4dB', '-ac', '2', '-ar', '48000', f'{P}/intro.wav'])
+wavs = [f'{P}/intro.wav'] + [f'{P}/{i}.wav' for i, c in enumerate(cuts) if c[0]]
+open(P + '/v.txt', 'w').write(''.join(f"file '{P}/{i}.mp4'\n" for i in range(len(cuts))))
+open(P + '/a.txt', 'w').write(''.join(f"file '{w}'\n" for w in wavs))
+run(['-f', 'concat', '-safe', '0', '-i', P + '/v.txt', '-f', 'concat', '-safe', '0', '-i', P + '/a.txt', '-map', '0:v', '-map', '1:a',
+     '-c:v', 'copy', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT])
+print('映像', round(sum(durs), 2)); print(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,duration:format=duration,size', '-of', 'csv=p=0', OUT], capture_output=True, text=True).stdout)

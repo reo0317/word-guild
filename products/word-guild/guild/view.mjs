@@ -20,7 +20,7 @@ import {esc, speak, prepareSpeech, setSpeechEnabled, starsMarkup, loadStyle, red
   ensureLetterCss, letterHtml, lineBody, lampRing, deliveryLetter, deliveryLineLights, shadowLinesOf, wordLineHtml, handleLetterClick, envelopeScene} from './dom.mjs';
 import {showStampZoom, ensureCss as ensureAlbumCss, sceneFor, gateCard, newlyOpenedGate, playOptionalCinema, showPaperCard, sceneCardHtml, blankCardHtml, postscriptHtml, handlePostscriptClick} from './album.mjs';
 import {renderMap, dailyBrief, bindInfo} from './map.mjs';
-import {loadKami, letterCards, sceneCards, playCards} from './kami-play.mjs';
+import {loadKami, letterCards, sceneCards, playCards, warmCards} from './kami-play.mjs';
 
 const POS_LABEL = {v: '動', n: '名', a: '形', o: '他'}; // 色の意味を文字でも示す
 const RESULT_LABEL = {known: '知ってた', correct: '正解', hint: 'ヒント', taught: '教わった', missed: '未回答'};
@@ -385,11 +385,12 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
 
   // opts: {first: 最初の配達, gate: 区の番号（区の門の配達）}
   let preparingQuest = false;
+  let speechWaited = false;
   function startQuest(opts = {}) {
     if (preparingQuest) return;
     let soundOn = true;
     try { soundOn = localStorage.getItem('kiriharePost.sound') !== 'off'; } catch { /* 既定はオン */ }
-    if (!soundOn) return enterQuest(opts);
+    if (!soundOn || speechWaited) return enterQuest(opts); // 声を待つのは最初の配達だけ
     preparingQuest = true;
     const token = sessionToken;
     const badge = document.createElement('span');
@@ -400,6 +401,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     // 声の準備が遅い端末でも、配達は待たせない（準備は裏で続く）
     Promise.race([prepareSpeech(), new Promise(resolve => setTimeout(resolve, SPEECH_WAIT_MS))]).catch(() => {}).then(() => {
       preparingQuest = false;
+      speechWaited = true;
       badge.remove();
       if (token === sessionToken) enterQuest(opts);
     });
@@ -417,6 +419,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     const boss = opts.mode === 'boss';
     const returning = opts.mode === 'return';
     if (boss && !bossUnlocked(progress)) return;
+    if (boss) void loadEnding().then(ending => ending && warmCards(sceneCards(kami, {shelf: 57, lines: ending.lines})));
     if (returning && !lampOf(map, opts.shelf)?.done) return;
     const fogRun = Boolean(map.fog) && !boss && !returning && !opts.arrival && gate === null; // その日最初の霧の配達
     const groups = boss ? pickBossBoards(words, progress) : opts.arrival ? (fitsGroup(opts.arrival) ? [opts.arrival] : groupWords(opts.arrival)) : returning ? pickReturn(words, progress, today, opts.shelf, Math.random) : gate !== null
@@ -1065,6 +1068,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
           await presentCinema('playGateCard', gateCard(story, completed.progress.gates, completed.gate),
             () => paperPresentation(blankCardHtml(story, completed.progress.gates)));
           if (quest !== completed || token !== sessionToken) return;
+          view.replaceChildren(); // 門の幕が引くとき、終わった盤面を見せない
           await presentCinema('playGateOpen', {ward:completed.gate}, () => Promise.resolve());
           if (quest === completed && token === sessionToken) startQuest({arrival});
         })();
@@ -1257,7 +1261,8 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
         // 56通目の場面は、6区の門を開けて灯台へ進むときに流す。
         const scene = shelf === 56 ? null : sceneFor(scenes, shelf);
         // 色つきの紙芝居がある場面は、封筒の演出では文字の札を出さず、演出のあとに紙芝居を流す
-        const kamiScene = Boolean(scene && sceneCards(kami, scene));
+        const cards = scene && sceneCards(kami, scene), kamiScene = Boolean(cards);
+        warmCards(cards); // 封筒の演出のあいだに絵を読んでおく
         let fellBack = false;
         void presentCinema('playLetterComplete', {
           letter: lvEnd, scene: kamiScene ? null : scene, ward: byId.get(lvEnd.lines[0]?.ids[0])?.ch ?? 1, base: '', cue: sfx,

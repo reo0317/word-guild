@@ -68,7 +68,7 @@
       <tr><th>ターゲット</th><td>英単語を覚えたいが、単語帳は続かない中学生〜社会人。物語と収集が好きな人。TOEIC・一般の頻出1,400語</td></tr>
       <tr><th>プラットフォーム</th><td>モバイル（iPhone）。審査用に Windows 11 版も同梱（任意提出）</td></tr>
       <tr><th>一言コンセプト</th><td>「なぞった英単語で、霧に消えた手紙を届ける。」</td></tr>
-      <tr><th>現在の完成度</th><td>80 / 100（最初から結末・スタッフロールまで遊べる。残りは iPhone アプリ化、実機での調整、絵の手直し）</td></tr>
+      <tr><th>現在の完成度</th><td>80 / 100（最初の配達から結末・スタッフロールまで遊べる）。100 までに残る作業：① iPhone アプリ化と TestFlight 配布 ② iPhone・Windows 実機での通しプレイと調整 ③ 初めて遊ぶ人の試遊と難しさの調整 ④ AI で作った絵の手作業での加筆</td></tr>
       <tr><th>SNSアカウント</th><td>なし</td></tr>
       <tr><th>プレイスタイル</th><td>1人用・オフライン。片手・縦持ち。1回の配達は約3分</td></tr>
     </table></div>
@@ -182,7 +182,7 @@
     <div class="card"><div class="num">780<small>枚超</small></div><p>紙芝居（影絵558枚＋色つき）</p></div>
     <div class="card"><div class="num">6<small>区</small></div><p>坂の下から灯台まで。家56軒、門6つ</p></div>
     <div class="card"><div class="num">5<small>曲</small></div><p>局・配達・大物・まれびと・白紙卿。すべて本作用</p></div>
-    <div class="card"><div class="num">374<small>件</small></div><p>自動テストで盤面・保存・物語の整合を毎回確認</p></div>
+    <div class="card"><div class="num">379<small>件</small></div><p>自動テストで盤面・保存・物語の整合を毎回確認</p></div>
     <div class="card"><div class="num">約3<small>分</small></div><p>1回の配達（4盤面・12語）</p></div>
   </div>
   <div class="card"><h3>クリアまでの時間（試算）</h3><p>全1,400語を取り戻して6区の門を開け、白紙卿に挑むまで：1日3回の配達で約220日（約670回・約35時間）。1日4回なら約150日。自動プレイでヒントなし正解85%と仮定した試算で、人の実測ではない。英単語を身につけるための長い旅として、毎日少しずつ遊ぶ設計。</p></div>
@@ -227,7 +227,7 @@
       <p class="small" style="margin-top:3mm">遊んだ記録はこの PC に保存されます。英語の読みあげは Windows の音声を使います。</p>
     </div>
   </div>
-  <div class="card" style="margin-top:5mm"><h3>審査を早く進めるために</h3><p>開発用の入口はありません。最初の配達から遊べます。物語の最初の手紙は1回目の配達（約3分）で届きます。</p></div>
+  <div class="card" style="margin-top:5mm"><h3>短い時間で見ていただくために</h3><p>最初の配達（約3分）で、なぞり・ヒント・切手・手紙までひと通り体験できます。最初の手紙は3回目の配達（合わせて約10分）で届き、紙芝居が流れます。区の門・夜の再配達・白紙卿との対決は長く遊んだ先にあるため、プレイ動画に収めました。</p></div>
   <span class="no">11</span>
 </section>
 
@@ -241,8 +241,8 @@
       <tr><th>開発エンジン</th><td>なし。HTML・CSS・JavaScript（ES Modules）で自作。ビルド手順なし</td></tr>
       <tr><th>アプリ化</th><td>iPhone：WebView で包むネイティブアプリとして TestFlight 配布（準備中）／Windows：Electron 33</td></tr>
       <tr><th>音</th><td>曲は自作の楽譜をプログラムで書き、FluidSynth と FluidR3_GM サウンドフォント（MIT License）で音にした。効果音は Web Audio で合成。英語の読みあげは端末の音声合成</td></tr>
-      <tr><th>素材</th><td>単語の一覧：TOEIC Service List 1.2／New General Service List 1.2（© Dr. Charles Browne、CC BY-SA 4.0）。上記以外のコード・絵・曲・物語は本作用に制作。市販アセットは不使用</td></tr>
-      <tr><th>品質確認</th><td>自動テスト374件、ブラウザーでの自動プレイ、難易度の自動プレイ検証（約37万回）</td></tr>
+      <tr><th>素材</th><td>単語の一覧：TOEIC Service List 1.2／New General Service List 1.2（© Dr. Charles Browne、CC BY-SA 4.0）。上記以外のコード・絵・曲・物語は本作用に制作。市販アセットは不使用。TOEIC は ETS の登録商標で、本作は ETS の承認・推奨を受けたものではない</td></tr>
+      <tr><th>品質確認</th><td>自動テスト379件、ブラウザーでの自動プレイ、難易度の自動プレイ検証（配達と対決を計約37万回。人の実測ではない）</td></tr>
     </table></div>
   </div>
   <span class="no">12</span>
@@ -250,17 +250,17 @@
 
 <section class="page">
   <h2>AIの利用<small>AI TOOLS / MODELS / USAGE</small></h2><div class="rule"></div>
-  <p class="small" style="margin-bottom:3mm">個人制作。AIを道具として使い、遊びの仕様・物語の筋・絵の採否は制作者が決め、すべて実機で確認した。使用時期：2026年11月〜12月（以後の制作も同じ方針で申告します）。</p>
+  <p class="small" style="margin-bottom:3mm">個人制作。AIを道具として使い、遊びの仕様・物語の筋・絵の採否は制作者が決めた。使用時期：2026年11月から同年12月まで（以後の制作も同じ方針で申告します）。</p>
   <table class="ai">
     <tr><th style="width:44mm">使った箇所</th><th style="width:70mm">AIツール・モデル（バージョン）</th><th>使い方と人が行ったこと</th></tr>
-    <tr><td>ゲームのコード</td><td>Claude Code（Anthropic：Claude Opus 5.5、Sonnet 5.5、Haiku 5.5）／Codex CLI（OpenAI：gpt-6.1-sol、gpt-6.2-sol）</td><td>仕様を伝えてコードを書かせ、制作者が動作を確認して修正を指示</td></tr>
+    <tr><td>ゲームのコード</td><td>Claude Code（Anthropic：Claude Opus 5.5、Opus 5.6、Sonnet 5.5、Haiku 5.5）／Codex CLI（OpenAI：gpt-6.1-sol、gpt-6.2-sol）</td><td>仕様を伝えてコードを書かせ、制作者が動作を確認して修正を指示</td></tr>
     <tr><td>企画・遊びの設計の相談</td><td>Claude（Fable 5.2、Opus 5.5）</td><td>案出しと整理。題名・遊び・物語の方向と採否は制作者</td></tr>
     <tr><td>絵（背景・人物・紙魚・まれびと・白紙卿・紙芝居の部品・タイトル絵）</td><td>OpenAI の画像生成（Codex CLI 経由：gpt-6-astra、gpt-6.1-terra、gpt-6.2-astra）</td><td>絵の指示・選定・破綻の指摘。切り抜き・合成・位置合わせは自作スクリプト。特定の作家・作品の画風の指定はしていない</td></tr>
     <tr><td>紙芝居の絵コンテ</td><td>Codex CLI（gpt-6.1-sol、gpt-6.2-sol）、Claude（Opus 5.5）</td><td>見せ方の決まりは制作者が決定</td></tr>
     <tr><td>物語の英文・和訳</td><td>Claude（Opus 5.5）が執筆、gpt-6.1-sol が点検、gpt-6-astra が修正</td><td>物語の筋と人物は制作者が決定</td></tr>
     <tr><td>語の和訳・品詞・例句</td><td>Claude（Haiku 5.5 ほか）、gpt-6-luna で照合</td><td>語の選び方は制作者が決定</td></tr>
-    <tr><td>曲（5曲）</td><td>Claude（Opus 5.5）が音符をプログラムで記述</td><td>音声生成AIは不使用。FluidSynth で音にした。採否と注文は制作者</td></tr>
-    <tr><td>品質の評価（遊びの審査・難易度の検証・操作動画）</td><td>Codex CLI（gpt-6.3-astra）</td><td>第三者の目としての評価。採否は制作者</td></tr>
+    <tr><td>曲（5曲）・効果音</td><td>Claude（Opus 5.5）が音符と音の合成をプログラムで記述</td><td>音声生成AIは不使用。FluidSynth で音にした。採否と注文は制作者</td></tr>
+    <tr><td>品質の評価、応募書類の下書き、プレイ動画の収録と編集</td><td>Codex CLI（gpt-6.3-astra）、Claude（Opus 5.6）</td><td>第三者の目としての評価と作業の補助。プレイ動画は、本作の実際の画面と音を自動操作で収録したもの。採否は制作者</td></tr>
     <tr><td>英語の読みあげ・声</td><td>使用なし（端末の音声合成）</td><td>録音・音声生成AIは不使用。実在の人物の声は使っていない</td></tr>
   </table>
   <p class="small" style="margin-top:3mm">商品化の際は、ガイドラインに沿って必要な箇所を手作業で描き直し・書き直しする。</p>
@@ -278,7 +278,7 @@
     </table></div>
     <div style="width:92mm;display:flex;flex-direction:column;gap:5mm">
       <div class="card"><h3>開発体制</h3><p>個人（Reo）。企画・判断・確認は制作者、制作作業はAIツールを使用。商品化に向けて、絵の仕上げは外部の協力も検討。</p></div>
-      <div class="card"><h3>レーティング</h3><p>全年齢（CERO A 相当を想定）。暴力表現は、紙の魔物が切手になる程度。課金・広告・通信なし。</p></div>
+      <div class="card"><h3>レーティング</h3><p>全年齢（CERO A 相当を想定）。暴力表現は、紙の魔物が切手になる程度。広告・通信なし。販売は買い切りのみで、月額課金やくじ引き型の課金はない。</p></div>
       <div class="card"><h3>このあとの展開</h3><p>単語セットと物語を差しかえれば、英検・中学英語・ほかの言語にも広げられる。</p></div>
     </div>
   </div>

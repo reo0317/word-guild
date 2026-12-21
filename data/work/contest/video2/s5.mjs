@@ -5,9 +5,18 @@ const r = await open({ progress: prog, seed: 5, suffix: '?guild=1' }); const p =
 await wait(4000)
 const house = '[data-shelf]:has(.gq-visitor)'
 console.log('visitor houses', await p.locator(house).count())
-await r.start('s5'); r.mark('map'); await wait(3000)
-await p.mouse.move(195, 400)
-for (let i = 0; i < 10; i++) { const b = await p.locator(house).boundingBox(); if (b && b.width > 60 && b.y > 200 && b.y < 560) break; await p.mouse.wheel(0, 150); await wait(500) }
+// まれびとの来る家は日替わり。録る前に、その家を画面の中ほどへ
+await p.evaluate(async sel => {
+  const road = document.querySelector('.gq-road'), frame = () => new Promise(requestAnimationFrame)
+  for (let y = road.scrollHeight; y > 0; y -= 80) {
+    road.scrollTop = y; await frame(); await frame()
+    const h = document.querySelector(sel), b = h.getBoundingClientRect()
+    if (b.width > 85 && b.bottom < 690 && h.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2))) return
+  }
+  throw Error('家が見つからない')
+}, house)
+await wait(1500)
+await r.start('s5'); r.mark('map'); await wait(1500)
 await wait(1500); await tap(p, house); r.mark('house'); await wait(4500)
 await tapEl(p, '#gq-return'); r.mark('night')
 await playDelivery(p, { think: 750 })
