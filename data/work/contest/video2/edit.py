@@ -32,8 +32,8 @@ CUTS = [
  ('3　霧の日とふだんの日', 's2', 111.0, 133.8, 'もう一度、自分の力で', '助けを借りた言葉と再戦。\n自力でなぞれたら、切手が手に入る。', ''),
  ('3　霧の日とふだんの日', 's2', 133.8, 140.2, '切手帳', '1,400語すべてに、\n意味を絵にした切手がある。', ''),
 
- ('4　区の門', 's4', 0.0, 12.0, '区の言葉を集めたら、\n門へ', '門の配達は、その区の総まとめ。\nヒントなしで通り抜けよう。', ''),
- ('4　区の門', 's4', 30.0, 53.6, '残された名刺', '門が開くたび、敵の名刺に\n1行ずつ言葉が足されていく。\n6つの区を越えた先が、灯台。', ''),
+ ('4　区の門', 's4', 0.0, 12.0, '区の言葉を集めたら、\n門へ', '門の配達は、その区の総まとめ。\n覚えた言葉で、門を開ける。', ''),
+ ('4　区の門', 's4', 30.0, 51.6, '残された名刺', '門が開くたび、敵の名刺に\n1行ずつ言葉が足されていく。\n6つの区を越えた先が、灯台。', ''),
 
  ('5　夜の再配達', 's5', 0.0, 12.0, '読み終えた家へ、\nもう一度', '届け終えた手紙も終わりではない。\n再配達で言葉を確かめる。', ''),
  ('5　夜の再配達', 's5', 40.0, 58.4, '夜の盤面、まれびと', '再配達の最後に、夜の盤面が\n開くことがある。\n少し難しい言葉を持つ、珍しい客。', ''),
@@ -72,21 +72,21 @@ def part(i):
         fh.write(f"file '{sel[-1]['file']}'\n")
     starts = i == 0 or cuts[i - 1][0] != ch or not ch       # 章の頭と終わりだけ暗転する
     ends = i == len(cuts) - 1 or (cuts[i + 1][0] != ch and bool(ch))
-    fade = (f',fade=t=in:st=0:d={.12 if not ch else .4}' if starts else '') + (f',fade=t=out:st={dur - .4}:d=.4' if ends else '')
+    fade = (f',fade=t=in:st=0:d={.12 if not ch else .4}' if starts else '') + (f',fade=t=out:st={dur - .4}:d=0.4' if ends else '')
     run(['-f', 'concat', '-safe', '0', '-i', f'{P}/{i}.ffconcat', '-loop', '1', '-framerate', str(FPS), '-i', f'{P}/card-{i}.png', '-filter_complex',
          f'[0:v]fps={FPS},scale=462:1000:flags=lanczos,pad=1920:1080:326:40:color=0x1f2a44,setsar=1[g];[g][1:v]overlay=shortest=0:format=auto{fade},format=yuv420p[v]',
          '-map', '[v]', '-frames:v', str(n), '-threads', '2', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-video_track_timescale', '15360', f'{P}/{i}.mp4'])
     # 音：同じ場面が続く所はそのままつなぎ、飛ぶ所だけ短くぼかす
     off = a - (d['audioT'] - t0)
     joined = lambda x, y: x >= 0 and y < len(cuts) and cuts[x][0] == cuts[y][0] and cuts[x][1] == cuts[y][1] and abs(cuts[x][3] - cuts[y][2]) < .01
-    fi = '' if joined(i - 1, i) else ',afade=t=in:st=0:d=.25'; fo = '' if joined(i, i + 1) else f',afade=t=out:st={dur - .35}:d=.35'
+    fi = '' if joined(i - 1, i) else ',afade=t=in:st=0:d=0.25'; fo = '' if joined(i, i + 1) else f',afade=t=out:st={dur - .35}:d=0.35'
     if ch: run(['-i', f'{C}/{seg}/audio.webm', '-af', f'aresample=48000:async=1:first_pts=0,atrim={max(0, off):.4f}:{max(0, off) + dur:.4f},asetpts=PTS-STARTPTS,apad=whole_dur={dur:.5f},atrim=0:{dur:.5f}{fi}{fo}', '-ac', '2', '-ar', '48000', f'{P}/{i}.wav'])
     return dur
 with ThreadPoolExecutor(2) as ex: durs = list(ex.map(part, range(len(cuts))))
 
 # 冒頭のまとめは曲を1本通す
 intro = [i for i, c in enumerate(cuts) if not c[0]]; total = sum(durs[i] for i in intro)
-run(['-i', MUSIC, '-af', f'atrim=0:{total:.5f},asetpts=PTS-STARTPTS,afade=t=in:d=.3,afade=t=out:st={total - 1.6}:d=1.6,volume=-4dB', '-ac', '2', '-ar', '48000', f'{P}/intro.wav'])
+run(['-i', MUSIC, '-af', f'atrim=0:{total:.5f},asetpts=PTS-STARTPTS,afade=t=in:d=0.3,afade=t=out:st={total - 1.6}:d=1.6,volume=-4dB', '-ac', '2', '-ar', '48000', f'{P}/intro.wav'])
 wavs = [f'{P}/intro.wav'] + [f'{P}/{i}.wav' for i, c in enumerate(cuts) if c[0]]
 open(P + '/v.txt', 'w').write(''.join(f"file '{P}/{i}.mp4'\n" for i in range(len(cuts))))
 open(P + '/a.txt', 'w').write(''.join(f"file '{w}'\n" for w in wavs))

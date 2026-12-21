@@ -10,6 +10,6 @@ for (let i = 0; i < 6 && !(await p.locator('#gq-board').count()); i++) { await a
 r.mark('gateBattle')
 await playDelivery(p, { think: 650 })
 r.mark('gateResult')
-for (let i = 0; i < 12; i++) { await wait(3000); if (await p.locator('.gq-map, #gq-go').count()) break; console.log(await advanceShow(p)) }
+for (let i = 0; i < 12; i++) { await wait(3000); if (await p.locator('.gq-map, #gq-go, #gq-board:not(.crumbling)').count()) break; console.log(await advanceShow(p)) }
 await wait(4000)
 await r.stop(); await r.close()
