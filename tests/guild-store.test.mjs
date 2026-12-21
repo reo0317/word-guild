@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {loadProgress, saveProgress, validateProgress, emptyProgress, serializeProgress, exportText, importText, backupProgress, restoreBackup, hasBackup, STORAGE_KEY} from '../products/word-guild/guild/store.mjs';
+import {loadProgress, saveProgress, validateProgress, emptyProgress, serializeProgress, exportText, importText, backupProgress, restoreBackup, hasBackup, savePending, clearPending, adoptPending, STORAGE_KEY} from '../products/word-guild/guild/store.mjs';
 
 function memory(initial = {}) {
   const data = {...initial};
@@ -172,4 +172,35 @@ test('初勝利の日は保存と書き出しを往復し、旧形式は未ク�
   assert.equal(saveProgress(storage, progress), true);
   assert.deepEqual(loadProgress(storage).progress, progress);
   assert.deepEqual(importText(exportText(progress)).progress, progress);
+});
+
+test('配達の途中の控え：次の起動で取り込む。本体が先へ進んでいたら使わない。壊れていても落ちない', () => {
+  const make = () => { const s = memory(); s.removeItem = key => { delete s.data[key]; }; return s; };
+  const base = {...emptyProgress(), quests: 1};
+  const half = {...base, quests: 2, words: {b0001: {box: 3, due: 20003, seen: 1}}};
+  const a = make();
+  saveProgress(a, base);
+  assert.equal(savePending(a, half), true);
+  assert.equal(loadProgress(a).progress.quests, 1, '控えを書いても本体は変えない');
+  assert.equal(adoptPending(a), true);
+  assert.deepEqual(loadProgress(a).progress, half);
+  assert.equal(adoptPending(a), false, '取り込むのは一度だけ');
+
+  const b = make();
+  saveProgress(b, base);
+  savePending(b, half);
+  saveProgress(b, {...base, quests: 9});
+  assert.equal(adoptPending(b), false);
+  assert.equal(loadProgress(b).progress.quests, 9);
+
+  const c = make(); // 最初の配達の途中（本体の保存がまだ無い）
+  savePending(c, half);
+  assert.equal(adoptPending(c), true);
+  const d = make();
+  saveProgress(d, base);
+  d.data[`${STORAGE_KEY}.pending`] = '{こわれた';
+  assert.equal(adoptPending(d), false);
+  savePending(d, half);
+  clearPending(d);
+  assert.equal(adoptPending(d), false);
 });

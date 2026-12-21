@@ -8,7 +8,7 @@ import {bossUnlocked, pickBossBoards} from './boss.mjs';
 import {loadEnding, rollCredits} from './ending.mjs';
 import {Quest, HEARTS} from './quest.mjs';
 import {pickSession, pickReturn, groupWords, fitsGroup, todayNumber, SESSION_SIZE} from './srs.mjs';
-import {emptyProgress, loadProgress, saveProgress, validateProgress, STORAGE_KEY} from './store.mjs';
+import {emptyProgress, loadProgress, saveProgress, validateProgress, savePending, clearPending, adoptPending, serializeProgress, STORAGE_KEY} from './store.mjs';
 import {COLS, spelling} from './board.mjs';
 import {buildMap, accessibleWords, gateWords, gateArrivalWords, separateSpecs} from './stages.mjs';
 import {letterView, clipParts, loadScenes, letterWeights} from './story.mjs';
@@ -27,6 +27,7 @@ const RESULT_LABEL = {known: '知ってた', correct: '正解', hint: 'ヒント
 const COACH = 'ヒントなしで、日本語に合う英単語をなぞろう';
 const CRUMBLE_MS = 560; // 撃破 → 盤面が崩れる
 const ENTER_MS = 1000;  // 霧から紙魚が現れてから、配達の時計を始める
+const SPEECH_WAIT_MS = 900;
 const MAX_FRAME_MS = 250; // 長い停止の後に、まとめて攻撃されないための上限
 const MAP_CSS = new URL('../map.css', import.meta.url).href;
 const TAGS_URL = new URL('../data/chara.json', import.meta.url);
@@ -64,6 +65,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
   let bossAnimationUntil = 0;
   let kami = null; // 紙芝居の台本（data/kamishibai.json）。無ければボタンを出さない
   let presentationClose = null;
+  if (storage) adoptPending(storage); // 前回、配達の途中で消えた画面の控えを取り込む
   let progress = loadProgress(storage).progress;
   let knownRaw = readRaw(); // 最後に読んだ・書いた保存の文字列。別タブの書き込みを見分ける
   setSpeechEnabled(progress.settings.speech !== false);
@@ -158,6 +160,15 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     setSpeechEnabled(progress.settings.speech !== false);
     if (!dev && !saveProgress(storage, next)) saveFailed = true;
     if (!dev) knownRaw = readRaw();
+    if (storage) clearPending(storage);
+  }
+
+  let kept = new Set(); // この配達で自分が書いた控えの中身
+  // 配達の途中の控え。裏に回ったときと、盤面を取り切るたびに書く。
+  function keepPending() {
+    if (dev || !storage) return;
+    const snapshot = quest?.snapshot();
+    if (snapshot && savePending(storage, snapshot)) kept.add(JSON.stringify(serializeProgress(snapshot)));
   }
 
   function updateSettings(patch) {
@@ -293,9 +304,9 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     setScreen('guild');
     onMap = true;
     const today = todayNumber();
-    const rolled = rollDaily(progress, words, today);
-    if (rolled !== progress) persist(rolled);
     const map = buildMap(words, progress, today);
+    const rolled = rollDaily(progress, accessibleWords(words, map), today); // 門の先の語は数えない
+    if (rolled !== progress) persist(rolled);
     renderMap(view, {
       map, today, progress, rares, total: words.length,
       face: faceOf, tsumugi: artFile('tsumugi'),
@@ -386,7 +397,8 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     badge.setAttribute('role', 'status');
     badge.textContent = '準備中…';
     view.append(badge);
-    prepareSpeech().finally(() => {
+    // 声の準備が遅い端末でも、配達は待たせない（準備は裏で続く）
+    Promise.race([prepareSpeech(), new Promise(resolve => setTimeout(resolve, SPEECH_WAIT_MS))]).catch(() => {}).then(() => {
       preparingQuest = false;
       badge.remove();
       if (token === sessionToken) enterQuest(opts);
@@ -398,12 +410,12 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     tutorial = opts.first === true;
     onMap = false;
     const today = todayNumber();
-    const rolled = rollDaily(progress, words, today);
+    const map = buildMap(words, progress, today);
+    const rolled = rollDaily(progress, accessibleWords(words, map), today);
     if (rolled !== progress) persist(rolled);
     const gate = Number.isInteger(opts.gate) ? opts.gate : null;
     const boss = opts.mode === 'boss';
     const returning = opts.mode === 'return';
-    const map = buildMap(words, progress, today);
     if (boss && !bossUnlocked(progress)) return;
     if (returning && !lampOf(map, opts.shelf)?.done) return;
     const fogRun = Boolean(map.fog) && !boss && !returning && !opts.arrival && gate === null; // その日最初の霧の配達
@@ -418,8 +430,14 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     questWard = ward;
     stopSession();
     dealt = new Map();
+    kept = new Set();
     lastClip = null;
-    quest = new Quest(groups, {rand: Math.random, progress, today, save: persist, fog: fogRun, latest: () => { refreshProgress(); return progress; }, gate, mode: boss ? 'boss' : opts.arrival ? 'arrival' : returning ? 'return' : 'normal', shelf: opts.shelf, rares, map, tutorial});
+    quest = new Quest(groups, {rand: Math.random, progress, today, save: persist, fog: fogRun, latest: () => {
+      // 別のタブが自分の控えを取り込んだだけなら、同じ答えを二度数えないよう、配達の始めの進捗に重ねる
+      if (kept.has(readRaw())) return null;
+      refreshProgress();
+      return progress;
+    }, gate, mode: boss ? 'boss' : opts.arrival ? 'arrival' : returning ? 'return' : 'normal', shelf: opts.shelf, rares, map, tutorial});
     currentLetter = boss ? null : deliveryLetter(story, groups, quest.startProgress);
     lineLights = deliveryLineLights(currentLetter, quest.startProgress);
     setScreen('guild-quest');
@@ -510,7 +528,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     observer?.disconnect();
     observer = new ResizeObserver(drawSeals);
     observer.observe(svg);
-    if (announceBig) later(800, () => { message = ''; paintInput(); });
+    if (announceBig) later(800, () => { if (message === '大物！') { message = ''; paintInput(); } });
     later(intro ? 2800 : ENTER_MS, () => {
       $('#gq-boss-line')?.remove();
       quest.next(); // entering → battle
@@ -544,6 +562,8 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
         return [rect.x + rect.width / 2 - box.x, rect.y + rect.height / 2 - box.y];
       });
       const fresh = now - strike.started < 700 ? ' fresh' : '';
+      // 長い語でも、盤面が崩れる前に終点の封蝋まで押し切る
+      const step = Math.min(55, (strike.last ? 170 : 420) / points.length).toFixed(1);
       const radius = Math.max(9, Math.min(box.width / 7, box.height / 6) * 0.3);
       // 経路の各マスに朱の判が順に押される。判は少しずつ傾け、版画の刷りむらを出す。
       const marks = points.map(([x, y], i) =>
@@ -557,7 +577,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
         return `${(Math.cos(angle) * r).toFixed(1)},${(Math.sin(angle) * r).toFixed(1)}`;
       }).join(' ');
       const flap = radius * 0.42;
-      return `<g class="seal-route"><polyline class="seal-line" points="${points.map(point => point.join(',')).join(' ')}" fill="none"/>${marks}
+      return `<g class="seal-route" style="--step:${step}ms"><polyline class="seal-line" points="${points.map(point => point.join(',')).join(' ')}" fill="none"/>${marks}
         <g transform="translate(${lastX.toFixed(1)} ${lastY.toFixed(1)})"><g class="seal-wax${fresh}" style="--i:${points.length}"><polygon points="${wave}"/>`
         + `<circle class="seal-ring" r="${radius * 0.82}"/><path class="seal-mark" d="M${-flap} ${-flap * 0.5}L0 ${flap * 0.3}L${flap} ${-flap * 0.5}M${-flap} ${-flap * 0.5}V${flap * 0.6}H${flap}V${-flap * 0.5}" fill="none"/></g></g></g>`;
     }).join('');
@@ -594,8 +614,9 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
         else view.querySelectorAll('.gq-mon:not(.solved)').forEach(mon => pulse(mon, 'lunge'));
         pulse($('#gq-board'), 'shake');
         pulse($('#gq-hearts'), 'lost');
-        message = event.hearts === 0 && quest.isBoss ? '霧に押し戻された' : 'こうげき！ ♥ −1';
-        later(2200, () => { message = ''; paintInput(); });
+        const attackText = event.hearts === 0 && quest.isBoss ? '霧に押し戻された' : 'こうげき！ ♥ −1';
+        message = attackText;
+        later(2200, () => { if (message === attackText) { message = ''; paintInput(); } });
         paintAll();
       } else if (event.type === 'escape') {
         monOf(event.word.id)?.classList.add('solved', 'fled');
@@ -880,7 +901,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
       paintInput();
       return;
     }
-    strikes.push({path, started: performance.now()});
+    strikes.push({path, started: performance.now(), last: result.cleared});
     drawSeals();
     sfx('stamp');
     speak(result.word.w);
@@ -896,6 +917,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
   }
 
   function defeat() {
+    keepPending();
     $('#gq-board').classList.add('crumbling');
     sfx('crumble');
     later(180, flyStamps);
@@ -1066,7 +1088,6 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     tutorial = false;
     const lamps = map => new Map(map.wards.flatMap(w => w.lamps).map(l => [l.shelf, l]));
     const litNow = [...lamps(after)].filter(([shelf, l]) => l.lit === l.total && lamps(before).get(shelf).lit < l.total).map(([shelf]) => shelf);
-    if (litNow.length) sfx('lamp');
     bgm('post');
 
     // 切手：新しく入った／上がった／逃げた（影のまま）
@@ -1097,7 +1118,10 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     const lampNow = shelf === null ? null : lamps(after).get(shelf);
     const litLetter = lampNow ? lampNow.lit === lampNow.total : false;
     const newlyRead = Boolean(lvStart && lvEnd && lvEnd.readable && !lvStart.readable);
+    if (litNow.length && !newlyRead) sfx('lamp'); // 一通が届くときは、窓に灯がともる場面で鳴らす
     const nextLetter = newlyRead ? letterAt(shelf + 1, endProgress, today) : null;
+    const letterLeft = !returning && lvEnd && !lvEnd.readable
+      ? lvEnd.lines.flatMap(line => line.parts).filter(part => part.type === 'word' && part.state === 'gone').length : 0;
     const paperOpts = lv => ({face: faceOf, shadowLines: shadowLinesOf(lv), lit: litLetter, signed: true});
 
     const gateOpened = newlyOpenedGate(quest.startProgress, quest.progress, quest.gate);
@@ -1124,6 +1148,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     view.className = 'gq gq-result';
     view.innerHTML = `
       <div class="gq-result-head">${artBox(outcome.retreated ? 'tsumugi' : 'tsumugiJoy')}<h2 class="gq-title">${boss ? (outcome.retreated ? '押し戻された' : '対決に勝った！') : outcome.retreated ? 'おつかれさま' : '配達完了！'}</h2>${outcome.sealed ? '<span class="gq-return-seal" aria-label="無傷の消印">〒</span>' : ''}${artBox(outcome.retreated ? 'fuurou' : 'fuurouStamp', 'art-owl')}</div>
+      ${letterLeft ? `<p class="gq-letter-left">この手紙、あと<b>${letterLeft}</b>語で届く</p>` : ''}
       <div class="gq-res-scroll" id="gq-res">
         ${lvStart ? `<section class="gq-res-sec gq-letter-sec" style="--d:.05s">
           <div id="gq-paper">${letterHtml(lvStart, paperOpts(lvStart))}</div>
@@ -1235,7 +1260,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
         const kamiScene = Boolean(scene && sceneCards(kami, scene));
         let fellBack = false;
         void presentCinema('playLetterComplete', {
-          letter: lvEnd, scene: kamiScene ? null : scene, ward: byId.get(lvEnd.lines[0]?.ids[0])?.ch ?? 1, base: '',
+          letter: lvEnd, scene: kamiScene ? null : scene, ward: byId.get(lvEnd.lines[0]?.ids[0])?.ch ?? 1, base: '', cue: sfx,
         }, async () => {
           fellBack = true;
           const furo = artFile('fuurouStamp');
@@ -1339,6 +1364,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
 
   document.addEventListener('visibilitychange', () => {
     trace?.cancel();
+    if (document.hidden) keepPending();
     if (quest && quest.phase === 'battle') { lastFrame = performance.now(); paintBoard(); paintInput(); }
   });
 
@@ -1346,8 +1372,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
   // 撃破・入場の演出中も同じ。全ての盤面を解き終えていれば、届けた配達として保存する。
   window.addEventListener('pagehide', () => {
     if (!quest || quest.phase === 'finished' || quest.results.size === 0) return;
-    const allAnswered = quest.groups.flat().every(word => quest.results.has(word.id));
-    quest.finish(!allAnswered);
+    quest.finish(!quest.allAnswered);
     hiddenFinish = true;
   });
 

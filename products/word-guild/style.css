@@ -129,9 +129,9 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .seal-line{stroke:var(--seal);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.45}
 .seal-dot circle{fill:var(--seal);opacity:.62}.seal-dot .seal-ring{fill:none;stroke:var(--paper);stroke-width:1.6;opacity:.9}
 .seal-wax polygon{fill:var(--seal);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}.seal-wax .seal-ring{fill:none;stroke:#fff6;stroke-width:2}.seal-wax .seal-mark{stroke:var(--paper);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.seal-dot.fresh,.seal-wax.fresh{transform-box:fill-box;transform-origin:center;animation:seal-pop .22s cubic-bezier(.2,1.6,.4,1) calc(var(--i)*55ms) both}
+.seal-dot.fresh,.seal-wax.fresh{transform-box:fill-box;transform-origin:center;animation:seal-pop .22s cubic-bezier(.2,1.6,.4,1) calc(var(--i)*var(--step,55ms)) both}
 .gq-board.entering .gq-cell{animation:gq-in .4s cubic-bezier(.2,.7,.3,1) var(--delay) both}
-.gq-board.crumbling .gq-cell{animation:gq-out .45s cubic-bezier(.55,.05,.9,.6) var(--delay) both}.gq-board.crumbling .gq-seals{animation:fade .3s forwards}
+.gq-board.crumbling .gq-cell{animation:gq-out .45s cubic-bezier(.55,.05,.9,.6) var(--delay) both}.gq-board.crumbling .gq-seals{animation:fade .2s .34s both}
 .gq-board.entering,.gq-board.crumbling{pointer-events:none}
 .gq-board.shake{animation:gq-shake .3s}.gq-board.correct{animation:gq-glow .65s}
 .gq-hearts.lost{animation:gq-pop .4s}
@@ -208,6 +208,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .gq-result-head{display:flex;align-items:center;justify-content:center;gap:10px;flex-shrink:0}.gq-result-head .art{flex:0 0 52px;height:52px}.gq-result-head .art-owl{flex-basis:40px;height:40px}
 #view.gq-result{overflow:hidden;gap:6px}
 .gq-result-dock{padding-top:2px}.gq-res-last{display:grid;gap:6px}
+.gq-letter-left{flex-shrink:0;margin:-4px 0 0;text-align:center;font-size:13px;color:var(--ink)}.gq-letter-left b{color:var(--seal);font-size:17px;margin:0 2px}
 .gq-result .gq-title{font-family:var(--serif);font-size:28px;font-weight:900;letter-spacing:.1em;color:var(--seal)}
 .gq-res-scroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:grid;align-content:start;gap:10px;padding-right:2px;grid-template-columns:minmax(0,1fr)}
 .gq-res-sec{opacity:0;animation:gq-reveal .5s var(--d,0s) both}.gq-res-scroll.skip .gq-res-sec,.gq-res-scroll.skip .gq-stamp-cell,.gq-res-scroll.skip .gq-page i.fresh,.gq-res-scroll.skip .gq-mini-tsumugi{animation-duration:.01s;animation-delay:0s}
@@ -301,7 +302,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
  .gq-board.entering .gq-cell,.gq-board.crumbling .gq-cell{animation:fade .25s both}
  .gq-board.entering .gq-cell{animation-direction:reverse}
  .gq-board.shake,.gq-board.correct,.gq-mon.lunge .gq-mon-body,.gq-mon.hinted .gq-mon-body,.gq-mon.stamped .gq-mon-seal,.gq-mon.stamped .gq-mon-stamp,.gq-mon.fled .gq-mon-body,.gq-mon.solved .gq-mon-body,.gq-res-sec,.gq-stamp-cell,.gq-page i.fresh,.gq-mini-tsumugi,.gq-hearts.lost,.gq-clue.pickable,.gq-input.wrong,.seal-dot.fresh,.seal-wax.fresh{animation:none}
- .gq-mon.solved .gq-mon-body,.gq-mon.fled .gq-mon-body{opacity:0}.gq-mon-gone{opacity:1}
+ .gq-mon.solved .gq-mon-body,.gq-mon.fled .gq-mon-body{opacity:0}.gq-mon.fled .gq-mon-gone{opacity:1}
  .gq-res-sec,.gq-stamp-cell{opacity:1}.gq-mini-tsumugi{left:var(--x1);top:var(--y1)}
  .gq-cell.hint-route{animation:none;background:var(--lamp-lt)}
 }
@@ -360,6 +361,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .gq-night{background:#151f39;color:#f8e7b6}
 .gq-night .gq-arena-bg{opacity:0}
 .gq-night .gq-arena{background:radial-gradient(circle at 20% 15%,#f5d381 1px,transparent 2px),radial-gradient(circle at 75% 28%,#f5d381 1px,transparent 2px),linear-gradient(#14213d,#324362);background-size:83px 97px,137px 113px,auto}
+.gq-night .gq-help span{color:#f8e7b6}.gq-night .gq-help[aria-pressed=true] span{color:var(--ink)}
 .gq-night .gq-cell{background:#e8e6d9;color:#202c48;border-color:#8f91a0}
 .gq-night .gq-clue{background:#f4ead4;color:#26324a}
 .gq-night .gq-timer i{background:#edcf85}

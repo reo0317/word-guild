@@ -111,7 +111,8 @@ export function pickSession(words, progress, today, size = SESSION_SIZE, rand = 
   if (picked.length < size) {
     const rest = words
       .filter(word => state(word) && !taken.has(word))
-      .sort((a, b) => state(a).box - state(b).box || byShelfThenId(a, b));
+      .sort((a, b) => Number(isDue(state(b), today)) - Number(isDue(state(a), today)) // 期限の語が残っていれば先に
+        || state(a).box - state(b).box || byShelfThenId(a, b));
     rest.forEach(add);
   }
   return groupWords(picked, rand);

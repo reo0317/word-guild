@@ -398,3 +398,28 @@ test('霧の配達を届け終えると、その日の霧が晴れる（撤退�
     assert.equal(saved.at(-1).fogDay, expected);
   }
 });
+
+test('snapshot：配達を続けたまま、今残すべき進捗を返す。何も書き換えない', () => {
+  const {quest, saved} = newQuest();
+  start(quest);
+  assert.equal(quest.snapshot(), null, '答えた語がなければ控えは要らない');
+  solve(quest);
+  const kept = quest.snapshot();
+  assert.deepEqual(Object.keys(kept.words).sort(), ['w0', 'w1', 'w2']);
+  assert.equal(kept.quests, 1);
+  assert.equal(quest.phase, 'defeated', '配達は続いている');
+  assert.equal(quest.outcome, null);
+  assert.equal(saved.length, 0);
+  quest.finish(true);
+  assert.equal(saved.at(-1).quests, 1, '控えのぶんを二重に数えない');
+});
+
+test('夜の盤面を開いていない配達は、別のタブで進んだまれびとの記録を戻さない', () => {
+  const other = {...emptyProgress(), rare: {miss: 2, day: TODAY, met: [3]}};
+  const saved = [];
+  const quest = new Quest(groups, {rand: mulberry32(1), progress: emptyProgress(), today: TODAY, save: p => saved.push(p), latest: () => other});
+  start(quest);
+  solve(quest);
+  quest.finish(true);
+  assert.deepEqual(saved.at(-1).rare, other.rare);
+});

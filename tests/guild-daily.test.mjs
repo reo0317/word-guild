@@ -143,3 +143,8 @@ test('DAILY_TEXT：種類ごとの文面', () => {
  assert.deepEqual(p.dailyDays,[TODAY-20,TODAY-13,TODAY-1]);
  assert.deepEqual(run(withDaily('clean',2),[entry('clean')]).progress.dailyDays,[]);
  });
+
+test('門の手前で行ける新出が尽きた日は、「新しい言葉」の依頼を出さない', () => {
+  const known = {...emptyProgress(), words: Object.fromEntries(words.map(word => [word.id, {box: 3, due: TODAY + 9, seen: 1}]))};
+  for (let day = TODAY; day < TODAY + 6; day++) assert.notEqual(rollDaily(known, words, day).daily.kind, 'fresh');
+});

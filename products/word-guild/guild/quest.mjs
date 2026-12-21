@@ -193,6 +193,22 @@ export class Quest {
     this.phase = 'finished';
     // 配達の間に別のタブが保存していたら、その上に今回の結果を重ねる。
     try { const fresh = this.latest(); if (fresh) this.startProgress = fresh; } catch { /* 古い進捗のまま採点する */ }
+    const {progress, outcome} = this.score(retreated);
+    this.progress = progress;
+    this.outcome = outcome;
+    this.save(this.progress);
+  }
+
+  // 今ここで画面が消えたら残すべき進捗。配達は続いたまま、何も書き換えない。答えた語がなければ null。
+  snapshot() {
+    if (this.phase === 'finished' || this.results.size === 0) return null;
+    return this.score(!this.isNight && !this.allAnswered).progress;
+  }
+
+  get allAnswered() { return this.groups.flat().every(word => this.results.has(word.id)); }
+
+  // 今回の結果を startProgress に重ねた {progress, outcome}。状態は変えない。
+  score(retreated) {
     const words = {...this.startProgress.words};
     const entries = [];
     for (const word of this.groups.flat()) {
@@ -223,7 +239,7 @@ export class Quest {
     const firstVictory = this.isBoss && !retreated && this.startProgress.ending == null;
     const progress = {
       ...this.startProgress,
-      words, rares, rare: this.rareRoll,
+      words, rares, rare: this.nightChecked ? this.rareRoll : this.startProgress.rare,
       ending: firstVictory ? this.today : this.startProgress.ending ?? null,
       seals: sealed ? [...new Set([...(this.startProgress.seals ?? []), this.shelf])]
         : [...(this.startProgress.seals ?? [])],
@@ -247,14 +263,13 @@ export class Quest {
       }
     }
     const applied = applyOutcome(progress, {retreated, entries}, this.today);
-    this.progress = applied.progress;
-    this.outcome = {
+    const outcome = {
       retreated, entries: [...entries, ...rareEntries], sealed, mode: this.mode, firstVictory,
       dailyDone: applied.dailyDone,
       streakUp: applied.streakUp,
-      daily: this.progress.daily,
-      streak: streakNow(this.progress.streak, this.today),
+      daily: applied.progress.daily,
+      streak: streakNow(applied.progress.streak, this.today),
     };
-    this.save(this.progress);
+    return {progress: applied.progress, outcome};
   }
 }

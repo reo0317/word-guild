@@ -245,7 +245,7 @@ function sealSvg() {
 
 /* ---------- 手紙が完成した瞬間 ---------- */
 
-export async function playLetterComplete(container, {letter, scene = null, ward = 1, base, ...opt} = {}) {
+export async function playLetterComplete(container, {letter, scene = null, ward = 1, base, cue = () => {}, ...opt} = {}) {
   const still = wantsStill(opt);
   const root = mount(container, 'cin-letter', '手紙が届く');
   const art = (base ?? HOME) + 'art/';
@@ -397,12 +397,13 @@ export async function playLetterComplete(container, {letter, scene = null, ward 
     panel.style.transform = `translate3d(0,${(1 - sc) * 26}px,0)`;
 
     if (dt > 0) {
-      if (!stamped && t >= 4.7) { stamped = true; fxc.burst(cx, cy - He / 2 + sealY, 16, 150, SEAL, 5, 420); fxc.burst(cx, cy - He / 2 + sealY, 8, 90, '#f3ead8', 3, 300); }
+      if (!stamped && t >= 4.7) { stamped = true; cue('stamp'); fxc.burst(cx, cy - He / 2 + sealY, 16, 150, SEAL, 5, 420); fxc.burst(cx, cy - He / 2 + sealY, 8, 90, '#f3ead8', 3, 300); }
       if (f > .04 && f < .95 && Math.random() < .8) fxc.add(ex + (Math.random() - .5) * We * es, ey + (Math.random() - .5) * He * es, (Math.random() - .5) * 20, 12 + Math.random() * 20, .7 + Math.random() * .5, 2 + 3 * es + Math.random() * 2, Math.random() < .7 ? '#f2b84b' : '#fbe6b4');
-      if (!arrived && t >= 7) { arrived = true; fxc.burst(dx, dy, 22, 110, '#fbe6b4', 4, 60); }
+      if (!arrived && t >= 7) { arrived = true; cue('lamp'); fxc.burst(dx, dy, 22, 110, '#fbe6b4', 4, 60); }
       fxc.tick(dt);
     }
   };
+  if (still) cue('lamp');
   return run(root, {dur: T, draw, still, autoClose: scene ? 0 : 2.4});
 }
 

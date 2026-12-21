@@ -225,3 +225,11 @@ test('同じ訳の語は同じ配達に入らず、霧でも新出3語を含む'
   assert.equal(picked.filter(w => !progress.words[w.id]).length,3);
   assert.equal(new Set(picked.map(w=>w.ja)).size,12);
 });
+
+test('pickSession：新出が尽きたら、残りの枠は期限の語を先に入れる', () => {
+  const progress = {...emptyProgress(), words: Object.fromEntries(words.map((word, i) => [word.id,
+    i < 40 ? {box: 5, due: TODAY - 3, seen: 5} : {box: 3, due: TODAY + 2, seen: 1}]))};
+  const picked = pickSession(words, progress, TODAY).flat();
+  assert.equal(picked.length, 12);
+  assert.ok(picked.every(word => isDue(progress.words[word.id], TODAY)));
+});

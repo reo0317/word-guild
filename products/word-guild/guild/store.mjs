@@ -1,6 +1,7 @@
 // 進捗の保存。storage は getItem / setItem を持つ物を引数で受ける（null 可）。
 export const STORAGE_KEY = 'wordGuild.progress.v1';
 const BACKUP_KEY = `${STORAGE_KEY}.backup`;
+const PENDING_KEY = `${STORAGE_KEY}.pending`;
 
 export function emptyProgress() {
   return {v: 1, words: {}, quests: 0, lastDay: 0,
@@ -110,6 +111,38 @@ function checksum(text) {
     hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
   }
   return (hash >>> 0).toString(16).padStart(8, '0');
+}
+
+// 配達の途中の控え。iPhone は裏に回したページを知らせなく捨てるので、答えた語をここへ残す。
+// base は控えを作ったときの本体の保存。本体がその後に変わっていたら、控えは古いので使わない。
+export function savePending(storage, progress) {
+  try {
+    storage.setItem(PENDING_KEY, JSON.stringify({
+      base: checksum(storage.getItem(STORAGE_KEY) ?? ''), progress: serializeProgress(progress)}));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function clearPending(storage) {
+  try { storage.removeItem(PENDING_KEY); } catch { /* 残っても base が合わず使われない */ }
+}
+
+// 起動時に1度。控えが有効なら本体の保存へ移し、true を返す。
+export function adoptPending(storage) {
+  try {
+    const raw = storage.getItem(PENDING_KEY);
+    if (raw === null || raw === undefined) return false;
+    const {base, progress} = JSON.parse(raw);
+    const valid = base === checksum(storage.getItem(STORAGE_KEY) ?? '') && progress?.v === 1
+      && saveProgress(storage, validateProgress(progress));
+    clearPending(storage);
+    return valid;
+  } catch {
+    clearPending(storage);
+    return false;
+  }
 }
 
 export function exportText(progress) {

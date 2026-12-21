@@ -74,7 +74,7 @@ export async function grid(p) {
   return p.locator('.gq-cell').evaluateAll(es => es.map(e => { const r = e.getBoundingClientRect(); return { i: +e.dataset.cell, l: (e.querySelector('.letter')?.textContent ?? e.textContent).trim(), x: r.x + r.width / 2, y: r.y + r.height / 2 } }))
 }
 export function route(g, word) {
-  word = word.toUpperCase().replace(/[^A-Z]/g, '')
+  word = word.normalize('NFD').toUpperCase().replace(/[^A-Z]/g, '')
   const find = a => {
     if (a.length === word.length) return a
     const j = a.at(-1)
