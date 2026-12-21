@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Quest, IDLE_LIMIT, IDLE_LIMIT_BIG, HEARTS} from '../products/word-guild/guild/quest.mjs';
+import {Quest, IDLE_LIMIT, IDLE_LIMIT_BIG, TRACE_GRACE, HEARTS} from '../products/word-guild/guild/quest.mjs';
 import {isBig, groupWords} from '../products/word-guild/guild/srs.mjs';
 import {mulberry32} from '../products/word-guild/guild/rng.mjs';
 import {emptyProgress} from '../products/word-guild/guild/store.mjs';
@@ -422,4 +422,26 @@ test('夜の盤面を開いていない配達は、別のタブで進んだま�
   solve(quest);
   quest.finish(true);
   assert.deepEqual(saved.at(-1).rare, other.rare);
+});
+
+test('なぞっている間だけ、時間切れのあと1秒待つ。離せばすぐ攻撃、待った分は次の持ち時間から引かない', () => {
+  const {quest} = newQuest();
+  start(quest);
+  assert.deepEqual(quest.advance(IDLE_LIMIT, {tracing: true}), []);
+  assert.deepEqual(quest.advance(TRACE_GRACE - 1, {tracing: true}), []);
+  assert.equal(quest.hearts, HEARTS);
+  assert.deepEqual(quest.advance(1, {tracing: true}).map(e => e.type), ['attack'], '1秒を過ぎたら、なぞっていても攻撃');
+  assert.equal(quest.idle, 0);
+
+  quest.advance(IDLE_LIMIT + 400, {tracing: true});
+  assert.equal(quest.hearts, HEARTS - 1);
+  assert.deepEqual(quest.advance(16).map(e => e.type), ['attack'], '指を離したら待たない');
+  assert.equal(quest.idle, 0);
+
+  quest.advance(IDLE_LIMIT + 400, {tracing: true});
+  const word = quest.unsolved[0].text.toUpperCase();
+  assert.ok(quest.answer(word), '待っている間に答えられる');
+  assert.equal(quest.idle, 0);
+  assert.deepEqual(quest.advance(IDLE_LIMIT - 1), []);
+  assert.equal(quest.hearts, HEARTS - 2);
 });

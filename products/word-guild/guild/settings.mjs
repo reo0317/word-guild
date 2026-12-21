@@ -1,4 +1,4 @@
-// 設定の画面：音、読みあげ、新しい単語の数、クレジットへの入口。（App Store 版では記録は端末に残るので、書き出し・読み込みは出さない）
+// 設定の画面：音、読みあげ、クレジットへの入口。transfer のときだけ「記録の引っ越し」（App Store 版と Windows 版では出さない）
 //
 // openSettings(container, deps) → {close()}
 //
@@ -6,14 +6,15 @@
 //   progress   進捗。無ければ空の進捗。読み込みで置きかえるときは、この物の中身を入れ替える（参照を保つ）
 //   words      語の配列。「集めた語」の数に使う。無ければ 保存の words の数
 //   storage    getItem / setItem を持つ物（localStorage）。無ければ書き出しの日の保存・読み込みを無効にする
-//   dev        真なら保存しない（書き出し・読み込みのボタンを無効）
+//   dev        真なら保存しない
+//   transfer   真なら「記録の引っ越し」を出す
 //   back()     戻るボタンで呼ぶ。読み込みで置きかえたあとも呼ぶ
 //   music      createMusic() の物。音の切り替えで setEnabled を呼ぶ
 //   soundOn    音の今の状態（真偽値）。無ければ localStorage の 'kiriharePost.sound' から読む
 //   setSound(on)  音の切り替えを呼び出し側で保存するとき。無ければ localStorage に保存して music.setEnabled する
 //   onProgress(progress)  書き出しの日や読み込みで進捗が変わったとき
 // speak などは使わない。クレジットは library.mjs の renderCredits（戻ると設定に戻る）。
-import {saveProgress, emptyProgress} from './store.mjs';
+import {saveProgress, emptyProgress, exportText, importText, backupProgress, STORAGE_KEY} from './store.mjs';
 import {onUpdateReady, applyUpdate} from './pwa.mjs';
 import {renderCredits} from './library.mjs';
 import {esc, setSpeechEnabled, watchSpeechVoice, waxButton} from './dom.mjs';
@@ -22,7 +23,7 @@ const SOUND_KEY = 'kiriharePost.sound';
 const CSS_URL = new URL('../album.css', import.meta.url).href;
 export const IMPORT_ERRORS = {
   empty: '空です。書き出した文字列を貼り付けてください。',
-  format: '霧晴れ郵便局の書き出しではありません。',
+  format: '霧晴れ郵便局の記録ではありません。',
   checksum: '途中で切れています。もう一度、全部をコピーしてください。',
   data: '読めない内容です。',
 };
@@ -71,6 +72,11 @@ export function openSettings(container, deps = {}) {
       <p class="note" id="gs-voice" hidden></p>
       <details><summary>声をもっと自然にするには</summary><p>iPhone の 設定 → アクセシビリティ → 読み上げコンテンツ → 声 → English で、「拡張」や「プレミアム」の声を追加してください。</p></details>
     </section>
+    ${deps.transfer && writable ? `<section class="gs-move"><h3>記録の引っ越し</h3>
+      <p class="note">遊んだ記録を文字にして写し、別の場所の「霧晴れ郵便局」に貼り付けます。</p>
+      <div class="row">${waxButton({label: '記録を<br>写す', id: 'gs-copy'})}${waxButton({label: '記録を<br>もらう', id: 'gs-paste'})}</div>
+      <textarea id="gs-text" rows="3" hidden></textarea>
+      <div id="gs-result" role="status"></div></section>` : ''}
     <section id="gs-update" hidden><p>新しい版があります。</p><div class="row">${waxButton({label: '更新', id: 'gs-apply'})}</div></section>
     <div class="row gs-footer"><button class="text-button" type="button" id="gs-credits">クレジット</button><button class="text-button" type="button" id="gs-back">地図へ</button></div>`;
 
@@ -100,6 +106,56 @@ export function openSettings(container, deps = {}) {
     $('#gs-speech').textContent = progress.settings.speech ? 'オン' : 'オフ';
     $('#gs-speech').setAttribute('aria-pressed', progress.settings.speech);
   };
+  if ($('.gs-move')) bindMove();
+  function bindMove() {
+    const area = $('#gs-text');
+    const result = $('#gs-result');
+    const say = (text, error = false) => { result.innerHTML = `<p class="msg${error ? ' err' : ''}">${esc(text)}</p>`; };
+    $('#gs-copy').onclick = async () => {
+      area.oninput = null;
+      area.hidden = false;
+      area.readOnly = true;
+      area.setAttribute('aria-label', '写した記録');
+      area.value = exportText(progress);
+      try {
+        await navigator.clipboard.writeText(area.value);
+        say('コピーしました。もらう側の設定で貼り付けてください。');
+      } catch {
+        area.focus();
+        area.select();
+        say('枠の文字をすべて選んで、コピーしてください。', true);
+      }
+    };
+    $('#gs-paste').onclick = () => {
+      area.hidden = false;
+      area.readOnly = false;
+      area.value = '';
+      area.placeholder = '写した文字をここに貼り付け';
+      area.setAttribute('aria-label', 'もらう記録');
+      result.innerHTML = '';
+      area.focus();
+      area.oninput = () => {
+        const read = importText(area.value);
+        if (!read.ok) { if (read.error === 'empty') result.innerHTML = ''; else say(IMPORT_ERRORS[read.error] ?? IMPORT_ERRORS.data, true); return; }
+        const now = summarize(progress, deps.words);
+        const next = summarize(read.progress, deps.words);
+        result.innerHTML = `<table class="gq-compare"><tr><th></th><th>いま</th><th>もらう記録</th></tr>
+          <tr><th>集めた切手</th><td>${now.stamps}</td><td>${next.stamps}</td></tr>
+          <tr><th>配達</th><td>${now.quests}回</td><td>${next.quests}回</td></tr></table>
+          <div class="row">${waxButton({label: '置き<br>かえる', id: 'gs-replace'})}</div>`;
+        $('#gs-replace').onclick = () => {
+          let saved = true;
+          try { saved = storage.getItem(STORAGE_KEY) != null; } catch { /* あるものとして控えを試す */ }
+          if ((saved && !backupProgress(storage)) || !saveProgress(storage, read.progress)) { say('保存できませんでした。記録は置きかえていません。', true); return; }
+          for (const key of Object.keys(progress)) delete progress[key]; // 呼び出し側の参照を保ったまま中身を入れ替える
+          Object.assign(progress, read.progress);
+          deps.onProgress?.(progress);
+          back();
+        };
+      };
+    };
+  }
+
   $('#gs-apply').onclick = () => applyUpdate();
   $('#gs-credits').onclick = () => {
     release(); // 古い設定の更新通知の購読を解除してから移る

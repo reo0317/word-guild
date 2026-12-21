@@ -10,6 +10,7 @@ import {Quest, HEARTS} from './quest.mjs';
 import {pickSession, pickReturn, groupWords, fitsGroup, todayNumber, SESSION_SIZE} from './srs.mjs';
 import {emptyProgress, loadProgress, saveProgress, validateProgress, savePending, clearPending, adoptPending, serializeProgress, STORAGE_KEY} from './store.mjs';
 import {COLS, spelling} from './board.mjs';
+import {visitors} from './rare.mjs';
 import {buildMap, accessibleWords, gateWords, gateArrivalWords, separateSpecs} from './stages.mjs';
 import {letterView, clipParts, loadScenes, letterWeights} from './story.mjs';
 import {charaSpec, pageSpecs, stampState as rawStampState} from './chara.mjs';
@@ -46,11 +47,12 @@ function resultKind(entry) {
   return entry.result;
 }
 
-// deps: {view, dev, setScreen, exit, music}。storage は dev のとき使わない（保存しない）。
+// deps: {view, dev, setScreen, exit, music, storage, transfer}。storage は無ければ localStorage。dev のときは使わない（保存しない）。
+// transfer が真なら、設定に「記録の引っ越し」を出す。
 // music は guild/music.mjs の createMusic()。なくても動く。
-export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
-  let storage = null;
-  if (!dev) {
+export function mountGuild({view, dev = false, setScreen, exit, music = null, storage = null, transfer = false}) {
+  if (dev) storage = null;
+  else if (!storage) {
     try { storage = localStorage; } catch { storage = null; }
   }
   let words = null;
@@ -278,7 +280,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
   // 切手帳・設定が受け取る材料。戻るボタンは地図へ。
   function libDeps(extra = {}) {
     return {
-      words, tags, rares, postscript, progress, storage, dev, music, today: todayNumber(), story: story.letters.length ? story : null, scenes, kami,
+      words, tags, rares, postscript, progress, storage, dev, music, today: todayNumber(), story: story.letters.length ? story : null, scenes, kami, transfer,
       back: showMap, speak,
       onProgress: next => { persist(next); },
       updateSettings,
@@ -308,7 +310,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     const rolled = rollDaily(progress, accessibleWords(words, map), today); // 門の先の語は数えない
     if (rolled !== progress) persist(rolled);
     renderMap(view, {
-      map, today, progress, rares, total: words.length,
+      map, today, progress, rares, storage, total: words.length,
       face: faceOf, tsumugi: artFile('tsumugi'),
       letterOf: shelf => letterAt(shelf, progress, today), hereLine: hereLine(map),
       notice: mapNotice(today),
@@ -422,7 +424,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     if (boss) void loadEnding().then(ending => ending && warmCards(sceneCards(kami, {shelf: 57, lines: ending.lines})));
     if (returning && !lampOf(map, opts.shelf)?.done) return;
     const fogRun = Boolean(map.fog) && !boss && !returning && !opts.arrival && gate === null; // その日最初の霧の配達
-    const groups = boss ? pickBossBoards(words, progress) : opts.arrival ? (fitsGroup(opts.arrival) ? [opts.arrival] : groupWords(opts.arrival)) : returning ? pickReturn(words, progress, today, opts.shelf, Math.random) : gate !== null
+    const groups = boss ? pickBossBoards(words, progress) : opts.arrival ? (fitsGroup(opts.arrival) ? [opts.arrival] : groupWords(opts.arrival)) : returning ? pickReturn(words, progress, today, opts.shelf, Math.random).slice(0, opts.short ? 1 : undefined) : gate !== null
       ? groupWords(gateWords(words, progress, gate), Math.random)
       : pickSession(accessibleWords(words, map), progress, today, SESSION_SIZE, Math.random, fogRun);
     if (boss && !groups.length) {
@@ -595,7 +597,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
       lastFrame = now;
       if (document.hidden || !quest || quest.phase !== 'battle') return;
       const blanking = trace.pointer === null && lastFrame - delta >= bossAnimationUntil;
-      handleEvents(quest.advance(delta, {blanking}));
+      handleEvents(quest.advance(delta, {blanking, tracing: trace.pointer !== null}));
       paintTimer();
     };
     frameId = requestAnimationFrame(tick);
@@ -766,6 +768,8 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
     const left = Math.max(0, 1 - quest.idle / quest.idleLimit);
     bar.style.transform = `scaleX(${left})`;
     bar.parentElement.classList.toggle('warn', quest.phase === 'battle' && left < 0.34);
+    // 時間は切れたが、なぞり終えるのを待っている間（1秒）。盤面の枠とゲージの枠を赤くして知らせる。
+    view.classList.toggle('gq-last-second', quest.phase === 'battle' && left === 0);
   }
 
   // ---------- ヒント・おしえて ----------
@@ -1307,7 +1311,19 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
   // ---------- 入口 ----------
 
   // first: 最初の配達（保存なしの最初だけ）。地図を通らず配達から始め、終わると地図へ。
-  async function open({first = false, boss = false} = {}) {
+  // start: 途中から見るとき（review.mjs）の始め方。
+  const STARTS = {
+    gate: () => startQuest({gate: 1}),
+    night: () => startQuest({mode: 'return', short: true,
+      shelf: visitors(buildMap(words, progress, todayNumber()), rares, progress, todayNumber())[0]}),
+    boss: () => { bossIntroSeen = false; void approachBoss(); },
+    ending: () => void playEnding(),
+    album: () => { onMap = false; openOptional(() => import('./album.mjs'), 'openAlbum', {mode: 'stamps'}); },
+  };
+
+  async function open({first = false, boss = false, start = null} = {}) {
+    refreshProgress();
+    setSpeechEnabled(progress.settings.speech !== false);
     void prepareSpeech().catch(() => {}); // 声の準備を先に始めて、最初の配達の「準備中…」を短くする
     stopSession();
     setScreen('guild');
@@ -1364,6 +1380,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null}) {
         words: Object.fromEntries(words.map(word => [word.id, {box: 3, due: today + 3, seen: 1, restored: true}]))};
       enterQuest({mode: 'boss'});
     } else if (first) startQuest({first: true});
+    else if (STARTS[start]) STARTS[start]();
     else showMap();
   }
 

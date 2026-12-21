@@ -9,6 +9,7 @@ import {emptyProgress} from './store.mjs';
 export const HEARTS = 5;
 export const IDLE_LIMIT = 15000;
 export const IDLE_LIMIT_BIG = 25000; // 大物は長い綴りをなぞるので猶予を延ばす
+export const TRACE_GRACE = 1000; // なぞっている間だけ、時間切れのあと攻撃を待つ長さ
 export const MAX_REVENGE = 3;
 // 互換のため残す（非推奨）。画面の移行後に削除する。
 export const ENEMIES = ['cat', 'dog', 'sun', 'ant'];
@@ -33,6 +34,7 @@ export class Quest {
     this.rareRoll = progress.rare;
     this.usedHelp = false;
     this.wrong = false;
+    this.waited = false; // 時間切れのあと、なぞり終えるのを待った
     this.rand = rand;
     this.startProgress = progress;
     this.progress = progress;
@@ -67,6 +69,7 @@ export class Quest {
     this.letters = board.letters;
     this.paths = board.paths;
     this.idle = 0;
+    this.waited = false;
     if (this.isBoss) this.blanks = emptyBlanks();
     this.phase = 'entering';
   }
@@ -135,6 +138,7 @@ export class Quest {
       this.results.set(slot.word.id, RESULT_BY_HINT[slot.hint]);
     }
     this.idle = 0;
+    this.waited = false;
     if (this.isBoss) this.blanks = emptyBlanks();
     const cleared = this.unsolved.length === 0;
     if (cleared) this.phase = 'defeated';
@@ -154,7 +158,8 @@ export class Quest {
   teach(id) { return this.applyHint(id, 2); }
 
   // 戻り値は起きたことの配列：白紙・攻撃・逃走・撤退。
-  advance(ms, {blanking = true} = {}) {
+  // tracing：いま指でなぞっているか。時間が切れても、なぞり終えるのを TRACE_GRACE だけ待つ。
+  advance(ms, {blanking = true, tracing = false} = {}) {
     const events = [];
     if ((this.tutorial && this.results.size === 0) || this.phase !== 'battle' || !(ms > 0)) return events;
     if (this.isBoss && blanking) {
@@ -163,15 +168,15 @@ export class Quest {
       if (this.blanks.cells !== previous) events.push({type: 'blank'});
     }
     this.idle += ms;
+    if (this.idle < this.idleLimit) return events;
+    if (tracing && this.idle < this.idleLimit + TRACE_GRACE) { this.waited = true; return events; }
     if (this.isNight) {
-      if (this.idle >= this.idleLimit) {
-        this.phase = 'defeated';
-        return [{type: 'escape', word: this.nightWord}];
-      }
-      return events;
+      this.phase = 'defeated';
+      return [{type: 'escape', word: this.nightWord}];
     }
     while (this.idle >= this.idleLimit && this.phase === 'battle') {
-      this.idle -= this.idleLimit;
+      this.idle = this.waited || tracing ? 0 : this.idle - this.idleLimit; // 待った分は次の持ち時間から引かない
+      this.waited = false;
       this.hearts--;
       const target = this.unsolved.reduce((best, slot) => (best && best.hint <= slot.hint ? best : slot), null);
       if (target) target.hint = Math.min(2, target.hint + 1);

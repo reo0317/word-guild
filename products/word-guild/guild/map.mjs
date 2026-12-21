@@ -482,7 +482,7 @@ export function renderMap(view, ctx) {
   const tower = view.querySelector('[data-lighthouse]');
   if (tower) tower.onerror = () => { tower.onerror = null; tower.src = 'art/house-48.webp'; };
 
-  const fogIntro = announceFog(map.fog);
+  const fogIntro = announceFog(map.fog, ctx.storage);
   if (fogIntro) view.insertAdjacentHTML('beforeend', infoDialog('霧が出ました', '戻ってきた紙魚がたまっています。今日最初の配達は、前に会った言葉12匹。届け終えると霧が晴れます。', true));
   bindInfo(view, progress.daily);
   const $ = s => view.querySelector(s);

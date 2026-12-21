@@ -3,6 +3,10 @@
 import {mountGuild} from './guild/view.mjs';
 import {createMusic} from './guild/music.mjs';
 import {artBox, artFile} from './guild/art.mjs';
+import {CHAPTERS, reviewStorage, seedChapter} from './guild/review.mjs';
+import {loadWords} from './guild/words.mjs';
+import {todayNumber} from './guild/srs.mjs';
+import {announceFog} from './guild/map.mjs';
 
 const view = document.querySelector('#view');
 const params = new URLSearchParams(location.search);
@@ -12,7 +16,51 @@ let soundOn = true;
 try { soundOn = localStorage.getItem(SOUND_KEY) !== 'off'; } catch { /* 保存できなくても遊べる */ }
 music.setEnabled(soundOn);
 
-const guild = mountGuild({view, dev: params.get('dev') === '1', music, exit: title, setScreen() {}});
+// 保存先を差しかえる配り方（非公開で遊ぶ版）では、入口のページが kirihareHost を置く。
+const host = globalThis.kirihareHost ?? {};
+const guild = mountGuild({view, dev: params.get('dev') === '1', music, exit: title, setScreen() {}, storage: host.storage,
+  transfer: Boolean(host.storage) || location.hostname.endsWith('.github.io')});
+
+// 途中から見る（審査・試遊用）。?review=1 のときだけタイトルに入口を出す。ふだんの記録には触れない。
+const reviewing = Boolean(host.review) || params.get('review') === '1';
+let playing = guild; // いま遊んでいる方（ふだん／途中から見る）
+let reviewGuild = null;
+let reviewStore = null;
+async function startChapter(chapter) {
+  unlockSound();
+  let storage = null;
+  try { storage = localStorage; } catch { /* 保存なしで見られる */ }
+  reviewStore ??= reviewStorage(storage);
+  reviewGuild ??= mountGuild({view, music, exit: chapters, setScreen() {}, storage: reviewStore});
+  try {
+    const [words, rares] = await Promise.all([loadWords(), fetch(new URL('./data/rare.json', document.baseURI)).then(r => r.json())]);
+    seedChapter(reviewStore, chapter.id, words, rares, todayNumber(), guild.speechEnabled());
+  } catch { /* 読めないときは open の側が知らせる */ }
+  announceFog(false, reviewStore); // 霧の日は、選ぶたびに知らせから見せる
+  playing = reviewGuild;
+  if (chapter.id === 'first') opening();
+  else reviewGuild.open({start: chapter.start});
+}
+
+function chapters() {
+  music.play('post');
+  view.onclick = null;
+  view.className = 'kp kp-chapters';
+  view.innerHTML = `
+    <header><h1>途中から見る</h1><p>見たい場面の切手を選んでください</p></header>
+    <div class="kp-stamps">${CHAPTERS.map(({id, name, note, art}) => `
+      <button type="button" class="kp-stamp" data-chapter="${id}"><span class="kp-stamp-art"><img src="${art}" alt=""></span><b>${name}</b><small>${note}</small></button>`).join('')}
+    </div>
+    <button class="text-button" id="kp-back" type="button">タイトルへ</button>`;
+  view.querySelectorAll('[data-chapter]').forEach(button => {
+    button.onclick = event => {
+      event.stopPropagation();
+      view.querySelectorAll('[data-chapter]').forEach(other => { other.disabled = true; });
+      void startChapter(CHAPTERS.find(({id}) => id === button.dataset.chapter));
+    };
+  });
+  view.querySelector('#kp-back').onclick = title;
+}
 
 // 開始ボタンの処理の中で音を鳴らし始める（Safari の自動再生の制限）。
 function unlockSound() {
@@ -33,6 +81,7 @@ function paintSwitch(button, kind, on) {
 }
 
 function title() {
+  playing = guild;
   try { soundOn = localStorage.getItem(SOUND_KEY) !== 'off'; } catch {}
   const returning = guild.hasProgress();
   music.play('post');
@@ -45,7 +94,9 @@ function title() {
     <div class="kp-foot">
       <button class="primary" id="kp-start" type="button">${returning ? 'つづきから' : 'はじめる'}</button>
       <button class="text-button" id="kp-sound" type="button" aria-pressed="${soundOn}"></button>
+      ${reviewing ? '<button class="text-button" id="kp-chapters" type="button">途中から見る</button>' : ''}
     </div>`;
+  if (reviewing) view.querySelector('#kp-chapters').onclick = chapters;
 
   view.querySelector('#kp-sound').insertAdjacentHTML('afterend', `<button type="button" class="kp-switch" id="kp-speech"></button>`);
   const speech = view.querySelector('#kp-speech');
@@ -91,9 +142,9 @@ function opening(step = 0, replay = false) {
     </button>`;
   const finish = () => {
     view.onclick = null;
-    if (replay === 'map') { guild.open(); return; }
+    if (replay === 'map') { playing.open(); return; }
     if (replay) { title(); return; }
-    music.sfx('stamp'); guild.open({first: true});
+    music.sfx('stamp'); playing.open({first: true});
   };
   view.querySelector('#kp-skip').onclick = event => { event.stopPropagation(); finish(); };
   // 絵のどこを押しても次へ（「タップで次へ」の表示どおり）
