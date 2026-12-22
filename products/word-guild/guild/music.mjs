@@ -1,6 +1,14 @@
-// AAC の末尾の詰め物を除いた、音楽上の一周の長さ（秒）。
-const LOOP_END = {post: 80.640, delivery: 80.000, big: 53.760, rare: 51.200, boss: 64.000};
-const FADE = 0.6;
+// 曲ごとの、くり返しの頭と終わり（秒）。頭より前にはイントロがあり、最初の1回だけ鳴る。値は tools/music/out/loops.json。
+const LOOPS = {
+  post: [7.16102, 111.41322],
+  delivery: [8.02, 104.02],
+  big: [7.86, 73.14],
+  rare: [10.173832, 59.404603],
+  boss: [10.02, 76.02],
+};
+const FADE = 0.6;        // 消えるときの長さ
+const FADE_IN = 0.03;    // 入るときは、イントロの最初の一音を欠かさない
+const KEEP = 3;          // 音に戻した曲（1曲30〜45MB）を手元に置く数
 
 export function createMusic(options = {}) {
   const AudioContextClass = options.AudioContextClass === undefined
@@ -40,7 +48,15 @@ export function createMusic(options = {}) {
   }
 
   function load(scene) {
-    if (!cache.has(scene)) {
+    if (cache.has(scene)) {       // 使った順に並べなおす
+      const kept = cache.get(scene);
+      cache.delete(scene);
+      cache.set(scene, kept);
+    } else {
+      for (const old of cache.keys()) {
+        if (cache.size < KEEP) break;
+        if (old !== current?.scene) cache.delete(old);
+      }
       cache.set(scene, (async () => {
         try {
           const response = await fetchAudio(new URL(`../audio/${scene}.m4a`, import.meta.url));
@@ -71,7 +87,7 @@ export function createMusic(options = {}) {
     voice.retiring = true;
     const parameter = voice.gain.gain;
     // Preserve the instantaneous level if a new scene arrives during a fade.
-    const level = Math.min(1, Math.max(0, (now - voice.started) / FADE));
+    const level = Math.min(1, Math.max(0, (now - voice.started) / FADE_IN));
     parameter.cancelScheduledValues(now);
     parameter.setValueAtTime(level, now);
     parameter.linearRampToValueAtTime(0, now + FADE);
@@ -79,7 +95,7 @@ export function createMusic(options = {}) {
   }
 
   async function play(scene) {
-    if (!Object.hasOwn(LOOP_END, scene)) return;
+    if (!Object.hasOwn(LOOPS, scene)) return;
     const same = requested === scene;
     requested = scene;
     if (!enabled || !ctx) return;
@@ -97,10 +113,9 @@ export function createMusic(options = {}) {
       const gain = ctx.createGain();
       source.buffer = loaded.buffer;
       source.loop = true;
-      source.loopStart = 0;
-      source.loopEnd = LOOP_END[loaded.scene] ?? loaded.buffer.duration;
+      [source.loopStart, source.loopEnd] = LOOPS[loaded.scene];
       gain.gain.setValueAtTime(0, now);
-      gain.gain.linearRampToValueAtTime(1, now + FADE);
+      gain.gain.linearRampToValueAtTime(1, now + FADE_IN);
       source.connect(gain);
       gain.connect(musicGain);
       const voice = {source, gain, scene: loaded.scene, requested: scene, started: now};

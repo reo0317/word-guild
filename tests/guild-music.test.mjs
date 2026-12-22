@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {createMusic} from '../products/word-guild/guild/music.mjs';
 
 class Parameter {
@@ -49,9 +50,10 @@ function setup(fetchOverride, events = {}) {
   const music = createMusic({AudioContextClass: Context, fetch, ...events});
   return {music, instances, urls};
 }
+const LOOPS = JSON.parse(readFileSync(new URL('../tools/music/out/loops.json', import.meta.url), 'utf8'));
 function response(ok = true) { return {ok, arrayBuffer: async () => new ArrayBuffer(1)}; }
 
-test('lazy context, exact loop, gains, same-scene reuse and decoded cache', async () => {
+test('lazy context, intro once then exact loop, gains, same-scene reuse and decoded cache', async () => {
   const {music, instances, urls} = setup();
   assert.equal(instances.length, 0);
   await music.play('delivery');
@@ -60,14 +62,16 @@ test('lazy context, exact loop, gains, same-scene reuse and decoded cache', asyn
   await music.play('delivery');
   const ctx = instances[0], source = ctx.sources[0];
   assert.equal(source.loop, true);
-  assert.equal(source.loopStart, 0);
-  assert.equal(source.loopEnd, 80);
+  assert.deepEqual([source.loopStart, source.loopEnd], LOOPS.delivery);
+  assert.ok(source.loopStart > 0);
+  assert.deepEqual(source.starts, [0]);                       // イントロから鳴らす
+  assert.ok(ctx.gains[3].gain.events.some(event => event[0] === 'linear' && event[1] === 1 && event[2] <= 0.05));   // 最初の一音を欠かさない
   assert.equal(ctx.gains[1].gain.value, 0.55);
   assert.equal(ctx.gains[2].gain.value, 0.8);
   await music.play('delivery');
   assert.equal(ctx.sources.length, 1);
   await music.play('post');
-  assert.equal(ctx.sources[1].loopEnd, 80.640);
+  assert.equal(ctx.sources[1].loopEnd, LOOPS.post[1]);
   assert.deepEqual(source.stops, [0.6]);
   assert.ok(ctx.gains[3].gain.events.some(event => event[0] === 'linear' && event[1] === 0 && event[2] === 0.6));
   await music.play('delivery');
@@ -75,11 +79,11 @@ test('lazy context, exact loop, gains, same-scene reuse and decoded cache', asyn
   assert.equal(ctx.decodes, 2);
 });
 
-test('boss loops at 64 seconds and falls back through big to delivery', async () => {
+test('boss uses its own loop and falls back through big to delivery', async () => {
   for (const [available, loopEnd, requested] of [
-    ['boss', 64, ['boss']],
-    ['big', 53.760, ['boss', 'big']],
-    ['delivery', 80, ['boss', 'big', 'delivery']],
+    ['boss', LOOPS.boss[1], ['boss']],
+    ['big', LOOPS.big[1], ['boss', 'big']],
+    ['delivery', LOOPS.delivery[1], ['boss', 'big', 'delivery']],
   ]) {
     const {music, instances, urls} = setup(url => response(url.endsWith(`/${available}.m4a`)));
     music.resume();
@@ -93,7 +97,7 @@ test('big 404 falls back to cached delivery; big uses its own loop length', asyn
   const {music, instances, urls} = setup(url => response(!url.endsWith('/big.m4a')));
   music.resume();
   await assert.doesNotReject(music.play('big'));
-  assert.equal(instances[0].sources[0].loopEnd, 80);
+  assert.equal(instances[0].sources[0].loopEnd, LOOPS.delivery[1]);
   assert.ok(urls[0].endsWith('/audio/big.m4a'));
   assert.ok(urls[1].endsWith('/audio/delivery.m4a'));
   await music.play('delivery');
@@ -101,7 +105,7 @@ test('big 404 falls back to cached delivery; big uses its own loop length', asyn
   const available = setup();
   available.music.resume();
   await available.music.play('big');
-  assert.equal(available.instances[0].sources[0].loopEnd, 53.76);
+  assert.equal(available.instances[0].sources[0].loopEnd, LOOPS.big[1]);
 });
 
 test('only latest pending scene starts, including repeated pending requests', async () => {
@@ -116,7 +120,7 @@ test('only latest pending scene starts, including repeated pending requests', as
   pending.get('post.m4a')(response());
   await first;
   assert.equal(instances[0].sources.length, 1);
-  assert.equal(instances[0].sources[0].loopEnd, 80);
+  assert.equal(instances[0].sources[0].loopEnd, LOOPS.delivery[1]);
   assert.equal(urls.length, 2);
 });
 
@@ -194,7 +198,7 @@ test('decode failure for big also falls back to delivery', async () => {
     return {duration: 80.016};
   };
   await assert.doesNotReject(music.play('big'));
-  assert.equal(ctx.sources.find(source => source.loop).loopEnd, 80);
+  assert.equal(ctx.sources.find(source => source.loop).loopEnd, LOOPS.delivery[1]);
 });
 
 function eventTarget() {
@@ -239,7 +243,7 @@ test('interrupted context retries on next tap and recreates latest music after a
   document.fire('touchend');
   await settle();
   assert.equal(ctx.state, 'running');
-  assert.equal(ctx.sources.at(-1).loopEnd, 80);
+  assert.equal(ctx.sources.at(-1).loopEnd, LOOPS.delivery[1]);
   assert.ok(ctx.sources.at(-1).starts.length);
   for (const name of ['visibilitychange', 'pageshow', 'focus']) {
     ctx.state = 'suspended';
@@ -283,7 +287,7 @@ test('stopped source is recreated on a tap without changing the requested scene'
   document.fire('pointerdown');
   await settle();
   assert.equal(ctx.sources.length, 2);
-  assert.equal(ctx.sources[1].loopEnd, 80);
+  assert.equal(ctx.sources[1].loopEnd, LOOPS.delivery[1]);
 });
 
 test('lifecycle notifications before the first gesture keep context creation lazy', async () => {
@@ -295,5 +299,35 @@ test('lifecycle notifications before the first gesture keep context creation laz
   document.fire('touchend');
   assert.equal(instances.length, 1);
   await settle();
-  assert.equal(instances[0].sources[0].loopEnd, 80.640);
+  assert.equal(instances[0].sources[0].loopEnd, LOOPS.post[1]);
+});
+
+test('every scene has a loop inside its published file', async () => {
+  const names = ['post', 'delivery', 'big', 'rare', 'boss'];
+  assert.deepEqual(Object.keys(LOOPS).sort(), [...names].sort());
+  for (const name of names) {
+    // m4a の mvhd から長さを読む
+    const file = readFileSync(new URL(`../products/word-guild/audio/${name}.m4a`, import.meta.url));
+    const at = file.indexOf('mvhd') + 4;
+    const seconds = file.readUInt32BE(at + 16) / file.readUInt32BE(at + 12);
+    const [start, end] = LOOPS[name];
+    assert.ok(start > 5 && start < 12, `${name} ${start}`);
+    assert.ok(end - start > 45, `${name} ${end - start}`);
+    assert.ok(seconds > end && seconds < end + 1, `${name} ${seconds} ${end}`);
+    const {music, instances} = setup();
+    music.resume();
+    await music.play(name);
+    assert.deepEqual([instances[0].sources[0].loopStart, instances[0].sources[0].loopEnd], LOOPS[name]);
+  }
+});
+
+test('decoded tracks are limited to three, and the playing one is never dropped', async () => {
+  const {music, instances, urls} = setup();
+  music.resume();
+  for (const name of ['post', 'delivery', 'big', 'post', 'boss', 'post', 'big']) await music.play(name);
+  // post は使い続けているので残り、4曲目の boss が来たとき、いちばん前に使った delivery を手放す
+  assert.deepEqual(urls.map(url => url.split('/').at(-1)), ['post.m4a', 'delivery.m4a', 'big.m4a', 'boss.m4a']);
+  await music.play('delivery');
+  assert.equal(urls.length, 5);
+  assert.equal(instances[0].decodes, 5);
 });

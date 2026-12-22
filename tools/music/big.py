@@ -1,304 +1,250 @@
-"""Big-word battle BGM ("Ōshimi", the giant ink blot).
+"""大物「オーシミ」と向き合う曲。ニ短調、125 BPM。拍子が途中で欠けたり余ったりする。
 
-D minor, 125 BPM (0.48 s per beat), 28 bars of mixed meter = 112 beats
-= 53.760 s per loop.  (125 BPM keeps the loop a whole number of
-microseconds, milliseconds, samples and 64-sample synth blocks.)
-
-Form (bars):  Intro 2 | A 8 | B 8 (last bar 7/8) | C 8 | Tail 2 (last bar 9/8)
-  Intro  Dm  Dm               tutti hit, then a timpani roll and the riff
-  A      Dm  Dm  Bb  A  Dm  Gm/Bb  Eb/G  A7
-         horns + trombones (octave below) state the theme in a 3+3+2
-         rhythm over a low-string riff accented 3+3+2; accordion stabs
-         fill the off-accents.  Bar 7 is the Neapolitan sixth (Eb/G).
-  B      Gm  Dm/F  C  A7  Gm  Dm/F  Bb  | Bb7 (7/8)
-         the theme rests: pizzicato (left) and glockenspiel (right) trade
-         three-note "ink drops"; in bar 4 both play off the beat together;
-         in bars 5-6 the glock speaks first.  Woodblock ticks underneath.
-         The 7/8 bar (3+2+2 tutti hits on Bb7) lurches into ...
-  C      Ebm  Ebm  Cb  Bb  Ebm  Abm/Cb  Fb/Ab  Bb7
-         ... the theme a semitone higher (E-flat minor), now doubled an
-         octave up by the accordion, with tremolo strings.
-  Tail   Eb  | A7 (9/8)
-         Eb major (the major tonic of E-flat minor, re-heard as the
-         Neapolitan of D minor) falls to A7: one tutti hit, then ~1.7 s
-         of silence (only reverb) before the loop's Intro hit lands on Dm.
-
-Surprises: Neapolitan chord (A bar 7, Tail), half-step-up modulation (C),
-odd meters 7/8 and 9/8 plus 3+3+2 accents, the accordion+timpani+horn
-colour and the pizzicato/glock dialogue, and the silence before the return.
-Run:  python3 tools/music/big.py
+依頼者が採用した主題（3+3+2 で跳ねるホルン）はそのまま。録音の金管と弦で編曲し直し、
+最後に、大物の言葉が少しずつ姿を見せる広い場面（Rise）を足した。
+  Intro 2   最初の1回だけ。総奏の一撃とティンパニのロール。
+  A    8    ホルンとトロンボーンの主題。低い弦の刻み、アコーディオンの裏打ち。
+  B    8    インクの滴の会話。ピチカート（左）と鉄琴（右）。最後の小節は 7/8 で前へつんのめる。
+  C    8    半音上（変ホ短調）で主題。トランペットと高い弦が重なる。
+  Rise 8    変ト長調。郵便局の動機（4度上がって一歩ずつ）を、弦とホルンが大きく歌う。
+  Tail 2    変ホ長調の一瞬の明るさから A7 の一撃。9/8 の沈黙で息をのんで、頭へ。
 """
-import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import (Song, add_line, main, midi_report, nearest,  # noqa: E402,F401
-                    parse_line, parse_progression, phrase_arcs, voice_lead)
+import synths  # noqa: F401
+from engine import Song, chords, export, lead, line, near
 
-BAR_LENGTHS = [4] * 2 + [4] * 8 + [4] * 7 + [3.5] + [4] * 8 + [4, 4.5]
-SECTIONS = [("Intro", 0, 2), ("A", 2, 8), ("B", 10, 8), ("C", 18, 8), ("Tail", 26, 2)]
-
-CHORDS = (
-    ["Dm", "Dm"]
-    + ["Dm", "Dm", "Bb", "A", "Dm", "Gm/Bb", "Eb/G", "A7"]
-    + ["Gm", "Dm/F", "C", "A7", "Gm", "Dm/F", "Bb", "Bb7"]
-    + ["Ebm", "Ebm", "Cb", "Bb", "Ebm", "Abm/Cb", "Fb/Ab", "Bb7"]
-    + ["Eb", "A7"]
-)
-
-THEME = [  # D minor; C section plays it +1 semitone
-    "D4:1.5 A4:1.5 F4:1",                 # 3+3+2: the motif
-    "F4:.5 E4:.5 F4:.5 A4:.5 D5:2",       # turn, then leap to the octave
-    "D5:1.5 C5:1.5 Bb4:1",
-    "C#5:1.5 A4:1.5 E4:1",
-    "D5:1.5 F5:1.5 E5:1",
-    "D5:.5 C5:.5 Bb4:.5 A4:.5 G4:2",
-    "Eb5:1.5 D5:.5 Eb5:1 Bb4:1",          # Neapolitan colour (Eb)
-    "C#5:1.5 D5:.5 E5:1 C#5:1",
-]
-TAIL_MEL = ["G4:1.5 Bb4:1.5 Eb5:1", "C#5:1 r:3.5"]
-
-# B: call (pizzicato) and response (glockenspiel)
-B_PIZZ = [
-    "G4:.5 Bb4:.5 D5:.5 r:2.5",
-    "F4:.5 A4:.5 D5:.5 r:2.5",
-    "E4:.5 G4:.5 C5:.5 r:2.5",
-    "r:.5 E4:.5 r:.5 A4:.5 r:.5 C#5:.5 r:.5 E5:.5",   # off-beat, together
-    "r:2 G4:.5 Bb4:.5 D5:.5 r:.5",                    # now answers
-    "r:2 F4:.5 A4:.5 D5:.5 r:.5",
-    "Bb4:.5 D5:.5 F5:.5 r:2.5",
-    "r:3.5",
-]
-B_GLOCK = [
-    "r:2 D7:.5 Bb6:.5 G6:.5 r:.5",
-    "r:2 D7:.5 A6:.5 F6:.5 r:.5",
-    "r:2 C7:.5 G6:.5 E6:.5 r:.5",
-    "r:.5 E6:.5 r:.5 A6:.5 r:.5 C#7:.5 r:.5 E7:.5",
-    "D7:.5 Bb6:.5 G6:.5 r:2.5",                       # speaks first
-    "D7:.5 A6:.5 F6:.5 r:2.5",
-    "r:2 F6:.5 D6:.5 Bb5:.5 r:.5",
-    "r:3.5",
-]
-
-SEC_DYN = {"Intro": 0.92, "A": 1.0, "B": 0.8, "C": 1.08, "Tail": 1.12}
+BARS = [4] * 2 + [4] * 8 + [4] * 7 + [3.5] + [4] * 8 + [4] * 8 + [4, 4.5]
+AT = [sum(BARS[:i]) for i in range(len(BARS) + 1)]
+SECTIONS = [("Intro", 0, AT[2]), ("A", AT[2], AT[10]), ("B", AT[10], AT[18]), ("C", AT[18], AT[26]), ("Rise", AT[26], AT[34]), ("Tail", AT[34], AT[36])]
+PROG = ("Dm Dm Dm Dm Bb A Dm Gm/Bb Eb/G A7 "
+        "Gm Dm/F C A7 Gm Dm/F Bb Bb7 "
+        "Ebm Ebm Cb Bb Ebm Abm/Cb Fb/Ab Bb7 "
+        "Gb Db/F Ebm Cbmaj7 Gb/Bb Abm7 Fm7b5 Bb7 "
+        "Eb A7")
+THEME = """D4>:1.5 A4>:1.5 F4:1 | F4.:.5 E4.:.5 F4.:.5 A4.:.5 D5>:2 | D5>:1.5 C5>:1.5 Bb4:1 | C#5>:1.5 A4>:1.5 E4:1
+ | D5>:1.5 F5>:1.5 E5:1 | D5.:.5 C5.:.5 Bb4.:.5 A4.:.5 G4>:2 | Eb5>:1.5 D5:.5 Eb5:1 Bb4:1 | C#5>:1.5 D5:.5 E5:1 C#5:1"""
+RISE = """Db5:1 Gb5(:1.5 Ab5(:.5 Bb5(:1 | Ab5:1.5 F5(:.5 Db5(:2 | Eb5:1 Gb5(:1.5 Ab5(:.5 Bb5(:1 | Gb5:1.5 Ab5(:.5 Bb5(:1 Cb6(:1
+ | Db6:2 Bb5(:1 Gb5(:1 | Cb6:1.5 Bb5(:.5 Ab5(:1 Eb5(:1 | Ab5:1 Cb6(:1 Eb6(:1.5 Cb6(:.5 | D6:2 Bb5(:1 Ab5(:1"""
+B_PIZZ = """G4:.5 Bb4:.5 D5:.5 r:2.5 | F4:.5 A4:.5 D5:.5 r:2.5 | E4:.5 G4:.5 C5:.5 r:2.5 | r:.5 E4:.5 r:.5 A4:.5 r:.5 C#5:.5 r:.5 E5:.5
+ | r:2 G4:.5 Bb4:.5 D5:.5 r:.5 | r:2 F4:.5 A4:.5 D5:.5 r:.5 | Bb4:.5 D5:.5 F5:.5 r:2.5"""
+B_GLOCK = """r:2 D7:.5 Bb6:.5 G6:.5 r:.5 | r:2 D7:.5 A6:.5 F6:.5 r:.5 | r:2 C7:.5 G6:.5 E6:.5 r:.5 | r:.5 E6:.5 r:.5 A6:.5 r:.5 C#7:.5 r:.5 E7:.5
+ | D7:.5 Bb6:.5 G6:.5 r:2.5 | D7:.5 A6:.5 F6:.5 r:2.5 | r:2 F6:.5 D6:.5 Bb5:.5 r:.5"""
 
 
 def build():
-    song = Song("big", bpm=125, bars=28, beats_per_bar=4, seed=23, sections=SECTIONS,
-                bar_lengths=BAR_LENGTHS)
-    horn = song.track("Horns", 0, 60, pan=52, reverb=66, role="melody", range=(41, 79))
-    tbn = song.track("Trombones", 1, 57, pan=40, reverb=60, range=(40, 72))
-    acc = song.track("Accordion", 2, 21, pan=86, reverb=52, range=(53, 93))
-    riff = song.track("LowStrings", 3, 48, pan=56, reverb=48, range=(36, 72))
-    trem = song.track("TremStr", 4, 44, pan=70, reverb=72, range=(52, 88))
-    tuba = song.track("Tuba", 5, 58, pan=66, reverb=45, role="bass", range=(28, 58))
-    timp = song.track("Timpani", 6, 47, pan=60, reverb=62, range=(38, 57))
-    pizz = song.track("Pizzicato", 7, 45, pan=26, reverb=50, role="melody", range=(36, 84))
-    glock = song.track("Glock", 8, 9, pan=102, reverb=64, role="melody", range=(72, 108))
-    drums = song.track("Drums", 9, 48, pan=64, reverb=50, role="drums")   # Orchestra kit
+    s = Song("big", 125, intro=8, body=AT[36] - 8, seed=24)
+    T = s.track
+    hrn = T("horn", gain=-19, dyn=18, pan=-.25, sends={"hall": -9}, eq=[("pk", 900, 1.5, .8), ("hs", 5000, 2)], hum=.007)
+    hst = T("horn_stac", gain=-24, dyn=18, pan=-.25, sends={"hall": -9}, hum=.006)
+    tbn = T("trombone", gain=-23, dyn=18, pan=.22, sends={"hall": -10}, eq=[("hs", 4000, 1.5)], hum=.008)
+    tbs = T("trombone_stac", gain=-22, dyn=18, pan=.22, sends={"hall": -10}, hum=.006)
+    tpt = T("trumpet", gain=-22.5, dyn=18, pan=.08, sends={"hall": -9}, eq=[("hp", 180), ("pk", 3000, -1.5, .8)], hum=.007)
+    tps = T("trumpet_stac", gain=-25, dyn=18, pan=.08, sends={"hall": -9}, eq=[("hp", 180)], hum=.006)
+    tub = T("tuba", gain=-23, dyn=18, pan=.12, sends={"hall": -13}, hum=.008)
+    csp = T("cellos_spic", gain=-20.5, dyn=20, pan=.3, sends={"stage": -11, "hall": -15}, eq=[("pk", 1500, 2, .8)], hum=.005)
+    vsp = T("violas_spic", gain=-26, dyn=20, pan=-.1, sends={"stage": -11, "hall": -15}, hum=.005)
+    vns = T("violins_spic", gain=-27.5, dyn=20, pan=-.4, sends={"stage": -11, "hall": -13}, eq=[("hp", 200)], hum=.005)
+    bsp = T("bass_spic", gain=-22, dyn=18, pan=.2, sends={"stage": -13}, hum=.005)
+    vln = T("violins", gain=-20.5, dyn=16, pan=-.35, unison=2, sends={"hall": -9}, eq=[("hp", 180), ("pk", 2800, -2, .9)], hum=.01)
+    trm = T("violins_trem", gain=-26, dyn=16, pan=-.3, sends={"hall": -9}, eq=[("hp", 200)], hum=.01)
+    vtr = T("violas_trem", gain=-28, dyn=16, pan=.2, sends={"hall": -10}, hum=.01)
+    pad = T("pad_up", "strings_warm", gain=-28, dyn=14, width=1.3, sends={"hall": -9}, eq=[("hp", 150)], hum=.01, rel=.35)
+    acc = T("accordion", gain=-26, dyn=16, pan=.42, width=.7, sends={"stage": -11}, eq=[("hp", 220), ("pk", 2600, -2, .8)], hum=.005)
+    clr = T("clarinet_stac", gain=-27, dyn=16, pan=.3, sends={"stage": -11}, hum=.005)
+    piz = T("violins_pizz", gain=-22, dyn=16, pan=-.5, sends={"stage": -9, "hall": -14}, hum=.004)
+    pzl = T("cellos_pizz", gain=-24, dyn=18, pan=.35, sends={"stage": -11}, hum=.005)
+    glk = T("glock", gain=-25.5, dyn=14, pan=.5, sends={"hall": -8}, eq=[("hp", 500)], hum=.003)
+    ink = T("inkdrop", "drop", gain=-27, dyn=14, pan=.1, sends={"cave": -6}, hum=0)
+    hrp = T("harp", gain=-25, dyn=18, pan=.45, sends={"hall": -8}, eq=[("hp", 110), ("hs", 5000, 2)], hum=.005)
+    org = T("organ_soft", gain=-31, dyn=12, sends={"hall": -9}, eq=[("hp", 90)], hum=.0)
+    cho = T("choir", gain=-29, dyn=14, width=1.3, sends={"hall": -7}, eq=[("hp", 200)], hum=.015)
+    tim = T("timpani", gain=-23, dyn=22, pan=-.05, sends={"hall": -11}, hum=.004)
+    gc = T("gran_cassa", gain=-23.5, dyn=20, sends={"hall": -12}, hum=.004)
+    kk = T("kick_orch", gain=-28, dyn=18, sends={"stage": -14}, hum=.003)
+    sn = T("snare", gain=-28, dyn=22, pan=.05, sends={"stage": -12, "hall": -15}, hum=.004)
+    tlo = T("tom_lo", gain=-31, dyn=20, pan=.3, sends={"stage": -11}, hum=.004)
+    thi = T("tom_hi", gain=-32, dyn=20, pan=-.3, sends={"stage": -11}, hum=.004)
+    wd = T("wood", gain=-31, dyn=18, pan=.2, sends={"stage": -9}, hum=.003)
+    cr = T("crash", gain=-27, dyn=16, pan=-.2, sends={"hall": -11}, eq=[("hp", 300)], hum=0)
+    swl = T("cym_swell_2", gain=-28, dyn=16, pan=.2, sends={"hall": -11}, hum=0)
+    tam = T("tamb", gain=-34, dyn=16, pan=-.4, sends={"stage": -12}, eq=[("hp", 1500)], hum=.004)
+    bom = T("boom", gain=-26, dyn=10, sends={"hall": -14}, hum=0)
+    s.buses = {"master": dict(comp=dict(thr=-13, ratio=1.9, attack=.02, release=.16), eq=[("hp", 34), ("ls", 80, -3), ("pk", 330, -1.5, .7), ("hs", 6500, 2.5)], drive=.8)}
 
-    bs = song.bar_start
-    prog = parse_progression(CHORDS, 4, BAR_LENGTHS)
-
-    def sec_of(bar):
-        return next(n for n, b0, nb in SECTIONS if b0 <= bar < b0 + nb)
-
-    def lens(b0, n):
-        return BAR_LENGTHS[b0:b0 + n]
-
-    # ---------------- theme
+    prog = chords(PROG, BARS)
+    ch = [c for t, d, c in prog]
     mel = []
 
-    def place(track, bars, b0, vel, transpose=0, **kw):
-        notes = parse_line(bars, 4, transpose=transpose, bar_lengths=lens(b0, len(bars)))
-        add_line(track, notes, bs(b0), vel, **kw)
-        return [(s + bs(b0), d, p) for s, d, p in notes]
+    def theme(b0, sh, full):
+        ns = line(THEME, AT[b0], sh)
+        hrn.play(ns, vel=.82, legato=.94)
+        tbn.play([(b, d, p - 12, dv, fl) for b, d, p, dv, fl in ns], vel=.8, legato=.92)
+        hst.play([n for n in ns if n[1] <= 1.5], vel=.7, legato=.5)                 # 出だしの輪郭
+        if full:
+            tpt.play(ns, vel=.8, legato=.94)
+            vln.play([(b, d, p + 12, dv, fl) for b, d, p, dv, fl in ns], vel=.82, legato=.98)
+        return [(b, d, p) for b, d, p, *_ in ns]
+    mel += theme(2, 0, False)
+    mel += theme(18, 1, True)
+    r = line(RISE, AT[26])
+    mel += vln.play(r, vel=.85, legato=1.03)
+    hrn.play([(b, d, p - 12, dv, fl) for b, d, p, dv, fl in r], vel=.86, legato=1.02)
+    tpt.play([n for n in r if n[0] >= AT[30]], vel=.70, legato=1.0)
+    tl = line("G4>:1.5 Bb4>:1.5 Eb5>:1 | C#5>:1", AT[34])
+    for t, o in ((hrn, 0), (tpt, 0), (tbn, -12), (vln, 12)):
+        t.play([(b, d, p + o, dv, fl) for b, d, p, dv, fl in tl], vel=.9, legato=.95)
+    pz = line(B_PIZZ, AT[10])
+    piz.play(pz, vel=.8), clr.play(pz, vel=.55, legato=.6)
+    gl = line(B_GLOCK, AT[10])
+    glk.play(gl, vel=.75)
+    ink.play([(b, d, p - 12, dv, fl) for b, d, p, dv, fl in gl], vel=.7)
+    vln.play(line("r:4 | r:4 | r:4 | r:4 | G5:2 A5(:1 Bb5(:1 | A5:2 F5(:2 | D5:1 F5(:1 Bb5(:2", AT[10]), vel=.45)
 
-    mel += place(horn, THEME, 2, 88, accent=12, lag=0.004)
-    place(tbn, THEME, 2, 78, transpose=-12, accent=12)
-    mel += place(horn, THEME, 18, 96, transpose=1, accent=12, lag=0.004)
-    place(tbn, THEME, 18, 84, transpose=-11, accent=12)
-    place(acc, THEME, 18, 80, transpose=13, accent=10, legato=0.9)
-    mel += place(horn, TAIL_MEL, 26, 102, accent=10)
-    place(tbn, TAIL_MEL, 26, 92, transpose=-12, accent=10)
-    mel += place(pizz, B_PIZZ, 10, 74, legato=0.6, accent=6)
-    mel += place(glock, B_GLOCK, 10, 94, legato=0.8, accent=6)
+    def strong(t0, t1):
+        return {p % 12 for b, d, p in mel if b < t1 - 1e-6 and b + d > t0 + 1e-6}
+    sec = lambda t: next(n for n, a, b in SECTIONS if a <= t < b)
+    v3 = v4 = None
+    for i, (t, d, c) in enumerate(prog):
+        k = sec(t)
+        r0 = near(c.bass, 38, 33, 45)
+        # ------------ 低い弦の刻み（3+3+2）
+        if k in ("A", "C") or i in (1, 34):
+            dy = .75 if i == 1 else 1
+            b2 = near(c.bass, 43, 38, 50)
+            x = near(c.root, b2 + 6, b2 + 3, b2 + 9) if c.bass != c.root else b2 + 7
+            for j, p in enumerate((b2, b2, b2 + 12, b2, b2, b2 + 12, x, b2 + 12)):
+                a = (.95 if j in (0, 3, 6) else .62) * dy
+                csp.n(t + j * .5, .4, p, a)
+                if k == "C":
+                    vsp.n(t + j * .5, .4, p + 12, a * .9)
+                    for h in (0, .25):
+                        vns.n(t + j * .5 + h, .2, near(c.pcs[[0, 1, 2][j % 3]], 76, 68, 86), (.66 if h == 0 and j in (0, 3, 6) else .42))
+                if j in (0, 3, 6):
+                    bsp.n(t + j * .5, .5, near(c.bass, 38, 33, 45), .85 * dy)
+        # ------------ 裏打ち
+        if k == "A":
+            v3 = lead(c, v3, 3, 57, 74, avoid=strong(t, t + d))
+            for j in (2, 5, 7):
+                for p in v3:
+                    acc.n(t + j * .5, .34, p, .82 if j == 5 else .7), clr.n(t + j * .5, .3, p, .5)
+        if k == "C":
+            v3 = lead(c, v3, 3, 60, 77, avoid=strong(t, t + d))
+            for j in (0, 3, 6):
+                for p in v3:
+                    tps.n(t + j * .5, .3, p, .62)
+            for p in lead(c, None, 3, 50, 65):
+                tbs.n(t, .4, p, .7), tbs.n(t + 1.5, .4, p, .62)
+        # ------------ 伸ばす和音
+        if k in ("B", "C", "Rise", "Tail", "Intro") and i not in (17, 35):
+            v4 = lead(c, v4, 4, 57, 79, avoid=strong(t, t + d))
+            for p in v4:
+                (trm if p >= 62 else vtr).n(t, d + .03, p, {"B": .4, "C": .66, "Rise": .5, "Tail": .85, "Intro": .5 + .3 * i}[k])
+                if k in ("B", "Rise"):
+                    pad.n(t, d + .05, p, .5 if k == "B" else .72)
+        if k == "B" and i != 17:
+            for p in lead(c, None, 3, 55, 70):
+                acc.n(t, d - .1, p, .42)
+            pzl.n(t, 1, r0 + 12, .62), pzl.n(t + 2, 1, near(c.fifth, r0 + 14, 40, 58), .5)
+            tub.n(t, 1.8, r0, .42)
+        if k == "Rise":
+            ts = c.tones(near(c.bass, 49, 44, 55), 92)
+            for j in range(16):
+                hrp.n(t + j * .25, 1, ts[min([0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1][j], len(ts) - 1)], .5 + (.12 if j % 4 == 0 else 0))
+            for p in lead(c, None, 4, 55, 76):
+                cho.n(t, d + .1, p, .62 + .02 * (i - 26))
+            for p in lead(c, None, 3, 48, 65):
+                tbn.n(t, d - .1, p, .58)
+            org.n(t, d, r0, .7), org.n(t, d, r0 + 12, .6)
+            for j in range(8):
+                csp.n(t + j * .5, .4, r0 + (12 if j % 2 else 0), .72 if j % 4 == 0 else .52)
+        # ------------ 低音
+        if k in ("A", "C", "Rise", "Tail") and i not in (35,):
+            for o, ln, v in ((0, 1.4, .85), (1.5, 1.4, .72), (3, .9, .78)):
+                tub.n(t + o, ln, r0, v)
+        if k == "Rise":
+            bsp.n(t, .6, r0, .8), bsp.n(t + 1.5, .6, r0, .7), bsp.n(t + 3, .6, r0, .74)
 
-    horn.cc(0, 11, 96)
-    phrase_arcs(horn, bs(2), 32, 92, 116)
-    phrase_arcs(horn, bs(18), 32, 98, 120)
-    horn.cc(bs(26), 11, 120)
-    tbn.cc(0, 11, 100)
-    pizz.cc(0, 11, 110)
-    glock.cc(0, 11, 100)
+    # ------------ 総奏の一撃：頭、7/8 の小節、最後の A7
+    def hit(t, c, v, d=.6):
+        for p in lead(c, None, 4, 50, 72):
+            tbs.n(t, d, p, v), hst.n(t, d, p + (12 if p < 56 else 0), v)
+        for p in lead(c, None, 3, 65, 82):
+            tps.n(t, d, p, v * .95), vns.n(t, d, p, v), trm.n(t, d, p, v * .8)
+        b2 = near(c.bass, 38, 33, 45)
+        csp.n(t, .5, b2 + 12, v), bsp.n(t, .5, b2, v), tub.n(t, d, b2, v)
+        gc.n(t, 1, 60, v), acc.n(t, .4, near(c.root, 65, 60, 72), v * .8)
+    hit(0, ch[0], 1, 1.2)
+    bom.n(0, 1, 60, .9), cr.n(0, 2, 60, .8), tim.n(0, 1, 38, 1)
+    for o, v in ((0, 1), (1.5, .85), (2.5, .92)):
+        hit(AT[17] + o, ch[17], v), tim.n(AT[17] + o, .5, 46, v)
+    cr.n(AT[17], 1.5, 60, .7)
+    hit(AT[35], ch[35], 1, 1.0), tim.n(AT[35], 1.2, 45, 1), bom.n(AT[35], 1, 60, 1)
 
-    def strong_pcs(t0, t1):
-        out = set()
-        for s, d, p in mel:
-            if s < t1 and s + d > t0:
-                b, pos = song.bar_of(max(s, t0))
-                if pos in (0, 2):
-                    out.add(p % 12)
-        return out
-
-    # ---------------- tuba (bass line)
-    prev = 38
-    for start, dur, ch in prog:
-        bar, _ = song.bar_of(start)
-        sec = sec_of(bar)
-        root = nearest(ch.bass, prev, 31, 50)
-        prev = root
-        k = SEC_DYN[sec]
-        if bar == 27:
-            tuba.note(start, 1.0, root, 112)
-        elif bar == 17:   # 7/8: 3+2+2 hits
-            for t, d in ((0, 1.2), (1.5, 0.8), (2.5, 0.8)):
-                tuba.note(start + t, d, root, 100)
-        elif sec == "B":
-            tuba.note(start, 1.9, root, 80 * k)
-            tuba.note(start + 2, 1.9, root, 70 * k)
-        else:
-            tuba.note(start, 1.4, root, 96 * k)
-            tuba.note(start + 1.5, 1.4, root, 84 * k)
-            tuba.note(start + 3, 0.9, root, 88 * k)
-    tuba.cc(0, 11, 104)
-
-    # ---------------- low-string riff, accents 3+3+2 (Intro bar 2, A, C, Tail bar 1)
-    for start, dur, ch in prog:
-        bar, _ = song.bar_of(start)
-        sec = sec_of(bar)
-        if not (sec in ("A", "C") or bar in (1, 26)):
-            continue
-        b = nearest(ch.bass, 45, 38, 50)
-        x = nearest(ch.root, b + 6, b + 3, b + 9) if ch.bass != ch.root else b + 7
-        shape = [b, b, b + 12, b, b, b + 12, x, b + 12]
-        acc_pos = (0, 3, 6)
-        k = SEC_DYN[sec] * (0.75 if bar == 1 else 1.0)
-        for j in range(8):
-            v = (116 if j in acc_pos else 76) * k
-            riff.note(start + j * 0.5, 0.3, shape[j], v, jitter=0.004)
-    riff.cc(0, 11, 118)
-
-    # ---------------- accordion: off-accent stabs in A (eighths 2, 5, 7)
-    prevv = None
-    for start, dur, ch in prog:
-        bar, _ = song.bar_of(start)
-        if sec_of(bar) != "A":
-            continue
-        v = voice_lead(ch, prevv, 3, 55, 72, avoid=strong_pcs(start, start + dur))
-        prevv = v
-        for j in (2, 5, 7):
-            for p in v:
-                acc.note(start + j * 0.5, 0.32, p, 84 + (10 if j == 5 else 0), jitter=0.004)
-    acc.cc(0, 11, 112)
-    # B: accordion holds the harmony with a bellows swell every bar
-    prevv = None
-    for start, dur, ch in prog:
-        bar, _ = song.bar_of(start)
-        if sec_of(bar) != "B" or bar == 17:
-            continue
-        v = voice_lead(ch, prevv, 3, 55, 70, avoid=strong_pcs(start, start + dur))
-        prevv = v
-        for p in v:
-            acc.note(start, dur - 0.05, p, 58)
-        acc.ramp(start, start + 2.5, 58, 96)
-        acc.ramp(start + 2.5, start + dur, 96, 62)
-    acc.cc(bs(17), 11, 100)
-    acc.cc(bs(18), 11, 100)
-
-    # ---------------- tremolo strings: Intro swell, B and C pads, Tail
-    prevv = None
-    for start, dur, ch in prog:
-        bar, _ = song.bar_of(start)
-        sec = sec_of(bar)
-        if sec == "A" or bar == 17 or bar == 27:
-            prevv = None
-            continue
-        v = voice_lead(ch, prevv, 4, 55, 84, avoid=strong_pcs(start, start + dur))
-        prevv = v
-        for p in v:
-            trem.note(start, dur + 0.02, p, 70 * SEC_DYN[sec], jitter=0.01)
-    trem.cc(0, 11, 112)              # forte-piano: the opening hit, then
-    trem.ramp(1.0, bs(2) - 0.25, 45, 112)   # a crescendo into A
-    trem.cc(bs(2), 11, 40)          # A: strings silent; value only matters at B
-    trem.ramp(bs(10), bs(17), 78, 100, step=1)
-    trem.ramp(bs(18), bs(26), 92, 112, step=1)
-    trem.ramp(bs(26), bs(27), 104, 124)
-    trem.cc(bs(27), 11, 112)
-
-    # ---------------- tutti hits: Intro downbeat, the 7/8 bar, Tail bar 2
-    def hit(t, ch, vel, n=4, lo=50, hi=74, d=0.7):
-        v = voice_lead(ch, None, n, lo, hi)
-        for p in v:
-            riff.note(t, d, p - 12 if p - 12 >= 36 else p, vel)
-            acc.note(t, d * 0.6, p if p >= 55 else p + 12, vel - 10)
-            trem.note(t, d, p + 12, vel - 10)
-    dm, bb7, a7 = prog[0][2], prog[17][2], prog[-1][2]
-    hit(0, dm, 112, d=1.2)
-    for t in (0, 1.5, 2.5):
-        hit(bs(17) + t, bb7, 104 if t == 0 else 96, d=0.6)
-        tbn.note(bs(17) + t, 0.6, 58, 96)   # Bb3
-        tbn.note(bs(17) + t, 0.6, 62, 90)   # D4
-        horn.note(bs(17) + t, 0.6, 68, 92)  # Ab4 (the 7th)
-    hit(bs(27), a7, 116, d=1.0)
-
-    # ---------------- timpani
-    D2, A2, Eb2, Bb2 = 38, 45, 39, 46
-    timp.note(0, 1.0, D2, 118)
-    roll_start, roll_end = 1.0, bs(2)
-    n = int((roll_end - roll_start) * 4)
-    for i in range(n):   # 16th-note roll, crescendo into A
-        timp.note(roll_start + i * 0.25, 0.25, D2 if i < n - 4 else A2, 40 + 76 * i / n, jitter=0.003)
-    for bar in list(range(2, 10)) + list(range(18, 26)):
-        root, fifth = (D2, A2) if bar < 18 else (Eb2, Bb2)
-        start = bs(bar)
-        timp.note(start, 0.5, root, 108 if bar in (2, 18) else 92)
-        timp.note(start + 1.5, 0.5, fifth, 76)
-        if bar in (9, 25):
-            for i, t in enumerate((3, 3.25, 3.5, 3.75)):
-                timp.note(start + t, 0.25, fifth if i < 2 else root, 80 + 8 * i)
-    for bar in range(10, 17):
-        timp.note(bs(bar), 0.8, D2 if bar % 2 == 0 else A2, 62)
-    for t in (0, 1.5, 2.5):
-        timp.note(bs(17) + t, 0.5, Bb2, 108)
-    for i in range(16):    # Tail bar 1: roll on Eb
-        timp.note(bs(26) + i * 0.25, 0.25, Eb2, 70 + 3 * i, jitter=0.003)
-    timp.note(bs(27), 1.2, A2, 120)
-    timp.cc(0, 11, 110)
-
-    # ---------------- percussion (Orchestra kit)
-    BD, SN, CR, WB = 36, 38, 49, 77
-    d = drums
-    d.note(0, 2, CR, 100)
-    d.note(0, 0.5, BD, 112)
-    for i in range(8):   # snare roll in Intro bar 2
-        d.note(bs(1) + 2 + i * 0.25, 0.2, SN, 44 + 7 * i, jitter=0.003)
-    for bar in list(range(2, 10)) + list(range(18, 26)):
-        s = bs(bar)
-        k = SEC_DYN[sec_of(bar)]
-        if bar in (2, 18):
-            d.note(s, 2, CR, 96)
-        for j in (0, 3, 6):
-            d.note(s + j * 0.5, 0.3, BD, (100 if j == 0 else 86) * k)
-        d.note(s + 2, 0.3, SN, 84 * k)
-        d.note(s + 3.5, 0.3, SN, 60 * k)
-        if bar in (5, 21):      # displaced accent: snare on the "and" of 2
-            d.note(s + 1.5, 0.3, SN, 88 * k)
-    for bar in range(10, 17):
-        s = bs(bar)
-        d.note(s, 0.3, BD, 76)
-        for j in range(8):
-            d.note(s + j * 0.5, 0.2, WB, 46 + (18 if j in (0, 3, 6) else 0), jitter=0.004)
-    for t in (0, 1.5, 2.5):
-        d.note(bs(17) + t, 0.3, BD, 108)
-    d.note(bs(17), 1.5, CR, 90)
+    # ------------ ティンパニ
+    for i in range(28):                                         # 最初のロール
+        tim.n(1 + i * .25, .25, 38 if i < 24 else 45, .28 + .6 * i / 28)
     for i in range(16):
-        d.note(bs(26) + i * 0.25, 0.2, SN, 50 + 4 * i, jitter=0.003)
-    # no cymbal on the last hit: its ring would fill the silence
-    d.note(bs(27), 0.5, BD, 120)
-    d.cc(0, 11, 100)
-    return song
+        tim.n(AT[34] + i * .25, .25, 39, .5 + .025 * i)
+    for i in range(2, 34):
+        t, k, c = AT[i], sec(AT[i]), ch[i]
+        lo, hi = (38, 45) if i < 18 else (39, 46) if i < 26 else (near(c.bass, 43, 40, 51), near(c.fifth, 45, 40, 53))
+        if k in ("A", "C"):
+            tim.n(t, .5, lo, .92 if i in (2, 18) else .78), tim.n(t + 1.5, .5, hi, .6), tim.n(t + 3, .5, lo, .55)
+            if i in (9, 25):
+                for j in range(4):
+                    tim.n(t + 3 + j * .25, .25, hi if j < 2 else lo, .66 + .08 * j)
+        elif k == "B" and i != 17:
+            tim.n(t, .8, lo if i % 2 == 0 else hi, .42)
+        elif k == "Rise":
+            tim.n(t, .8, lo, .85), tim.n(t + 2.5, .4, lo, .5), tim.n(t + 3, .5, hi, .6)
+            if i == 33:
+                for j in range(8):
+                    tim.n(t + 2 + j * .25, .25, hi, .5 + .06 * j)
+    # ------------ 打楽器
+    for j in range(8):
+        sn.n(AT[1] + 2 + j * .25, .2, 60, .36 + .06 * j)
+    for i in list(range(2, 10)) + list(range(18, 26)):
+        t, full = AT[i], i >= 18
+        for j in (0, 3, 6):
+            gc.n(t + j * .5, .5, 60, .8 if j == 0 else .6), kk.n(t + j * .5, .3, 60, .8)
+        sn.n(t + 2, .2, 60, .74), sn.n(t + 3.5, .2, 60, .42)
+        if full:
+            for j in range(8):
+                tam.n(t + j * .5, .2, 60, .7 if j in (0, 3, 6) else .42)
+            for j in (1, 2.5, 3.25, 3.75):
+                thi.n(t + j, .2, 60, .5)
+        for j in ((.5, 1, 2.5) if i % 2 else (1, 2.5, 3)):
+            tlo.n(t + j, .2, 60, .5 + (.1 if full else 0))
+        if i % 4 == 1:
+            for j in range(6):
+                (thi if j < 3 else tlo).n(t + 2.5 + j * .25, .2, 60, .55 + .06 * j)
+        if i in (5, 21):
+            sn.n(t + 1.5, .2, 60, .78)
+    for i in range(10, 17):
+        gc.n(AT[i], .5, 60, .42)
+        for j in range(8):
+            wd.n(AT[i] + j * .5, .1, 60, .62 if j in (0, 3, 6) else .36)
+    for i in range(26, 34):
+        t = AT[i]
+        gc.n(t, .5, 60, .85), kk.n(t, .3, 60, .8), kk.n(t + 1.5, .3, 60, .55), kk.n(t + 2.5, .3, 60, .6)
+        sn.n(t + 2, .3, 60, .78)
+        for j in range(8):
+            tam.n(t + j * .5, .2, 60, .58 if j % 2 == 0 else .4)
+        if i % 2:
+            for j in range(4):
+                (thi if j < 2 else tlo).n(t + 3 + j * .25, .2, 60, .55 + .07 * j)
+    for j in range(16):
+        sn.n(AT[34] + j * .25, .2, 60, .4 + .035 * j)
+    for i, v in ((2, .85), (18, .95), (26, 1.0), (30, .7), (34, .9)):
+        cr.n(AT[i], 2, 60, v)
+    for i in (9, 25, 33):
+        swl.n(AT[i] + 1.8, 2, 60, .7)
+    bom.n(AT[18], 1, 60, .7), bom.n(AT[26], 1, 60, .9)
+    for t in (tim, gc, cr):
+        t.swell((AT[10] - .1, 0), (AT[10], 0))
+    return s
 
 
 if __name__ == "__main__":
-    main(build(), keep_work="--keep" in sys.argv, loop_key="big")
+    export(build(), "big")

@@ -1,0 +1,11 @@
+/Brass/F Horn/stac/
+/Brass/F Horn/sus/
+/Brass/Tenor Trombone/
+/Brass/Trumpet/stac/
+/Brass/Trumpet/sus/
+/Brass/Trumpet/susvib/
+/Brass/Tuba/
+/Strings/
+/Woodwinds/
+/Percussion/
+!/Percussion/temp/

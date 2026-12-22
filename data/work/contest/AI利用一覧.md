@@ -11,7 +11,7 @@
 | 紙芝居の絵コンテ（56通＋色つき56場面） | Codex CLI（gpt-6.1-sol、gpt-6.2-sol）、Claude（Opus 5.5） | 見せ方の決まり（動かさない・大きさをそろえる・吹き出しをやめる等）の決定 | `data/work/kamishibai/` |
 | 物語の英文（56通・280行）と和訳、追伸 | Claude（Opus 5.5）が執筆、gpt-6.1-sol が点検、gpt-6-astra が修正 | 物語の筋と人物の決定 | `products/word-guild/data/story.json` ほか |
 | 語の和訳・品詞・例句（1,400語＋まれびと280語） | Claude（Haiku 5.5 ほか）、gpt-6-luna で照合 | 語の選び方の決定 | `products/word-guild/data/words.json`、`rare.json` |
-| 曲（4曲） | Claude（Opus 5.5）が音符をPythonで書き、FluidSynth と FluidR3_GM（MIT）で音にした。音声生成AIは使っていない | 採否と注文（雰囲気、使う場面） | `tools/music/*.py`、`products/word-guild/audio/` |
+| 曲（5曲） | Claude が音符をPythonで書いた。主題は Opus 5.5（郵便局・配達・大物・白紙卿）、編曲と新しい場面、まれびとの曲は Opus 5.6。音は録音素材（VSCO 2 CE と VCSL、CC0。FluidR3_GM、MIT）と、自作の合成音で作った。音楽生成AIは使っていない | 採否と注文（雰囲気、使う場面） | `tools/music/*.py`、`products/word-guild/audio/` |
 | 効果音 | Claude がコードで合成（WebAudio） | — | `products/word-guild/guild/music.mjs` |
 | 英語の読みあげ | 端末の音声合成（Web Speech API）。録音や音声生成AIは使っていない | — | `products/word-guild/guild/dom.mjs` |
 

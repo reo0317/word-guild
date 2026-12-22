@@ -1,22 +1,22 @@
 {
-  "post": {
-    "file": "base.m4a",
-    "loopEnd": 80.64
-  },
-  "delivery": {
-    "file": "quest.m4a",
-    "loopEnd": 80.0
-  },
-  "big": {
-    "file": "big.m4a",
-    "loopEnd": 53.76
-  },
-  "rare": {
-    "file": "rare.m4a",
-    "loopEnd": 51.2
-  },
-  "boss": {
-    "file": "boss.m4a",
-    "loopEnd": 64.0
-  }
+ "rare": [
+  10.173832,
+  59.404603
+ ],
+ "post": [
+  7.16102,
+  111.41322
+ ],
+ "big": [
+  7.86,
+  73.14
+ ],
+ "delivery": [
+  8.02,
+  104.02
+ ],
+ "boss": [
+  10.02,
+  76.02
+ ]
 }
