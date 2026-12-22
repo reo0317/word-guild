@@ -18,46 +18,29 @@
      "h": "girl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夜"
   },
   {
    "bg": "cbg-hotel-hall",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-3",
-     "x": 0.42,
-     "h": "girl",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "tone": "夜",
+   "close": "cicons-43-2"
   },
   {
-   "bg": "cbg-hotel-hall--corner-door-ajar",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.59,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "bg": "cbg-hotel-hall",
+   "who": [],
+   "icon": [],
+   "tone": "夜",
+   "close": "cicons-43-3"
   },
   {
-   "bg": "cbg-hotel-hall--corner-door-ajar",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.52,
-     "h": "girl"
-    },
-    {
-     "part": "cpuppet-fuurou-3",
-     "x": 0.75,
-     "h": "owl"
-    }
-   ],
-   "icon": []
+   "bg": "cbg-hotel-hall",
+   "who": [],
+   "icon": [],
+   "tone": "夜",
+   "close": "cicons-43-4"
   }
  ]
 }

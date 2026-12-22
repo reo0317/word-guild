@@ -41,14 +41,14 @@
    "bg": "cbg-office",
    "who": [
     {
-     "part": "cpuppet-fuurou-2",
-     "x": 0.57,
-     "h": "owl"
-    },
-    {
      "part": "cpuppet-tsumugi-3",
      "x": 0.32,
      "h": "girl"
+    },
+    {
+     "part": "cpuppet-fuurou-2",
+     "x": 0.57,
+     "h": "owl"
     }
    ],
    "icon": []

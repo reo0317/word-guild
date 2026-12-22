@@ -35,20 +35,15 @@
   },
   {
    "bg": "cbg-warehouse--open-crate",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-5",
-     "x": 0.35,
-     "h": "girl",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "close": "cicons-26-3"
   },
   {
    "bg": "cbg-square",
    "who": [],
-   "icon": []
+   "icon": [],
+   "tone": "濃霧"
   }
  ]
 }

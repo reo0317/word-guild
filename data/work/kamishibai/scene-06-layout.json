@@ -23,24 +23,15 @@
      "h": "owl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夜"
   },
   {
-   "bg": "cbg-office--bottom-drawer-open",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-5",
-     "x": 0.54,
-     "h": "girl"
-    },
-    {
-     "part": "cpuppet-fuurou-1",
-     "x": 0.75,
-     "h": "owl",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "bg": "cbg-office",
+   "who": [],
+   "icon": [],
+   "tone": "夜",
+   "close": "cicons-06-2"
   },
   {
    "bg": "cbg-office--lights-out",
@@ -61,7 +52,8 @@
   {
    "bg": "cbg-hill--streetlamps-lit",
    "who": [],
-   "icon": []
+   "icon": [],
+   "tone": "夜"
   }
  ]
 }

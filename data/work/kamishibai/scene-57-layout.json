@@ -30,18 +30,24 @@
    "bg": "cbg-lighthouse--night-dark",
    "who": [
     {
-     "part": "cpuppet-tsumugi-3",
-     "x": 0.3,
-     "h": "girl"
+     "part": "cpuppet-fuurou-1",
+     "x": 0.4,
+     "h": "owl"
     },
     {
-     "part": "cpuppet-blank-2",
-     "x": 0.7,
+     "part": "cpuppet-blank-1",
+     "x": 0.68,
      "h": "adult",
      "flip": true
     }
    ],
    "icon": []
+  },
+  {
+   "bg": "cbg-lighthouse--night-dark",
+   "who": [],
+   "icon": [],
+   "close": "cicons-25-3"
   },
   {
    "bg": "cbg-lighthouse--night-dark",
@@ -95,20 +101,52 @@
    "icon": []
   },
   {
-   "bg": "cbg-cape--dawn-clear",
+   "bg": "cbg-cape",
+   "who": [],
+   "icon": [],
+   "tone": "灯"
+  },
+  {
+   "bg": "cbg-lighthouse",
    "who": [
     {
-     "part": "cpuppet-tsumugi-3",
+     "part": "cpuppet-tsumugi-1",
      "x": 0.3,
      "h": "girl"
     },
     {
-     "part": "cpuppet-fuurou-6",
-     "x": 0.55,
-     "h": "owl"
+     "part": "cpuppet-shirase-1",
+     "x": 0.64,
+     "h": "adult",
+     "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夜明け"
+  },
+  {
+   "bg": "cbg-lighthouse",
+   "who": [
+    {
+     "part": "cpuppet-shirase-6",
+     "x": 0.3,
+     "h": "adult"
+    },
+    {
+     "part": "cpuppet-fuurou-2",
+     "x": 0.52,
+     "h": "owl",
+     "flip": true
+    },
+    {
+     "part": "cpuppet-tsumugi-6",
+     "x": 0.74,
+     "h": "girl",
+     "flip": true
+    }
+   ],
+   "icon": [],
+   "tone": "夜明け"
   },
   {
    "bg": "cbg-office--morning-sun",
@@ -158,6 +196,12 @@
     }
    ],
    "icon": []
+  },
+  {
+   "bg": "cbg-office--morning-sun",
+   "who": [],
+   "icon": [],
+   "close": "cprop-ticket-1"
   }
  ]
 }

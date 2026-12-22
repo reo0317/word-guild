@@ -4,7 +4,7 @@
 
 | # | 文 | 背景 | 人物（シート-ポーズ番号、向き、位置） | 記号 | 絵の説明 |
 |---|---|---|---|---|---|
-| 1 | 宿泊台帳を届けると、ソラさんは一行目で指を止めた。 | cbg-hotel | cpuppet-sora-4、左向き、x=0.59<br>cpuppet-tsumugi-5、右向き、x=0.39 | cicons-37-1（尾なし・小道具、中段の空き） | ツムギが両手を伸ばして届け、ソラが指先を向かいから伸ばす。 |
-| 2 | 「ブランク様、404号室。お支払いはいつも白い紙」 | cbg-hotel | cpuppet-sora-2、右向き、x=0.28<br>cpuppet-tsumugi-1、左向き、x=0.73 | cicons-37-2（白い吹き出し・尾は左下、上段） | ソラが片手を出して説明し、ツムギは聞く。 |
-| 3 | 見上げると、最上階の窓だけが霧より白く光っている。 | cbg-hotel-front--top-window-glowing | cpuppet-tsumugi-3、右向き、x=0.32 | cicons-37-3（尾なし・小道具、中段の空き） | ツムギが見上げた先で、最上階の窓だけが白く光る。 |
-| 4 | フウロウは羽をふくらませ、ツムギの肩から降りなかった。 | cbg-hotel-front--top-window-glowing | cpuppet-fuurou-5、右向き、x=0.31<br>cpuppet-tsumugi-3、右向き、x=0.49 | cicons-37-4（尾なし・小道具、中段の空き） | 白い窓を仰ぐツムギの横に、羽を膨らませたフウロウが寄り添う。 |
+| 1 | 宿泊台帳を届けると、ソラさんは一行目で、指を止めた。 | cbg-hotel | cpuppet-tsumugi-5、右向き、x=0.39<br>cpuppet-sora-4、左向き、x=0.59 | なし | 台帳へ指を伸ばすソラ。 |
+| 2 | 「404号室のブランク様。お支払いは、いつも白い紙なんです」 | cbg-hotel | cpuppet-sora-2、右向き、x=0.28<br>cpuppet-tsumugi-1、左向き、x=0.73 | なし | 片手を差し出して話すソラ。 |
+| 3 | 見上げると、最上階の窓だけが、霧より白く光っていた。 | cbg-hotel-front--top-window-glowing（夕霧） | cpuppet-tsumugi-3、右向き、x=0.32 | なし | 夕霧のホテル。最上階の窓が白い。 |
+| 4 | 灯台守は、灯台のいちばんよく見える部屋に、泊まっていた。 | cbg-hotel-front--top-window-glowing（夜） | cpuppet-fuurou-5、右向き、x=0.31<br>cpuppet-tsumugi-3、右向き、x=0.49 | なし | 夜のホテルを見上げる、二つの背中。 |

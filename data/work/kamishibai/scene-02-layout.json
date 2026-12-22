@@ -36,25 +36,14 @@
   {
    "bg": "cbg-hill--one-streetlamp-lit",
    "who": [],
-   "icon": []
+   "icon": [],
+   "tone": "夕霧"
   },
   {
    "bg": "cbg-market",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.35,
-     "h": "girl",
-     "flip": true
-    },
-    {
-     "part": "cpuppet-gatekeeper-4",
-     "x": 0.58,
-     "h": "adult",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "close": "cicons-02-3"
   },
   {
    "bg": "cbg-market",

@@ -18,7 +18,8 @@
      "h": "girl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "霧"
   },
   {
    "bg": "cbg-street--half-shuttered",
@@ -32,7 +33,7 @@
    "icon": []
   },
   {
-   "bg": "cbg-books",
+   "bg": "cbg-books--blank-shelves",
    "who": [
     {
      "part": "cpuppet-tsumugi-5",
@@ -49,18 +50,18 @@
    "icon": []
   },
   {
-   "bg": "cbg-books",
+   "bg": "cbg-books--blank-shelves",
    "who": [
+    {
+     "part": "cpuppet-tsumugi-1",
+     "x": 0.28,
+     "h": "girl"
+    },
     {
      "part": "cpuppet-aoi-2",
      "x": 0.73,
      "h": "adult",
      "flip": true
-    },
-    {
-     "part": "cpuppet-tsumugi-1",
-     "x": 0.28,
-     "h": "girl"
     }
    ],
    "icon": []

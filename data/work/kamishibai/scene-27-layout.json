@@ -65,24 +65,15 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "霧"
   },
   {
    "bg": "cbg-town",
-   "who": [
-    {
-     "part": "cpuppet-fuurou-2",
-     "x": 0.51,
-     "h": "owl"
-    },
-    {
-     "part": "cpuppet-blank-2",
-     "x": 0.74,
-     "h": "adult",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "tone": "霧",
+   "close": "cicons-39-3"
   }
  ]
 }

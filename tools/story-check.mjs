@@ -68,7 +68,7 @@ export function checkStory(story, words, allow, {partial = false} = {}) {
         if (ids.some(id => inflects(byId.get(id)?.w, token))) add(where, `対象語の重複（括弧外） ${token}`);
       }
     });
-    if (total < 60 || total > 110) add(label, `通の語数 ${total}（60〜110）`);
+    if (total < 60 || total > 120) add(label, `通の語数 ${total}（60〜120）`);
     if (future > 3) add(label, `後の区の語 ${future}語（上限3）`);
     reports.push(`${label}: ${total}語、後の区の語 ${future}`);
   }

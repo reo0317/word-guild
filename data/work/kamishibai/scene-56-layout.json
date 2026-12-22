@@ -11,38 +11,24 @@
  "cards": [
   {
    "bg": "cbg-cape",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-5",
-     "x": 0.65,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "tone": "夜",
+   "close": "cicons-56-1"
+  },
+  {
+   "bg": "cbg-cape",
+   "who": [],
+   "icon": [],
+   "tone": "夜",
+   "close": "cicons-56-2"
   },
   {
    "bg": "cbg-cape--door-ajar",
    "who": [
     {
      "part": "cpuppet-tsumugi-5",
-     "x": 0.64,
-     "h": "girl"
-    },
-    {
-     "part": "cpuppet-blank-1",
-     "x": 0.84,
-     "h": "adult",
-     "flip": true
-    }
-   ],
-   "icon": []
-  },
-  {
-   "bg": "cbg-cape--door-ajar",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-5",
-     "x": 0.64,
+     "x": 0.62,
      "h": "girl"
     },
     {
@@ -52,24 +38,15 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夜"
   },
   {
-   "bg": "cbg-lighthouse--paperfish-in-scraps",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.47,
-     "h": "girl"
-    },
-    {
-     "part": "cpuppet-blank-4",
-     "x": 0.76,
-     "h": "adult",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "bg": "cbg-lighthouse",
+   "who": [],
+   "icon": [],
+   "tone": "暗",
+   "close": "cicons-56-4"
   }
  ]
 }

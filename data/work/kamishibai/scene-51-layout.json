@@ -10,26 +10,23 @@
  },
  "cards": [
   {
-   "bg": "cbg-lighthouse--paperfish-in-scraps",
+   "bg": "cbg-lighthouse",
    "who": [
     {
      "part": "cpuppet-tsumugi-4",
-     "x": 0.32,
+     "x": 0.27,
      "h": "girl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "暗"
   },
   {
-   "bg": "cbg-lighthouse--paperfish-in-scraps",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.53,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "bg": "cbg-lighthouse",
+   "who": [],
+   "icon": [],
+   "tone": "暗",
+   "close": "cicons-51-2"
   },
   {
    "bg": "cbg-lighthouse--paperfish-in-scraps",
@@ -45,18 +42,15 @@
      "h": "owl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "暗"
   },
   {
    "bg": "cbg-lighthouse",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-3",
-     "x": 0.32,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "tone": "暗",
+   "close": "cicons-51-4"
   }
  ]
 }

@@ -4,7 +4,9 @@
 入力: data/work/kamishibai/<名前>-layout.json と products/word-guild/art/work/kami/parts/
 出力: products/word-guild/art/work/kami/<名前>/NN.png（1536x1024）と art/kami/<名前>/NN.webp（1200x800）
 同じ背景・同じ人物の絵を使い回すので、カードごとに背景や顔が変わらない。
+色つきの場面は、絵コンテの光（夜・霧など）と大写しの札を tools/kami-light.py で仕上げる。
 """
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -14,6 +16,11 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 PARTS = ROOT / 'products' / 'word-guild' / 'art' / 'work' / 'kami' / 'parts'
 GROUND = 900
+
+
+spec = importlib.util.spec_from_file_location('kami_light', Path(__file__).with_name('kami-light.py'))
+light = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(light)
 
 
 def part(name):
@@ -28,6 +35,12 @@ def sheet_height(name):
     return heights[len(heights) // 2]
 
 
+def save(rgb, work, out, n):
+    rgb.save(work / f'{n:02d}.png')
+    rgb.resize((1200, 800), Image.LANCZOS).save(out / f'{n:02d}.webp', quality=80, method=6)
+    print(out / f'{n:02d}.webp')
+
+
 def main(name):
     layout = json.loads((ROOT / 'data' / 'work' / 'kamishibai' / f'{name}-layout.json').read_text(encoding='utf-8'))
     sizes = layout['sizes']
@@ -36,7 +49,12 @@ def main(name):
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     for n, card in enumerate(layout['cards'], 1):
-        canvas = Image.open(PARTS / f"{card['bg']}.png").convert('RGBA').resize((1536, 1024))
+        color, tone, seed = name.startswith('scene-'), card.get('tone', ''), int(name[-2:]) * 10 + n
+        if card.get('close'):
+            save(light.closeup(card['bg'], tone, seed, card['close'], part(card['close'])), work, out, n)
+            continue
+        canvas = (light.background(card['bg'], tone, seed) if color else
+                  Image.open(PARTS / f"{card['bg']}.png")).convert('RGBA').resize((1536, 1024))
         for who in card.get('who', []):
             im = part(who['part'])
             scale = sizes[who['h']] / sheet_height(who['part'])  # しゃがむ・腕を上げるなどでも縮尺は同じ
@@ -53,10 +71,13 @@ def main(name):
                 im = im.transpose(Image.FLIP_LEFT_RIGHT)
             canvas.alpha_composite(im, (round(icon['x'] * 1536 - w / 2), icon['top']))
         rgb = canvas.convert('RGB')
-        rgb.save(work / f'{n:02d}.png')
-        rgb.resize((1200, 800), Image.LANCZOS).save(out / f'{n:02d}.webp', quality=80, method=6)
-        print(out / f'{n:02d}.webp')
+        save(light.finish(rgb, card['bg'], tone) if color else rgb, work, out, n)
+    for folder, kind in ((work, 'png'), (out, 'webp')):  # 文が減ったときに残った古いカード
+        for old in folder.glob(f'*.{kind}'):
+            if old.stem.isdigit() and int(old.stem) > len(layout['cards']):
+                old.unlink()
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'letter-01')
+    for board in sys.argv[1:] or ['letter-01']:
+        main(board)

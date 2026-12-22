@@ -4,7 +4,7 @@
 
 | # | 文 | 背景 | 人物（シート-ポーズ番号、向き、位置） | 記号 | 絵の説明 |
 |---|---|---|---|---|---|
-| 1 | 花屋と菓子屋が、同じ請求書を握って局に飛びこんできた。 | cbg-office | cpuppet-florist-6、右向き、x=0.23<br>cpuppet-hatori-1、左向き、x=0.51<br>cpuppet-confectioner-2、左向き、x=0.77 | cicons-13-1（尾なし・小道具、中段の空き） | 花屋が左から駆け込み、反対側で菓子屋が手を掲げる。局長は二人の間で立つ。 |
-| 2 | 「払った」「払ってない」。声がぶつかるたび、窓の霧が濃くなる。 | cbg-office--dense-window-fog | cpuppet-florist-3、右向き、x=0.28<br>cpuppet-confectioner-3、左向き、x=0.73 | cicons-13-2（白い吹き出し・尾は左下、上段） | 花屋と菓子屋が互いに手を開き、窓の外は青灰色の霧に覆われる。 |
-| 3 | 局長は眼鏡を押し上げ、ツムギに目くばせした。 | cbg-office | cpuppet-tsumugi-1、右向き、x=0.28<br>cpuppet-hatori-2、左向き、x=0.73 | cicons-13-3（尾なし・小道具、中段の空き） | 眼鏡に手を寄せた局長と、聞き耳を立てるツムギが向き合う。 |
-| 4 | 「控えの数字なら紙魚の腹の中だ。取り返しておいで」 | cbg-office | cpuppet-hatori-4、右向き、x=0.28<br>cpuppet-tsumugi-1、左向き、x=0.73 | cicons-13-4（白い吹き出し・尾は左下、上段） | 局長が手を開いて指示し、ツムギが正面で聞く。 |
+| 1 | 花屋と菓子屋が、同じ請求書を握って、局に飛びこんできた。 | cbg-office | cpuppet-florist-6、右向き、x=0.23<br>cpuppet-hatori-1、左向き、x=0.51<br>cpuppet-confectioner-2、左向き、x=0.77 | なし | 左右から駆け込む二人と、間に立つ局長。 |
+| 2 | 「払った！」「もらってない！」声がぶつかるたび、窓の霧が濃くなる。 | cbg-office--dense-window-fog | cpuppet-florist-3、右向き、x=0.28<br>cpuppet-confectioner-3、左向き、x=0.73 | なし | 窓の外は濃い霧。二人が言い合う。 |
+| 3 | 局長は眼鏡を押し上げた。「二人とも、うそはついておらんよ」 | cbg-office | cpuppet-tsumugi-1、右向き、x=0.28<br>cpuppet-hatori-2、左向き、x=0.73 | なし | 眼鏡に手を寄せる局長。 |
+| 4 | 「数字なら、紙魚の腹の中だ。ツムギ、取り返しておいで」 | cbg-office | cpuppet-hatori-4、右向き、x=0.28<br>cpuppet-tsumugi-1、左向き、x=0.73 | なし | 局長が手を開いて送り出す。 |

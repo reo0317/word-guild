@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const directory = new URL('../data/work/kamishibai/color/', import.meta.url);
-const { scenes } = JSON.parse(readFileSync(
-  new URL('../products/word-guild/data/scenes.json', import.meta.url), 'utf8',
+const data = name => JSON.parse(readFileSync(
+  new URL(`../products/word-guild/data/${name}.json`, import.meta.url), 'utf8',
 ));
+const scenes = [...data('scenes').scenes, data('ending')];
+const cut = new URL('../products/word-guild/art/work/kami/parts/cut/', import.meta.url);
 
 function readRows(filename) {
   return readFileSync(new URL(filename, directory), 'utf8')
@@ -18,6 +20,7 @@ const library = readRows('library.md');
 const backgrounds = new Set(library.filter(([id]) => /^cbg-/.test(id)).map(([id]) => id));
 const [variantHeader, ...variantRows] = readRows('variants.md');
 const variantBackgrounds = new Set(variantRows.map(([id]) => id));
+const tones = new Set(library.flatMap(([id]) => /^(?:昼|夜|夕|火|暗|灯|霧|濃霧|夕霧|夜霧|夜明け|夜光)(?:・|$)/.test(id) ? id.split('・') : []));
 const puppets = new Map(library.filter(([id]) => /^cpuppet-/.test(id)).map(
   ([id, , ...poses]) => [id, poses],
 ));
@@ -49,20 +52,17 @@ for (const { shelf, title, lines } of scenes) {
     ]);
     assert.deepEqual(board.map(row => row[1]), lines, '文の件数、順序、原文が一致する');
 
-    const sheet = readRows(`cicons-${nn}.md`);
-    assert.deepEqual(sheet.shift(), ['#', 'id', '外形・尾', '中に描く絵']);
-    assert.equal(sheet.length, 12, '記号シートは空きマスを含めて12マス');
-    const usedIcons = new Set();
-
     for (const [index, cells] of board.entries()) {
       const label = `場面${nn}の${index + 1}行目`;
       assert.equal(cells.length, 6, label);
       const [number, , background, people, icon, description] = cells;
       assert.equal(number, String(index + 1), label);
+      const [, place, tone] = /^([a-z0-9-]+)(?:（(.+)）)?$/.exec(background) ?? [];
       assert.ok(
-        backgrounds.has(background) || variantBackgrounds.has(background),
+        backgrounds.has(place) || variantBackgrounds.has(place) || place === 'bg-storm',
         `${label}の未定義背景 ${background}`,
       );
+      assert.ok(tone === undefined || tones.has(tone), `${label}の未定義の光 ${tone}`);
       assert.ok(description, `${label}の絵の説明`);
 
       if (people !== 'なし') {
@@ -85,27 +85,24 @@ for (const { shelf, title, lines } of scenes) {
         }
       }
 
-      const match = /^cicons-(\d{2})-([1-9]|1[0-2])（(.+)、(?:上段|中段(?:の空き)?)）$/.exec(icon);
-      assert.ok(match, `${label}の記号指定 ${icon}`);
-      const [, scene, slot, shape] = match;
-      assert.equal(scene, nn, `${label}の記号は同じ場面のシートに入る`);
-      const id = `cicons-${nn}-${slot}`;
-      assert.ok(!usedIcons.has(id), `${label}の記号が重複 ${id}`);
-      usedIcons.add(id);
-      const cell = sheet[Number(slot) - 1];
-      assert.deepEqual(cell.slice(0, 3), [slot, id, shape], `${label}の記号セル`);
-      assert.ok(cell[3] && cell[3] !== '—', `${id}の作画指示`);
-    }
-
-    for (const [index, cell] of sheet.entries()) {
-      assert.equal(cell.length, 4);
-      assert.equal(cell[0], String(index + 1));
-      if (!usedIcons.has(cell[1])) {
-        assert.deepEqual(cell.slice(1), ['—', '空き', '—'], '未使用マスは緑地');
-      }
+      if (icon === 'なし') continue;
+      const [, part] = /^(cicons-\d{2}-\d{1,2}|cprop-[a-z]+-\d)（(?:大写し|回想)）$/.exec(icon) ?? [];
+      assert.ok(part, `${label}の記号指定 ${icon}`);
+      assert.equal(people, 'なし', `${label}の大写しに人物は重ねない`);
+      assert.ok(existsSync(new URL(`${part}.png`, cut)), `${label}の小物の絵 ${part}`);
     }
   });
 }
+
+test('灯台は、最後の夜まで灯らない', () => {
+  for (const { shelf } of scenes) {
+    for (const [index, [, , background]] of readRows(`scene-${String(shelf).padStart(2, '0')}.md`).slice(1).entries()) {
+      if (/lamp-lit$|dawn-clear|（灯）/.test(background) && !/hill|dock|street/.test(background)) {
+        assert.ok(shelf === 57 && index >= 5, `場面${shelf}の${index + 1}枚目 ${background}`);
+      }
+    }
+  }
+});
 
 test('紙芝居の先読みは、使う絵を重複なく実在のファイルから読む', async () => {
   const {warmCards, sceneCards} = await import('../products/word-guild/guild/kami-play.mjs');
@@ -116,8 +113,8 @@ test('紙芝居の先読みは、使う絵を重複なく実在のファイル�
   const urls = [];
   class FakeImage { set src(url) { urls.push(url); } }
   const cards = sceneCards(kami, {shelf: 57, lines: ending.lines});
-  assert.equal(cards.length, 8);
-  assert.equal(warmCards([...cards, cards[0]], FakeImage), 8);
+  assert.equal(cards.length, ending.lines.length);
+  assert.equal(warmCards([...cards, cards[0]], FakeImage), ending.lines.length);
   assert.ok(urls.every(url => existsSync(fileURLToPath(url))));
   assert.equal(warmCards(null, FakeImage), 0);
 });

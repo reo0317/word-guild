@@ -48,7 +48,13 @@ export const BODY_ART = Object.fromEntries(
 export const ENEMY_ART = {cat: 'shimi', dog: 'keshikasu', sun: 'nijimi', ant: 'hokoridama', animal: 'atenashi'};
 export const BIG_ENEMY_ART = 'oshimi';
 
-export const artFile = name => ART[name]?.file ?? null;
+// 灯台は、最後の夜まで灯らない。白紙卿を帰したあとは、灯った絵（-lit）に替える。
+const LIT = new Set(['key', 'post', 'ward1', 'ward2', 'ward3', 'ward4', 'ward5', 'ward6']);
+let lighthouse = false;
+export const setLighthouse = on => { lighthouse = Boolean(on); };
+export const townFile = file => (lighthouse ? file.replace(/\.webp$/, '-lit.webp') : file);
+
+export const artFile = name => (LIT.has(name) ? townFile(ART[name].file) : ART[name]?.file ?? null);
 
 export function artBox(name, extra = '') {
   const art = ART[name];
@@ -56,7 +62,7 @@ export function artBox(name, extra = '') {
   const attrs = `data-art="${esc(name)}" role="img" aria-label="${esc(art.label)}"`;
   // 届いていない絵は、仮の色の箱のまま（今は全部 ready）。
   if (!art.ready) return `<div class="art art-box ${esc(extra)}" ${attrs}></div>`;
-  return `<div class="art art-ready art-${art.kind} ${esc(extra)}" ${attrs}><img src="${esc(art.file)}" alt="" decoding="async"></div>`;
+  return `<div class="art art-ready art-${art.kind} ${esc(extra)}" ${attrs}><img src="${esc(artFile(name))}" alt="" decoding="async"></div>`;
 }
 
 // 表情の差し替え（フウロウが判を押す、ツムギが喜ぶ、など）。
@@ -64,6 +70,6 @@ export function swapArt(box, name) {
   const art = ART[name];
   const img = box?.querySelector('img');
   if (!art || !img) return;
-  img.src = art.file;
+  img.src = artFile(name);
   box.dataset.art = name;
 }

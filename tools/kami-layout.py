@@ -27,8 +27,8 @@ SIZES = {'adult': 560, 'girl': 480, 'teen': 480, 'child': 400, 'bird': 220, 'owl
 HEIGHT = {'puppet-tsumugi': 'girl', 'puppet-riku': 'teen', 'puppet-child': 'child', 'puppet-fuurou': 'bird',
           'cpuppet-tsumugi': 'girl', 'cpuppet-riku': 'child', 'cpuppet-fish-child': 'child', 'cpuppet-fuurou': 'owl'}
 KINDS = {
-    'shadow': {'dir': DATA, 'board': 'letter', 'first': 2, 'key': 'letters'},
-    'color': {'dir': DATA / 'color', 'board': 'scene', 'first': 1, 'key': 'scenes'},
+    'shadow': {'dir': DATA, 'board': 'letter', 'first': 2, 'last': 56, 'key': 'letters'},
+    'color': {'dir': DATA / 'color', 'board': 'scene', 'first': 1, 'last': 57, 'key': 'scenes'},
 }
 KIND = KINDS['shadow']
 HEAD_TOP = 900 - 560  # 大人の頭の高さ
@@ -100,7 +100,8 @@ def build(nn, face):
             continue
         cols = [c.strip() for c in line.strip().strip('|').split('|')]
         bg, who_txt, icon_txt = cols[2], cols[3], cols[4]
-        if '--' in bg and not (CUT.parent / f'{bg}.png').exists():
+        bg, tone = re.match(r'([a-z0-9-]+)(?:（(.+)）)?$', bg).groups()
+        if '--' in bg and bg != 'cbg-books--blank-shelves' and not (CUT.parent / f'{bg}.png').exists():
             bg = bg.split('--')[0]  # 変化をつけた背景がまだ無ければ元の背景で組む
         who = []
         for w in who_txt.split('<br>'):
@@ -116,14 +117,20 @@ def build(nn, face):
             who.append(p)
         icons = [] if KIND['key'] == 'scenes' else [  # 色つきは吹き出し・小絵を重ねない（絵の破綻が多いため）
             place_icon(i, icon_txt, who) for i in re.findall(r'c?icons-[0-9a-z]+-\d+', icon_txt)]
-        cards.append({'bg': bg, 'who': who, 'icon': spread(icons)})
+        card = {'bg': bg, 'who': who, 'icon': spread(icons)}
+        if tone:
+            card['tone'] = tone
+        close = re.match(r'([a-z0-9-]+)（(?:大写し|回想)）$', icon_txt)
+        if close:
+            card['close'] = close.group(1)
+        cards.append(card)
     return {'note': f"tools/kami-layout.py が {KIND['board']}-{nn}.md から作った組み立て表。", 'sizes': SIZES, 'cards': cards}
 
 
 def ready(nn):
     md = board(nn)
-    parts = re.findall(r'c?(?:puppet|icons)-[0-9a-z-]+-\d+', md)
-    bgs = re.findall(r'\| (c?bg-[a-z0-9-]+) \|', md)
+    parts = re.findall(r'c?(?:puppet|icons|prop)-[0-9a-z-]+-\d+', md)
+    bgs = re.findall(r'\| (c?bg-[a-z0-9-]+)(?:（[^）]+）)? \|', md)
     return all((CUT / f'{p}.png').exists() for p in parts) and all((CUT.parent / f"{b.split('--')[0]}.png").exists() for b in bgs)
 
 
@@ -133,7 +140,7 @@ def main(args):
         KIND, args = KINDS['color'], args[1:]
     face = facing()
     done = []
-    for nn in args or [f'{n:02d}' for n in range(KIND['first'], 57)]:
+    for nn in args or [f'{n:02d}' for n in range(KIND['first'], KIND['last'] + 1)]:
         if not ready(nn):
             print('部品待ち', nn)
             continue

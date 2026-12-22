@@ -30,7 +30,8 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕霧"
   },
   {
    "bg": "cbg-hill",
@@ -58,7 +59,8 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕霧"
   },
   {
    "bg": "cbg-hill",
@@ -93,18 +95,20 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕霧"
   },
   {
    "bg": "cbg-hill--streetlamps-lit",
    "who": [
     {
      "part": "cpuppet-tsumugi-5",
-     "x": 0.32,
+     "x": 0.5,
      "h": "girl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夜"
   }
  ]
 }

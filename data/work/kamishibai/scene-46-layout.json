@@ -24,40 +24,38 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
-   "bg": "cbg-office--bottom-drawer-open",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.66,
-     "h": "girl"
-    },
-    {
-     "part": "cpuppet-hatori-3",
-     "x": 0.42,
-     "h": "adult"
-    }
-   ],
-   "icon": []
+   "bg": "cbg-office",
+   "who": [],
+   "icon": [],
+   "tone": "夕",
+   "close": "cicons-46-2"
   },
   {
-   "bg": "cbg-office--bottom-drawer-open",
+   "bg": "cbg-office",
    "who": [
-    {
-     "part": "cpuppet-tsumugi-5",
-     "x": 0.54,
-     "h": "girl"
-    },
     {
      "part": "cpuppet-fuurou-1",
-     "x": 0.75,
-     "h": "owl",
+     "x": 0.24,
+     "h": "owl"
+    },
+    {
+     "part": "cpuppet-tsumugi-3",
+     "x": 0.44,
+     "h": "girl"
+    },
+    {
+     "part": "cpuppet-hatori-4",
+     "x": 0.74,
+     "h": "adult",
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
    "bg": "cbg-office",
@@ -74,7 +72,26 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
+  },
+  {
+   "bg": "cbg-office",
+   "who": [
+    {
+     "part": "cpuppet-fuurou-4",
+     "x": 0.4,
+     "h": "owl"
+    },
+    {
+     "part": "cpuppet-tsumugi-6",
+     "x": 0.61,
+     "h": "girl",
+     "flip": true
+    }
+   ],
+   "icon": [],
+   "tone": "夜"
   }
  ]
 }

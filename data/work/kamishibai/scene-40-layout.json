@@ -73,8 +73,20 @@
    "who": [
     {
      "part": "cpuppet-tsumugi-3",
-     "x": 0.32,
+     "x": 0.3,
      "h": "girl"
+    },
+    {
+     "part": "cpuppet-sailor-5",
+     "x": 0.55,
+     "h": "adult",
+     "flip": true
+    },
+    {
+     "part": "cpuppet-sailor-2-1",
+     "x": 0.76,
+     "h": "adult",
+     "flip": true
     }
    ],
    "icon": []

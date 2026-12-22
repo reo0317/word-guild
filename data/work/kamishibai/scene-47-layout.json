@@ -10,7 +10,7 @@
  },
  "cards": [
   {
-   "bg": "cbg-cape--path-through-fog",
+   "bg": "cbg-cape",
    "who": [
     {
      "part": "cpuppet-tsumugi-3",
@@ -18,45 +18,29 @@
      "h": "girl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "霧"
   },
   {
-   "bg": "cbg-cape--path-through-fog",
-   "who": [
-    {
-     "part": "cpuppet-fuurou-5",
-     "x": 0.28,
-     "h": "owl"
-    },
-    {
-     "part": "cpuppet-tsumugi-2",
-     "x": 0.48,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "bg": "cbg-cape",
+   "who": [],
+   "icon": [],
+   "tone": "霧",
+   "close": "cicons-47-2"
   },
   {
-   "bg": "cbg-cape--path-through-fog",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-3",
-     "x": 0.32,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "bg": "cbg-cape",
+   "who": [],
+   "icon": [],
+   "tone": "夕霧",
+   "close": "cicons-47-3"
   },
   {
-   "bg": "cbg-cape--path-through-fog",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-6",
-     "x": 0.42,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "bg": "cbg-cape",
+   "who": [],
+   "icon": [],
+   "tone": "夕霧",
+   "close": "cicons-47-4"
   }
  ]
 }

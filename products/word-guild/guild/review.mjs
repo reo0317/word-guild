@@ -13,7 +13,7 @@ export const CHAPTERS = [
   {id: 'gate', name: '区の門', note: '次の町を開く', art: 'art/gate-1.webp', start: 'gate'},
   {id: 'night', name: '夜の再配達', note: 'まれびとに会う', art: 'art/kami/scene-57/01.webp', start: 'night'},
   {id: 'boss', name: '白紙卿', note: '灯台での対決', art: 'art/boss-blank.webp', start: 'boss'},
-  {id: 'ending', name: 'エンディング', note: '最後の紙芝居', art: 'art/kami/scene-57/08.webp', start: 'ending'},
+  {id: 'ending', name: 'エンディング', note: '最後の紙芝居', art: 'art/kami/scene-57/07.webp', start: 'ending'},
   {id: 'album', name: '切手帳', note: '1680枚そろった姿', art: 'art/post-office.webp', start: 'album'},
 ];
 

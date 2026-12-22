@@ -18,34 +18,27 @@
      "h": "girl"
     }
    ],
-   "icon": []
-  },
-  {
-   "bg": "cbg-street--white-window-placards",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-3",
-     "x": 0.32,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "icon": [],
+   "tone": "霧"
   },
   {
    "bg": "cbg-street",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.32,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "tone": "霧",
+   "close": "cicons-15-2"
+  },
+  {
+   "bg": "cbg-street",
+   "who": [],
+   "icon": [],
+   "close": "cicons-15-3"
   },
   {
    "bg": "cbg-cape",
    "who": [],
-   "icon": []
+   "icon": [],
+   "tone": "夕霧"
   }
  ]
 }

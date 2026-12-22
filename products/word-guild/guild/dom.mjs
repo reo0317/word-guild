@@ -297,12 +297,20 @@ export function deliveryLineLights(letter, progress, restoredIds = new Set()) {
 
 // 1行の中身（語の並び）。opts: {face(id, state), shadow: 霧の語に紙魚の影を乗せる, hit: 光らせる語の id}
 export function lineBody(line, {face = () => '', shadow = false, hit = ''} = {}) {
-  return line.parts.map(part => {
-    if (part.type === 'text') return esc(part.text);
+  // 語の前後にすぐ続く記号（, . ' など）は、語と同じ行に置く。
+  const near = line.parts.map((part, i) => part.type === 'text' ? null : {
+    // 語と語の間に空白が無いときは、前の語の側だけに付ける
+    pre: line.parts[i - 1]?.type === 'text' && (i < 2 || /\s/.test(line.parts[i - 1].text)) ? /[^\s]*$/.exec(line.parts[i - 1].text)[0] : '',
+    post: line.parts[i + 1]?.type === 'text' ? /^[^\s]*/.exec(line.parts[i + 1].text)[0] : '',
+  });
+  return line.parts.map((part, i) => {
+    if (part.type === 'text') return esc(part.text.slice(near[i - 1]?.post.length ?? 0, part.text.length - (near[i + 1]?.pre.length ?? 0)));
     const h = hashOf(part.id + part.text);
     const rider = part.state === 'gone' && shadow ? `<b class="sh">${face(part.id, 'shadow')}</b>`
       : part.state === 'worn' ? `<b class="bug">${face(part.id, 'print')}</b>` : '';
-    return `<span class="w s-${part.state}${part.id === hit ? ' now' : ''}" data-id="${esc(part.id)}" style="--a:${20 + h % 40}%;--b:${40 + (h >> 3) % 40}%"><span class="t">${esc(part.text)}</span><i class="fog"></i>${rider}</span>`;
+    const word = `<span class="w s-${part.state}${part.id === hit ? ' now' : ''}" data-id="${esc(part.id)}" style="--a:${20 + h % 40}%;--b:${40 + (h >> 3) % 40}%"><span class="t">${esc(part.text)}</span><i class="fog"></i>${rider}</span>`;
+    const {pre, post} = near[i];
+    return pre || post ? `<span class="nb">${esc(pre)}${word}${esc(post)}</span>` : word;
   }).join('');
 }
 

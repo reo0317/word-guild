@@ -48,23 +48,18 @@
    "who": [
     {
      "part": "cpuppet-goro-5",
-     "x": 0.28,
-     "h": "adult"
-    }
-   ],
-   "icon": []
-  },
-  {
-   "bg": "cbg-warehouse--projector-and-papers",
-   "who": [
-    {
-     "part": "cpuppet-goro-1",
      "x": 0.35,
      "h": "adult",
      "flip": true
     }
    ],
    "icon": []
+  },
+  {
+   "bg": "cbg-warehouse--projector-and-papers",
+   "who": [],
+   "icon": [],
+   "close": "cicons-21-4"
   }
  ]
 }

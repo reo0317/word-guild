@@ -13,15 +13,15 @@
    "bg": "cbg-street",
    "who": [
     {
+     "part": "cpuppet-tsumugi-4",
+     "x": 0.39,
+     "h": "girl"
+    },
+    {
      "part": "cpuppet-tailor-3",
      "x": 0.6,
      "h": "adult",
      "flip": true
-    },
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.39,
-     "h": "girl"
     }
    ],
    "icon": []
@@ -45,31 +45,15 @@
   },
   {
    "bg": "cbg-street",
-   "who": [
-    {
-     "part": "cpuppet-tailor-4",
-     "x": 0.38,
-     "h": "adult"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "close": "cicons-08-3"
   },
   {
    "bg": "cbg-street",
-   "who": [
-    {
-     "part": "cpuppet-tailor-4",
-     "x": 0.38,
-     "h": "adult"
-    },
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.61,
-     "h": "girl",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "close": "cicons-08-4"
   }
  ]
 }

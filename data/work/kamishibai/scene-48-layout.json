@@ -11,47 +11,36 @@
  "cards": [
   {
    "bg": "cbg-cape",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.76,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "tone": "夜霧",
+   "close": "cicons-48-1"
   },
   {
    "bg": "cbg-lighthouse",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-3",
-     "x": 0.32,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "tone": "暗",
+   "close": "cicons-48-2"
   },
   {
    "bg": "cbg-lighthouse",
    "who": [
     {
      "part": "cpuppet-tsumugi-4",
-     "x": 0.32,
+     "x": 0.42,
      "h": "girl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "暗"
   },
   {
    "bg": "cbg-lighthouse",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-3",
-     "x": 0.32,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "tone": "暗",
+   "close": "cicons-48-4"
   }
  ]
 }

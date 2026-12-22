@@ -11,20 +11,10 @@
  "cards": [
   {
    "bg": "cbg-records",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.28,
-     "h": "girl"
-    },
-    {
-     "part": "cpuppet-kiri-4",
-     "x": 0.73,
-     "h": "adult",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "tone": "夜",
+   "close": "cicons-33-1"
   },
   {
    "bg": "cbg-records",
@@ -35,7 +25,8 @@
      "h": "girl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夜"
   },
   {
    "bg": "cbg-records",
@@ -46,24 +37,27 @@
      "h": "girl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夜"
   },
   {
    "bg": "cbg-records",
+   "who": [],
+   "icon": [],
+   "tone": "夜",
+   "close": "cicons-33-4"
+  },
+  {
+   "bg": "cbg-cape",
    "who": [
     {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.39,
-     "h": "girl"
-    },
-    {
-     "part": "cpuppet-kiri-4",
-     "x": 0.61,
-     "h": "adult",
-     "flip": true
+     "part": "cpuppet-blank-5",
+     "x": 0.3,
+     "h": "adult"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夜"
   }
  ]
 }

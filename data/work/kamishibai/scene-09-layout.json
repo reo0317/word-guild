@@ -59,7 +59,8 @@
      "h": "adult"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "霧"
   },
   {
    "bg": "cbg-street",
@@ -70,7 +71,8 @@
      "h": "girl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "濃霧"
   }
  ]
 }

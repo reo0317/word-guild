@@ -12,7 +12,7 @@
 | 4 | Aoi will {publicize} the testimony; Kiri recorded it {professionally}: the keeper lit the fire. | bg-council | puppet-aoi-2、右向き、x=0.24<br>puppet-kiri-4、左向き、x=0.73 | icons-44-4（尾なし・切り紙の小道具、中段の空き） | 掲示へ広げる紙と、精密に揃えた記録袋。紙の中心は守が火をつける手。 |
 | 5 | "To {redecorate} parade floats, officials cut {refinery} orders; no {ray} remained." | bg-council | puppet-tobe-young-4、右向き、x=0.28 | icons-44-5（白い吹き出し・尾は左下、上段） | 山車に新しい飾りをつける手と、精製塔の注文を切る鋏。灯台から光線が消える。 |
 | 6 | Kiri clicked to {refresh} the record; his {refundable} ticket could wait. | bg-council | puppet-kiri-4、右向き、x=0.28 | icons-44-6（尾なし・切り紙の小道具、中段の空き） | 画面の循環矢印を押し記録が戻る。返金の矢印付き切符は砂時計の後ろへ。 |
-| 7 | "Water from each {sewer} froze; {reluctant} children learned to {skate}. | bg-council | puppet-child-5、右向き、x=0.28 | icons-44-7（白い吹き出し・尾は左下、上段） | 排水口から凍った筋。尻込みする子が片足ずつ滑走靴を氷に乗せる。 |
-| 8 | His {reliability} never failed: he carried oil himself without {reimbursement}." | bg-cape-path | puppet-shirase-young-4、右向き、x=0.28 | icons-44-8（白い吹き出し・尾は左下、上段） | 一定間隔の足跡と重い油缶。汗をぬぐう守の向かいに空の払い戻し皿。 |
+| 7 | "That winter, even the {sewer} froze, and {reluctant} children had to {skate}. | bg-council | puppet-child-5、右向き、x=0.28 | icons-44-7（白い吹き出し・尾は左下、上段） | 排水口から凍った筋。尻込みする子が片足ずつ滑走靴を氷に乗せる。 |
+| 8 | His {reliability} never failed: he carried oil without {reimbursement}." | bg-cape-path | puppet-shirase-young-4、右向き、x=0.28 | icons-44-8（白い吹き出し・尾は左下、上段） | 一定間隔の足跡と重い油缶。汗をぬぐう守の向かいに空の払い戻し皿。 |
 | 9 | The report claimed {theft} and demanded contract {termination}. | bg-council | puppet-kiri-4、右向き、x=0.28 | icons-44-9（尾なし・切り紙の小道具、中段の空き） | 報告の紙に油缶を盗む影と指差す手。雇用の紙が二つに切れる。 |
 | 10 | A {sleepy} child beside a {skateboard} saw Blank leave in his {tailored} coat. | bg-hotel-hall | puppet-child-2、右向き、x=0.24<br>puppet-blank-4、右向き、x=0.73 | icons-44-10（尾なし・切り紙の小道具、中段の空き） | まぶたが落ちる子と車輪の板。目の前で肩にきっちり合った白外套が去る。 |

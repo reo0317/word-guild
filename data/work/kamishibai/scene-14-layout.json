@@ -70,12 +70,14 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
    "bg": "cbg-street--streetlamps-lit",
    "who": [],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   }
  ]
 }

@@ -13,15 +13,15 @@
    "bg": "cbg-bakery",
    "who": [
     {
+     "part": "cpuppet-tsumugi-4",
+     "x": 0.38,
+     "h": "girl"
+    },
+    {
      "part": "cpuppet-mina-4",
      "x": 0.62,
      "h": "adult",
      "flip": true
-    },
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.38,
-     "h": "girl"
     }
    ],
    "icon": []
@@ -45,19 +45,15 @@
   },
   {
    "bg": "cbg-bakery",
-   "who": [
-    {
-     "part": "cpuppet-mina-6",
-     "x": 0.74,
-     "h": "adult"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "close": "cicons-03-3"
   },
   {
    "bg": "cbg-hotel-front--top-curtain-closed",
    "who": [],
-   "icon": []
+   "icon": [],
+   "tone": "霧"
   }
  ]
 }

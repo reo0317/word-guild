@@ -68,15 +68,10 @@
    "icon": []
   },
   {
-   "bg": "cbg-town",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.65,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "bg": "cbg-office--bottom-drawer-open",
+   "who": [],
+   "icon": [],
+   "tone": "夜"
   }
  ]
 }

@@ -45,34 +45,22 @@
   },
   {
    "bg": "cbg-records",
-   "who": [
-    {
-     "part": "cpuppet-kiri-6",
-     "x": 0.29,
-     "h": "adult",
-     "flip": true
-    },
-    {
-     "part": "cpuppet-tsumugi-3",
-     "x": 0.55,
-     "h": "girl",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "close": "cicons-28-3"
   },
   {
    "bg": "cbg-records",
    "who": [
     {
-     "part": "cpuppet-kiri-4",
-     "x": 0.28,
-     "h": "adult"
+     "part": "cpuppet-tsumugi-4",
+     "x": 0.39,
+     "h": "girl"
     },
     {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.73,
-     "h": "girl",
+     "part": "cpuppet-kiri-4",
+     "x": 0.61,
+     "h": "adult",
      "flip": true
     }
    ],

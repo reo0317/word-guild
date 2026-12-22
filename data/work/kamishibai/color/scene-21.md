@@ -4,7 +4,7 @@
 
 | # | 文 | 背景 | 人物（シート-ポーズ番号、向き、位置） | 記号 | 絵の説明 |
 |---|---|---|---|---|---|
-| 1 | 給料の知らせが読めると、作業員たちは小袋を握りしめた。 | cbg-warehouse | cpuppet-dockworker-4、右向き、x=0.28<br>cpuppet-dockworker-2-4、左向き、x=0.73 | cicons-21-1（尾なし・小道具、中段の空き） | 二人の作業員が向き合い、両手を胸の前に寄せる。 |
-| 2 | 「白紙商会の店を持てってさ。悪い話じゃないだろ？」 | cbg-warehouse | cpuppet-dockworker-3、右向き、x=0.28<br>cpuppet-goro-3、左向き、x=0.73 | cicons-21-2（白い吹き出し・尾は左下、上段） | 作業員が片腕を出して話を持ちかけ、ゴローは腕を組んで聞く。 |
-| 3 | ゴローは黙ってちらしを丸め、古いプロジェクターの方を見た。 | cbg-warehouse--projector-and-papers | cpuppet-goro-5、右向き、x=0.28 | cicons-21-3（尾なし・小道具、中段の空き） | ゴローが顔をそむけた先の検査台に古い映写機がある。 |
-| 4 | その下に、ほこりをかぶった書類の束がのぞいている。 | cbg-warehouse--projector-and-papers | cpuppet-goro-1、左向き、x=0.35 | cicons-21-4（尾なし・小道具、中段の空き） | 映写機の下から黄ばんだ書類の束がのぞく。ゴローが台の近くに立つ。 |
+| 1 | 給料の知らせが読めると、作業員たちは、小袋を握りしめた。 | cbg-warehouse | cpuppet-dockworker-4、右向き、x=0.28<br>cpuppet-dockworker-2-4、左向き、x=0.73 | なし | 小袋を胸に寄せる二人。 |
+| 2 | 「白紙商会の店を持てるってさ。親方、悪い話じゃないだろ？」 | cbg-warehouse | cpuppet-dockworker-3、右向き、x=0.28<br>cpuppet-goro-3、左向き、x=0.73 | なし | 話を持ちかける作業員と、腕を組むゴロー。 |
+| 3 | ゴローは黙ってちらしを丸め、古い映写機のほうへ、目をやった。 | cbg-warehouse--projector-and-papers | cpuppet-goro-5、左向き、x=0.35 | なし | 検査台の映写機のほうを見るゴロー。 |
+| 4 | 映写機の下に、ひもでしばった書類の束が、隠してあった。 | cbg-warehouse--projector-and-papers | なし | cicons-21-4（大写し） | 映写機の下の、ほこりをかぶった束。 |

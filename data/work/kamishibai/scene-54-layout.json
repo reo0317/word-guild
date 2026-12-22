@@ -25,7 +25,8 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
    "bg": "cbg-square",
@@ -42,23 +43,22 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
    "bg": "cbg-square",
-   "who": [
-    {
-     "part": "cpuppet-tobe-4",
-     "x": 0.32,
-     "h": "adult"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "tone": "夕",
+   "close": "cicons-54-3"
   },
   {
-   "bg": "cbg-cape--path-through-fog",
+   "bg": "cbg-square",
    "who": [],
-   "icon": []
+   "icon": [],
+   "tone": "夕",
+   "close": "cicons-54-4"
   }
  ]
 }

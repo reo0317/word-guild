@@ -29,7 +29,8 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
    "bg": "cbg-hall",
@@ -40,7 +41,8 @@
      "h": "girl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
    "bg": "cbg-hall",
@@ -57,18 +59,15 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
    "bg": "cbg-hill",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-3",
-     "x": 0.32,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "tone": "夕",
+   "close": "cicons-36-4"
   }
  ]
 }

@@ -7,8 +7,10 @@ import {CHAPTERS, reviewStorage, seedChapter} from './guild/review.mjs';
 import {loadWords} from './guild/words.mjs';
 import {todayNumber} from './guild/srs.mjs';
 import {announceFog} from './guild/map.mjs';
+import {setCaption, watchPhrases} from './guild/phrase.mjs';
 
 const view = document.querySelector('#view');
+watchPhrases(); // 日本語の文は、文節の切れ目だけで折り返す
 const params = new URLSearchParams(location.search);
 const music = createMusic();
 const SOUND_KEY = 'kiriharePost.sound';
@@ -137,9 +139,10 @@ function opening(step = 0, replay = false) {
     ${artBox(page.art, 'kp-key')}
     <button class="text-button kp-skip" id="kp-skip" type="button">とばす</button>
     <button class="kp-page" id="kp-next" type="button" aria-label="${last ? '最初の配達へ' : '次へ'}">
-      <span class="kp-text">${page.lines.map(line => `<span>${line}</span>`).join('')}</span>
+      <span class="kp-text">${page.lines.map(() => '<span></span>').join('')}</span>
       <small aria-hidden="true">${step + 1} / ${OPENING.length}　タップで${last ? (replay ? 'もどる' : 'はじめる') : '次へ'}</small>
     </button>`;
+  view.querySelectorAll('.kp-text > span').forEach((line, i) => setCaption(line, page.lines[i]));
   const finish = () => {
     view.onclick = null;
     if (replay === 'map') { playing.open(); return; }

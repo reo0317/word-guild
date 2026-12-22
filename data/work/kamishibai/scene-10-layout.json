@@ -10,7 +10,7 @@
  },
  "cards": [
   {
-   "bg": "cbg-books",
+   "bg": "cbg-books--blank-shelves",
    "who": [
     {
      "part": "cpuppet-aoi-6",
@@ -21,7 +21,7 @@
    "icon": []
   },
   {
-   "bg": "cbg-books",
+   "bg": "cbg-books--blank-shelves",
    "who": [
     {
      "part": "cpuppet-aoi-5",
@@ -38,37 +38,16 @@
    "icon": []
   },
   {
-   "bg": "cbg-books",
-   "who": [
-    {
-     "part": "cpuppet-aoi-6",
-     "x": 0.7,
-     "h": "adult"
-    },
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.43,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "bg": "cbg-books--blank-shelves",
+   "who": [],
+   "icon": [],
+   "close": "cicons-10-3"
   },
   {
-   "bg": "cbg-books",
-   "who": [
-    {
-     "part": "cpuppet-aoi-4",
-     "x": 0.4,
-     "h": "adult"
-    },
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.61,
-     "h": "girl",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "bg": "cbg-books--blank-shelves",
+   "who": [],
+   "icon": [],
+   "close": "cicons-10-4"
   }
  ]
 }

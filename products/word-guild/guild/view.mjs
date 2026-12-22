@@ -2,7 +2,7 @@ import {isRestored} from './srs.mjs';
 // 地図・配達の画面・結果画面と、盤面の入力。
 // app.mjs からは mountGuild() だけを使う。ゲームの進行は quest.mjs、地図の形は stages.mjs に任せる。
 import {Trace} from './trace.mjs';
-import {artBox, artFile} from './art.mjs';
+import {artBox, artFile, setLighthouse} from './art.mjs';
 import {loadWords} from './words.mjs';
 import {bossUnlocked, pickBossBoards} from './boss.mjs';
 import {loadEnding, rollCredits} from './ending.mjs';
@@ -69,6 +69,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
   let presentationClose = null;
   if (storage) adoptPending(storage); // 前回、配達の途中で消えた画面の控えを取り込む
   let progress = loadProgress(storage).progress;
+  setLighthouse(progress.ending != null);
   let knownRaw = readRaw(); // 最後に読んだ・書いた保存の文字列。別タブの書き込みを見分ける
   setSpeechEnabled(progress.settings.speech !== false);
   let saveFailed = false;
@@ -153,12 +154,14 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
     knownRaw = raw;
     if (raw === null) return false;
     try { progress = validateProgress(JSON.parse(raw)); } catch { return false; }
+    setLighthouse(progress.ending != null);
     setSpeechEnabled(progress.settings.speech !== false);
     return true;
   }
 
   function persist(next) {
     progress = next;
+    setLighthouse(progress.ending != null);
     setSpeechEnabled(progress.settings.speech !== false);
     if (!dev && !saveProgress(storage, next)) saveFailed = true;
     if (!dev) knownRaw = readRaw();

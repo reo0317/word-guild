@@ -18,18 +18,20 @@
      "h": "girl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
    "bg": "cbg-dock--quay-lamp-lit",
    "who": [],
-   "icon": []
+   "icon": [],
+   "tone": "夜"
   },
   {
    "bg": "cbg-office",
    "who": [
     {
-     "part": "cpuppet-hatori-4",
+     "part": "cpuppet-hatori-1",
      "x": 0.28,
      "h": "adult"
     },
@@ -40,12 +42,14 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
    "bg": "cbg-street--streetlamps-lit",
    "who": [],
-   "icon": []
+   "icon": [],
+   "tone": "夜"
   }
  ]
 }

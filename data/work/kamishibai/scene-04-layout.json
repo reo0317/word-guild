@@ -53,12 +53,14 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "霧"
   },
   {
-   "bg": "cbg-cape--unlit-tower",
+   "bg": "cbg-cape",
    "who": [],
-   "icon": []
+   "icon": [],
+   "tone": "夕霧"
   }
  ]
 }

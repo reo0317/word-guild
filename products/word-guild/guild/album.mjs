@@ -1,4 +1,5 @@
 import {isRestored} from './srs.mjs';
+import {townFile} from './art.mjs';
 // 切手帳（旧・ことば帳）。1ページ＝街灯1本＝25枚。開いたページだけを描く。
 //
 // openAlbum(container, deps) → {close()}
@@ -198,7 +199,7 @@ const PM = '<svg class="pm" viewBox="0 0 60 60" aria-hidden="true"><g fill="none
 function memorialHtml(ch, cleared, base) {
   const name = CHAPTER_NAMES[ch - 1] ?? `${ch}区`;
   const cls = `stamp big memorial ${cleared ? 's-gold' : 's-shadow'}`;
-  const pic = cleared ? `<img src="${esc(base)}art/ward-${ch}.webp" alt="" loading="lazy">` : '';
+  const pic = cleared ? `<img src="${esc(base)}${townFile(`art/ward-${ch}.webp`)}" alt="" loading="lazy">` : '';
   return `<div class="${cls}" data-gate="${ch}"><div class="in"><span class="val">${ch}</span><div class="pic">${pic}</div>
     <div class="lbl">${cleared ? `${ch}区 ${esc(name)} 記念` : '門はまだ'}</div></div>${cleared ? PM : ''}</div>`;
 }

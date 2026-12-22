@@ -12,5 +12,5 @@
 | 6 | Then the {cinema} and each {condominium} go blank. | bg-hotel-lobby | puppet-blank-6、右向き、x=0.28 | icons-45-6（尾なし・切り紙の小道具、中段の空き） | 映写幕と客席、分譲集合住宅の窓の列の両方に白い面が広がる。 |
 | 7 | Nine {consecutive} weeks, one {cordless} phone, one {deluxe} room: no {discrepancy}. | bg-hotel-hall | puppet-blank-1、右向き、x=0.28 | icons-45-7（尾なし・切り紙の小道具、中段の空き） | 並んだ九つの七日帯、コードのない受話器一つ、豪華な一室一つ。同じ揃いの控え。 |
 | 8 | Forgetting seems {desirable}, but thanks vanish with debts: my price. | bg-hotel-lobby | puppet-blank-6、右向き、x=0.28 | icons-45-8（雲形・小丸は左下、上段） | 忘れた人が軽い足取り、しかし帳面と礼状が同時に白くなる。 |
-| 9 | Do not {dispatch} anyone to the cape; the {drawback} is a {dull} life without gratitude. | bg-hotel-lobby | puppet-blank-5、右向き、x=0.28 | icons-45-9（白い吹き出し・尾は左下、上段） | 岬へ人を出す矢印に斜線。感謝の手がない灰色の食卓で身を縮める人。 |
-| 10 | Divide bread {evenly} and live {economically}. | bg-hotel-lobby | puppet-blank-6、右向き、x=0.28 | icons-45-10（尾なし・切り紙の小道具、中段の空き） | 同じ厚さに切ったパンを等分する手と、少ない硬貨を小分けにする皿。 |
+| 9 | Do not {dispatch} anyone to the cape; its one {drawback} is a {dull} table without her bread. | bg-hotel-lobby | puppet-blank-5、右向き、x=0.28 | icons-45-9（白い吹き出し・尾は左下、上段） | 岬へ人を出す矢印に斜線。感謝の手がない灰色の食卓で身を縮める人。 |
+| 10 | Divide it {evenly} and live {economically}. | bg-hotel-lobby | puppet-blank-6、右向き、x=0.28 | icons-45-10（尾なし・切り紙の小道具、中段の空き） | 同じ厚さに切ったパンを等分する手と、少ない硬貨を小分けにする皿。 |

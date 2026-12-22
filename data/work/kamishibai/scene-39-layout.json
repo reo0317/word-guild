@@ -28,20 +28,9 @@
   },
   {
    "bg": "cbg-hotel",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.28,
-     "h": "girl"
-    },
-    {
-     "part": "cpuppet-sora-1",
-     "x": 0.73,
-     "h": "adult",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "close": "cicons-39-2"
   },
   {
    "bg": "cbg-hotel",
@@ -62,14 +51,9 @@
   },
   {
    "bg": "cbg-hotel",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-3",
-     "x": 0.32,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "close": "cicons-39-4"
   }
  ]
 }

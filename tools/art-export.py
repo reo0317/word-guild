@@ -306,7 +306,8 @@ def main():
         report.append((name, save_webp(im, OUT / f'{name}.webp', 20)))
     for name in WIDE:
         im = Image.open(WORK / f'{name}.png').convert('RGB').resize((1200, 800), Image.LANCZOS)
-        report.append((name, save_webp(im, OUT / f'{name}.webp', 200)))
+        lit = '' if name == 'boss-arena' else '-lit'  # 灯台の灯った絵。消した絵は tools/lamp-off.py で作る
+        report.append((name, save_webp(im, OUT / f'{name}{lit}.webp', 200)))
     for name in TALL:
         im = Image.open(WORK / f'{name}.png').convert('RGB')
         report.append((name, save_webp(im, OUT / f'{name}.webp', 300)))

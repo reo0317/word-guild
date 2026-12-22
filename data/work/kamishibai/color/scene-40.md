@@ -4,7 +4,7 @@
 
 | # | 文 | 背景 | 人物（シート-ポーズ番号、向き、位置） | 記号 | 絵の説明 |
 |---|---|---|---|---|---|
-| 1 | 時刻表が戻ると、ホームに安堵の声が広がった。 | cbg-station | cpuppet-townsperson-2、右向き、x=0.24<br>cpuppet-sailor-1、右向き、x=0.49<br>cpuppet-sailor-2-2、右向き、x=0.68 | cicons-40-1（尾なし・小道具、中段の空き） | 町人が声を上げる先で、二人の元乗組員がホームの柱の方を向く。 |
-| 2 | 柱の前で、日焼けした男たちが行き先を確かめている。 | cbg-station | cpuppet-sailor-1、右向き、x=0.52<br>cpuppet-sailor-2-2、右向き、x=0.72 | cicons-40-2（尾なし・小道具、中段の空き） | 二人が柱に向かって並び、一人が手を掲げ、もう一人が柱を指す。 |
-| 3 | 「ヨスガ丸の元乗組員ですよ」駅員が小声で教えてくれた。 | cbg-station | cpuppet-station-agent-2、右向き、x=0.32<br>cpuppet-tsumugi-1、左向き、x=0.52<br>cpuppet-sailor-1、右向き、x=0.76 | cicons-40-3（白い吹き出し・尾は左下、上段） | 口元に手を添えた駅員にツムギが耳を傾ける。元乗組員が奥の柱を向く。 |
-| 4 | でも、招待状は霧で消えたはずだ。だれが呼んだのだろう。 | cbg-station | cpuppet-tsumugi-3、右向き、x=0.32 | cicons-40-4（雲形・小丸は左下、上段） | ツムギがホームで顔を上げ、元乗組員がいた方を見る。 |
+| 1 | 時刻表が戻ると、ホームのあちこちで、ほっとした声がした。 | cbg-station | cpuppet-townsperson-2、右向き、x=0.24<br>cpuppet-sailor-1、右向き、x=0.49<br>cpuppet-sailor-2-2、右向き、x=0.68 | なし | 柱の時刻表を見る人たち。 |
+| 2 | 柱の前で、日に焼けた男たちが、行き先を指で確かめている。 | cbg-station | cpuppet-sailor-1、右向き、x=0.52<br>cpuppet-sailor-2-2、右向き、x=0.72 | なし | 柱を指さす二人の男。 |
+| 3 | 「ヨスガ丸の、もと乗組員ですよ」駅員が、小声で教えてくれた。 | cbg-station | cpuppet-station-agent-2、右向き、x=0.32<br>cpuppet-tsumugi-1、左向き、x=0.52<br>cpuppet-sailor-1、右向き、x=0.76 | なし | 口元に手を添える駅員。 |
+| 4 | 「白紙の招待状が来たんでね」男は笑った。「ナギの出す封筒は、わかるさ」 | cbg-station | cpuppet-tsumugi-3、右向き、x=0.30<br>cpuppet-sailor-5、左向き、x=0.55<br>cpuppet-sailor-2-1、左向き、x=0.76 | なし | 片手を上げて笑う男と、ツムギ。 |

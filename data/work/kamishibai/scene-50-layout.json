@@ -14,44 +14,38 @@
    "who": [
     {
      "part": "cpuppet-tsumugi-4",
-     "x": 0.32,
-     "h": "girl"
+     "x": 0.6,
+     "h": "girl",
+     "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "暗"
+  },
+  {
+   "bg": "cbg-lighthouse--night-dark",
+   "who": [
+    {
+     "part": "cpuppet-shirase-young-4",
+     "x": 0.52,
+     "h": "adult"
+    }
+   ],
+   "icon": [],
+   "tone": "火"
+  },
+  {
+   "bg": "bg-storm",
+   "who": [],
+   "icon": [],
+   "tone": "火"
   },
   {
    "bg": "cbg-lighthouse",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-3",
-     "x": 0.32,
-     "h": "girl"
-    }
-   ],
-   "icon": []
-  },
-  {
-   "bg": "cbg-lighthouse",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-3",
-     "x": 0.32,
-     "h": "girl"
-    }
-   ],
-   "icon": []
-  },
-  {
-   "bg": "cbg-lighthouse",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.42,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "tone": "暗",
+   "close": "cicons-50-4"
   }
  ]
 }

@@ -12,5 +12,5 @@
 | 6 | No {transaction} is recorded; I cannot {verify} the move. | bg-bookshop | puppet-aoi-4、右向き、x=0.28 | icons-16-6（尾なし・切り紙の小道具、中段の空き） | 硬貨と箱の受け渡しの控えが空欄。移転先へ向けたルーペの下も白い。 |
 | 7 | A {courier} who loves {baseball} brings boxes of white paper from Warehouse Nine by {automobile}. | bg-warehouse | puppet-townsfolk-5、右向き、x=0.28 | icons-16-7（尾なし・切り紙の小道具、中段の空き） | 野球帽と球の付いた配達袋、倉庫の格子戸から車に積む白紙箱。 |
 | 8 | Their {questionnaire} is {incomplete}: only regrets matter. | bg-bookshop | puppet-aoi-4、右向き、x=0.28 | icons-16-8（尾なし・切り紙の小道具、中段の空き） | 用紙のいくつもの欄は空で、頭を抱える人の絵の欄だけが残る。 |
-| 9 | {Lately}, the {lamp} by the {dock} has flickered. | bg-dock | なし | icons-16-9（尾なし・切り紙の小道具、中央） | 直近の暦の数枠の下、桟橋の同じランプの点灯と消灯が交互に並ぶ。 |
-| 10 | Ask Goro, who runs the {machinery}; he refused an offer from their {presenter}. | bg-warehouse | puppet-goro-5、右向き、x=0.24<br>puppet-official-2、左向き、x=0.73 | icons-16-10（白い吹き出し・尾は右下、上段） | 発表者がひろげる商会の提案をゴローが押し戻し、荷揚げ機のレバーへ手を戻す。 |
+| 9 | {Lately}, the {lamp} by the {dock} flickers three times each night. | bg-dock | なし | icons-16-9（尾なし・切り紙の小道具、中央） | 直近の暦の数枠の下、桟橋の同じランプの点灯と消灯が交互に並ぶ。 |
+| 10 | Ask Goro, who runs the {machinery}; he sent their {presenter} home. | bg-warehouse | puppet-goro-5、右向き、x=0.24<br>puppet-official-2、左向き、x=0.73 | icons-16-10（白い吹き出し・尾は右下、上段） | 発表者がひろげる商会の提案をゴローが押し戻し、荷揚げ機のレバーへ手を戻す。 |

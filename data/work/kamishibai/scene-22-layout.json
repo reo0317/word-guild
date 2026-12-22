@@ -13,7 +13,7 @@
    "bg": "cbg-dock",
    "who": [
     {
-     "part": "cpuppet-goro-4",
+     "part": "cpuppet-goro-2",
      "x": 0.39,
      "h": "adult"
     },
@@ -24,7 +24,8 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
    "bg": "cbg-dock",
@@ -41,7 +42,8 @@
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
    "bg": "cbg-dock",
@@ -57,18 +59,15 @@
      "h": "adult"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
    "bg": "cbg-dock",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.32,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "tone": "夕",
+   "close": "cicons-22-4"
   }
  ]
 }

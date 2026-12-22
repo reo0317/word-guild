@@ -30,34 +30,38 @@
    "bg": "cbg-warehouse",
    "who": [
     {
-     "part": "cpuppet-tsumugi-2",
-     "x": 0.32,
-     "h": "girl"
+     "part": "cpuppet-tsumugi-3",
+     "x": 0.55,
+     "h": "girl",
+     "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夜"
   },
   {
    "bg": "cbg-warehouse",
    "who": [
     {
      "part": "cpuppet-goro-2",
-     "x": 0.28,
+     "x": 0.42,
      "h": "adult"
     },
     {
      "part": "cpuppet-tsumugi-3",
-     "x": 0.73,
+     "x": 0.7,
      "h": "girl",
      "flip": true
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夜"
   },
   {
    "bg": "cbg-dock",
    "who": [],
-   "icon": []
+   "icon": [],
+   "tone": "夜光"
   }
  ]
 }

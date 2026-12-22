@@ -45,21 +45,9 @@
   },
   {
    "bg": "cbg-warehouse",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-5",
-     "x": 0.37,
-     "h": "girl",
-     "flip": true
-    },
-    {
-     "part": "cpuppet-intern-4",
-     "x": 0.61,
-     "h": "adult",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "close": "cicons-19-3"
   },
   {
    "bg": "cbg-warehouse",

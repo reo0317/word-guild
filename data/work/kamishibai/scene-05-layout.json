@@ -39,37 +39,15 @@
   },
   {
    "bg": "cbg-market",
-   "who": [
-    {
-     "part": "cpuppet-fish-child-3",
-     "x": 0.39,
-     "h": "child"
-    },
-    {
-     "part": "cpuppet-tsumugi-6",
-     "x": 0.6,
-     "h": "girl",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "close": "cicons-05-3"
   },
   {
    "bg": "cbg-market",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-5",
-     "x": 0.39,
-     "h": "girl"
-    },
-    {
-     "part": "cpuppet-fish-child-4",
-     "x": 0.59,
-     "h": "child",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "close": "cicons-05-4"
   }
  ]
 }

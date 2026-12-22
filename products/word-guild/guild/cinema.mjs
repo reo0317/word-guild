@@ -5,13 +5,15 @@
 // タップで早送り、最後の状態でタップすると閉じる。prefers-reduced-motion では最後の状態だけを見せる。
 // 動かすのは transform と opacity、それに小さな Canvas だけ（CSS の filter は使わない）。
 
+import {townFile} from './art.mjs';
+
 const INK = '#1f2a44', SEAL = '#c8462f';
 const HOME = new URL('../', import.meta.url).href;
 const FAST = 9;            // 早送りの倍率
 const TAU = Math.PI * 2;
 
-// 区ごとの宛先（背景の絵の中の位置。左上が 0,0、右下が 1,1）。
-const DEST = {1: [.555, .335], 2: [.735, .32], 3: [.79, .3], 4: [.815, .24], 5: [.85, .33], 6: [.875, .14]};
+// 区ごとの宛先（背景の絵の中の位置。左上が 0,0、右下が 1,1）。灯台は灯らないので、岬は灯台守の家の窓。
+const DEST = {1: [.555, .335], 2: [.735, .32], 3: [.79, .3], 4: [.815, .24], 5: [.85, .33], 6: [.917, .327]};
 
 const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
 const seg = (t, a, b) => clamp((t - a) / (b - a));
@@ -279,7 +281,7 @@ export async function playLetterComplete(container, {letter, scene = null, ward 
   container.append(root);
 
   const [bg, owlImg] = await Promise.race([
-    Promise.all([loadImg(`${art}ward-${ward}.webp`), loadImg(`${art}fuurou-stamp.webp`)]),
+    Promise.all([loadImg(townFile(`${art}ward-${ward}.webp`)), loadImg(`${art}fuurou-stamp.webp`)]),
     wait(still ? 400 : 1800).then(() => [null, null]),
   ]);
   if (!root.isConnected) return;

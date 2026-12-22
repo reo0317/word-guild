@@ -18,7 +18,8 @@
      "h": "girl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
    "bg": "cbg-warehouse",
@@ -29,18 +30,15 @@
      "h": "girl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
-   "bg": "cbg-office--bottom-drawer-open",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-5",
-     "x": 0.69,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "bg": "cbg-office",
+   "who": [],
+   "icon": [],
+   "tone": "夜",
+   "close": "cicons-25-3"
   },
   {
    "bg": "cbg-office--lights-out",

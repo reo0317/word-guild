@@ -49,13 +49,13 @@
  },
  {
   "shelf": 5,
-  "en": "My son gave a {wave} the card from the {shore}. Now he wants a {boat}, a {knife}, and the {ocean}.",
-  "ja": "息子は岸から、あのカードを波にくれてやった。今は小舟と包丁と、大洋がほしいそうだ。",
+  "en": "My son took my {knife} to the {shore} to build a {boat}. One {wave}, and it left for the {ocean}.",
+  "ja": "息子がわたしの包丁を岸へ持ち出して、小舟を作った。波がひとつ来て、舟は大洋へ旅立ったよ。",
   "ids": [
-   "r0023",
+   "r0025",
    "r0024",
    "r0021",
-   "r0025",
+   "r0023",
    "r0022"
   ]
  },

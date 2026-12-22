@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|
 | 1 | Old maps were {poorly} printed, | bg-cape-path | puppet-townsfolk-3、右向き、x=0.28 | icons-47-1（尾なし・切り紙の小道具、中段の空き） | 古い版の黒いインクがにじみ、地図の道筋が途中で欠ける。 |
 | 2 | so the {pastry} shop owner, once {purser} of the {prestigious} Yosuga Maru, will {personalize} one for you. | bg-cape-path | puppet-townsfolk-3、右向き、x=0.28 | icons-47-2（尾なし・切り紙の小道具、中段の空き） | 菓子を並べた店主が、栄誉旗の船で金庫を預かった頃の肖像を脇に置き、客ごとの出発点に丸を置く。 |
-| 3 | The crew {reunion} will {resume} with a {seafood} party. | bg-cape-path | puppet-nagi-2、右向き、x=0.24<br>puppet-townsfolk-3、左向き、x=0.73 | icons-47-3（尾なし・切り紙の小道具、中段の空き） | 中断を示す閉じた卓が再び開き、元乗組員が魚介の大皿の周りで握手。 |
+| 3 | The crew {reunion} will {resume}, with {seafood}, when you return. | bg-cape-path | puppet-nagi-2、右向き、x=0.24<br>puppet-townsfolk-3、左向き、x=0.73 | icons-47-3（尾なし・切り紙の小道具、中段の空き） | 中断を示す閉じた卓が再び開き、元乗組員が魚介の大皿の周りで握手。 |
 | 4 | New lamps won't {revolutionize} the path, but may {reassure} you. | bg-cape-path | puppet-townsfolk-1、右向き、x=0.28 | icons-47-4（尾なし・切り紙の小道具、中段の空き） | 新ランプの列でも道形は同じ。照らされた石に歩行者が足を安心して置く。 |
 | 5 | Red stones {signify} danger; visitors cannot {sue} over weather cancellations. | bg-cape-path | puppet-official-2、右向き、x=0.28 | icons-47-5（尾なし・切り紙の小道具、中段の空き） | 赤石の横に尖った危険形。荒天で閉じた道から裁判の槌へ向かう線に斜線。 |
 | 6 | Ships {steer} offshore; enjoy {superb} views during booked {slots}. | bg-cape-path | puppet-townsfolk-3、右向き、x=0.28 | icons-47-6（尾なし・切り紙の小道具、中段の空き） | 船が舵を沖向きに切る。遠景を囲む双眼鏡の枠と予約した時刻枠が対応。 |

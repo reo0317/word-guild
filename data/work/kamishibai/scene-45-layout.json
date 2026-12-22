@@ -10,42 +10,41 @@
  },
  "cards": [
   {
-   "bg": "cbg-hotel",
+   "bg": "cbg-hotel-hall--corner-door-ajar",
    "who": [
     {
-     "part": "cpuppet-sora-4",
-     "x": 0.32,
+     "part": "cpuppet-sora-5",
+     "x": 0.4,
      "h": "adult"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "霧"
   },
   {
    "bg": "cbg-hotel",
-   "who": [
-    {
-     "part": "cpuppet-sora-4",
-     "x": 0.32,
-     "h": "adult"
-    }
-   ],
-   "icon": []
-  },
-  {
-   "bg": "cbg-hotel",
-   "who": [
-    {
-     "part": "cpuppet-sora-6",
-     "x": 0.53,
-     "h": "adult"
-    }
-   ],
-   "icon": []
-  },
-  {
-   "bg": "cbg-cape--lantern-glimmer",
    "who": [],
-   "icon": []
+   "icon": [],
+   "close": "cicons-45-2"
+  },
+  {
+   "bg": "cbg-hotel",
+   "who": [],
+   "icon": [],
+   "tone": "霧",
+   "close": "cicons-45-3"
+  },
+  {
+   "bg": "cbg-hill",
+   "who": [
+    {
+     "part": "cpuppet-tsumugi-3",
+     "x": 0.32,
+     "h": "girl"
+    }
+   ],
+   "icon": [],
+   "tone": "夜霧"
   }
  ]
 }

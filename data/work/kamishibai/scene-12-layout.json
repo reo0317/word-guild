@@ -24,8 +24,8 @@
    "bg": "cbg-bakery",
    "who": [
     {
-     "part": "cpuppet-cafe-owner-4",
-     "x": 0.32,
+     "part": "cpuppet-cafe-owner-1",
+     "x": 0.42,
      "h": "adult"
     }
    ],
@@ -44,14 +44,9 @@
   },
   {
    "bg": "cbg-bakery",
-   "who": [
-    {
-     "part": "cpuppet-cafe-owner-6",
-     "x": 0.76,
-     "h": "adult"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "close": "cicons-12-4"
   }
  ]
 }

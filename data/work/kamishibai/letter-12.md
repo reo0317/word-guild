@@ -12,5 +12,5 @@
 | 6 | My bread went to a {recipient} across the {aisle}.' | bg-bakery | puppet-townsfolk-3、右向き、x=0.24<br>puppet-townsfolk-2、左向き、x=0.73 | icons-12-6（白い吹き出し・尾は左下、上段） | 通路の両側の卓。パンを向こうの客が受け取る。 |
 | 7 | Since the {merger}, every {ingredient} list is blank; I must {rewrite} them. | bg-bakery | puppet-townsfolk-3、右向き、x=0.28 | icons-12-7（尾なし・切り紙の小道具、中段の空き） | 二店が一つになる矢印。卵や粉を並べ、白くなった材料表に筆を取り直す。 |
 | 8 | The {soccer} team left a {sweater}; their praise vanished too. | bg-bakery | puppet-townsfolk-4、右向き、x=0.28 | icons-12-8（尾なし・切り紙の小道具、中段の空き） | サッカーボールと揃いの靴跡、残された編みセーター。拍手の絵は白くなる。 |
-| 9 | For your {convenience}, all guests are {eligible} for free bread. | bg-bakery | puppet-townsfolk-3、右向き、x=0.24<br>puppet-townsfolk-2、左向き、x=0.73 | icons-12-9（尾なし・切り紙の小道具、中段の空き） | 入口近くの受取台で、年齢も服も違う客全員に硬貨なしで一皿ずつ。 |
-| 10 | Our {architect} listed this café on her {itinerary} as her {workplace}. | bg-bakery | puppet-official-4、右向き、x=0.28 | icons-12-10（尾なし・切り紙の小道具、中段の空き） | カフェの卓上に建物の模型と三角定規。旅程の地図の当店に仕事鞄の印。 |
+| 9 | For your {convenience}, every guest is {eligible} for free bread. | bg-bakery | puppet-townsfolk-3、右向き、x=0.24<br>puppet-townsfolk-2、左向き、x=0.73 | icons-12-9（尾なし・切り紙の小道具、中段の空き） | 入口近くの受取台で、年齢も服も違う客全員に硬貨なしで一皿ずつ。 |
+| 10 | But the {architect} who called us her best {workplace} took us off her {itinerary}. | bg-bakery | puppet-official-4、右向き、x=0.28 | icons-12-10（尾なし・切り紙の小道具、中段の空き） | カフェの卓上に建物の模型と三角定規。旅程の地図の当店に仕事鞄の印。 |

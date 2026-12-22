@@ -18,18 +18,15 @@
      "h": "girl"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
    "bg": "cbg-dock",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.32,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "tone": "夕",
+   "close": "cicons-23-1"
   },
   {
    "bg": "cbg-dock",
@@ -45,18 +42,15 @@
      "h": "adult"
     }
    ],
-   "icon": []
+   "icon": [],
+   "tone": "夕"
   },
   {
    "bg": "cbg-dock",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.32,
-     "h": "girl"
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "tone": "夕",
+   "close": "cicons-23-4"
   }
  ]
 }

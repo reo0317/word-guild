@@ -3,6 +3,8 @@
 // to align their visible feet with y, with optional depth for perspective.
 // Letter cards carry a finished picture (pic) and marked-up English text.
 
+import {setCaption} from './phrase.mjs';
+
 const art = new URL('../art/', import.meta.url);
 const ink = '#1f2a44';
 const cardAspect = 3 / 2;
@@ -156,7 +158,7 @@ const styles = `
   .kami-bg { inset: 0; width: 100%; height: 100%; }
   .kami-part { object-position: center bottom; }
   .kami-caption {
-    margin: 0; padding: 12px 16px 5px; min-height: 4em;
+    margin: 0; padding: 12px 16px 5px; min-height: calc(4.65em + 17px);
     font: 17px/1.55 system-ui, sans-serif; text-align: start;
   }
   .kami-caption:lang(en) { font: 18px/1.55 Georgia, serif; }
@@ -295,7 +297,7 @@ export async function playKamishibai(container, { cards, sizes = {}, trim = {} }
       if (index === 0) frame.append(tapHint);
       caption.lang = card.text ? 'en' : 'ja';
       if (card.text) renderLetterCaption(caption, card.text);
-      else caption.textContent = card.caption;
+      else setCaption(caption, card.caption);
       progress.textContent = `${index + 1} / ${cards.length}`;
       frame.setAttribute('aria-label', index === cards.length - 1 ? '紙芝居を閉じる' : '次のカード');
     }

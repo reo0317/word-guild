@@ -45,37 +45,15 @@
   },
   {
    "bg": "cbg-warehouse",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.39,
-     "h": "girl"
-    },
-    {
-     "part": "cpuppet-goro-4",
-     "x": 0.61,
-     "h": "adult",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "who": [],
+   "icon": [],
+   "close": "cicons-17-3"
   },
   {
-   "bg": "cbg-warehouse--open-crate",
-   "who": [
-    {
-     "part": "cpuppet-tsumugi-4",
-     "x": 0.39,
-     "h": "girl"
-    },
-    {
-     "part": "cpuppet-goro-4",
-     "x": 0.61,
-     "h": "adult",
-     "flip": true
-    }
-   ],
-   "icon": []
+   "bg": "cbg-warehouse",
+   "who": [],
+   "icon": [],
+   "close": "cicons-17-4"
   }
  ]
 }
