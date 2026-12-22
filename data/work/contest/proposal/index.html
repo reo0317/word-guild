@@ -8,7 +8,9 @@
   :root { --ink: #1f2a44; --paper: #f3ead8; --paper2: #fbf6ea; --seal: #c8462f; --fog: #9fb3bf; --gold: #f2b84b; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: #888; }
-  body { font-family: "IPAPGothic", "IPAGothic", sans-serif; color: var(--ink); }
+  body { font-family: "IPAPGothic", "IPAGothic", sans-serif; color: var(--ink); word-break: auto-phrase; text-wrap: pretty; line-break: strict; }
+  h1, h2, h3, .step b, .step p { text-wrap: balance; }
+  h2, .rule { flex: none; }
   .page { width: 297mm; height: 210mm; background: var(--paper); position: relative; overflow: hidden; page-break-after: always; padding: 14mm 16mm; display: flex; flex-direction: column; }
   .page:last-child { page-break-after: auto; }
   h1 { margin: 0; font-size: 44pt; letter-spacing: .08em; }
@@ -27,10 +29,12 @@
   .num { font-size: 30pt; font-weight: bold; color: var(--seal); line-height: 1; }
   .num small { font-size: 11pt; color: var(--ink); font-weight: normal; margin-left: 1mm; }
   .step { display: flex; flex-direction: column; align-items: center; gap: 3mm; flex: 1; }
-  .step .phone { width: 58mm; }
+  .step { min-width: 0; }
+  .step .phone { width: 48mm; }
+  .step b { text-align: center; }
   .step b { font-size: 12.5pt; }
   .step .n { width: 9mm; height: 9mm; border-radius: 50%; background: var(--seal); color: #fff; display: grid; place-items: center; font-weight: bold; }
-  .arrow { align-self: center; font-size: 22pt; color: var(--fog); }
+  .arrow { align-self: center; flex: none; font-size: 22pt; color: var(--fog); }
   ul { margin: 0; padding-left: 5mm; } li { font-size: 11pt; line-height: 1.7; margin-bottom: 1.2mm; }
   table.info { border-collapse: collapse; width: 100%; font-size: 11pt; }
   table.info th, table.info td { border-bottom: .3mm solid #b9ab90; padding: 2.2mm 3mm; text-align: left; vertical-align: top; line-height: 1.6; }
@@ -163,11 +167,11 @@
     <div class="grow" style="display:flex;flex-direction:column;gap:5mm">
       <div class="card"><h3>6区の門を開けると、灯台へ</h3><p>白紙卿との対決は7枚の盤面。1〜6枚目は各区で取り戻した言葉、7枚目は長い大物。白紙卿の台詞は、これまでの手紙の言葉で語られる。</p></div>
       <div class="card"><h3>盤面が白紙になっていく</h3><p>正解のない時間が4秒続くたびに、文字が1マスずつ白紙になる。白紙のマスもなぞれる。綴りを覚えていれば必ず解け、正解するとインクが戻る。「覚えた言葉が武器になる」を、そのまま遊びにした。</p></div>
-      <div class="card"><h3>エンディング</h3><p>勝つと色つき紙芝居8枚の結末と、スタッフロール。クリア後は灯台に灯がともり、対決とエンディングを見返せる。専用曲（150 BPM）。</p></div>
+      <div class="card"><h3>エンディング</h3><p>勝つと色つき紙芝居12枚の結末と、スタッフロール。クリア後は、タイトルや町の絵の灯台に灯がともり、対決とエンディングを見返せる。専用曲（150 BPM）。</p></div>
     </div>
     <div style="display:flex;gap:4mm;align-items:flex-start">
       <div class="phone" style="width:56mm"><img src="img/boss-v2.jpg"></div>
-      <div class="phone" style="width:56mm"><img src="img/ending-8.jpg"></div>
+      <div class="phone" style="width:56mm"><img src="img/ending-11.jpg"></div>
     </div>
   </div>
   <span class="no">8</span>
@@ -179,10 +183,10 @@
     <div class="card"><div class="num">1,400<small>語</small></div><p>TOEIC・一般の頻出語。全語に和訳・例句・紙魚の絵</p></div>
     <div class="card"><div class="num">280<small>体</small></div><p>夜にだけ来る「まれびと」（やや難しい語）</p></div>
     <div class="card"><div class="num">56<small>通</small></div><p>物語の手紙（英文280行と和訳）＋白紙卿のカード</p></div>
-    <div class="card"><div class="num">780<small>枚超</small></div><p>紙芝居（影絵558枚＋色つき）</p></div>
+    <div class="card"><div class="num">790<small>枚超</small></div><p>紙芝居（影絵558枚＋色つき237枚）</p></div>
     <div class="card"><div class="num">6<small>区</small></div><p>坂の下から灯台まで。家56軒、門6つ</p></div>
     <div class="card"><div class="num">5<small>曲</small></div><p>局・配達・大物・まれびと・白紙卿。すべて本作用</p></div>
-    <div class="card"><div class="num">390<small>件</small></div><p>自動テストで盤面・保存・物語の整合を毎回確認</p></div>
+    <div class="card"><div class="num">398<small>件</small></div><p>自動テストで盤面・保存・物語の整合を毎回確認</p></div>
     <div class="card"><div class="num">約3<small>分</small></div><p>1回の配達（4盤面・12語）</p></div>
   </div>
   <div class="card"><h3>クリアまでの時間（試算）</h3><p>全1,400語を取り戻して6区の門を開け、白紙卿に挑むまで：1日3回の配達で約220日（約670回・約35時間）。1日4回なら約150日。自動プレイでヒントなし正解85%と仮定した試算で、人の実測ではない。英単語を身につけるための長い旅として、毎日少しずつ遊ぶ設計。</p></div>
@@ -242,7 +246,7 @@
       <tr><th>アプリ化</th><td>iPhone：WebView で包むネイティブアプリとして TestFlight 配布（準備中）／Windows：Electron 33</td></tr>
       <tr><th>音</th><td>曲は自作の楽譜をプログラムで書き、録音素材（VSCO 2 Community Edition、Versilian Community Sample Library：CC0／FluidR3_GM：MIT License）と自作の合成音で音にした。効果音は Web Audio で合成。英語の読みあげは端末の音声合成</td></tr>
       <tr><th>素材</th><td>単語の一覧：TOEIC Service List 1.2／New General Service List 1.2（© Dr. Charles Browne、CC BY-SA 4.0）。上記以外のコード・絵・曲・物語は本作用に制作。市販アセットは不使用。TOEIC は ETS の登録商標で、本作は ETS の承認・推奨を受けたものではない</td></tr>
-      <tr><th>品質確認</th><td>自動テスト392件、ブラウザーでの自動プレイ、難易度の自動プレイ検証（配達と対決を計約37万回。人の実測ではない）</td></tr>
+      <tr><th>品質確認</th><td>自動テスト398件、ブラウザーでの自動プレイ、難易度の自動プレイ検証（配達と対決を計約37万回。人の実測ではない）</td></tr>
     </table></div>
   </div>
   <span class="no">12</span>
@@ -257,7 +261,7 @@
     <tr><td>企画・遊びの設計の相談</td><td>Claude（Fable 5.2、Opus 5.5）</td><td>案出しと整理。題名・遊び・物語の方向と採否は制作者</td></tr>
     <tr><td>絵（背景・人物・紙魚・まれびと・白紙卿・紙芝居の部品・タイトル絵）</td><td>OpenAI の画像生成（Codex CLI 経由：gpt-6-astra、gpt-6.1-terra、gpt-6.2-astra）</td><td>絵の指示・選定・破綻の指摘。切り抜き・合成・位置合わせは自作スクリプト。特定の作家・作品の画風の指定はしていない</td></tr>
     <tr><td>紙芝居の絵コンテ</td><td>Codex CLI（gpt-6.1-sol、gpt-6.2-sol）、Claude（Opus 5.5）</td><td>見せ方の決まりは制作者が決定</td></tr>
-    <tr><td>物語の英文・和訳</td><td>Claude（Opus 5.5）が執筆、gpt-6.1-sol が点検、gpt-6-astra が修正</td><td>物語の筋と人物は制作者が決定</td></tr>
+    <tr><td>物語の英文・和訳</td><td>Claude（Opus 5.5）が執筆、gpt-6.1-sol が点検、gpt-6-astra と Claude（Opus 5.6）が修正</td><td>物語の筋と人物は制作者が決定</td></tr>
     <tr><td>語の和訳・品詞・例句</td><td>Claude（Haiku 5.5 ほか）、gpt-6-luna で照合</td><td>語の選び方は制作者が決定</td></tr>
     <tr><td>曲（5曲）・効果音</td><td>Claude（Opus 5.5 が主題、Opus 5.6 が編曲とまれびとの曲）が音符と音の合成をプログラムで記述</td><td>音楽・音声の生成AIは不使用。録音素材と合成で音にした。採否と注文は制作者</td></tr>
     <tr><td>品質の評価、応募書類の下書き、プレイ動画の収録と編集</td><td>Codex CLI（gpt-6.3-astra）、Claude（Opus 5.6）</td><td>第三者の目としての評価と作業の補助。プレイ動画は、本作の実際の画面と音を自動操作で収録したもの。採否は制作者</td></tr>
