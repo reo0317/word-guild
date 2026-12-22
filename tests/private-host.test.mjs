@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createSave, createArt} from '../tools/private/host.mjs';
+import {packBytes} from '../tools/private/pack.mjs';
+
+const enc = text => new TextEncoder().encode(text);
 
 const KEY = 'wordGuild.progress.v1';
 const save = (quests, tag = '') => JSON.stringify({v: 1, words: {}, quests, tag});
@@ -87,8 +90,8 @@ test('localStorage が使えなくても、起動中の記録と写しは残る'
 
 test('束の絵：届くまで仮の絵、届いたら切り出した絵。失敗したら次にまた読む', async () => {
   let calls = 0, fail = true;
-  const fetcher = async () => { calls++; if (fail) { fail = false; return {ok: false}; } return {ok: true, arrayBuffer: async () => new TextEncoder().encode('aabbb').buffer}; };
-  const art = createArt({index: {0: [['word/x', 2], ['word/y', 3]]}, fetcher, toUrl: async bytes => `url:${new TextDecoder().decode(bytes)}`});
+  const fetcher = async () => { calls++; if (fail) { fail = false; return {ok: false}; } return {ok: true, arrayBuffer: async () => packBytes([['word/x', enc('aa')], ['word/y', enc('bbb')]]).buffer}; };
+  const art = createArt({index: {0: ['word/x', 'word/y']}, fetcher, toUrl: async bytes => `url:${new TextDecoder().decode(bytes)}`});
   assert.match(art.now('art/word/y.webp'), /^data:image\/gif.*art\/word\/y\.webp$/);
   assert.equal(art.now('art/ward-1.webp'), 'art/ward-1.webp');
   assert.equal(await art.url('https://a.test/art/word/y.webp'), 'url:bbb');

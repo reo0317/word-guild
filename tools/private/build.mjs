@@ -4,6 +4,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
+import {packBytes} from './pack.mjs';
 const {build} = createRequire(import.meta.url)(process.env.ESBUILD ?? 'esbuild');
 const HERE = import.meta.dirname;
 const GAME = path.join(HERE, '../../products/word-guild');
@@ -13,8 +15,14 @@ if (fs.readdirSync(OUT).length) throw new Error('出力先は空のフォルダ�
 
 const copy = (from, to = from) => { fs.mkdirSync(path.dirname(path.join(OUT, to)), {recursive: true}); fs.copyFileSync(path.join(GAME, from), path.join(OUT, to)); };
 for (const name of ['style.css', 'album.css', 'letter.css', 'map.css']) copy(name);
-for (const dir of ['data', 'audio', 'art', 'art/road']) {
-  for (const name of fs.readdirSync(path.join(GAME, dir))) if (/\.(json|m4a|webp|png)$/.test(name)) copy(`${dir}/${name}`);
+for (const dir of ['data', 'art', 'art/road']) {
+  for (const name of fs.readdirSync(path.join(GAME, dir))) if (/\.(json|webp)$/.test(name)) copy(`${dir}/${name}`);
+}
+
+// 曲：ページは .m4a を受けつけないので、音はそのまま .mp4 の入れ物に移す（ffmpeg を使う）
+fs.mkdirSync(path.join(OUT, 'audio'));
+for (const name of fs.readdirSync(path.join(GAME, 'audio')).filter(name => name.endsWith('.m4a'))) {
+  execFileSync('ffmpeg', ['-v', 'error', '-i', path.join(GAME, 'audio', name), '-vn', '-c', 'copy', path.join(OUT, 'audio', name.replace('.m4a', '.mp4'))]);
 }
 
 // 語の絵は街灯の順に20枚、紙芝居は2本ずつ束ねる
@@ -31,14 +39,15 @@ const index = {};
 fs.mkdirSync(path.join(OUT, 'p'));
 chunks.forEach((names, i) => {
   const files = names.map(name => fs.readFileSync(path.join(GAME, 'art', `${name}.webp`)));
-  fs.writeFileSync(path.join(OUT, 'p', `${i}.bin`), Buffer.concat(files));
-  index[i] = names.map((name, k) => [name, files[k].length]);
+  fs.writeFileSync(path.join(OUT, 'p', `${i}.bin`), packBytes(names.map((name, k) => [name, files[k]])));
+  index[i] = names;
 });
 fs.writeFileSync(path.join(OUT, 'p/index.json'), JSON.stringify(index));
 for (const {art: file} of (await import(path.join(GAME, 'guild/review.mjs'))).CHAPTERS) if (file.startsWith('art/kami/')) copy(file);
 
 // 絵の読みこみ口だけを、束から取り出す形に差しかえる（ゲームの元のファイルは変えない）
 const PATCHES = {
+  'music.mjs': [['../audio/${scene}.m4a', '../audio/${scene}.mp4']],
   'chara-svg.mjs': [['esc(base + (spec.wordart ? `art/word/${spec.wordart.g}.webp` : bodyFile(spec.species)))',
     'esc(globalThis.kirihareArt.now(base + (spec.wordart ? `art/word/${spec.wordart.g}.webp` : bodyFile(spec.species))))']],
   'kamishibai.mjs': [['image.src = url;', 'globalThis.kirihareArt.url(url).then(next => { image.src = next; });']],

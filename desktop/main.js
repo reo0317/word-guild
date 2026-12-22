@@ -17,7 +17,7 @@ function createWindow() {
     backgroundColor: '#1f2a44', title: '霧晴れ郵便局', autoHideMenuBar: true,
     webPreferences: {contextIsolation: true, sandbox: true},
   });
-  win.loadURL('app://game/index.html');
+  win.loadURL('app://game/index.html?review=1');   // タイトルに「途中から見る」（審査用）を出す
   // 保存（localStorage）を早めにディスクへ書く。強制終了や電源断でも進捗を失いにくくする。
   const flush = () => { try { session.defaultSession.flushStorageData(); } catch { /* 次の機会に書く */ } };
   win.on('blur', flush);

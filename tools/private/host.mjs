@@ -2,6 +2,8 @@
 // 1) 記録：端末の localStorage に書き、同じものを自分だけの保存領域（db の data/users/自分）へ写す。
 //    ページの中の localStorage は iPhone で消えることがあるため、写しの方を本体として扱う。
 // 2) 絵：ファイル数の上限に収めるためまとめた束（p/NNN.bin）から、使うときに取り出す。
+import {unpackBytes} from './pack.mjs';
+
 const PLACEHOLDER = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#';
 const MIRRORED = 'wordGuild.progress.v1';
 const STAMP = 'kirihare.savedAt'; // この端末で最後に書いた時刻
@@ -16,14 +18,12 @@ export function createArt({index, fetcher = fetch, toUrl}) {
       packs.set(id, (async () => {
         const response = await fetcher(`p/${id}.bin`);
         if (!response.ok) throw new Error(`pack ${id}`);
-        const bytes = await response.arrayBuffer();
-        let at = 0;
-        for (const [name, size] of index[id]) { urls.set(name, await toUrl(bytes.slice(at, at + size))); at += size; }
+        for (const [name, bytes] of unpackBytes(await response.arrayBuffer())) urls.set(name, await toUrl(bytes));
       })().catch(error => { packs.delete(id); throw error; }));
     }
     return packs.get(id);
   }
-  const packOf = new Map(Object.entries(index).flatMap(([id, files]) => files.map(([name]) => [name, id])));
+  const packOf = new Map(Object.entries(index).flatMap(([id, files]) => files.map(name => [name, id])));
   async function url(path) {
     const name = nameOf(path);
     if (!packOf.has(name)) return path;
