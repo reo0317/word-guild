@@ -70,7 +70,7 @@ export function openSettings(container, deps = {}) {
     <section><div class="gq-switch"><h3>曲と効果音</h3><button type="button" class="gs-toggle" aria-label="曲と効果音" id="gs-sound" aria-pressed="${soundOn}"></button></div></section>
     <section class="gs-speech"><div class="gq-switch"><h3>読みあげ</h3><button type="button" class="gs-toggle" aria-label="読みあげ" id="gs-speech" aria-pressed="${progress.settings.speech !== false}">${progress.settings.speech !== false ? 'オン' : 'オフ'}</button></div>
       <p class="note" id="gs-voice" hidden></p>
-      <details><summary>声をもっと自然にするには</summary><p>iPhone の 設定 → アクセシビリティ → 読み上げコンテンツ → 声 → English で、「拡張」や「プレミアム」の声を追加してください。</p></details>
+      <details><summary>声をもっと自然にするには</summary><p>iPhone の 設定 → アクセシビリティ → <span class="nb">読み上げコンテンツ</span> → 声 → English で、「拡張」や「プレミアム」の声を追加してください。</p></details>
     </section>
     ${deps.transfer && writable ? `<section class="gs-move"><h3>記録の引っ越し</h3>
       <p class="note">遊んだ記録を文字にして写し、別の場所の「霧晴れ郵便局」に貼り付けます。</p>
