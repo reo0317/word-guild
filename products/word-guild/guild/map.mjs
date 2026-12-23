@@ -541,6 +541,7 @@ export function renderMap(view, ctx) {
   let Ws = 0, Hs = 0, frame = 0, lastWard = 0;
   let initialTsumugiScale = null;
   let panelTimer;
+  let moving = false; // 動いている間は1段ずつ、止まったら画面の細かさいっぱいで道を描く
   let placePanel = () => {};
 
   const update = () => {
@@ -627,9 +628,11 @@ export function renderMap(view, ctx) {
       paint.clearRect(0, 0, Ws, Hs);
       if (textures.size) {
         const fog = getComputedStyle(stage).getPropertyValue('--fog-lt').trim() || '#dce4e5';
-        for (let y = Math.ceil(project(visibleEnd).y); y < Hs; y++) {
+        const step = moving ? 1 : 1 / ratio;
+        for (let y = Math.ceil(project(visibleEnd).y); y < Hs; y += step) {
           const row = roadRow(Ws, Hs, y, c);
           if (!row) continue;
+          row.dz *= step;
           const mips = textures.get(wardAt(ranges, row.worldZ));
           if (!mips) continue;
           // 粗い絵への切り替えはしない（依頼者の判断）。いつも元の絵から写す。
@@ -651,24 +654,24 @@ export function renderMap(view, ctx) {
             const tw = row.half * 2;
             const gv = Math.min(groundV, tileHeight - .5), gh = Math.max(.5, Math.min(groundH, tileHeight - gv));
             for (let gx = row.x - row.half - tw * Math.ceil((row.x - row.half) / tw); gx < Ws; gx += tw) {
-              paint.drawImage(tex, tex.width * .2, gv, tex.width * .6, gh, Math.floor(gx), y, Math.ceil(tw) + 1, 1.05); // 道の縁石の部分は使わない（縦の線が並ばない）
+              paint.drawImage(tex, tex.width * .2, gv, tex.width * .6, gh, Math.floor(gx), y, Math.ceil(tw) + 1, step + .05); // 道の縁石の部分は使わない（縦の線が並ばない）
             }
           }
           paint.globalAlpha = roadOpacity(row.worldZ - c);
           paint.fillStyle = '#24394b';
           paint.globalAlpha *= .16;
-          paint.fillRect(row.x-row.half*1.1, y, row.half*2.2, 1.05);
+          paint.fillRect(row.x-row.half*1.1, y, row.half*2.2, step + .05);
           paint.globalAlpha = roadOpacity(row.worldZ - c);
           // タイルをまたぐ標本も折り返す。画像外を読む空白を作らない。
           while (remaining > .00001) {
             const count = Math.min(remaining, (v >= tileHeight ? tex.height : tileHeight) - v);
-            const dh = count / sample;
+            const dh = count / sample * step;
             paint.drawImage(tex, 0, v, tex.width, count, row.x-row.half, destY, row.half*2, dh+.05);
             remaining -= count; destY += dh; v = 0;
           }
           if (row.worldZ > hereY) {
             paint.globalAlpha *= .45; paint.fillStyle = fog;
-            paint.fillRect(row.x-row.half, y, row.half*2, 1.05);
+            paint.fillRect(row.x-row.half, y, row.half*2, step + .05);
           }
         }
         paint.globalAlpha = 1;
@@ -809,9 +812,10 @@ export function renderMap(view, ctx) {
     placePanel();
   };
   road.addEventListener('scroll', () => {
+    moving = true;
     schedule();
     clearTimeout(panelTimer);
-    panelTimer = setTimeout(() => { if (frame) { cancelAnimationFrame(frame); update(); } placePanel(); }, 140);
+    panelTimer = setTimeout(() => { moving = false; if (frame) cancelAnimationFrame(frame); update(); placePanel(); }, 140);
   }, {passive: true});
   measure();
   requestAnimationFrame(() => {
