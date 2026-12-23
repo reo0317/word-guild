@@ -113,7 +113,8 @@ test('描画とスクロールにもツムギの遠近縮尺と背景の補正�
   const towerLayers = ['gq-bb-top', 'gq-bb-light'].map(cls => ({
     style:{}, classList:{contains:name=>name === cls}, querySelector:()=>null,
   }));
-  const depthHouses = [-30, 30].map(() => ({style:{}, classList:{contains:()=>false}, querySelector:()=>null}));
+  const depths = [-260, 30, -30];
+  const depthHouses = depths.map(() => ({style:{}, classList:{contains:()=>false}, querySelector:()=>null}));
   const sky = {style:{setProperty(k,v){this[k]=v;}}, dataset:{ward:'1'}, classList:{toggle(){}}};
   const nodes = {'#gq-road':road, '#gq-stage':{style:{}, isConnected:true, getBoundingClientRect:()=>({left:0,top:44})}};
   const view = {innerHTML:'', insertAdjacentHTML(_, html) { this.innerHTML += html; }, querySelector(selector) {
@@ -128,7 +129,7 @@ test('描画とスクロールにもツムギの遠近縮尺と背景の補正�
       lamps.push({style:{}, dataset:{y:lamp[1],lat:lamp[2]}, classList:{contains:()=>false}, querySelector:()=>null});
     }
     for (const node of [pin, ...lamps]) node.querySelectorAll = () => [];
-    depthHouses.forEach((house, i) => { house.dataset = {y:String(Number(pin.dataset.y) + (i ? 30 : -30)), lat:"0"}; });
+    depthHouses.forEach((house, i) => { house.dataset = {y:String(Number(pin.dataset.y) + depths[i]), lat:"0"}; });
     towerLayers.forEach((layer, i) => {
       const cls = i === 0 ? 'gq-bb-top' : 'gq-bb-light';
       const [, y, lat] = this.innerHTML.match(new RegExp(`class="gq-bb ${cls}" data-y="([^"]+)" data-lat="([^"]+)"`));
@@ -171,6 +172,8 @@ test('描画とスクロールにもツムギの遠近縮尺と背景の補正�
     assert.equal(scale(), 1);
     assert.ok(Number(depthHouses[0].style.zIndex) > Number(pin.style.zIndex));
     assert.ok(Number(depthHouses[1].style.zIndex) < Number(pin.style.zIndex));
+    // すぐ手前の家は、吹き出しを隠さないようにツムギの後ろへ回す。
+    assert.ok(Number(depthHouses[2].style.zIndex) < Number(pin.style.zIndex));
     // 吹き出しはツムギと同じ層なので、独自の前面の重なり順は持たない。
     assert.equal(sky.style.top, `${skyGeometry(402,710,1).top}px`);
     // 初回の再計測でも基準倍率を変えない。
