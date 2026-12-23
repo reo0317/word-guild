@@ -204,7 +204,7 @@ def export_gate(n):
         leaf=im.crop(box).resize((round(w*256),round(h*512)),Image.LANCZOS)
         save_webp(leaf,OUT / f'gate-{n}-door-{side}.webp',40)
     im.paste((0,0,0,0),(x0,y0,x1,y1))
-    save_webp(im.resize((512,512),Image.LANCZOS),OUT / f'gate-{n}.webp',70)
+    save_webp(im.resize((512,512),Image.LANCZOS),OUT / (f'gate-{n}.webp' if n < 6 else 'gate-6-lit.webp'),70)  # 6区の灯を消した絵は tools/lamp-off.py
     return gate_arch(im, n) if n < 6 else None
 
 
@@ -213,8 +213,8 @@ def export_lighthouse():
     if path.exists():
         with Image.open(path) as source:
             im = to_square(key_out_green(source))
-        save_webp(im, OUT / 'lighthouse.webp', 70)
-        assert (OUT / 'lighthouse.webp').stat().st_size <= 70 * 1024
+        save_webp(im, OUT / 'lighthouse-lit.webp', 70)  # 灯を消した絵は tools/lamp-off.py
+        assert (OUT / 'lighthouse-lit.webp').stat().st_size <= 70 * 1024
 
 
 def export_map():

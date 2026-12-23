@@ -1,8 +1,8 @@
 """遠くの灯台の灯を消した絵を作る。物語では、灯台は最後の夜まで灯らない。
 
 使い方: python3 tools/lamp-off.py
-- 灯った元の絵（ward-N-lit.webp、post-office-lit.webp、key-visual-lit.webp、art/work/open-2.png・open-3.png）は変えない。
-- 書き出し先は ward-N.webp、post-office.webp、key-visual.webp、open-2.webp、open-3.webp。最後まで届けた人には -lit の絵を出す（guild/art.mjs）。
+- 灯った元の絵は変えない（6区の灯台の帯の色だけは navy_band で紺にそろえた）：ward-N-lit.webp、post-office-lit.webp、key-visual-lit.webp、lighthouse-lit.webp、gate-6-lit.webp、art/work/open-2.png・open-3.png。
+- 書き出し先は ward-N.webp、post-office.webp、key-visual.webp、lighthouse.webp、gate-6.webp、open-2.webp、open-3.webp。最後まで届けた人には -lit の絵を出す（guild/art.mjs）。
 """
 from pathlib import Path
 
@@ -83,7 +83,52 @@ def beam(a):
     return a
 
 
+PANE = {'ward-6-lit': (1051, 187, 1064, 208), 'gate-6-lit': (306, 166, 308, 172)}  # 帯の中の小窓
+
+
+def navy_band():
+    """6区の背景と門の絵の灯台だけ帯が赤い。場面と地図の灯台と同じ紺にする（赤が残っているときだけ書く）。"""
+    for name, (x0, y0, x1, y1) in {'ward-6-lit': (1026, 174, 1092, 220), 'gate-6-lit': (299, 162, 319, 177)}.items():
+        im = Image.open(ART / f'{name}.webp'); alpha = im.getchannel('A') if im.mode == 'RGBA' else None
+        a = np.asarray(im.convert('RGB'), dtype=np.float32) / 255; a = a.copy(); part = a[y0:y1, x0:x1]
+        r, g, b = part[..., 0], part[..., 1], part[..., 2]
+        ys, xs = np.mgrid[y0:y1, x0:x1]; pane = PANE[name]
+        red = np.clip((r - g - .07) / .08, 0, 1) * np.clip((r - b - .1) / .1, 0, 1) * np.clip((.74 - part.mean(-1)) / .08, 0, 1)
+        red *= (xs < pane[0]) | (xs > pane[2]) | (ys < pane[1]) | (ys > pane[3])  # 帯の小窓は残す
+        if red.mean() < .1: continue
+        lum = part.mean(-1); tone = np.clip(lum / np.median(lum[red > .8]), .7, 1.15)
+        m = blur(red, .5)[..., None]
+        a[y0:y1, x0:x1] = part * (1 - m) + np.array([.15, .28, .46]) * tone[..., None] * m
+        save(a, name, alpha)
+
+
+def map_tower():
+    """地図の終点の灯台：灯室と3つの窓をガラスの色にする。"""
+    im = Image.open(ART / 'lighthouse-lit.webp').convert('RGBA'); a = np.asarray(im, dtype=np.float32)[..., :3] / 255
+    window(a, (208, 76, 296, 116))
+    for x0, y0, x1, y1 in [(244, 182, 270, 216), (244, 248, 270, 282), (244, 312, 270, 350)]:  # 窓枠の石は黄みがあるので、濃い黄色だけ
+        part = a[y0:y1, x0:x1]
+        a[y0:y1, x0:x1] = glass(part, blur(np.clip((part[..., 0] - part[..., 2] - .34) / .1, 0, 1), .5))
+    save(a, 'lighthouse', im.getchannel('A'))
+
+
+def gate_picture():
+    """6区の門の上の絵：光の帯を夜空の色に、灯室をガラスの色にする。"""
+    im = Image.open(ART / 'gate-6-lit.webp').convert('RGBA'); a = np.asarray(im, dtype=np.float32)[..., :3] / 255
+    shape = Image.new('L', im.size)
+    ImageDraw.Draw(shape).polygon([(206, 128), (301, 142), (301, 157), (240, 159), (206, 150)], fill=255)
+    light = a[..., 0] - a[..., 2]
+    m = blur((np.asarray(shape) > 0) & (light > -.17), .7)
+    sky = np.median(a[118:140, 262:292].reshape(-1, 3), 0)
+    a = a * (1 - m[..., None]) + (sky * (1 + (a.mean(-1, keepdims=True) - blur(a.mean(-1), 2)[..., None]) * .5)) * m[..., None]
+    window(a, (299, 139, 318, 157))
+    save(a, 'gate-6', im.getchannel('A'))
+
+
 def main():
+    navy_band()
+    map_tower()
+    gate_picture()
     for name, spot in LAMPS.items():
         lit = ART / 'work' / f'{name}.png' if name.startswith('open') else ART / f'{name}-lit.webp'
         a = load(lit)
@@ -91,12 +136,14 @@ def main():
         save(a, name)
     a = beam(load(ART / 'ward-6-lit.webp'))
     window(a, (1036, 96, 1092, 146))
-    window(a, (1046, 184, 1070, 212))
+    window(a, (1050, 184, 1066, 212))
     save(a, 'ward-6')
 
 
-def save(a, name):
-    Image.fromarray((np.clip(a, 0, 1) * 255).round().astype(np.uint8), 'RGB').save(ART / f'{name}.webp', 'WEBP', quality=86, method=6)
+def save(a, name, alpha=None):
+    im = Image.fromarray((np.clip(a, 0, 1) * 255).round().astype(np.uint8), 'RGB')
+    if alpha: im.putalpha(alpha)
+    im.save(ART / f'{name}.webp', 'WEBP', quality=70 if alpha else 86, method=6)
 
 
 if __name__ == '__main__':

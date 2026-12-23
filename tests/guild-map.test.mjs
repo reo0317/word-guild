@@ -198,7 +198,8 @@ test('描画とスクロールにもツムギの遠近縮尺と背景の補正�
     assert.equal(light.style.opacity, '1');
     assert.ok(Number(light.style.zIndex) > 200001);
     assert.ok(Number(tower.style.zIndex) < 200000);
-    assert.match(view.innerHTML, /gq-bb-light[^>]*>.*?gq-lighthouse-beam.*?gq-lighthouse-lamp/);
+    // 灯台は、最後の夜まで灯らない。
+    assert.doesNotMatch(view.innerHTML, /gq-lighthouse-beam|gq-lighthouse-lamp|-lit\.webp/);
   } finally {
     if (oldWindow === undefined) delete globalThis.window; else globalThis.window = oldWindow;
     if (oldRAF === undefined) delete globalThis.requestAnimationFrame; else globalThis.requestAnimationFrame = oldRAF;

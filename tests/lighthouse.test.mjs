@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { artBox, artFile, setLighthouse, townFile } from '../products/word-guild/guild/art.mjs';
 
@@ -21,4 +21,14 @@ test('町の絵の灯台は、最後まで届けたあとだけ灯る', () => {
     assert.equal(lit[i], dark[i].replace('.webp', '-lit.webp'));
     assert.ok(existsSync(new URL(dark[i], product)) && existsSync(new URL(lit[i], product)), name);
   });
+});
+
+test('地図の灯台と6区の門の絵も、灯った絵と灯らない絵を持つ', () => {
+  for (const file of ['lighthouse', 'gate-6']) {
+    const dark = readFileSync(new URL(`art/${file}.webp`, product)), lit = readFileSync(new URL(`art/${file}-lit.webp`, product));
+    assert.notDeepEqual(dark, lit, file);
+  }
+  const map = readFileSync(new URL('guild/map.mjs', product), 'utf8');
+  assert.match(map, /art\/lighthouse\$\{lit \? '-lit' : ''\}\.webp/);
+  assert.match(map, /ward\.ch === 6 && progress\.ending != null \? '-lit' : ''/);
 });
