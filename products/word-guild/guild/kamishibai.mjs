@@ -86,6 +86,7 @@ function renderProp(name) {
   return svg;
 }
 
+const SLOW_MS = 700;
 function preload(url) {
   return new Promise(resolve => {
     const image = new Image();
@@ -122,6 +123,7 @@ const styles = `
       flex: none; border-radius: 12px; overflow: hidden; background: #fbefda;
     }
   }
+  .kami-player.waiting > .kami-panel { opacity: 0; }
   .kami-player::backdrop { background: #291a18d9; }
   .kami-toolbar { display: flex; justify-content: flex-end; padding: 5px 8px; background: linear-gradient(#754631, #542d20); border-bottom: 3px ridge #986747; }
   .kami-close {
@@ -238,7 +240,6 @@ export async function playKamishibai(container, { cards, sizes = {}, trim = {} }
   const caption = makeElement('figcaption', 'kami-caption');
   caption.lang = 'ja';
   caption.setAttribute('aria-live', 'polite');
-  caption.textContent = '読み込み中…';
   const progress = makeElement('div', 'kami-progress');
   figure.append(frame, caption, progress);
   const panel = makeElement('div', 'kami-panel');
@@ -253,6 +254,16 @@ export async function playKamishibai(container, { cards, sizes = {}, trim = {} }
     }, { once: true });
   });
   close.addEventListener('click', () => dialog.close());
+  // 絵がそろうまで箱を見せない。長くかかるときだけ、待っていることを知らせる。
+  dialog.classList.add('waiting');
+  const slow = setTimeout(() => {
+    caption.textContent = '読み込み中…';
+    dialog.classList.remove('waiting');
+  }, SLOW_MS);
+  const reveal = () => {
+    clearTimeout(slow);
+    dialog.classList.remove('waiting');
+  };
   dialog.showModal();
 
   async function prepare() {
@@ -283,7 +294,7 @@ export async function playKamishibai(container, { cards, sizes = {}, trim = {} }
         ]
       };
     }));
-    if (!dialog.open) return;
+    if (!dialog.open) { clearTimeout(slow); return; }
 
     let index = 0;
     const tapHint = makeElement('span', 'kami-tap');
@@ -317,6 +328,7 @@ export async function playKamishibai(container, { cards, sizes = {}, trim = {} }
     }
 
     showCard();
+    reveal();
     figure.addEventListener('click', event => {
       if (index < cards.length - 1) frame.focus({ preventScroll: true });
       if (index > 0 && index < cards.length - 1 && event.detail > 0 && frame.contains(event.target)) {
@@ -349,6 +361,7 @@ export async function playKamishibai(container, { cards, sizes = {}, trim = {} }
   }
 
   void prepare().catch(() => {
+    reveal();
     if (dialog.open) caption.textContent = '紙芝居を読み込めませんでした。';
   });
   return closed;

@@ -90,6 +90,8 @@ test('kamishibai letter pictures and captions follow the full letter in order', 
 test('kamishibai taps and keys switch cards immediately', async t => {
   class Element extends EventTarget {
     children = [];
+    classes = new Set();
+    classList = {add: name => this.classes.add(name), remove: name => this.classes.delete(name)};
     append(...children) { this.children.push(...children); }
     replaceChildren(...children) { this.children = children; }
     contains(element) { return this === element || this.children.includes(element); }
@@ -116,7 +118,10 @@ test('kamishibai taps and keys switch cards immediately', async t => {
   const [, panel] = dialog.children;
   const [, figure] = panel.children;
   const [frame, caption] = figure.children;
+  assert.ok(dialog.classes.has('waiting')); // 絵がそろうまで箱を見せない
+  assert.notEqual(caption.textContent, '読み込み中…');
   await new Promise(setImmediate);
+  assert.equal(dialog.classes.has('waiting'), false);
 
   function tap(target, clientX) {
     const click = Object.assign(new Event('click'), { clientX, detail: 1 });

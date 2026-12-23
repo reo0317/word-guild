@@ -1039,7 +1039,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
       $('#gq-board').classList.add('crumbling');
       sfx('crumble');
     });
-    if (finale) later(hit, () => sfx('boom'));
+    if (finale) later(hit + 90, () => sfx('boom')); // 当たる音と頭を重ねない（音割れを防ぐ）
     if (finale && !reducedMotion()) {
       // 最後の一撃：外とうの紙が、三度に分けて吹き飛ぶ
       const portrait = $('.gq-boss-portrait');

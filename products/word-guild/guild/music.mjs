@@ -249,7 +249,7 @@ export function createMusic(options = {}) {
       if (name === 'big') { tone(98, 36, now + 0.3, 0.6, 0.6); swish(0.34, 0.7, 260, 1500); }
       if (name === 'blank') swish(0.22, 0.32, 3200, 900);
       if (name === 'page') swish(0.42, 0.4, 500, 1600);
-      if (name === 'boom') { tone(120, 32, now, 0.9, 0.62); swish(1.1, 0.8, 1400, 240); }
+      if (name === 'boom') { tone(120, 32, now, 0.9, 0.5); swish(1.1, 0.8, 1400, 240); }
     } catch { /* Unsupported audio features are optional. */ }
   }
   return {play, stop, setEnabled, resume, sfx};
