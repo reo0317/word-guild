@@ -500,7 +500,7 @@ export function renderMap(view, ctx) {
   const inner = $('#gq-road-in');
   const stage = $('#gq-stage');
   const svg = $('#gq-road-svg');
-  const landings = items.filter(i=>i.type==='lamp');
+  const landings = items.filter(i=>i.type==='lamp'); // 段差の絵（下の96行）があるのは2区だけ
   const canvas = $('#gq-road-cv');
   const textures = new Map(), requested = new Set();
   view.querySelectorAll('.gq-gate-art').forEach(gate => {
@@ -633,7 +633,7 @@ export function renderMap(view, ctx) {
           const row = roadRow(Ws, Hs, y, c);
           if (!row) continue;
           row.dz *= step;
-          const mips = textures.get(wardAt(ranges, row.worldZ));
+          const ch = wardAt(ranges, row.worldZ), mips = textures.get(ch);
           if (!mips) continue;
           // 粗い絵への切り替えはしない（依頼者の判断）。いつも元の絵から写す。
           const tex = mips[0];
@@ -642,7 +642,7 @@ export function renderMap(view, ctx) {
           let v = ((row.worldZ * k) % tileHeight + tileHeight) % tileHeight;
           let remaining = Math.min(tileHeight, Math.max(1, row.dz * k));
           const groundV = v, groundH = remaining; // 道の外の地面には段差がない
-          const landing = landings.find(i => row.worldZ >= i.cy-52 && row.worldZ < i.cy);
+          const landing = ch === 2 && landings.find(i => row.worldZ >= i.cy-52 && row.worldZ < i.cy);
           if (landing) { v = tileHeight+(row.worldZ-(landing.cy-52))*96/52; remaining = Math.min(tex.height-v, Math.max(.1,row.dz*96/52)); }
           let destY = y;
           const sample = remaining;
