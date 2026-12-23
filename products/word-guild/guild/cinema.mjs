@@ -6,6 +6,7 @@
 // 動かすのは transform と opacity、それに小さな Canvas だけ（CSS の filter は使わない）。
 
 import {townFile} from './art.mjs';
+import {CHAPTER_NAMES} from './chapters.mjs';
 
 const INK = '#1f2a44', SEAL = '#c8462f';
 const HOME = new URL('../', import.meta.url).href;
@@ -518,27 +519,30 @@ export async function playGateOpen(container, {ward = 1, reduced, base = HOME} =
   const [x,y,w,h] = rect;
   const root = mount(container, 'cin-gate', '門の向こうへ');
   const url = name => `${base}art/${name}.webp`;
-  root.innerHTML = `<img class="go-town" src="${url(`ward-${ch}`)}" alt=""><img class="go-next" src="${url(ch<6 ? `ward-${ch+1}` : 'house-48')}" alt="">
+  root.innerHTML = `<img class="go-town" src="${url(`ward-${ch}`)}" alt=""><img class="go-next" src="${url(ch<6 ? `ward-${ch+1}` : 'gate-6-next')}" alt="">
     <div class="go-light"></div><div class="go-gate"><img class="go-frame" src="${url(`gate-${ch}`)}" alt="">
-    ${['l','r'].map((side,i)=>`<div class="go-door" style="left:${(x+i*w/2)*100}%;top:${y*100}%;width:${w*50}%;height:${h*100}%;transform-origin:${i?'right':'left'} center"><img src="${url(`gate-${ch}-door-${side}`)}" alt=""><i></i></div>`).join('')}
+    ${['l','r'].map((side,i)=>`<div class="go-door" style="left:${(x+i*w/2)*100}%;top:${y*100}%;width:${w*50}%;height:${h*100}%;transform-origin:${i?'right':'left'} center"><img src="${url(`gate-${ch}-door-${side}`)}" alt=""></div>`).join('')}
     <b class="go-card">●</b></div>${Array.from({length:6},(_,i)=>`<div class="go-fog" style="top:${30+i*8}%"></div>`).join('')}
-    <div class="go-tag">${ch<6 ? `${ch+1}区　${['朝市','商店街','倉庫街','役場','ホテル通り','灯台岬'][ch]}` : '灯台岬の光'}</div><div class="cin-hint">タップで閉じる</div>`;
+    <div class="go-tag">${ch<6 ? `${ch+1}区　${CHAPTER_NAMES[ch]}` : '灯台への道'}</div><div class="cin-hint">タップで閉じる</div>`;
   const style=document.createElement('style'); style.textContent=`
-    .go-town,.go-next{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.go-next{opacity:0}
+    .go-town,.go-next{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.go-next{opacity:0;object-position:${ch<6?50:86}% 50%}
     .go-gate{position:absolute;width:86%;aspect-ratio:1;left:7%;top:20%;perspective:900px}.go-frame{position:absolute;inset:0;width:100%;height:100%}
-    .go-door{position:absolute;transform-style:preserve-3d}.go-door img,.go-door i{position:absolute;inset:0;width:100%;height:100%}.go-door i{background:#1f2a44;opacity:0}
+    .go-door{position:absolute;transform-style:preserve-3d}.go-door img{position:absolute;inset:0;width:100%;height:100%}
     .go-card{position:absolute;left:48%;top:60%;padding:8px 3px;background:#fff9ed;color:#c8462f;font-size:9px;transform:rotate(4deg)}
     .go-fog{position:absolute;left:-20%;width:140%;height:35%;background:radial-gradient(ellipse,#dde5e8 15%,transparent 70%);pointer-events:none}
-    .go-light{position:absolute;left:35%;top:50%;width:30%;height:50%;background:linear-gradient(#f2b84baa,transparent);transform-origin:top}
-    .go-tag{position:absolute;bottom:16%;left:20%;width:60%;padding:12px;border:2px solid #1f2a44;background:#fff9ed;text-align:center;font-weight:bold}.cin-gate .cin-hint{position:absolute;bottom:6%}`;
+    .go-light{position:absolute;left:33%;width:34%;height:46%;background:linear-gradient(#ffd982e0,#ffd27a70 50%,transparent 96%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent);transform-origin:top;transform:perspective(420px) rotateX(46deg)}
+    .go-tag{position:absolute;bottom:16%;left:20%;width:60%;padding:12px;border:2px solid #1f2a44;background:#fff9ed;text-align:center;font-weight:bold}.cin-gate .cin-hint{position:absolute;bottom:6%;padding:5px 14px;border-radius:99px;background:#1f2a44c8;color:#fff9ed}`;
   root.append(style); container.append(root);
+  // 光は、門の敷居から手前の道へ広がる
+  const gateBox=root.querySelector('.go-gate').getBoundingClientRect(), rootBox=root.getBoundingClientRect();
+  root.querySelector('.go-light').style.top=`${gateBox.top-rootBox.top+gateBox.height*(y+h)-6}px`;
   const doors=[...root.querySelectorAll('.go-door')], fog=[...root.querySelectorAll('.go-fog')];
   const draw=t=>{
     const opening=eIO(seg(t,.5,1.9)), clearing=seg(t,1.2,2.6);
-    doors.forEach((door,i)=>{door.style.transform=`rotateY(${opening*(i?108:-108)}deg)`;door.querySelector('i').style.opacity=opening>90/108?1:0;});
+    doors.forEach((door,i)=>{door.style.transform=`rotateY(${opening*(i?108:-108)}deg)`;const back=opening>90/108;door.style.background=back?INK:'';door.firstElementChild.style.opacity=back?.45:1;});
     const card=root.querySelector('.go-card'),fall=seg(t,.3,1.3);card.style.transform=`translateY(${fall*230}px) rotate(${4+fall*110}deg)`;card.style.opacity=1-fall;
     fog.forEach((el,i)=>{el.style.transform=`translateX(${clearing*(i%2?70:-70)}%)`;el.style.opacity=.8*(1-clearing);});
-    root.querySelector('.go-next').style.opacity=clearing;root.querySelector('.go-light').style.transform=`scaleY(${opening})`;
+    root.querySelector('.go-next').style.opacity=clearing;root.querySelector('.go-light').style.opacity=ch<6?opening:0;
     root.querySelector('.go-tag').style.opacity=seg(t,2.6,3.2);
   };
   await run(root,{dur:3.2,draw,still:wantsStill({reduced})});

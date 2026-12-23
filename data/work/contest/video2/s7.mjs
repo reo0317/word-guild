@@ -22,6 +22,6 @@ for (let guard = 0; guard < 60; guard++) {
   await trace(p, ids[0], { think: 700 }); await wait(400)
 }
 r.mark('won')
-for (let i = 0; i < 40; i++) { await wait(3000); if (await p.locator('[class*=credit], [class*=roll]').count()) { r.mark('credits'); break } console.log(await advanceShow(p)) }
+for (let i = 0; i < 40; i++) { await wait(4200); if (await p.locator('[class*=credit], [class*=roll]').count()) { r.mark('credits'); break } console.log(await advanceShow(p)) }
 await wait(14000); r.mark('creditsEnd')
 await r.stop(); await r.close()

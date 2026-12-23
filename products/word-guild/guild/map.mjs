@@ -41,7 +41,7 @@ export function announceFog(fog, storage) {
   return Boolean(fog) && !seen;
 }
 
-const H = {post: 170, ward: 64, step: 54, lamp: 92, gate: 200, top: 520}; // top：6区の門から灯台までの道を少し長く
+const H = {post: 170, ward: 64, approach: 200, step: 54, lamp: 92, gate: 200, top: 520}; // top：6区の門から灯台までの道を少し長く
 const HORIZON = 0.14;  // 地平線の高さ（道の枠の高さに対する割合）
 // 世界座標の単位は任意。f は画面幅を単位とする焦点距離。
 export const A = 0.225; // 中心線の横振幅（最接近時、道の外縁が画面の10%まで来る）
@@ -280,7 +280,7 @@ export function layout(map) {
   add('entrance', H.gate, {ward: {ch: 0, gate: 'cleared'}, lat: 0}, H.gate - 50);
   let k = 0;
   map.wards.forEach((ward, wi) => {
-    add('ward', H.ward, {ward, wi}, H.ward / 2);
+    add('ward', H.ward + H.approach, {ward, wi}, H.ward / 2); // 門と最初の石段の間を空ける（門がツムギに重ならない）
     for (const lamp of ward.lamps) {
       lamp.steps.forEach((step, si) => {
         const isHere = Boolean(here) && !here.gate && here.ch === ward.ch && here.shelf === lamp.shelf && here.step === si + 1;

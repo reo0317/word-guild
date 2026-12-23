@@ -10,8 +10,9 @@ export const words = JSON.parse(fs.readFileSync(G + 'words.json', 'utf8'))
 export const wait = ms => new Promise(r => setTimeout(r, ms))
 
 export async function open({ progress = null, seed = 7, suffix = '', today = null } = {}) {
-  const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] })
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block', locale: 'ja-JP' })
+  // 端末の倍率は起動の引数で2倍にする（viewport で指定すると、コマが390x844に縮んでぼやける）
+  const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--force-device-scale-factor=2', '--window-size=390,844'] })
+  const ctx = await b.newContext({ viewport: null, hasTouch: true, serviceWorkers: 'block', locale: 'ja-JP' })
   const p = await ctx.newPage()
   p.setDefaultTimeout(30000)
   p.on('pageerror', e => console.log('pageerror', e.message))
@@ -112,7 +113,7 @@ export async function tap(p, sel, hold = 160) {
   await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.mouse.down(); await wait(hold); await p.mouse.up()
 }
 // 配達を最後まで（再戦を含む）。opts.help = {id: 'hint'|'teach'}
-export async function playDelivery(p, { help = {}, think = 900 } = {}) {
+export async function playDelivery(p, { help = {}, think = 900, night = think } = {}) {
   await p.waitForSelector('#gq-board', { timeout: 15000 }).catch(() => {})
   for (let guard = 0; guard < 40; guard++) {
     let res = null
@@ -130,7 +131,7 @@ export async function playDelivery(p, { help = {}, think = 900 } = {}) {
       await wait(800); await tap(p, kind === 'hint' ? '#gq-hint' : '#gq-teach'); await wait(700)
       await tap(p, `.gq-clue[data-id="${id}"]`); await wait(1800)
     }
-    await trace(p, id, { think })
+    await trace(p, id, { think: await p.locator('.gq-night').count() ? night : think })  // 夜の盤面は曲を聞かせる
     await wait(500)
   }
 }

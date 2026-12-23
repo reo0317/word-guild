@@ -19,7 +19,7 @@ await wait(1500)
 await r.start('s5'); r.mark('map'); await wait(1500)
 await wait(1500); await tap(p, house); r.mark('house'); await wait(4500)
 await tapEl(p, '#gq-return'); r.mark('night')
-await playDelivery(p, { think: 750 })
+await playDelivery(p, { think: 750, night: 11000 })
 r.mark('nightResult'); await wait(8000)
 for (let i = 0; i < 4 && !(await p.locator('#gq-guild, #gq-again').count()); i++) { await advanceShow(p); await wait(2500) }
 await tapEl(p, '#gq-again'); r.mark('map2'); await wait(3000)
