@@ -7,6 +7,14 @@ const LOOPS = {
   rare: [10.173832, 59.404603],
   boss: [10.02, 76.02],
 };
+// 効果音の音階（その曲の調の、ぶつからない5音。Hz の並び）。なぞる・当てる・数える音が、曲に合って上がっていく。
+const PENTA = {post: [349.23, 392, 440, 523.25, 587.33], delivery: [293.66, 329.63, 369.99, 440, 493.88],
+  big: [293.66, 349.23, 392, 440, 523.25], rare: [311.13, 349.23, 392, 466.16, 523.25], boss: [261.63, 311.13, 349.23, 392, 466.16]};
+export const SFX = ['stamp', 'attack', 'crumble', 'lamp', 'wrong', 'trace', 'throw', 'hit', 'clear', 'count', 'flee', 'big', 'blank', 'page', 'boom'];
+export function scaleNote(scene, step) {
+  const scale = PENTA[scene] ?? PENTA.post, n = Math.max(0, Math.min(14, Math.floor(step) || 0));
+  return scale[n % 5] * 2 ** Math.floor(n / 5);
+}
 const FADE = 0.6;        // 消えるときの長さ
 const FADE_IN = 0.03;    // 入るときは、イントロの最初の一音を欠かさない
 const KEEP = 3;          // 音に戻した曲（1曲30〜45MB）を手元に置く数
@@ -168,8 +176,9 @@ export function createMusic(options = {}) {
   doc?.addEventListener('visibilitychange', () => { if (!doc.hidden) recover(); });
   for (const event of ['pageshow', 'focus']) win?.addEventListener(event, recover);
 
-  function sfx(name) {
-    if (!enabled || !ctx || !['stamp', 'attack', 'crumble', 'lamp', 'wrong'].includes(name)) return;
+  // step は音の高さの段（何文字目・何体目など）。
+  function sfx(name, step = 0) {
+    if (!enabled || !ctx || !SFX.includes(name)) return;
     try {
       const now = ctx.currentTime;
       function envelope(node, start, duration, volume) {
@@ -190,6 +199,30 @@ export function createMusic(options = {}) {
         oscillator.frequency.exponentialRampToValueAtTime(end, start + duration);
         envelope(oscillator, start, duration, volume);
       }
+      const note = n => scaleNote(requested, n);
+      // 弾いた音：基音と、細い倍音。
+      function pluck(frequency, start, duration, volume) {
+        tone(frequency, frequency, start, duration, volume, 'triangle');
+        tone(frequency * 3, frequency * 3, start, duration * 0.4, volume * 0.22);
+      }
+      // 紙や風の音：ざらつきの高さを from から to へ動かす。
+      function swish(duration, volume, from, to, start = now) {
+        const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * duration), ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / data.length);
+        const source = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), gain = ctx.createGain();
+        source.buffer = buffer;
+        filter.type = 'bandpass';
+        filter.Q.value = 0.9;
+        filter.frequency.setValueAtTime(from, start);
+        filter.frequency.exponentialRampToValueAtTime(to, start + duration);
+        gain.gain.value = volume;
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(effectsGain);
+        source.onended = () => { source.disconnect(); filter.disconnect(); gain.disconnect(); };
+        source.start(start);
+      }
       function noise(duration, volume) {
         const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * duration), ctx.sampleRate);
         const data = buffer.getChannelData(0);
@@ -203,6 +236,20 @@ export function createMusic(options = {}) {
       if (name === 'crumble') noise(0.28, 0.3);
       if (name === 'lamp') [523.25, 659.25, 783.99].forEach((hz, i) => tone(hz, hz, now + i * 0.075, 0.24, 0.18));
       if (name === 'wrong') tone(110, 85, now, 0.12, 0.16);
+      if (name === 'trace') pluck(note(step + 5), now, 0.14, 0.2);
+      if (name === 'throw') swish(0.3, 0.5, 700, 2600);
+      if (name === 'hit') {
+        tone(190, 48, now, 0.17, 0.6);
+        noise(0.08, 0.16);
+        [0, 2, 4].forEach((up, i) => pluck(note(step + 5 + up), now + 0.03 + i * 0.055, 0.32, 0.17));
+      }
+      if (name === 'clear') [0, 2, 3, 5, 7].forEach((up, i) => pluck(note(5 + up), now + i * 0.07, 0.5, 0.17));
+      if (name === 'count') pluck(note(step + 5), now, 0.16, 0.2);
+      if (name === 'flee') { tone(520, 190, now, 0.3, 0.12, 'triangle'); swish(0.3, 0.3, 1800, 500); }
+      if (name === 'big') { tone(98, 36, now + 0.3, 0.6, 0.6); swish(0.34, 0.7, 260, 1500); }
+      if (name === 'blank') swish(0.22, 0.32, 3200, 900);
+      if (name === 'page') swish(0.42, 0.4, 500, 1600);
+      if (name === 'boom') { tone(120, 32, now, 0.9, 0.62); swish(1.1, 0.8, 1400, 240); }
     } catch { /* Unsupported audio features are optional. */ }
   }
   return {play, stop, setEnabled, resume, sfx};

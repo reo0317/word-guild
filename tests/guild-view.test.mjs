@@ -69,7 +69,7 @@ test('再戦のヒントなし正解も切手数に加え、手紙の行を表�
   assert.match(band.innerHTML, /s-ink/);
   assert.equal(band.hidden, false);
   let flown = false;
-  const element = {getBoundingClientRect: () => ({x: 0, y: 0, width: 1, height: 1}), animate() { flown = true; }};
+  const element = {getBoundingClientRect: () => ({x: 0, y: 0, width: 1, height: 1}), animate() { flown = true; return {}; }};
   viewFunction('flyStamps', {$: () => element, reducedMotion: () => false, view: {querySelectorAll: () => [element]}})();
   assert.equal(flown, true);
 });
@@ -77,12 +77,14 @@ test('再戦のヒントなし正解も切手数に加え、手紙の行を表�
 test('通常と再戦のヒントなし撃破は切手、通常のヒント使用は逃走', () => {
   for (const [isRevenge, hint] of [[false, 0], [false, 1], [true, 0]]) {
     const classes = [];
-    let state;
-    const mon = {classList: {remove() {}, add: (...names) => classes.push(...names)}, insertAdjacentHTML() {}};
+    let state, hit;
+    const mon = {classList: {remove() {}, add: (...names) => classes.push(...names)}, insertAdjacentHTML() {},
+      style: {setProperty: (name, value) => { hit = [name, value]; }}};
     viewFunction('resolveMon', {quest: {isRevenge}, monOf: () => mon, specFor: () => ({}),
-      stampHtml: (_, __, options) => { state = options.state; return '<button>'; }})({word: {id: 'a'}, hint});
+      stampHtml: (_, __, options) => { state = options.state; return '<button>'; }})({word: {id: 'a'}, hint}, 420);
     assert.ok(classes.includes(hint ? 'fled' : 'stamped'));
     assert.equal(state, hint ? undefined : 'print');
+    assert.deepEqual(hit, hint ? undefined : ['--hit', '420ms']); // 文字が当たってから判を押す
   }
 });
 

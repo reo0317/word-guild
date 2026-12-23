@@ -97,14 +97,14 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 /* 1語＝1体。3体が横に並ぶ。大物は横2体ぶん。 */
 .gq-mon{position:relative;flex:0 0 33.3%;height:100%;display:flex;justify-content:center;align-items:flex-end}.gq-mon.big{flex-basis:66.6%}
 .gq-mon-body .chara{display:block;width:100%;height:100%}
-.gq-mon-val{position:absolute;left:50%;top:2px;transform:translateX(-170%);min-width:16px;padding:0 3px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);font:800 10px/14px Arial,system-ui,sans-serif;text-align:center;z-index:2}
-.gq-mon.big .gq-mon-val{transform:translateX(-300%)}
-.gq-mon.hinted .gq-mon-body{animation:gq-sway .7s ease-in-out infinite alternate}
-.gq-mon.hinted::after{content:"";position:absolute;right:calc(50% - var(--enemy-size)*.5);top:10%;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#6fb3d8;border:1.5px solid var(--ink)}
+.gq-mon-val{position:absolute;left:-2px;top:-7px;color:var(--ink);min-width:16px;padding:0 3px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);font:800 10px/14px Arial,system-ui,sans-serif;text-align:center;z-index:2}
+.gq-mon.big .gq-mon-val{left:24%;top:2%}
+.gq-mon.hinted .gq-mon-live{animation:gq-sway .7s ease-in-out infinite alternate}
+.gq-mon-sweat{display:none;position:absolute;right:6%;top:4%;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#6fb3d8;border:1.5px solid var(--ink);box-sizing:border-box}.gq-mon.hinted .gq-mon-sweat{display:block}.gq-mon.big .gq-mon-sweat{right:26%}
 .gq-mon.angry .gq-mon-body::after{content:"!";position:absolute;right:12%;top:8%;width:clamp(12px,18cqw,18px);aspect-ratio:1;border-radius:50%;background:var(--seal);color:var(--paper);font:900 clamp(10px,13cqw,13px)/1 Arial,sans-serif;display:grid;place-items:center;border:1.5px solid var(--ink);box-sizing:border-box;z-index:2}
 .gq-mon.big.angry .gq-mon-body::after{right:31%}
 .gq-mon.solved .gq-mon-body::after{display:none}
-.gq-mon-seal{position:absolute;left:50%;top:50%;width:calc(var(--enemy-size)*.62);height:calc(var(--enemy-size)*.62);margin:calc(var(--enemy-size)*-.31) 0 0 calc(var(--enemy-size)*-.31);border-radius:50%;border:4px solid var(--seal);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--seal);opacity:0;pointer-events:none;z-index:4}
+.gq-mon-live{position:relative;width:100%;height:100%;transform-origin:50% 92%}
 .gq-mon-stamp{position:absolute;left:50%;bottom:2px;width:min(82%,calc(100cqh - 26px),140px);translate:-50% 0;transform-origin:50% 100%;z-index:3;pointer-events:none}
 .gq-mon.big .gq-mon-stamp{width:min(82%,calc(200cqh - 52px),220px)}
 .gq-mon-stamp .stamp{width:100%}
@@ -113,11 +113,9 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 @keyframes gq-emerge{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 @keyframes gq-fog-clear{from{opacity:1}to{opacity:0}}
 .gq-mon-gone{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);padding:1px 6px;border:1.5px dashed var(--ink);border-radius:8px;background:var(--paper);font-size:10px;font-weight:800;white-space:nowrap;opacity:0}
-.gq-mon.solved .gq-mon-body{animation:gq-melt .35s .12s ease-in forwards}
-.gq-mon.solved .gq-mon-val,.gq-mon.solved::after,.gq-mon.solved::before{display:none}
-.gq-mon.stamped .gq-mon-seal{animation:gq-seal-hit .5s ease-out both}
-.gq-mon.stamped .gq-mon-stamp{animation:gq-print .45s .2s ease-out both}
-@keyframes gq-print{from{opacity:0;transform:translateY(-6px) scale(.8)}to{opacity:1;transform:none}}
+.gq-mon.solved .gq-mon-body{animation:gq-melt .28s calc(var(--hit,0ms) + 90ms) ease-in forwards}
+.gq-mon.stamped .gq-mon-stamp{animation:gq-print .34s calc(var(--hit,0ms) + 110ms) cubic-bezier(.2,1.5,.4,1) both}
+@keyframes gq-print{from{opacity:0;transform:translateY(-10px) scale(1.5) rotate(-9deg)}45%{opacity:1}to{opacity:1;transform:none}}
 .gq-mon.fled .gq-mon-body{animation:gq-flee .6s ease-in forwards}
 .gq-mon.fled .gq-mon-gone{animation:fade .01s .5s reverse forwards}
 .gq-mon.lunge .gq-mon-body{animation:gq-lunge .4s}
@@ -143,7 +141,51 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .gq-last-second .gq-timer{border-color:var(--seal);box-shadow:0 0 0 2px var(--seal)}
 @keyframes gq-last{50%{box-shadow:0 0 0 7px var(--seal),0 0 24px 11px #c8462fb0}}
 .gq-board.shake{animation:gq-shake .3s}.gq-board.correct{animation:gq-glow .65s}
-.gq-hearts.lost{animation:gq-pop .4s}
+
+/* ---------- 戦いの演出（guild/fx.mjs の Canvas と組む）。動かすのは transform と opacity だけ ---------- */
+.gq-fx{position:absolute;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+.gq-veil{position:fixed;z-index:1200;overflow:hidden;border-radius:14px;touch-action:none}
+.gq-veil i{position:absolute;top:0;bottom:0;width:100%;transform:translateX(-100%)}
+.gq-veil .l{left:0;background:radial-gradient(ellipse 46% 16% at 36% 30%,#fffc,#fff0),radial-gradient(ellipse 40% 13% at 22% 66%,#c6d5dccc,#c6d5dc00),linear-gradient(90deg,#e1e9ec 70%,#e1e9ec00)}
+.gq-veil .r{right:0;transform:translateX(100%);background:radial-gradient(ellipse 46% 15% at 62% 52%,#fffc,#fff0),radial-gradient(ellipse 42% 13% at 74% 82%,#c6d5dccc,#c6d5dc00),linear-gradient(270deg,#e1e9ec 70%,#e1e9ec00)}
+/* 指のうしろの線。文字より下に引く。 */
+.gq-trail polyline{stroke:#e07b2c;stroke-width:15;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+/* マス自体は動かさない（transform を付けると、文字が線の下にもぐる） */
+.gq-cell.active .letter{animation:gq-letter-pop .2s ease-out}
+@keyframes gq-letter-pop{45%{transform:scale(1.42)}}
+/* 息をする。敵ごとに少しずつずらす。 */
+.gq-mon-live{animation:gq-breathe 1.7s ease-in-out infinite alternate}
+.gq-mon:nth-child(2) .gq-mon-live{animation-duration:1.45s;animation-delay:-.7s}.gq-mon:nth-child(3) .gq-mon-live{animation-duration:1.95s;animation-delay:-1.2s}
+.gq-mon.solved .gq-mon-live{animation-play-state:paused}
+@keyframes gq-breathe{from{transform:scale(1,1)}to{transform:scale(1.025,.955)}}
+/* 攻撃が近い */
+.gq-tense .gq-mon:not(.solved) .gq-mon-live{animation:gq-tense .16s linear infinite}
+.gq-tense .gq-boss-portrait{animation:gq-tense .16s linear infinite}
+@keyframes gq-tense{0%,100%{transform:translateX(-1.5px) scale(1.04,.97)}50%{transform:translateX(1.5px) scale(1.04,.97)}}
+/* 文字が当たる */
+.gq-mon-body.struck{animation:gq-struck .14s ease-out}
+.gq-mon.solved .gq-mon-body.struck{animation:gq-struck .14s ease-out,gq-melt .28s calc(var(--hit,0ms) + 90ms) ease-in forwards}
+@keyframes gq-struck{40%{transform:translateY(-5px) scale(1.1,.88) rotate(3deg)}}
+.gq-arena.thump{animation:gq-thump .22s ease-out}
+@keyframes gq-thump{30%{transform:translateY(-4px) scale(1.012)}65%{transform:translateY(2px)}}
+.gq-arena.quake{animation:gq-quake .42s ease-out}
+@keyframes gq-quake{15%{transform:translate(-5px,4px)}35%{transform:translate(5px,-3px)}55%{transform:translate(-3px,2px)}78%{transform:translate(2px,-1px)}}
+.gq-tally.bump{animation:gq-bump .22s ease-out}
+@keyframes gq-bump{45%{transform:scale(1.38)}}
+/* 攻撃を受ける */
+.gq-arena::after{content:"";position:absolute;inset:0;z-index:9;border-radius:8px;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,#c8462f00 45%,#c8462fb8)}
+.gq-arena.hurt::after{animation:gq-hurt .5s ease-out}
+@keyframes gq-hurt{12%{opacity:1}}
+.gq-hearts i.broken{animation:gq-heart-break .6s ease-in both}
+@keyframes gq-heart-break{0%{color:var(--seal);transform:scale(1)}18%{color:var(--seal);transform:scale(1.7)}40%{color:var(--seal);transform:scale(.7) rotate(-18deg)}100%{color:var(--fog);transform:none}}
+/* 大物：帯が走り、上から降り立つ */
+.gq-mons.dropping .gq-mon-body{animation:gq-drop .62s ease-in both!important}
+.gq-mons.dropping::after{display:none}
+@keyframes gq-drop{0%,18%{opacity:0;transform:translateY(-150%) scale(1.15)}30%{opacity:1}84%{transform:none}92%{transform:scale(1.12,.8)}100%{opacity:1;transform:none}}
+.gq-big-band{position:absolute;z-index:7;left:0;right:0;top:16%;height:58px;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:linear-gradient(#1f2a44f2,#141c30f2);border-block:3px solid var(--lamp);animation:gq-band 1.45s ease-out both}
+.gq-big-band b{font-family:var(--serif);font-size:36px;font-weight:900;letter-spacing:.5em;text-indent:.5em;color:#ffe9b8;text-shadow:0 2px 0 var(--seal);animation:gq-band-text 1.45s ease-out both}
+@keyframes gq-band{0%{transform:scaleY(0)}12%,80%{transform:scaleY(1);opacity:1}100%{transform:scaleY(0);opacity:0}}
+@keyframes gq-band-text{0%{transform:translateX(70%);opacity:0}20%{transform:none;opacity:1}78%{transform:translateX(-3%);opacity:1}100%{transform:translateX(-50%);opacity:0}}
 
 /* お題の紙魚の下に、その紙魚の1語（札）。3体＝3列。大物は1体で横に広い。配達中に語が戻る一瞬の行は .gq-story（盤面を動かさない重ね）。 */
 .gq{--plate-h:62px}
@@ -219,6 +261,13 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .gq-result-dock{padding-top:2px}.gq-res-last{display:grid;gap:6px}
 .gq-letter-left{flex-shrink:0;margin:-4px 0 0;text-align:center;font-size:13px;color:var(--ink)}.gq-letter-left b{color:var(--seal);font-size:17px;margin:0 2px}
 .gq-result .gq-title{font-family:var(--serif);font-size:28px;font-weight:900;letter-spacing:.1em;color:var(--seal)}
+/* 配達完了：題字が判のように押される */
+.gq-result .gq-title{animation:gq-title-slam .42s .12s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes gq-title-slam{from{opacity:0;transform:scale(2.1) rotate(-7deg)}55%{opacity:1}to{opacity:1;transform:none}}
+.gq-result-head .art{animation:gq-cheer .5s .3s ease-out 2}.gq-result-head .art-owl{animation-delay:.42s}
+@keyframes gq-cheer{35%{transform:translateY(-11px) rotate(-3deg)}70%{transform:none}84%{transform:translateY(-3px)}}
+.gq-result.quiet .gq-title,.gq-result.quiet .gq-result-head .art{animation:none}
+.gq-letter-left b{display:inline-block;animation:gq-bump .3s .75s ease-out}
 .gq-res-scroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:grid;align-content:start;gap:10px;padding-right:2px;grid-template-columns:minmax(0,1fr)}
 .gq-res-sec{opacity:0;animation:gq-reveal .5s var(--d,0s) both}.gq-res-scroll.skip .gq-res-sec,.gq-res-scroll.skip .gq-stamp-cell,.gq-res-scroll.skip .gq-page i.fresh,.gq-res-scroll.skip .gq-mini-tsumugi{animation-duration:.01s;animation-delay:0s}
 .gq-res-sec h3{font-family:var(--serif);font-size:13px;color:var(--seal);margin-bottom:4px;text-align:center;display:flex;justify-content:center;align-items:center;gap:4px}.gq-res-sec h3 b{color:var(--ink);font-size:15px}
@@ -279,7 +328,6 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 @keyframes gq-climb{from{left:var(--x0);top:var(--y0)}to{left:var(--x1);top:var(--y1)}}
 @keyframes gq-melt{to{transform:scale(.45);opacity:0}}
 @keyframes gq-flee{30%{transform:translateY(-8px) rotate(-6deg)}to{transform:translateX(90px) rotate(14deg) scale(.7);opacity:0}}
-@keyframes gq-seal-hit{0%{opacity:0;transform:scale(2)}35%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
 @keyframes gq-sway{to{transform:rotate(-4deg) translateX(-2px)}}
 @keyframes gq-in{from{transform:translateY(-120px);opacity:0}70%{transform:translateY(3px);opacity:1}to{transform:none;opacity:1}}
 @keyframes gq-out{20%{transform:translateY(-3px)}to{transform:translateY(160px) rotate(10deg);opacity:0}}
@@ -311,7 +359,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
  .gq-board.entering .gq-cell,.gq-board.crumbling .gq-cell{animation:fade .25s both}
  .gq-board.entering .gq-cell{animation-direction:reverse}
  .gq-last-second .gq-board{animation:none}
- .gq-board.shake,.gq-board.correct,.gq-mon.lunge .gq-mon-body,.gq-mon.hinted .gq-mon-body,.gq-mon.stamped .gq-mon-seal,.gq-mon.stamped .gq-mon-stamp,.gq-mon.fled .gq-mon-body,.gq-mon.solved .gq-mon-body,.gq-res-sec,.gq-stamp-cell,.gq-page i.fresh,.gq-mini-tsumugi,.gq-hearts.lost,.gq-clue.pickable,.gq-input.wrong,.seal-dot.fresh,.seal-wax.fresh{animation:none}
+ .gq-board.shake,.gq-board.correct,.gq-mon.lunge .gq-mon-body,.gq-mon.stamped .gq-mon-stamp,.gq-mon.fled .gq-mon-body,.gq-mon.solved .gq-mon-body,.gq-res-sec,.gq-stamp-cell,.gq-page i.fresh,.gq-mini-tsumugi,.gq-clue.pickable,.gq-input.wrong,.seal-dot.fresh,.seal-wax.fresh{animation:none}
  .gq-mon.solved .gq-mon-body,.gq-mon.fled .gq-mon-body{opacity:0}.gq-mon.fled .gq-mon-gone{opacity:1}
  .gq-res-sec,.gq-stamp-cell{opacity:1}.gq-mini-tsumugi{left:var(--x1);top:var(--y1)}
  .gq-cell.hint-route{animation:none;background:var(--lamp-lt)}
@@ -374,12 +422,21 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .gq-night .gq-help span{color:#f8e7b6}.gq-night .gq-help[aria-pressed=true] span{color:var(--ink)}
 .gq-night .gq-cell{background:#e8e6d9;color:#202c48;border-color:#8f91a0}
 .gq-night .gq-clue{background:#f4ead4;color:#26324a}
-.gq-night .gq-timer i{background:#edcf85}
 .gq-night-home{position:absolute;right:24px;top:48px;font-size:32px;color:#edcf85;z-index:3}
 .gq-night-home i{position:absolute;font-size:17px;left:9px;top:-8px;font-style:normal}
-.gq-night-lantern{position:absolute;right:5%;bottom:22%;width:22px;height:28px;border:2px solid #d6ac51;border-radius:8px;background:#ffe5a0;box-shadow:0 0 24px 9px #edc45c66;color:transparent}
+/* まれびと：大きな月を背に、ひとりで現れる */
+#view.gq-quest.gq-night .gq-mon:only-child{flex-basis:100%}
+#view.gq-quest.gq-night .gq-mon:only-child .gq-mon-body{width:min(56%,calc(100cqh - 34px),196px)}
+#view.gq-quest.gq-night .gq-mon.big:only-child .gq-mon-body{width:min(88%,calc(200cqh - 60px),300px)}
+.gq-night .gq-mons::before{content:"";position:absolute;left:50%;bottom:4%;width:min(78cqw,92cqh);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 34% 28%,#fffdf2 0,#fbeebf 46%,#ecd184 78%,#d9b560);box-shadow:0 0 34px 10px #f6dc8c5c,0 0 110px 34px #f6dc8c2b;animation:gq-moon 1.5s cubic-bezier(.2,.8,.3,1)}
+@keyframes gq-moon{from{transform:translate(-50%,46%);opacity:0}}
+.gq-night .gq-arena-clip::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff6d0 1px,transparent 1.8px) 12px 20px/71px 83px,radial-gradient(circle,#fff6d0 1px,transparent 1.8px) 44px 9px/103px 67px;animation:gq-twinkle 2.6s ease-in-out infinite alternate}
+@keyframes gq-twinkle{from{opacity:.15}to{opacity:.8}}
+.gq-night .gq-mon-body::before{background:#5b432088}
+.gq-night-lantern{position:absolute;right:15%;bottom:22%;animation:gq-lantern 2.2s ease-in-out infinite alternate;transform-origin:50% -10px;width:22px;height:28px;border:2px solid #d6ac51;border-radius:8px;background:#ffe5a0;box-shadow:0 0 24px 9px #edc45c66;color:transparent}
 .gq-night-lantern::before{content:'';position:absolute;width:12px;height:10px;border:2px solid #e6c980;border-bottom:0;border-radius:8px 8px 0 0;top:-11px;left:3px}
-.gq-night-star{display:block;font-size:72px;color:#f5cf71;text-shadow:0 0 18px #f5cf7180}
+@keyframes gq-lantern{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.gq-night-star{display:block;font-size:104px;line-height:1;text-align:center;color:#f5cf71;text-shadow:0 0 18px #f5cf7180,0 2px 0 #7a5a1c}
 .gq-night-shadows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:300px;margin:12px auto}
 .gq-night-shadows .stamp{width:100%;min-width:0}
 .gq-pop-acts{flex-wrap:wrap}
@@ -461,6 +518,9 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 #view.gq-boss {background:#1c2336;color:var(--paper)}
 .gq-boss .gq-arena {background:#22293d}
 .gq-boss .gq-clues {left:0}
+:is(.gq-boss,.gq-night) .gq-timer {background:#0f1528;border-color:#edcf85}
+:is(.gq-boss,.gq-night) .gq-timer i {background:#edcf85}
+:is(.gq-boss,.gq-night) .gq-timer.warn i {background:#ef6a50}
 .gq-boss .gq-input.is-message {color:#f0d9a7}
 .gq-boss .gq-arena-bg>img {object-position:center 53%}
 .gq-boss .gq-boss-portrait {
@@ -482,6 +542,16 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
   border-radius:48% 42% 47% 43%; background:#241f2a9c; color:var(--paper);
   font:normal 11px/1 system-ui;
 }
+.gq-boss-seals i.fresh {animation:gq-seal-press .3s calc(var(--hit,0ms) + 60ms) cubic-bezier(.2,1.5,.4,1) both}
+@keyframes gq-seal-press {from{opacity:0;transform:scale(3) rotate(-24deg)}to{opacity:1;transform:none}}
+.gq-boss .gq-boss-portrait {transform-origin:50% 88%;animation:gq-boss-float 3.4s ease-in-out infinite alternate}
+@keyframes gq-boss-float {from{transform:translateY(2px) rotate(-.5deg)}to{transform:translateY(-4px) rotate(.6deg)}}
+.gq-boss .gq-boss-portrait.struck {animation:gq-boss-struck .16s ease-out}
+@keyframes gq-boss-struck {40%{transform:translate(4px,-3px) rotate(1.6deg) scale(.97)}}
+.gq-boss.gq-finale .gq-boss-portrait {animation:gq-boss-fall 1.5s calc(var(--hit,0ms) + 60ms) ease-in both}
+@keyframes gq-boss-fall {0%{transform:none;opacity:1}12%{transform:translateX(-6px) rotate(-2deg)}24%{transform:translateX(6px) rotate(2deg)}36%{transform:translateX(-5px) rotate(-2deg)}48%{transform:translateX(4px) rotate(1deg)}100%{transform:translateY(16px) scale(.93);opacity:0}}
+.gq-boss .gq-cell.whiten {animation:gq-whiten .42s ease-out}
+@keyframes gq-whiten {0%{background:#c9d3da;transform:rotateX(70deg)}55%{transform:rotateX(-14deg)}100%{transform:none}}
 .gq-boss-seals i.pressed {background:var(--seal);box-shadow:inset 0 0 0 2px #752e29}
 .gq-boss .gq-cell.blank {background:#fffdf6}
 .gq-boss .gq-help span {color:var(--paper)}
@@ -506,4 +576,12 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 @media (prefers-reduced-motion:reduce) {
   .gq-boss .gq-cell.ink-return .letter {animation:none}
   .gq-boss .gq-cell.blank.hint-route {box-shadow:inset 0 0 0 3px var(--lamp)}
+}
+
+/* 動きを減らす設定：戦いの演出を止める（どの指定よりも後ろに置く） */
+@media(prefers-reduced-motion:reduce){
+ .gq-fx,.gq-veil,.gq-big-band{display:none}
+ .gq-mon-live,.gq-tense .gq-mon:not(.solved) .gq-mon-live,.gq-boss .gq-boss-portrait,.gq-tense .gq-boss-portrait,.gq-cell.active .letter,.gq-arena.hurt::after,.gq-hearts i.broken,.gq-boss-seals i.fresh,.gq-boss .gq-cell.whiten{animation:none}
+ .gq-mons.dropping .gq-mon-body{animation:none!important}
+ .gq-boss.gq-finale .gq-boss-portrait,.gq-night .gq-mons::before,.gq-night .gq-arena-clip::after,.gq-night-lantern,.gq-result .gq-title,.gq-result-head .art,.gq-letter-left b{animation:none}
 }
