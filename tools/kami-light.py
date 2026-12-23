@@ -19,7 +19,9 @@ UNLIT = {
     'cbg-warehouse': [(800, 350, 850, 410)],
     'cbg-books': [(215, 285, 255, 335)],
     'cbg-lighthouse': [(0, 20, 390, 480)],
+    'cbg-town': [(770, 306, 812, 360)],
 }
+PANES = {'cbg-town': [(784, 329, 796, 337), (787, 342, 791, 346)]}  # 白く光る芯まで暗くする、小さな灯台の硝子
 # 文字の消えた本と帳簿の棚（棚板をよけた多角形）
 BOOKS = [
     [(760, 290), (910, 290), (910, 366), (760, 367)], [(936, 270), (1101, 262), (1101, 354), (936, 358)],
@@ -83,6 +85,8 @@ def lamps_off(a, base):
         lum = part.mean(-1, keepdims=True)
         glass = np.array([.36, .45, .56]) * (.35 + lum * 1.0)
         a[y0:y1, x0:x1] = part * (1 - m) + glass * m
+    for x0, y0, x1, y1 in PANES.get(base, []):
+        a[y0:y1, x0:x1] = np.minimum(a[y0:y1, x0:x1], np.array([.34, .42, .52]))
     return a
 
 
