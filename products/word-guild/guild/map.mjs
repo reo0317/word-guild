@@ -744,7 +744,7 @@ export function renderMap(view, ctx) {
       b.el.style.transform = `translate3d(${sx.toFixed(1)}px,${Y(s).toFixed(1)}px,0) scale(${displayScale.toFixed(3)})`;
       b.el.style.opacity = light ? '1' : String(fade);
       // 重なり順は奥行きの距離で決める（1単位ごと）。遠くで縮尺を丸めると同じ値になり、順が入れかわってちらつくため。
-      b.el.style.zIndex = light ? '200002' : b.panel ? '199999' : String(Math.max(1, 100000 - Math.round(r)));
+      b.el.style.zIndex = light ? '200002' : b.panel ? '199999' : String(Math.max(1, 100000 - Math.round(r) + (pin ? 160 : 0))); // 吹き出しが、すぐ手前の家に隠れないように
     }
 
     // レイアウトの測定は初期表示・リサイズ・スクロール停止時だけ。

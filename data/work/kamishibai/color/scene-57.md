@@ -14,5 +14,5 @@
 | 8 | 夜が明けると、シラセは返事を書いた。宛先は、二十人。 | cbg-lighthouse（夜明け） | cpuppet-tsumugi-1、右向き、x=0.30<br>cpuppet-shirase-1、左向き、x=0.64 | なし | 朝の灯室で、手紙に向かうシラセ。 |
 | 9 | 溶かした赤い蝋に、判を押す。「ホー」。聞きなれた声が、した。 | cbg-lighthouse（夜明け） | cpuppet-shirase-6、右向き、x=0.30<br>cpuppet-fuurou-2、左向き、x=0.52<br>cpuppet-tsumugi-6、左向き、x=0.74 | なし | 戻ってきたフウロウと、笑う二人。 |
 | 10 | 郵便局には、列ができていた。つけの手紙。お礼の手紙。けんかの手紙。 | cbg-office--morning-sun | cpuppet-mina-2、右向き、x=0.22<br>cpuppet-riku-5、右向き、x=0.40<br>cpuppet-aoi-2、右向き、x=0.58<br>cpuppet-hatori-4、左向き、x=0.82 | なし | 朝の局に並ぶ、町の人たち。 |
-| 11 | 「おかえり、ツムギ。今日も配達だよ」 | cbg-office--morning-sun | cpuppet-tsumugi-2、右向き、x=0.32<br>cpuppet-fuurou-1、右向き、x=0.50<br>cpuppet-hatori-4、左向き、x=0.72 | なし | ツムギを迎える局長。 |
+| 11 | 「おかえり、ツムギ。今日も配達だよ」 | cbg-office--morning-sun | cpuppet-tsumugi-2、右向き、x=0.23<br>cpuppet-fuurou-1、右向き、x=0.50<br>cpuppet-hatori-4、左向き、x=0.72 | なし | ツムギを迎える局長。 |
 | 12 | 一番下の引き出しには、帰りの切符が一枚。使うのは、まだ先だ。 | cbg-office--morning-sun | なし | cprop-ticket-1（大写し） | 引き出しの中の、一枚の切符。 |
