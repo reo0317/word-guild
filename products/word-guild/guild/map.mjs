@@ -638,6 +638,7 @@ export function renderMap(view, ctx) {
           const k = tileHeight / 280;
           let v = ((row.worldZ * k) % tileHeight + tileHeight) % tileHeight;
           let remaining = Math.min(tileHeight, Math.max(1, row.dz * k));
+          const groundV = v, groundH = remaining; // 道の外の地面には段差がない
           const landing = landings.find(i => row.worldZ >= i.cy-52 && row.worldZ < i.cy);
           if (landing) { v = tileHeight+(row.worldZ-(landing.cy-52))*96/52; remaining = Math.min(tex.height-v, Math.max(.1,row.dz*96/52)); }
           let destY = y;
@@ -648,7 +649,7 @@ export function renderMap(view, ctx) {
             // 道の下も含めて横いっぱいに敷く（道の脇に隙間を作らない）。行の境目で切れないよう、標本は絵の中に収める。
             paint.globalAlpha = .2 * (1 - near / GROUND_DEPTH);
             const tw = row.half * 2;
-            const gv = Math.min(v, tileHeight - .5), gh = Math.max(.5, Math.min(remaining, tileHeight - gv));
+            const gv = Math.min(groundV, tileHeight - .5), gh = Math.max(.5, Math.min(groundH, tileHeight - gv));
             for (let gx = row.x - row.half - tw * Math.ceil((row.x - row.half) / tw); gx < Ws; gx += tw) {
               paint.drawImage(tex, tex.width * .2, gv, tex.width * .6, gh, Math.floor(gx), y, Math.ceil(tw) + 1, 1.05); // 道の縁石の部分は使わない（縦の線が並ばない）
             }
