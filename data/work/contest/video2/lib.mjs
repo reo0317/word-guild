@@ -32,10 +32,11 @@ export async function open({ progress = null, seed = 7, suffix = '', today = nul
       const dot = document.createElement('div')
       dot.style.cssText = 'display:none;position:fixed;z-index:2147483647;pointer-events:none;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 2.5px #e53f23,0 2px 7px 3px #28130070'
       document.body.append(dot)
-      // 録画用：画面を毎フレーム描き直させる（screencast が古いコマを送らないように）
+      // 録画用：画面の全体を毎フレーム描き直させる。小さい点だけだと、魔物の動きが止まった所で
+      // screencast が「動く範囲」を探し直し、0.27秒ずつコマが抜ける。色の変化は目に見えない大きさ。
       const tick = document.createElement('div')
-      tick.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;z-index:2147483646;pointer-events:none;background:#1f2a44;animation:rec-tick 1s linear infinite'
-      const st = document.createElement('style'); st.textContent = '@keyframes rec-tick{from{opacity:.99}to{opacity:1}}'
+      tick.style.cssText = 'position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:#808080;animation:rec-tick .5s linear infinite alternate'
+      const st = document.createElement('style'); st.textContent = '@keyframes rec-tick{from{opacity:.004}to{opacity:.012}}'
       document.head.append(st); document.body.append(tick)
       const mv = e => { dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px' }
       addEventListener('pointerdown', e => { mv(e); dot.style.display = 'block' }, true)
