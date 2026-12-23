@@ -53,7 +53,24 @@ function setup(fetchOverride, events = {}) {
 const LOOPS = JSON.parse(readFileSync(new URL('../tools/music/out/loops.json', import.meta.url), 'utf8'));
 function response(ok = true) { return {ok, arrayBuffer: async () => new ArrayBuffer(1)}; }
 
-test('lazy context, intro once then exact loop, gains, same-scene reuse and decoded cache', async () => {
+test('intro once then exact loop, with the first note kept', async () => {
+  const {music, instances} = setup();
+  music.resume();
+  await music.play('post');
+  const source = instances[0].sources[0];
+  assert.deepEqual([source.loopStart, source.loopEnd], LOOPS.post);
+  assert.ok(source.loopStart > 0);
+  assert.deepEqual(source.starts, [0]);                       // イントロから鳴らす
+  assert.ok(instances[0].gains[3].gain.events.some(event => event[0] === 'linear' && event[1] === 1 && event[2] <= 0.05));   // 最初の一音を欠かさない
+});
+
+test('delivery keeps the version before the rearrangement (no intro, 80 s loop)', () => {
+  const file = path => readFileSync(new URL(path, import.meta.url));
+  assert.ok(file('../products/word-guild/audio/delivery.m4a').equals(file('../tools/music/v1/out/quest.m4a')));
+  assert.deepEqual(LOOPS.delivery, [0, 80]);
+});
+
+test('lazy context, exact loop, gains, same-scene reuse and decoded cache', async () => {
   const {music, instances, urls} = setup();
   assert.equal(instances.length, 0);
   await music.play('delivery');
@@ -63,9 +80,6 @@ test('lazy context, intro once then exact loop, gains, same-scene reuse and deco
   const ctx = instances[0], source = ctx.sources[0];
   assert.equal(source.loop, true);
   assert.deepEqual([source.loopStart, source.loopEnd], LOOPS.delivery);
-  assert.ok(source.loopStart > 0);
-  assert.deepEqual(source.starts, [0]);                       // イントロから鳴らす
-  assert.ok(ctx.gains[3].gain.events.some(event => event[0] === 'linear' && event[1] === 1 && event[2] <= 0.05));   // 最初の一音を欠かさない
   assert.equal(ctx.gains[1].gain.value, 0.55);
   assert.equal(ctx.gains[2].gain.value, 0.8);
   await music.play('delivery');
@@ -311,9 +325,10 @@ test('every scene has a loop inside its published file', async () => {
     const at = file.indexOf('mvhd') + 4;
     const seconds = file.readUInt32BE(at + 16) / file.readUInt32BE(at + 12);
     const [start, end] = LOOPS[name];
-    assert.ok(start > 5 && start < 12, `${name} ${start}`);
+    // 配達だけは編曲前の版で、イントロがない
+    if (name !== 'delivery') assert.ok(start > 5 && start < 12, `${name} ${start}`);
     assert.ok(end - start > 45, `${name} ${end - start}`);
-    assert.ok(seconds > end && seconds < end + 1, `${name} ${seconds} ${end}`);
+    assert.ok(seconds >= end && seconds < end + 1, `${name} ${seconds} ${end}`);
     const {music, instances} = setup();
     music.resume();
     await music.play(name);

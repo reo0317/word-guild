@@ -1,7 +1,8 @@
 // 曲ごとの、くり返しの頭と終わり（秒）。頭より前にはイントロがあり、最初の1回だけ鳴る。値は tools/music/out/loops.json。
+// 配達（ふだんの戦い）は編曲前の版（tools/music/v1/out/quest.m4a。イントロなし）。依頼者の判断。
 const LOOPS = {
   post: [7.16102, 111.41322],
-  delivery: [8.02, 104.02],
+  delivery: [0, 80],
   big: [7.86, 73.14],
   rare: [10.173832, 59.404603],
   boss: [10.02, 76.02],
@@ -87,7 +88,7 @@ export function createMusic(options = {}) {
     voice.retiring = true;
     const parameter = voice.gain.gain;
     // Preserve the instantaneous level if a new scene arrives during a fade.
-    const level = Math.min(1, Math.max(0, (now - voice.started) / FADE_IN));
+    const level = Math.min(1, Math.max(0, (now - voice.started) / voice.fadeIn));
     parameter.cancelScheduledValues(now);
     parameter.setValueAtTime(level, now);
     parameter.linearRampToValueAtTime(0, now + FADE);
@@ -114,11 +115,12 @@ export function createMusic(options = {}) {
       source.buffer = loaded.buffer;
       source.loop = true;
       [source.loopStart, source.loopEnd] = LOOPS[loaded.scene];
+      const fadeIn = source.loopStart > 0 ? FADE_IN : FADE;
       gain.gain.setValueAtTime(0, now);
-      gain.gain.linearRampToValueAtTime(1, now + FADE_IN);
+      gain.gain.linearRampToValueAtTime(1, now + fadeIn);
       source.connect(gain);
       gain.connect(musicGain);
-      const voice = {source, gain, scene: loaded.scene, requested: scene, started: now};
+      const voice = {source, gain, scene: loaded.scene, requested: scene, started: now, fadeIn};
       source.onended = () => {
         voices.delete(voice);
         if (current === voice) current = null;
