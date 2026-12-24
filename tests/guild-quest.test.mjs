@@ -66,6 +66,16 @@ test('15秒で攻撃：ハート-1、ヒントが最小の未回答語に+1、id
   assert.deepEqual(quest.slots.map(s => s.hint), [2, 1, 1]);
 });
 
+test('attacker は、次の攻撃を実際に行う語と一致する', () => {
+  const {quest} = newQuest();
+  start(quest);
+  quest.hint('w0');
+  for (let i = 0; i < 3; i++) {
+    const expected = quest.attacker.word.id;
+    assert.equal(quest.advance(IDLE_LIMIT)[0].word.id, expected);
+  }
+});
+
 test('ヒント・おしえては1／2にそろえ、下げない', () => {
   const {quest} = newQuest();
   start(quest);

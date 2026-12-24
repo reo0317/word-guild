@@ -142,3 +142,26 @@ test('地図の札は専用のSVG輪郭と名前を持ち、設定だけに書�
     assert.equal(html.includes('aria-label="書き出しのおすすめ"'), kind === 'gear');
   }
 });
+
+test('攻撃の前に震えるのは、次に攻撃してくる1匹だけ', () => {
+  const makeMon = id => ({dataset: {id}, on: false, classList: {toggle(name, on) { assert.equal(name, 'tense'); this.owner.on = on; }}});
+  const mons = ['a', 'b', 'c'].map(makeMon);
+  for (const mon of mons) mon.classList.owner = mon;
+  const bar = {style: {}, parentElement: {classList: {toggle() {}}}};
+  const view = {classList: {toggle() {}}, querySelectorAll: () => mons};
+  const shaking = (idle, attacker, phase = 'battle') => {
+    viewFunction('paintTimer', {$: () => bar, view, quest: {idle, idleLimit: 100, phase, attacker: attacker && {word: {id: attacker}}}})();
+    return mons.filter(mon => mon.on).map(mon => mon.dataset.id);
+  };
+  assert.deepEqual(shaking(50, 'b'), [], 'まだ余裕があるときは誰も震えない');
+  assert.deepEqual(shaking(85, 'b'), ['b']);
+  assert.deepEqual(shaking(90, 'c'), ['c'], 'ヒントで攻撃役が変わったら、震えも移る');
+  assert.deepEqual(shaking(90, null), [], '攻撃しない夜の客は震えない');
+  assert.deepEqual(shaking(90, 'b', 'defeated'), []);
+});
+
+test('ヒントを使った紙魚に、続く揺れを付けない', async () => {
+  const css = await readFile(new URL('../products/word-guild/style.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(css, /\.hinted \.gq-mon-live\{animation/);
+  assert.doesNotMatch(css, /\.gq-tense \.gq-mon/);
+});

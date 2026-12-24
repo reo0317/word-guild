@@ -60,6 +60,8 @@ export class Quest {
   get isBig() { return this.slots.length === 1 && isBig(this.slots[0].word); }
   get idleLimit() { return this.isNight ? 25000 : !this.isRevenge && this.isBig ? IDLE_LIMIT_BIG : IDLE_LIMIT; }
   get unsolved() { return this.slots.filter(slot => !slot.solved); }
+  // 次に攻撃してくる語：ヒントがいちばん少ない未回答語（同じなら先頭）。夜の客は攻撃しない。
+  get attacker() { return this.isNight ? null : this.unsolved.reduce((best, slot) => (best && best.hint <= slot.hint ? best : slot), null); }
   get solvedCount() { return this.slots.length - this.unsolved.length; }
 
   enter(index, words) {
@@ -178,7 +180,7 @@ export class Quest {
       this.idle = this.waited || tracing ? 0 : this.idle - this.idleLimit; // 待った分は次の持ち時間から引かない
       this.waited = false;
       this.hearts--;
-      const target = this.unsolved.reduce((best, slot) => (best && best.hint <= slot.hint ? best : slot), null);
+      const target = this.attacker;
       if (target) target.hint = Math.min(2, target.hint + 1);
       events.push({type: 'attack', word: target?.word ?? null, hearts: this.hearts});
       if (this.hearts <= 0) {

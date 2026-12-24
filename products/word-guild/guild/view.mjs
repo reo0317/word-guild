@@ -652,7 +652,6 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
         sfx('attack');
         const target = event.word ? monOf(event.word.id) : null;
         if (target) pulse(target, 'lunge');
-        else view.querySelectorAll('.gq-mon:not(.solved)').forEach(mon => pulse(mon, 'lunge'));
         pulse($('#gq-board'), 'shake');
         const attackText = event.hearts === 0 && quest.isBoss ? '霧に押し戻された' : 'こうげき！ ♥ −1';
         message = attackText;
@@ -678,8 +677,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
     if (reducedMotion()) return;
     fx.burst(fx.center(heart), {seal: 10, power: .55, up: 20});
     if (quest.isBoss) { fx.storm(fx.center($('.gq-boss-portrait'), .5, .5), {count: 46, down: 560, spread: 1.5}); return; }
-    const from = target ? [target] : [...view.querySelectorAll('.gq-mon:not(.solved)')];
-    for (const mon of from) fx.burst(fx.center(mon.querySelector('.gq-mon-body'), .5, .8), {ink: Math.ceil(18 / from.length), power: 1.1, up: -40});
+    if (target) fx.burst(fx.center(target.querySelector('.gq-mon-body'), .5, .8), {ink: 18, power: 1.1, up: -40});
   }
 
   // ---------- 描画（部分更新） ----------
@@ -821,8 +819,11 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
     bar.parentElement.classList.toggle('warn', quest.phase === 'battle' && left < 0.34);
     // 時間は切れたが、なぞり終えるのを待っている間（1秒）。盤面の枠とゲージの枠を赤くして知らせる。
     view.classList.toggle('gq-last-second', quest.phase === 'battle' && left === 0);
-    // 攻撃が近いと、敵が身がまえる
-    view.classList.toggle('gq-tense', quest.phase === 'battle' && left < 0.2);
+    // 攻撃が近いと、攻撃してくる1匹だけが震える（白紙卿は本人）
+    const tense = quest.phase === 'battle' && left < 0.2;
+    view.classList.toggle('gq-tense', tense);
+    const attacker = tense ? quest.attacker?.word.id : null;
+    for (const mon of view.querySelectorAll('.gq-mon')) mon.classList.toggle('tense', mon.dataset.id === attacker);
   }
 
   // ---------- ヒント・おしえて ----------
