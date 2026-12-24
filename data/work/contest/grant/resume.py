@@ -42,7 +42,10 @@ put(t.cell(0, 0), 'フリガナ', 9, A.CENTER); put(t.cell(0, 1), P['kana'], 10)
 put(t.cell(1, 0), '氏　名', 10, A.CENTER); put(t.cell(1, 1), P['name'], 20)
 put(t.cell(2, 0), '生年月日', 10, A.CENTER); by, bm, bd = P['birth']
 age = y - by - ((m, day) < (bm, bd)); put(t.cell(2, 1), f'{by}年 {bm}月 {bd}日生（満{age}歳）', 11)
-ph = t.cell(0, 2).merge(t.cell(2, 2)); put(ph, '写真を貼る\n縦40mm × 横30mm', 8, A.CENTER, '777777')
+ph = t.cell(0, 2).merge(t.cell(2, 2)); ph.vertical_alignment = V.CENTER
+if P.get('photo'): # 縦4：横3 に切りそろえた写真
+    ph.paragraphs[0].alignment = A.CENTER; ph.paragraphs[0].add_run().add_picture(P['photo'], width=Mm(30), height=Mm(40))
+else: put(ph, '写真を貼る\n縦40mm × 横30mm', 8, A.CENTER, '777777')
 t = table(3, [28, 146], [16, 10, 10])
 put(t.cell(0, 0), '住　所', 10, A.CENTER); put(t.cell(0, 1), f'〒{P["zip"]}\n{P["address"]}', 10)
 put(t.cell(1, 0), '電　話', 10, A.CENTER); put(t.cell(1, 1), P['tel'])
@@ -56,12 +59,12 @@ for c, h in enumerate(('年', '月', '学歴・職歴・制作歴')): put(t.cell
 for i, (a, b, text) in enumerate(rows, 1):
     put(t.cell(i, 0), a, 10, A.CENTER); put(t.cell(i, 1), b, 10, A.CENTER)
     put(t.cell(i, 2), text, 10, A.CENTER if not a and text else None)
-gap(3)
-lic = P.get('license', [('', '', '')] * 2)
-t = table(len(lic) + 1, [20, 14, 140], 8.5)
-for c, h in enumerate(('年', '月', '免許・資格')): put(t.cell(0, c), h, 9, A.CENTER)
-for i, row in enumerate(lic, 1):
-    for c in range(3): put(t.cell(i, c), row[c], 10, A.CENTER if c < 2 else None)
+lic = P.get('license') # 書くものがなければ、欄ごと出さない
+if lic:
+    gap(3); t = table(len(lic) + 1, [20, 14, 140], 8.5)
+    for c, h in enumerate(('年', '月', '免許・資格')): put(t.cell(0, c), h, 9, A.CENTER)
+    for i, row in enumerate(lic, 1):
+        for c in range(3): put(t.cell(i, c), row[c], 10, A.CENTER if c < 2 else None)
 for tb in d.tables: # 外枠を太くする
     b = OxmlElement('w:tblBorders')
     for k in ('top', 'left', 'bottom', 'right'):
