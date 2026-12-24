@@ -10,7 +10,7 @@ const LOOPS = {
 // 効果音の音階（その曲の調の、ぶつからない5音。Hz の並び）。なぞる・当てる・数える音が、曲に合って上がっていく。
 const PENTA = {post: [349.23, 392, 440, 523.25, 587.33], delivery: [293.66, 329.63, 369.99, 440, 493.88],
   big: [293.66, 349.23, 392, 440, 523.25], rare: [311.13, 349.23, 392, 466.16, 523.25], boss: [261.63, 311.13, 349.23, 392, 466.16]};
-export const SFX = ['stamp', 'attack', 'crumble', 'lamp', 'wrong', 'trace', 'throw', 'hit', 'clear', 'count', 'flee', 'big', 'blank', 'page', 'boom'];
+export const SFX = ['stamp', 'attack', 'crumble', 'lamp', 'wrong', 'trace', 'throw', 'hit', 'clear', 'count', 'flee', 'big', 'blank', 'page', 'boom', 'rustle', 'gust'];
 export function scaleNote(scene, step) {
   const scale = PENTA[scene] ?? PENTA.post, n = Math.max(0, Math.min(14, Math.floor(step) || 0));
   return scale[n % 5] * 2 ** Math.floor(n / 5);
@@ -249,6 +249,8 @@ export function createMusic(options = {}) {
       if (name === 'big') { tone(98, 36, now + 0.3, 0.6, 0.6); swish(0.34, 0.7, 260, 1500); }
       if (name === 'blank') swish(0.22, 0.32, 3200, 900);
       if (name === 'page') swish(0.42, 0.4, 500, 1600);
+      if (name === 'rustle') swish(0.3, 0.12 + 0.07 * step, 700 + 260 * step, 1500 + 520 * step); // 紙が集まる
+      if (name === 'gust') { swish(0.6, 0.8, 2600, 420); tone(130, 40, now + 0.1, 0.3, 0.3); }        // 紙を叩きつける
       if (name === 'boom') { tone(120, 32, now, 0.9, 0.5); swish(1.1, 0.8, 1400, 240); }
     } catch { /* Unsupported audio features are optional. */ }
   }

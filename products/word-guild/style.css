@@ -159,7 +159,6 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 @keyframes gq-breathe{from{transform:scale(1,1)}to{transform:scale(1.025,.955)}}
 /* 攻撃が近い */
 .gq-mon.tense .gq-mon-live{animation:gq-tense .16s linear infinite}
-.gq-boss.gq-tense .gq-boss-portrait{animation:gq-tense .16s linear infinite}
 @keyframes gq-tense{0%,100%{transform:translateX(-1.5px) scale(1.04,.97)}50%{transform:translateX(1.5px) scale(1.04,.97)}}
 /* 文字が当たる */
 .gq-mon-body.struck{animation:gq-struck .14s ease-out}
@@ -545,6 +544,13 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 @keyframes gq-seal-press {from{opacity:0;transform:scale(3) rotate(-24deg)}to{opacity:1;transform:none}}
 .gq-boss .gq-boss-portrait {transform-origin:50% 88%;animation:gq-boss-float 3.4s ease-in-out infinite alternate}
 @keyframes gq-boss-float {from{transform:translateY(2px) rotate(-.5deg)}to{transform:translateY(-4px) rotate(.6deg)}}
+.gq-boss .gq-boss-portrait>img {transform-origin:50% 92%;transition:transform .45s ease-out}
+/* 攻撃の前ぶれ：背を反らし、まわりが暗くなる（手もとに集まる紙は fx.mjs の gather） */
+.gq-boss.gq-tense .gq-boss-portrait>img {transform:translateY(-5px) rotate(-2.4deg) scale(1.045);transition:transform 2.7s cubic-bezier(.35,0,.3,1)}
+.gq-boss .gq-arena-clip::after {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--hand),#070b1c00 14%,#070b1cc0 80%);opacity:0;transition:opacity .3s ease-out}
+.gq-boss.gq-tense .gq-arena-clip::after {opacity:1;transition:opacity 2.6s ease-in}
+.gq-boss .gq-boss-portrait.throwing>img {animation:gq-boss-throw .64s}
+@keyframes gq-boss-throw {0%{transform:translateY(-5px) rotate(-2.4deg) scale(1.045);animation-timing-function:ease-out}18%{transform:translateY(-9px) rotate(-4.5deg) scale(1.05);animation-timing-function:ease-in}48%{transform:translateY(16px) rotate(5.5deg) scale(1.17);animation-timing-function:ease-out}62%{transform:translateY(16px) rotate(5deg) scale(1.16);animation-timing-function:ease-in-out}100%{transform:none}}
 .gq-boss .gq-boss-portrait.struck {animation:gq-boss-struck .16s ease-out}
 @keyframes gq-boss-struck {40%{transform:translate(4px,-3px) rotate(1.6deg) scale(.97)}}
 .gq-boss.gq-finale .gq-boss-portrait {animation:gq-boss-fall 1.5s calc(var(--hit,0ms) + 60ms) ease-in both}
@@ -580,7 +586,8 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 /* 動きを減らす設定：戦いの演出を止める（どの指定よりも後ろに置く） */
 @media(prefers-reduced-motion:reduce){
  .gq-fx,.gq-veil,.gq-big-band{display:none}
- .gq-mon-live,.gq-mon.tense .gq-mon-live,.gq-boss .gq-boss-portrait,.gq-boss.gq-tense .gq-boss-portrait,.gq-cell.active .letter,.gq-arena.hurt::after,.gq-hearts i.broken,.gq-boss-seals i.fresh,.gq-boss .gq-cell.whiten{animation:none}
+ .gq-mon-live,.gq-mon.tense .gq-mon-live,.gq-boss .gq-boss-portrait,.gq-boss .gq-boss-portrait.throwing>img,.gq-cell.active .letter,.gq-arena.hurt::after,.gq-hearts i.broken,.gq-boss-seals i.fresh,.gq-boss .gq-cell.whiten{animation:none}
  .gq-mons.dropping .gq-mon-body{animation:none!important}
  .gq-boss.gq-finale .gq-boss-portrait,.gq-night .gq-mons::before,.gq-night .gq-arena-clip::after,.gq-night-lantern,.gq-result .gq-title,.gq-result-head .art,.gq-letter-left b{animation:none}
+ .gq-boss.gq-tense .gq-boss-portrait>img{transform:none}
 }

@@ -150,7 +150,7 @@ test('攻撃の前に震えるのは、次に攻撃してくる1匹だけ', () =
   const bar = {style: {}, parentElement: {classList: {toggle() {}}}};
   const view = {classList: {toggle() {}}, querySelectorAll: () => mons};
   const shaking = (idle, attacker, phase = 'battle') => {
-    viewFunction('paintTimer', {$: () => bar, view, quest: {idle, idleLimit: 100, phase, attacker: attacker && {word: {id: attacker}}}})();
+    viewFunction('paintTimer', {TENSE: .2, $: () => bar, view, quest: {idle, idleLimit: 100, phase, attacker: attacker && {word: {id: attacker}}}})();
     return mons.filter(mon => mon.on).map(mon => mon.dataset.id);
   };
   assert.deepEqual(shaking(50, 'b'), [], 'まだ余裕があるときは誰も震えない');

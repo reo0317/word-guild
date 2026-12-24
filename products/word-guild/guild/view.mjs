@@ -39,7 +39,10 @@ const TAGS_URL = new URL('../data/chara.json', import.meta.url);
 const STORY_URL = new URL('../data/story.json', import.meta.url);
 
 // 中の魔物なども動いている所は、子の animationend が届いて途中で切れる。決まった時間で外す。
-const PULSE_MS = {quake: 420, thump: 220, hurt: 500, struck: 160, bump: 220, broken: 600, whiten: 420};
+const PULSE_MS = {throwing: 640, quake: 420, thump: 220, hurt: 500, struck: 160, bump: 220, broken: 600, whiten: 420};
+// 白紙卿が紙を集める所（絵の中の割合）：上げた手と、最後の盤面では持っている手紙。
+const BOSS_HAND = [[.785, .125], [.275, .41]];
+const TENSE = 0.2; // 攻撃の前ぶれを出す、残り時間の割合
 const pulseTimers = new WeakMap();
 function pulse(element, className) {
   if (!element) return;
@@ -515,6 +518,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
     const dealtSpecs = separateSpecs(quest.slots.map(slot => specOf(slot.word)), quest.slots.map(slot => slot.word.ch));
     quest.slots.forEach((slot, i) => dealt.set(slot.word.id, dealtSpecs[i]));
     strikes = [];
+    chargeHeld = false;
     picking = null;
     const announceBig = !boss && quest.isBig && !quest.isRevenge && !quest.isNight;
     message = announceBig ? '大物！' : '';
@@ -526,7 +530,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
       ${quest.isNight ? `<span id="gq-night-home" class="gq-night-home" aria-label="街灯${quest.shelf}の家">⌂<i>✦</i></span>` : ''}
       <div class="gq-story" id="gq-story" hidden aria-hidden="true"></div>
       <div class="gq-arena" id="gq-arena">
-        <div class="gq-arena-clip">
+        <div class="gq-arena-clip"${boss ? ` style="--hand:${finalBoard ? '32% 52%' : '78% 20%'}"` : ''}>
           ${artBox(boss ? 'bossArena' : `ward${questWard}`, 'gq-arena-bg')}
           ${boss ? artBox(finalBoard ? 'bossBlank2' : 'bossBlank', 'gq-boss-portrait') : '<i class="gq-tint" aria-hidden="true"></i>'}
         </div>
@@ -648,17 +652,27 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
       if (event.type === 'blank') {
         paintBoard();
       } else if (event.type === 'attack') {
-        if (quest.isBoss && !reducedMotion()) holdBlanking(400);
-        sfx('attack');
         const target = event.word ? monOf(event.word.id) : null;
-        if (target) pulse(target, 'lunge');
-        pulse($('#gq-board'), 'shake');
         const attackText = event.hearts === 0 && quest.isBoss ? '霧に押し戻された' : 'こうげき！ ♥ −1';
-        message = attackText;
-        later(2200, () => { if (message === attackText) { message = ''; paintInput(); } });
-        paintAll();
+        const land = () => {
+          sfx('attack');
+          pulse($('#gq-board'), 'shake');
+          message = attackText;
+          later(2200, () => { if (message === attackText) { message = ''; paintInput(); } });
+          paintAll();
+          showDamage(target);
+        };
         streak = 0;
-        showDamage(target);
+        if (target) pulse(target, 'lunge');
+        // 白紙卿は、集めた紙を1枚の白紙にして盤面へ叩きつける。当たった瞬間にハートが割れる。
+        const wait = quest.isBoss ? fx.slam(bossHand(), fx.center($('#gq-board'), 0, 0)) : 0;
+        if (!wait) land();
+        else {
+          holdBlanking(wait + 600);
+          sfx('gust');
+          pulse($('.gq-boss-portrait'), 'throwing');
+          later(wait, land);
+        }
       } else if (event.type === 'escape') {
         monOf(event.word.id)?.classList.add('solved', 'fled');
         sfx('flee');
@@ -676,7 +690,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
     pulse($('#gq-arena'), 'hurt');
     if (reducedMotion()) return;
     fx.burst(fx.center(heart), {seal: 10, power: .55, up: 20});
-    if (quest.isBoss) { fx.storm(fx.center($('.gq-boss-portrait'), .5, .5), {count: 46, down: 560, spread: 1.5}); return; }
+    if (quest.isBoss) { pulse($('#gq-arena'), 'thump'); return; }
     if (target) fx.burst(fx.center(target.querySelector('.gq-mon-body'), .5, .8), {ink: 18, power: 1.1, up: -40});
   }
 
@@ -811,6 +825,28 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
     $('#gq-teach').disabled = !canHelp;
   }
 
+  // 白紙卿の手もと。画面の座標で返す。絵は正方形で、枠の中央の下に収まる。
+  function bossHand() {
+    const box = fx.center($('.gq-boss-portrait img'), 0, 0);
+    if (!box) return null;
+    const [x, y] = BOSS_HAND[quest.index === quest.total - 1 ? 1 : 0], size = Math.min(box.w, box.h);
+    return {x: box.x + (box.w - size) / 2 + size * x, y: box.y + box.h - size + size * y, s: Math.max(.4, Math.min(1.15, size / 310))};
+  }
+
+  // 攻撃が近いほど、手もとに紙が集まる。正解の文字が当たるまでは、集めた紙を持ったまま。
+  let chargeStep = 0, chargeHeld = false;
+  function paintCharge(k) {
+    if (k > 0) {
+      fx.gather(bossHand(), k, fx.center($('#gq-arena'), 0, 0));
+      const step = Math.ceil(k * 5);
+      if (step > chargeStep) sfx('rustle', step);
+      chargeStep = step;
+    } else {
+      chargeStep = 0;
+      if (!chargeHeld) fx.release();
+    }
+  }
+
   function paintTimer() {
     const bar = $('#gq-timer');
     if (!bar) return;
@@ -819,11 +855,12 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
     bar.parentElement.classList.toggle('warn', quest.phase === 'battle' && left < 0.34);
     // 時間は切れたが、なぞり終えるのを待っている間（1秒）。盤面の枠とゲージの枠を赤くして知らせる。
     view.classList.toggle('gq-last-second', quest.phase === 'battle' && left === 0);
-    // 攻撃が近いと、攻撃してくる1匹だけが震える（白紙卿は本人）
-    const tense = quest.phase === 'battle' && left < 0.2;
+    // 攻撃が近いと、攻撃してくる1匹だけが震える。白紙卿は震えず、手もとに紙を集める。
+    const tense = quest.phase === 'battle' && left < TENSE;
     view.classList.toggle('gq-tense', tense);
     const attacker = tense ? quest.attacker?.word.id : null;
     for (const mon of view.querySelectorAll('.gq-mon')) mon.classList.toggle('tense', mon.dataset.id === attacker);
+    if (quest.isBoss) paintCharge(tense ? 1 - left / TENSE : 0);
   }
 
   // ---------- ヒント・おしえて ----------
@@ -1022,6 +1059,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
     const slot = quest.slots.find(one => one.word.id === result.word.id);
     const clean = slot.hint === 0;
     const hit = clean || quest.isBoss ? strikeWith(path, slot) : 0; // 白紙卿には、ヒントを使った語も当たる
+    if (fx.charging) { chargeHeld = true; later(hit, () => { chargeHeld = false; fx.release(); }); } // 当たったら、集めた紙が散る
     streak = clean ? streak + 1 : 0;
     if (!clean && !quest.isBoss) sfx('flee');
     view.style.setProperty('--hit', `${hit}ms`);
