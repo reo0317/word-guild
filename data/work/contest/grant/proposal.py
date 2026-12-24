@@ -18,7 +18,7 @@ r('<head>', f'<head><base href="file://{os.path.abspath(base)}/">')
 r('SQUARE ENIX GAME CONTEST 2026 応募作品', 'ゲームクリエイター助成制度 申請資料')
 r('<span class="tag">モバイル（iPhone）</span>', '<span class="tag">iPhone・Android</span>')
 r('<th>応募者</th><td>Reo（個人制作）', f'<th>申請者</th><td>{name}（個人制作）')
-r('モバイル（iPhone）。審査用に Windows 11 版も同梱（任意提出）', 'スマートフォン（iPhone・Android）。現在は iPhone の Safari で動く版があり、Windows 版も作成済み')
+r('モバイル（iPhone）。審査用に Windows 11 バージョンも同梱（任意提出）', 'スマートフォン（iPhone・Android）。現在は iPhone の Safari で動くバージョンがあり、Windows バージョンも作成済み')
 r('① iPhone アプリ化と TestFlight 配布 ② iPhone・Windows 実機での通しプレイと調整 ③ 初めて遊ぶ人の試遊と難しさの調整 ④ AI で作った絵の手作業での加筆',
   '① iPhone・Android のアプリ化 ② 初めて遊ぶ人の試遊と、説明・難しさの調整 ③ AI で作った絵の手作業での描き直し・加筆 ④ 実機での通しテストとアプリストアでの配信')
 r('iPhone（iOS 17 以上、画面幅 375pt 以上）。縦持ち・片手', 'iPhone（iOS 17 以上、画面幅 375pt 以上）。縦持ち・片手。Android は助成期間に対応')
@@ -31,7 +31,7 @@ rows = [('サービス利用費', '91.3', 'コード・物語・絵・英文の�
         ('出展費', '16', 'インディーゲームの展示会への出展2回、ポスター・チラシなど', '初めて遊ぶ人の手元を見て、説明とヒントを直す'),
         ('旅費', '13', '会場（京都・東京を想定）までの往復2回、展示物の運送、宿泊', '同上')]
 page(11, '''  <h2>助成金の使いみち<small>BUDGET</small></h2><div class="rule"></div>
-  <p style="margin-bottom:4mm">いまの版は、最初の配達からエンディングまで遊べます。助成金は、これを<b>多くの人の手に届く製品にするため</b>に使います。</p>
+  <p style="margin-bottom:4mm">いまのバージョンは、最初の配達からエンディングまで遊べます。助成金は、これを<b>多くの人の手に届く製品にするため</b>に使います。</p>
   <table class="info"><tr><th style="width:36mm">費目</th><th style="width:28mm">金額</th><th>内容</th><th>これで実現すること</th></tr>'''
   + ''.join(f'<tr><th style="width:36mm">{a}</th><td style="white-space:nowrap;font-weight:bold">{b}万円</td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in rows)
   + '''<tr><th style="width:36mm">合計</th><td style="white-space:nowrap;font-weight:bold;font-size:14pt">177.9万円</td><td colspan="2">数量・単価などの内訳は、助成申請書の「Ⅱ．申請助成金の支出予定」のとおり</td></tr></table>
