@@ -1,6 +1,7 @@
 # 収録した各場面(clips/sN：画面の連番と、ゲームが出した音)を、横1920x1080の応募用プレイ動画にまとめる。
 # 使い方: python3 edit.py          全部を作る
 #         python3 edit.py plan     章の時刻だけを出す
+#         python3 edit.py only=s7  その場面だけ作り直し、ほかは前に作ったものを使う
 import json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 D = os.path.dirname(os.path.abspath(__file__)); C = D + '/clips'; O = D + '/out'; P = O + '/parts'
@@ -16,7 +17,7 @@ CUTS = [
  ('', 's1', 'result+0.8', 'result+4.4', '言葉が、手紙に戻る。', '霧に消えた英文が、\n1語ずつ読めるようになる。', ''),
  ('', 's3', 'cinema+5.8', 'cinema+10.6', '一通が、届く。', '封をして、霧を晴らして、\n窓に灯をともす。', ''),
  ('', 's5', 'nightResult-5.2', 'nightResult-1.6', '夜にだけ、来る客。', '280体の「まれびと」。', ''),
- ('', 's7', 'battle+2.2', 'battle+6.8', '言葉を白紙にする敵。', '灯台で待つ、白紙卿。', ''),
+ ('', 's7', 'slam-2.8', 'slam+1.8', '言葉を白紙にする敵。', '灯台で待つ、白紙卿。', ''),
  ('', 's1', 0.2, 3.6, '霧晴れ郵便局', 'なぞって届ける英単語', '実際のゲーム画面とゲームの音をそのまま収録しています'),
 
  ('1　はじめての配達', 's1', 'opening', 'board', '港町に、霧が出た', '看板も帳簿も宛名も、霧に消えた。\n新人配達員ツムギが、\n言葉を取り戻しに坂を上る。', ''),
@@ -40,7 +41,10 @@ CUTS = [
  ('5　夜の再配達', 's5', 'nightResult-19', 'nightResult+8', '夜の盤面、まれびと', '再配達の最後に、夜の盤面が\n開くことがある。\n1,400語とは別の言葉を持つ、珍しい客。', ''),
 
  ('6　白紙卿', 's7', 0.0, 'battle', '灯台の扉', 'すべての手紙を届け終えると、\n灯台への道が開く。', ''),
- ('6　白紙卿', 's7', 'battle', 'won', '盤面が、白紙になる', '時間がたつと文字が消えていく。\n消えたマスもなぞれる。\n綴りを覚えていれば、必ず解ける。\n覚えた言葉が、武器になる。', ''),
+ ('6　白紙卿', 's7', 'battle', 'slam-4', '盤面が、白紙になる', '時間がたつと、\n文字が1つずつ消えていく。', ''),
+ ('6　白紙卿', 's7', 'slam-4', 'idle+0.5', '時間切れの、白紙', '白い紙を集めて、盤面へ叩きつける。\nハートが1つ減る。', ''),
+ ('6　白紙卿', 's7', 'tense-0.5', 'broke+2.4', '技を、言葉で破る', '紙を集めている間に正しくなぞれば、\n紙は散って、攻撃は来ない。', ''),
+ ('6　白紙卿', 's7', 'broke+2.4', 'won', '覚えた言葉が、\n武器になる', '消えたマスもなぞれる。\n綴りを覚えていれば、必ず解ける。', ''),
  ('6　白紙卿', 's7', 'won', 'credits', '結末', '白紙卿の正体と、最後の一通。\n（この先は物語の結末です）', ''),
  ('6　白紙卿', 's7', 'credits', 'end', '霧晴れ郵便局', 'なぞって届ける英単語', ''),
 ]
@@ -60,10 +64,12 @@ os.makedirs(P, exist_ok=True)
 json.dump([{'no': c[0], 'head': c[4].replace('\n', '<br>'), 'text': c[5], 'note': c[6], 'big': c[4] == '霧晴れ郵便局'} for c in cuts], open(P + '/cards.json', 'w'))
 subprocess.run(['node', D + '/cards.mjs', P + '/cards.json', P], check=True)
 
+ONLY = next((a[5:] for a in sys.argv if a.startswith('only=')), None)
 run = lambda a: subprocess.run(['ffmpeg', '-y', '-v', 'error', *a], check=True)
 def part(i):
     ch, seg, a, b, *_ = cuts[i]; d = data[seg]; fr = d['frames']; t0 = fr[0]['t']
     n = round((b - a) * FPS); dur = n / FPS
+    if ONLY and seg != ONLY and os.path.exists(f'{P}/{i}.mp4') and (not ch or os.path.exists(f'{P}/{i}.wav')): return dur
     first = max((k for k, f in enumerate(fr) if f['t'] - t0 <= a), default=0)
     sel = [f for k, f in enumerate(fr) if k >= first and f['t'] - t0 <= b]
     with open(f'{P}/{i}.ffconcat', 'w') as fh:
