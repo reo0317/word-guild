@@ -1,5 +1,5 @@
 // 7. 白紙卿との対決 → エンディング
-import { open, wait, tap, tapEl, ready, unsolved, trace, progressUpTo, advanceShow, W } from './lib.mjs'
+import { grid, open, wait, tap, tapEl, ready, unsolved, trace, progressUpTo, advanceShow, W } from './lib.mjs'
 const prog = progressUpTo(56, { gates: [1, 2, 3, 4, 5, 6], quests: 400 })
 const r = await open({ progress: prog, seed: 5, suffix: '?guild=1' }); const p = r.p
 await wait(4000)
@@ -22,11 +22,12 @@ for (let guard = 0; guard < 60; guard++) {
     await p.waitForFunction(() => document.querySelectorAll('#gq-hearts i.on').length < 5, null, { timeout: 20000 }); r.mark('slam'); await wait(2200)
   }
   const breaks = n === 3 // 紙を集めている間に正解して、技を破る
+  let board = null
   if (breaks) {
-    r.mark('idle'); await p.waitForSelector('.gq-tense', { timeout: 40000 }); r.mark('tense'); await wait(500)
+    board = await grid(p); r.mark('idle'); await p.waitForSelector('.gq-tense', { timeout: 40000 }); r.mark('tense'); await wait(500)
     ids.sort((a, b) => W.get(a).w.length - W.get(b).w.length)
   }
-  await trace(p, ids[0], breaks ? { think: 200, per: 110 } : { think: 700 })
+  await trace(p, ids[0], breaks ? { think: 200, per: 110, board } : { think: 700 })
   if (breaks) { r.mark('broke'); await wait(1200); if (await p.locator('#gq-hearts i.on').count() !== 4) throw Error('間に合わず、攻撃を受けた') }
   await wait(400)
   n++

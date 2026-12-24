@@ -97,9 +97,10 @@ export function route(g, word) {
   return r.map(i => g[i])
 }
 // 人がなぞる速さで。手前で少し考える。
-export async function trace(p, id, { think = 900, per = 170 } = {}) {
+// board：消える前に覚えておいた盤面（白紙卿で、消えたマスもなぞるとき）
+export async function trace(p, id, { think = 900, per = 170, board = null } = {}) {
   await wait(think)
-  const pts = route(await grid(p), W.get(id).w)
+  const pts = route(board ?? await grid(p), W.get(id).w)
   await p.mouse.move(pts[0].x, pts[0].y); await p.mouse.down(); await wait(220)
   for (let k = 1; k < pts.length; k++) {
     const a = pts[k - 1], q = pts[k]
