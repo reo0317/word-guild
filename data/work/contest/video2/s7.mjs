@@ -21,11 +21,14 @@ for (let guard = 0; guard < 60; guard++) {
     await wait(9500); r.mark('blanked')
     await p.waitForFunction(() => document.querySelectorAll('#gq-hearts i.on').length < 5, null, { timeout: 20000 }); r.mark('slam'); await wait(2200)
   }
-  if (n === 4) { // 紙を集めている間に正解して、技を破る
-    r.mark('idle'); await p.waitForSelector('.gq-tense', { timeout: 40000 }); r.mark('tense'); await wait(800)
+  const breaks = n === 3 // 紙を集めている間に正解して、技を破る
+  if (breaks) {
+    r.mark('idle'); await p.waitForSelector('.gq-tense', { timeout: 40000 }); r.mark('tense'); await wait(500)
     ids.sort((a, b) => W.get(a).w.length - W.get(b).w.length)
   }
-  await trace(p, ids[0], { think: 700 }); if (n === 4) r.mark('broke'); await wait(400)
+  await trace(p, ids[0], breaks ? { think: 200, per: 110 } : { think: 700 })
+  if (breaks) { r.mark('broke'); await wait(1200); if (await p.locator('#gq-hearts i.on').count() !== 4) throw Error('間に合わず、攻撃を受けた') }
+  await wait(400)
   n++
 }
 r.mark('won')
