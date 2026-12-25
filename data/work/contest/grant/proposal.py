@@ -22,7 +22,7 @@ r('モバイル（iPhone）。審査用に Windows 11 バージョンも同梱�
 r('① iPhone アプリ化と TestFlight 配布 ② iPhone・Windows 実機での通しプレイと調整 ③ 初めて遊ぶ人の試遊と難しさの調整 ④ AI で作った絵の手作業での加筆',
   '① iPhone・Android のアプリ化 ② 初めて遊ぶ人の試遊と、説明・難しさの調整 ③ AI で作った絵の手作業での描き直し・加筆 ④ 実機での通しテストとアプリストアでの配信')
 r('iPhone（iOS 17 以上、画面幅 375pt 以上）。縦持ち・片手', 'iPhone（iOS 17 以上、画面幅 375pt 以上）。縦持ち・片手。Android は助成期間に対応')
-r('iPhone：WebView で包むネイティブアプリとして TestFlight 配布（準備中）／Windows：Electron 33', 'iPhone・Android：Capacitor でスマートフォンのアプリに包む（助成期間に実施）／Windows：Electron 33')
+r('iPhone：WebView で包むネイティブアプリとして TestFlight 配布（準備中）／Windows：Electron 33', 'iPhone・Android：Capacitor でスマートフォンのアプリにする（助成期間に実施）／Windows：Electron 33')
 r('個人（Reo）', f'個人（{name}）')
 r('応募書類の下書き', '申請書類の下書き')
 r('遊ぶうちに、1,400の英単語が身についていく。', '遊びながら、1,400の英単語を何度も思い出す。')
@@ -35,22 +35,19 @@ r('個人制作。AIを道具として使い、遊びの仕様・物語の筋・
 import budget as B
 rows = [(n, a, c, d) for (n, _, c, d), a in zip(B.PLAN, B.AMOUNT)]
 page(11, '''  <h2>助成金の使いみち<small>BUDGET</small></h2><div class="rule"></div>
-  <p style="margin-bottom:4mm">いまのバージョンは、最初の配達からエンディングまで遊べます。''' + B.WHY + '''</p>
-  <table class="info" style="table-layout:fixed''' + (';font-size:12.5pt' if B.SMALL else '') + '''"><tr><th style="width:34mm">費目</th><th style="width:28mm">金額</th><th style="width:108mm">内容</th><th style="width:auto">これで実現すること</th></tr>'''
+  <p style="margin-bottom:4mm">''' + B.WHY + '''</p>
+  <table class="info" style="table-layout:fixed''' + ('' if B.BIG else ';font-size:12.5pt') + '''"><tr><th style="width:34mm">費目</th><th style="width:28mm">金額</th><th style="width:108mm">内容</th><th style="width:auto">これで実現すること</th></tr>'''
   + ''.join(f'<tr><th>{a}</th><td style="white-space:nowrap;font-weight:bold">{b}万円</td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in rows)
   + '''<tr><th>合計</th><td style="white-space:nowrap;font-weight:bold;font-size:14pt">''' + B.TOTAL + '''万円</td><td colspan="2">数量・単価などの内訳は、助成申請書の「Ⅱ．申請助成金の支出予定」のとおり</td></tr></table>
-  <div class="card" style="margin-top:6mm"><h3>助成期間の終わりに残るもの</h3><p style="margin:0">App Store と Google Play で、だれでも遊べる『霧晴れ郵便局』。最初の区は無料、続きは買い切り。ゲーム内の広告と月額課金はありません。</p></div>''')
+<div style="display:flex;gap:5mm;margin-top:5mm">''' + (f'<div class="card" style="flex:1.75;min-width:0"><h3>AIサービスを1年使う理由</h3><ul>{"".join(f"<li>{x}。</li>" for x in B.REASON)}</ul></div>' if B.REASON else '') + '''
+  <div class="card" style="flex:1;min-width:0"><h3>助成期間の終わりに残るもの</h3><p style="margin:0">App Store と Google Play で、だれでも遊べる『霧晴れ郵便局』（最初の区は無料、続きは買い切り。ゲーム内の広告と月額課金はなし）。そして、ほかの能力を伸ばす次のゲームの、中心になる遊びを実際に操作して試せる試作。</p></div></div>''')
 r('絵の仕上げは外部の協力も検討。', '主な絵10点の描き直しは外部のイラストレーターに依頼。')
 r('③ AI で作った絵の手作業での描き直し・加筆', '③ AI で作った主な絵の描き直し（イラストレーターに依頼）と加筆')
 r('100 までに残る作業：①', '<br>100 までに残る作業：<br>①'); s = re.sub(' ([②③④]) ', r'<br>\1 ', s)
 r('商品化の際は、ガイドラインに沿って必要な箇所を手作業で描き直し・書き直しする。', '配信するバージョンでは、主な絵10点を外部のイラストレーターが描き直し、残りは手作業で加筆する。')
 a = s.index('<h3>完成までの想定スケジュール</h3>'); b = s.index('</table>', a)
-plan = [('2026年11月〜12月', '本編・物語56通・白紙卿・エンディングまで制作（現在）'),
-        ('2027年4月〜6月', '展示会（5月ごろ）で試遊出展。初めて遊ぶ人の手元を見て、説明とヒントを調整。iPhone アプリ化。TestFlight で日をおいて遊んでもらい、復習の量と物語の進む速さを確かめて調整'),
-        ('2027年7月〜9月', B.ART.split('：', 1)[1] + '。展示会（9月ごろ）で試遊出展'),
-        ('2027年10月〜12月', B.SHIP),
-        ('2028年1月〜3月', '配信後の不具合修正と追加の手紙、告知の継続。完了報告')]
-r('単語セットと物語を差しかえれば、英検・中学英語・ほかの言語にも広げられる。', '話の面白さ、コミュニケーション、歌、声、ダンスなど、ほかの能力を伸ばすゲームへ展開していきたい（2ページ）。')
+plan = [('2026年11月〜12月', '本編・物語56通・白紙卿・エンディングまで制作（現在）')] + [(a, b) for (a, _), b in zip(B.STEPS, B.SHORT)]
+r('単語セットと物語を差しかえれば、英検・中学英語・ほかの言語にも広げられる。', '話の面白さ、コミュニケーション、歌、声、ダンスなど、ほかの能力を伸ばすゲームへ展開していきたい（2ページ）。助成期間の終わりに、その最初の試作をする。')
 s = s[:a] + '<h3>これまでと、助成期間の予定</h3><table class="info">' + ''.join(f'<tr><th>{x}</th><td>{y}</td></tr>' for x, y in plan) + s[b:]
 # 表紙のつぎに「目的」の1ページを足して、ページ番号を送る
 want = ['話の面白さ', 'コミュニケーションのうまさ', '歌のうまさ', '声の良さ', 'ダンス']
