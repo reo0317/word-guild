@@ -54,22 +54,23 @@ plan = [('2026年11月〜12月', '本編・物語56通・白紙卿・エンデ�
         ('2027年4月〜6月', '展示会（5月ごろ）で試遊出展。初めて遊ぶ人の手元を見て、説明とヒントを調整。iPhone アプリ化と TestFlight での試遊'),
         ('2027年7月〜9月', B.ART.split('：', 1)[1] + '。展示会（9月ごろ）で試遊出展'),
         ('2027年10月〜12月', '実機での通しテスト、題名の商標登録、アプリストアの審査、配信開始と告知'),
-        ('2028年1月〜3月', '配信後の不具合修正と追加の手紙、継続の告知。完了報告')]
+        ('2028年1月〜3月', '配信後の不具合修正と追加の手紙、告知の継続。完了報告')]
 r('単語セットと物語を差しかえれば、英検・中学英語・ほかの言語にも広げられる。', '話の面白さ、コミュニケーション、歌、声、ダンスなど、ほかの能力を伸ばすゲームへ展開していきたい（2ページ）。')
 s = s[:a] + '<h3>これまでと、助成期間の予定</h3><table class="info">' + ''.join(f'<tr><th>{x}</th><td>{y}</td></tr>' for x, y in plan) + s[b:]
 # 表紙のつぎに「目的」の1ページを足して、ページ番号を送る
 want = ['話の面白さ', 'コミュニケーションのうまさ', '歌のうまさ', '声の良さ', 'ダンス']
 pic = 'height:57mm;border-radius:3mm;overflow:hidden;position:relative'
-step = lambda t, d: f'<div class="card" style="flex:1;min-width:0;padding:3.5mm 5mm;text-align:center"><h3 style="font-size:15pt;margin-bottom:1mm">{t}</h3><p style="margin:0">{d}</p></div>'
+step = lambda t, d: f'<div class="card" style="flex:1;min-width:0;padding:3.5mm 2mm;text-align:center"><h3 style="font-size:14pt;margin-bottom:1mm;white-space:nowrap">{t}</h3><p style="margin:0">{d}</p></div>'
+say = lambda t, x, y: f'<span style="position:absolute;left:{x}%;top:{y}mm;background:#fffaf0;color:#1f2a4a;border-radius:4mm;padding:.7mm 3.5mm;font-size:12pt;font-weight:bold;white-space:nowrap"><i style="position:absolute;left:26%;bottom:-1.1mm;width:3mm;height:3mm;background:#fffaf0;transform:rotate(45deg)"></i><span style="position:relative">{t}</span></span>'
 aim = f'''<section class="page">
   <h2>目的：AIで、人の幸せを増やす<small>PURPOSE</small></h2><div class="rule"></div>
-  <p style="font-size:13pt;line-height:1.75;margin-bottom:4.5mm">AIが発展して、仕事ではどんなこともAIに置き換えられるようになっても、人の能力そのものは置き換えられません。AIに訳してもらうことと、自分で読めることは別です。自分の能力を人に認められることが、人の幸せの大きな部分を占めると考えています（※）。<br><b>だから、人の幸せを増やすためにAIを使い、人の能力を伸ばすゲームを作っていきます。</b></p>
-  <div style="display:flex;gap:3mm;margin-bottom:6mm"><b style="align-self:center;color:var(--seal);line-height:1.5;white-space:nowrap;margin-right:1mm">めざす<br>流れ</b>{'<span class="arrow">▶</span>'.join([step('遊ぶ', '毎日の短い遊びと、<br>続きが気になる物語'), step('能力が伸びる', '英語ができる、話が面白い、<br>歌がうまい'), step('人に認められる', 'ゲームの外で、<br>その喜びが増える')])}</div>
+  <p style="font-size:13pt;line-height:1.75;margin-bottom:4.5mm">AIが発展して、仕事ではどんなこともAIに置き換えられるようになっても、人の能力そのものは置き換えられません。AIに訳してもらうことと、自分で読めることは別です。そして、人に認められることは、人の幸せの大きな部分を占めると考えています（※）。<br><b>ゲームで身につけた能力を現実の世界で活かし、人に認められる。そうして人の幸せを増やすためにAIを使います。</b></p>
+  <div style="display:flex;gap:3mm;margin-bottom:6mm"><b style="align-self:center;color:var(--seal);line-height:1.5;white-space:nowrap;margin-right:1mm">めざす<br>流れ</b>{'<span class="arrow">▶</span>'.join([step('遊ぶ', '毎日の短い遊びと、<br>続きが気になる物語'), step('能力が伸びる', '英語、話の面白さ、<br>歌、声、ダンス'), step('現実の世界で活かす', '仕事や旅先、<br>友人との集まりで'), step('人に認められる', 'その喜びが、<br>人の幸せを増やす')])}</div>
   <div style="display:flex;gap:9mm">
     <div class="grow"><div style="{pic}"><img src="img/key.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 63%"></div>
       <h3 style="margin:3mm 0 1mm">第1作：英単語『霧晴れ郵便局』 <span style="background:var(--seal);color:#fff;border-radius:5mm;padding:.6mm 3mm;font-size:9.5pt;margin-left:1mm;white-space:nowrap">今回の申請</span></h3>
-      <p style="margin:0">物語の最後に届けるのは、認められなかった人への、20年越しのお礼の手紙。助成期間に、だれでも遊べるアプリに仕上げて配信する。</p></div>
-    <div class="grow"><div style="{pic};background:radial-gradient(ellipse 75% 100% at 50% 100%,#ffd98a,#f2b84b 38%,#b5532f 72%,#4a2430)">{shade('woman-stand', 12, 46)}{shade('boy-run', 35, 36)}{shade('girl-point', 60, 46)}{shade('fuurou-fly', 44, 18, 37)}</div>
+      <p style="margin:0">TOEICと一般の頻出語1,400語。覚えた語を、仕事や旅先の英語で活かせる。助成期間に、だれでも遊べるアプリに仕上げて配信する。</p></div>
+    <div class="grow"><div style="{pic};background:radial-gradient(ellipse 75% 100% at 50% 100%,#ffd98a,#f2b84b 38%,#b5532f 72%,#4a2430)">{shade('girl-point', 13, 46)}{shade('crowd', 50, 50).replace('style="', 'style="transform:scaleX(-1);')}{say('歌がうまいね', 47, 8)}{say('いい声だね', 73, 5)}<span style="position:absolute;left:39%;top:15mm;font-size:22pt;color:#fff8e6">♪</span></div>
       <h3 style="margin:3mm 0 1.5mm">今後、展開していきたい能力</h3><div>{''.join(f'<span class="tag" style="font-size:11.5pt;padding:.8mm 4mm">{w}</span>' for w in want)}</div></div>
   </div>
   <p style="font-size:8.5pt;line-height:1.6;color:#6f654f;margin:auto 14mm 0 0">※ 申請者の考え。友人や職場など、顔を合わせる集団の中での尊敬・称賛は、収入や学歴よりも、幸福感と強く結びつくという研究がある（Anderson ほか、2012年）。進化心理学には、人が進んで払う敬意は、よりよい知識を人から学ぶために進化したという説があり（Henrich・Gil-White、2001年）、価値ある技能や知識を持つと見られた人が敬意を受けるという（Henrich ほか、2015年）。</p>
