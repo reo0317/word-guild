@@ -21,7 +21,7 @@ def put(cell, text, size=10, align=None, color=None):
     p = cell.paragraphs[0]; cell.vertical_alignment = V.CENTER
     if align: p.alignment = align
     for k, line in enumerate(text.split('\n')):
-        if k: p = cell.add_paragraph(); p.alignment = align
+        if k: p = cell.add_paragraph(); p.alignment = align; p.paragraph_format.space_before = Pt(5)
         r = p.add_run(line); r.font.size = Pt(size)
         if color: r.font.color.rgb = RGBColor.from_string(color)
 def table(rows, widths, heights):
