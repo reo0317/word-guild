@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>霧晴れ放送局（仮題） 企画書</title>
+<!-- 財団用の企画書。{{ }} は ../proposal.py が埋める（氏名と予算）。PDF はリポジトリの外に出す。 -->
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root { --ink: #1f2a44; --paper: #f3ead8; --paper2: #fbf6ea; --seal: #c8462f; --gold: #f2b84b; --line: #b9ab90; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #888; }
+  body { font-family: "BIZ UDPGothic", sans-serif; color: var(--ink); word-break: auto-phrase; text-wrap: pretty; line-break: strict; }
+  h1, h2, h3, .step b, .step p { text-wrap: balance; }
+  .page { width: 297mm; height: 210mm; background: var(--paper); position: relative; overflow: hidden; page-break-after: always; padding: 12mm 16mm 15mm; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+  .night { background: var(--ink); color: var(--paper2); }
+  h2 { margin: 0 0 4mm; font-size: 23pt; letter-spacing: .03em; display: flex; align-items: baseline; gap: 4mm; flex: none; }
+  h2 small { font-size: 10pt; color: var(--seal); letter-spacing: .1em; } .night h2 small { color: var(--gold); }
+  .rule { height: 1.2mm; background: var(--ink); border-radius: 1mm; margin: 0 0 6mm; width: 30mm; flex: none; } .night .rule { background: var(--gold); }
+  h3 { margin: 0 0 1.8mm; font-size: 14pt; color: var(--seal); }
+  p { margin: 0 0 2.4mm; font-size: 12pt; line-height: 1.75; } p:last-child { margin-bottom: 0; }
+  .lead { font-size: 15pt; line-height: 1.75; margin-bottom: 5mm; }
+  .no { position: absolute; right: 12mm; bottom: 6mm; font-size: 9pt; color: #8a7f6a; }
+  .note { font-size: 9.5pt; color: #6f654f; line-height: 1.6; } .foot { position: absolute; left: 16mm; right: 26mm; bottom: 6mm; margin: 0; }
+  .phone { border: 1.6mm solid var(--ink); border-radius: 5mm; overflow: hidden; background: #fff; box-shadow: 0 1.5mm 0 #1f2a4433; flex: none; } .phone img { display: block; width: 100%; }
+  .row { display: flex; gap: 7mm; align-items: flex-start; } .grow { flex: 1; min-width: 0; } .fill { flex: 1; min-height: 0; } .col { display: flex; flex-direction: column; gap: 5mm; }
+  .card { background: var(--paper2); border: .4mm solid var(--line); border-radius: 3mm; padding: 5mm 6mm; color: var(--ink); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5mm; } .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .tag { display: inline-block; border: .4mm solid var(--gold); color: var(--paper2); border-radius: 10mm; padding: 1mm 4mm; font-size: 10pt; margin: 0 1.5mm 1.5mm 0; }
+  .num { font-size: 29pt; font-weight: bold; color: var(--seal); line-height: 1.1; white-space: nowrap; } .num small { font-size: 12pt; color: var(--ink); font-weight: normal; margin-left: 1mm; }
+  .step { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2mm; } .step .phone { width: 51mm; } .step b { font-size: 13pt; text-align: center; margin-top: 1mm; } .step p { font-size: 10.5pt; text-align: center; line-height: 1.6; }
+  .n { width: 8.5mm; height: 8.5mm; border-radius: 50%; background: var(--seal); color: #fff; display: grid; place-items: center; font-weight: bold; flex: none; }
+  .arrow { align-self: center; flex: none; font-size: 18pt; color: #9fb3bf; }
+  table { border-collapse: collapse; width: 100%; font-size: 12pt; } th, td { border-bottom: .3mm solid var(--line); padding: 2.5mm 3mm; text-align: left; vertical-align: top; line-height: 1.6; }
+  th { color: var(--seal); white-space: nowrap; width: 40mm; } thead th { border-bottom-width: .6mm; font-size: 10.5pt; width: auto; } .nb { white-space: nowrap; }
+  .wide { font-size: 13pt; } .wide th, .wide td { padding: 3.4mm 3mm; }
+  ul { margin: 0; padding-left: 5mm; } li { font-size: 11pt; line-height: 1.65; margin-bottom: 1mm; }
+  dl { margin: 0; font-size: 11.5pt; line-height: 1.68; } dt { color: var(--seal); font-weight: bold; margin-top: 2.6mm; } dd { margin: 0; }
+  dl.side { display: grid; grid-template-columns: 24mm 1fr; gap: 1.8mm 2mm; } dl.side dt { margin: 0; }
+  .say { background: var(--paper2); border: .5mm solid var(--ink); border-radius: 5mm; padding: 2.6mm 5mm; font-size: 12pt; line-height: 1.6; width: fit-content; } .say.me { border-bottom-left-radius: 0; } .say.you { background: #f7dfae; border-bottom-right-radius: 0; margin-left: auto; }
+</style>
+</head>
+<body>
+
+<section class="page night" style="padding:0">
+  <img src="img/cover.jpg" style="position:absolute;inset:0;width:297mm;height:210mm">
+  <div style="position:relative;width:158mm;height:210mm;padding:22mm 0 18mm 18mm;display:flex;flex-direction:column;text-shadow:0 .5mm 2mm #0b1228">
+    <p style="font-size:11.5pt;letter-spacing:.12em;color:var(--gold)">ゲームクリエイター助成制度　申請資料</p>
+    <div style="margin:auto 0">
+      <div style="font-size:47pt;font-weight:bold;letter-spacing:.06em;line-height:1.2;white-space:nowrap">霧晴れ放送局<span style="font-size:13pt;letter-spacing:0;margin-left:2mm;font-weight:normal">（仮題）</span></div>
+      <div style="font-size:19pt;font-weight:bold;margin:6mm 0 9mm;color:var(--gold)">声と話で、町の霧を晴らす。</div>
+      <p style="font-size:13pt;line-height:2">毎晩5分、小さなラジオ局の放送を続けるうちに、<br>歌と、声と、話が上手になっていくゲーム。</p>
+      <div style="margin-top:9mm"><span class="tag">声を出して遊ぶ</span><span class="tag">物語</span><span class="tag">1人〜</span><span class="tag">iPhone・Android</span></div>
+    </div>
+    <p style="font-size:11.5pt">申請者　{{氏名}}（個人制作）</p>
+  </div>
+</section>
+
+<section class="page">
+  <h2>AIに代わってもらえない力を、ゲームで伸ばす<small>WHY</small></h2><div class="rule"></div>
+  <p class="lead">AIは、歌も文章も、数秒で作れるようになりました。<br>それでも、自分の代わりにやってもらえないことがあります。</p>
+  <div class="grid3">
+    <div class="card"><h3>自分の声で、歌う・話す</h3><p>上手な歌は、作ってもらえる。けれど、カラオケや合唱、人前での発表で声を出すのは、自分。</p></div>
+    <div class="card"><h3>目の前の人を、笑わせる</h3><p>面白い文章は、書いてもらえる。けれど、相手の顔を見て、間をとって話すのは、自分。</p></div>
+    <div class="card"><h3>相手の話を、引き出す</h3><p>質問の例は、出してもらえる。けれど、「この人には話したい」と思われるのは、自分。</p></div>
+  </div>
+  <p class="lead" style="margin:11mm 0 3mm"><b>こうした力の練習は、続きにくい。</b>その理由を、ひとつずつ遊びで解きます。</p>
+  <table class="wide">
+    <tr><th style="width:88mm">練習は、つまらなくてやめてしまう</th><td>毎晩5分の放送で、続きが気になる物語が進む</td></tr>
+    <tr><th>上手になったか、分からない</th><td>最初の夜の自分の声と、いつでも聞き比べられる</td></tr>
+    <tr><th>家では、大きな声を出しにくい</th><td>針を動かす番組と歌の番組は、小さなハミングでも遊べる</td></tr>
+    <tr><th>話し方は、相手がいないと試せない</th><td>ひとりの夜は、相棒が相づちを打つ。2人いる夜は、相手の反応で遊ぶ</td></tr>
+  </table>
+  <span class="no">2</span>
+</section>
+
+<section class="page">
+  <h2>基本情報<small>BASIC INFORMATION</small></h2><div class="rule"></div>
+  <div class="row" style="gap:10mm">
+    <div class="grow"><table style="font-size:11.5pt">
+      <tr><th>作品名</th><td>霧晴れ放送局（仮題・きりばれほうそうきょく）</td></tr>
+      <tr><th>ジャンル</th><td>声を出して遊ぶ、物語つきのミニゲーム集（発声・歌・トーク）</td></tr>
+      <tr><th>伸ばす力</th><td>声の良さ／歌／話の面白さ／聞く力（コミュニケーション）</td></tr>
+      <tr><th>遊んでほしい人</th><td>人前で歌う・話すのが少し苦手な中学生〜社会人。カラオケ、発表、面接、配信の前に、声と話に自信をつけたい人</td></tr>
+      <tr><th>似た遊びとの違い</th><td>カラオケの採点はお手本との近さを、声で動かすゲーム（『One Hand Clapping』など）は声の高さを使う。この作品は、その先の「話す」「聞き出す」までを、ひとつの物語で遊べる</td></tr>
+      <tr><th>端末・人数</th><td>スマートフォン（iPhone・Android）。縦持ち・通信なし。1人用。聞く人がいると増える遊びと、2人用の番組がある</td></tr>
+      <tr><th>長さ・売り方</th><td>1回の放送は約5分、物語は全30夜。最初の7夜は無料、続きは買い切り（広告・月額課金なし）</td></tr>
+      <tr><th>いまの状態</th><td>企画と、声の高さを読み取る計算の確認まで。前作『霧晴れ郵便局』は、最初からエンディングまで遊べる</td></tr>
+      <tr><th>申請額</th><td><b>{{合計}}万円</b></td></tr>
+    </table></div>
+    <div style="width:66mm"><div class="phone"><img src="img/tune.jpg"></div></div>
+  </div>
+  <p class="note foot">この企画書のスマートフォンの画面は、10ページ以外、これから作るもののイメージです。</p>
+  <span class="no">3</span>
+</section>
+
+<section class="page">
+  <h2>今夜の放送、約5分<small>GAME CYCLE</small></h2><div class="rule" style="margin-bottom:4mm"></div>
+  <div class="row" style="gap:4mm">
+    <div class="step"><span class="n">1</span><div class="phone"><img src="img/tune.jpg"></div><b>チューニング</b><p>声の高さで針を動かし、光に合わせて3秒のばす。霧が晴れて、町の人の声が聞こえてくる。</p></div><span class="arrow">▶</span>
+    <div class="step"><span class="n">2</span><div class="phone"><img src="img/song.jpg"></div><b>夜のうた</b><p>街灯の高さが、音の高さ。声の光が通ると、坂道に灯がともっていく。</p></div><span class="arrow">▶</span>
+    <div class="step"><span class="n">3</span><div class="phone"><img src="img/solo.jpg"></div><b>おたよりトーク</b><p>届いたお便りに、3枚の言葉を使って60秒話す。間をあけると、相棒が相づちを打つ。</p></div><span class="arrow">▶</span>
+    <div class="step"><span class="n">4</span><div class="phone"><img src="img/compare.jpg"></div><b>聞き比べと、物語の続き</b><p>最初の夜の声と聞き比べる。声が届いた家の窓が開き、その人の話が聞ける。</p></div>
+  </div>
+  <p class="note foot">もうひとつの番組「ゲストの時間」は、2人いる夜に選べる（7ページ）。うまくいかなくても放送は終わらず、声が届かなかった家は、次の夜に残る。</p>
+  <span class="no">4</span>
+</section>
+
+<section class="page">
+  <h2>声の良さと、歌<small>VOICE / SINGING</small></h2><div class="rule"></div>
+  <div class="row" style="gap:8mm">
+    <div class="phone" style="width:70mm"><img src="img/tune.jpg"></div>
+    <div class="grow">
+      <h3 style="font-size:17pt">チューニング</h3><p style="font-size:12.5pt;font-weight:bold">古いラジオの針を、自分の声で動かす。</p>
+      <dl><dt>遊び</dt><dd>高い声で右へ、低い声で左へ。光る目もりに合わせて、まっすぐ3秒のばすと霧が晴れる。</dd>
+        <dt>伸びる力</dt><dd>ねらった高さを出す。<br><span class="nb">ゆらさずのばす</span>。<br>息を長く使う。</dd>
+        <dt>進むと</dt><dd>光がゆっくり動きだす。小さな声から大きな声へふくらませる。静けさの魔物「しじま」が、針を押してくる。</dd></dl>
+      <p class="note" style="margin-top:4mm">大声を出すほど有利にはしない。</p>
+    </div>
+    <div class="phone" style="width:70mm"><img src="img/song.jpg"></div>
+    <div class="grow">
+      <h3 style="font-size:17pt">夜のうた</h3><p style="font-size:12.5pt;font-weight:bold">音の高さが、そのまま坂道の形になる。</p>
+      <dl><dt>遊び</dt><dd>歌うと、声の光が街灯をつないでいく。合った音の灯だけがともる。</dd>
+        <dt>伸びる力</dt><dd>音程。リズム。<br><span class="nb">歌い出しの正確さ</span>。</dd>
+        <dt>進むと</dt><dd>外しやすい音の並びほど、次の夜に早めに戻ってくる。前作の、覚えかけの単語が戻ってくる仕組みを使う。</dd></dl>
+      <p class="note" style="margin-top:4mm">曲は、自作曲と、著作権の切れた歌。</p>
+    </div>
+  </div>
+  <span class="no">5</span>
+</section>
+
+<section class="page">
+  <h2>話の面白さ：おたよりトーク<small>TALK</small></h2><div class="rule"></div>
+  <div class="row" style="gap:6mm">
+    <div style="width:61mm"><div class="phone"><img src="img/solo.jpg"></div><p style="text-align:center;font-weight:bold;margin-top:3mm;font-size:11.5pt">ひとりの夜</p></div>
+    <div style="width:61mm"><div class="phone"><img src="img/talk.jpg"></div><p style="text-align:center;font-weight:bold;margin-top:3mm;font-size:11.5pt">聞く人がいる夜</p></div>
+    <div style="width:61mm"><div class="phone"><img src="img/result.jpg"></div><p style="text-align:center;font-weight:bold;margin-top:3mm;font-size:11.5pt">ふり返り</p></div>
+    <div class="grow">
+      <p style="font-size:12.5pt;font-weight:bold">3枚の言葉を「出だし・寄り道・オチ」に使って、60秒話す。</p>
+      <dl><dt>ひとりの夜</dt><dd>間をあけると、フウロウが「ホウ！」と相づちを打ち、町の窓に灯がつく。オチの前にためるほど、町がわく。</dd>
+        <dt>聞く人がいる夜</dt><dd>聞く人は、もっと聞きたいあいだ画面に指を置き、笑ったらたたく。録音を、あとから聞いてもらってもいい。</dd>
+        <dt>伸びる力</dt><dd>話の組み立て。間のとり方。<br>短くまとめること。</dd></dl>
+    </div>
+  </div>
+  <p class="note foot">端末が見るのは「声があるか、だまっているか」と長さだけ。話の中身が面白いかどうかは、端末もAIも判定しない。</p>
+  <span class="no">6</span>
+</section>
+
+<section class="page">
+  <h2>聞く力：ゲストの時間<small>LISTENING</small></h2><div class="rule"></div>
+  <div class="row" style="gap:10mm">
+    <div class="phone" style="width:67mm"><img src="img/guest.jpg"></div>
+    <div class="grow">
+      <p style="font-size:13pt;font-weight:bold;margin-bottom:1.5mm">2人でスマートフォンをはさんで座り、「ひみつの目標」を3つの質問で聞き出す。</p>
+      <p style="margin-bottom:4mm">話す人は、もっと話したくなった質問のあとに、ボタンを押す。</p>
+      <div class="card" style="background:var(--ink);color:var(--paper2);border:0;padding:3.4mm 6mm;margin-bottom:4mm"><p style="font-size:12pt"><b style="color:var(--gold)">ひみつの目標</b>　相手が子どものころ好きだった場所を、聞き出す</p></div>
+      <div style="display:grid;grid-template-columns:1fr 31mm;gap:3mm 5mm;align-items:center">
+        <div class="col" style="gap:1.6mm"><div class="say me">子どものころ、夏は楽しかった？</div><div class="say you">うん、まあ。</div></div><div style="text-align:center;font-size:11pt;color:#6f654f">押されない</div>
+        <div class="col" style="gap:1.6mm"><div class="say me">夏休みは、だれと、どこにいることが多かった？</div><div class="say you">祖母の家かな。海のそばで。</div></div><div style="text-align:center;font-size:13pt;font-weight:bold;color:var(--seal)">★ 話したい</div>
+        <div class="col" style="gap:1.6mm"><div class="say me">その海で、いちばん覚えている音は？</div><div class="say you">船の汽笛。毎朝あれで起きて、祖父と……</div></div><div style="text-align:center;font-size:13pt;font-weight:bold;color:var(--seal)">★ 話したい</div>
+      </div>
+      <p style="margin-top:5mm"><b style="color:var(--seal)">伸びる力</b>　話が広がる聞き方。相手の答えを受けて、次を聞くこと。<br>★がついた質問は、放送の見出しになって残る。</p>
+    </div>
+  </div>
+  <p class="note foot">遊びの一例。画面の上半分は、向かいに座る人のために逆さまに出る。</p>
+  <span class="no">7</span>
+</section>
+
+<section class="page">
+  <h2>続けたくなる、上達が分かる<small>PROGRESS / RETENTION</small></h2><div class="rule"></div>
+  <div class="row" style="gap:9mm">
+    <div class="grow grid2" style="align-content:start">
+      <div class="card"><h3>お手本は、前の自分</h3><p>最初の夜の録音が残り、いつでも聞き比べられる。見せる数字は3つだけ。のばせた秒数、音のずれ、聞く人が指を置いていた時間。</p></div>
+      <div class="card"><h3>苦手な音ほど、早く戻る</h3><p>外しやすい音や、つまずいた話の型は、次の夜に早めに出る。できるようになったものは、間をあけて戻ってくる。</p></div>
+      <div class="card"><h3>放送が、レコードになる</h3><p>歌えた曲と話したお便りは、日付入りのレコードになって棚に並ぶ。1か月前の自分の声を、取り出して聞ける。</p></div>
+      <div class="card"><h3>町の窓が、開いていく</h3><p>声が届いた家から窓が開き、その人の話が聞ける。放送の届く範囲は、時計塔から灯台岬まで広がっていく。</p></div>
+      <div class="card"><h3>のどを守る</h3><p>1日の放送は約5分で終わる。楽に出せる高さから始め、無理な高さは出させない。長さはボイストレーナーと決める。</p></div>
+      <div class="card"><h3>声を出せない日は、再放送</h3><p>前の放送を聞き返して、よかった所に印をつければ、その夜は終わり。休んでも、町の灯は消えない。</p></div>
+    </div>
+    <div style="width:69mm"><div class="phone"><img src="img/compare.jpg"></div></div>
+  </div>
+  <span class="no">8</span>
+</section>
+
+<section class="page">
+  <h2>面白さを決めるのは、AIではなく人<small>HOW TO JUDGE</small></h2><div class="rule"></div>
+  <table style="table-layout:fixed">
+    <colgroup><col style="width:62mm"><col style="width:66mm"><col></colgroup>
+    <thead><tr><th>決めること</th><th>決める人</th><th>決め方</th></tr></thead>
+    <tr><td><b>音の高さ・長さ・間</b></td><td>端末の計算</td><td>マイクの音から計算する。良い悪いは言わず、前の自分との違いを見せる</td></tr>
+    <tr><td><b>もっと聞きたい、笑った</b></td><td>聞いている人</td><td>聞きたいあいだ画面に指を置き、笑ったらたたく</td></tr>
+    <tr><td><b>もっと話したくなった</b></td><td>話し相手</td><td>そう思った質問のあとに、ボタンを押す</td></tr>
+    <tr><td><b>上手になった</b></td><td>自分の耳と、知らない人の耳</td><td>最初の録音と、いまの録音を聞き比べる</td></tr>
+  </table>
+  <h3 style="margin:9mm 0 3.5mm;font-size:16pt">本当に力が伸びるかを、配信の前に確かめます</h3>
+  <div class="row" style="gap:3mm;align-items:stretch">
+    <div class="card grow"><div class="num">30<small>人が遊ぶ</small></div><p style="margin-top:2mm">2週間、毎晩遊んでもらう。最初の夜と最後の夜に、同じ歌と、60秒の話を録音する。</p></div><span class="arrow">▶</span>
+    <div class="card grow"><div class="num">10<small>人が聞く</small></div><p style="margin-top:2mm">別の人に、2つの録音を<b>どちらが先か伏せて</b>聞いてもらい、良いほうを選んでもらう。</p></div><span class="arrow">▶</span>
+    <div class="card grow"><div class="num">7<small>割以上が目標</small></div><p style="margin-top:2mm">「最後の夜のほうが良い」と選ばれること。届かない番組は、課題を直してから配信する。</p></div>
+  </div>
+  <p class="note foot">協力してくれる人には謝礼を払い、録音の使い方を説明して、同意をもらってから行う。</p>
+  <span class="no">9</span>
+</section>
+
+<section class="page">
+  <h2>作れる理由：前作『霧晴れ郵便局』<small>TRACK RECORD</small></h2><div class="rule"></div>
+  <p class="lead" style="margin-bottom:4mm;font-size:13.5pt">個人で約2か月、最初からエンディングまで遊べる英単語の物語パズルを作りました。日本語のお題を見て文字の盤面をなぞり、手紙に英単語を戻していくゲームです。</p>
+  <div class="row" style="gap:5mm">
+    <div style="width:46mm"><div class="phone"><img src="../../proposal/img/board-trace.jpg"></div><p style="text-align:center;font-size:11pt;font-weight:bold;margin-top:3mm">盤面をなぞる</p></div>
+    <div style="width:46mm"><div class="phone"><img src="../../proposal/img/result.jpg"></div><p style="text-align:center;font-size:11pt;font-weight:bold;margin-top:3mm">手紙に言葉が戻る</p></div>
+    <div style="width:46mm"><div class="phone"><img src="../../proposal/img/map-v2.jpg"></div><p style="text-align:center;font-size:11pt;font-weight:bold;margin-top:3mm">町の地図</p></div>
+    <div style="width:46mm"><div class="phone"><img src="../../proposal/img/boss-v2.jpg"></div><p style="text-align:center;font-size:11pt;font-weight:bold;margin-top:3mm">最後の対決</p></div>
+    <div class="grow col" style="gap:3mm">
+      <div class="grid2" style="gap:2.6mm">
+        <div class="card" style="padding:3mm 3.4mm"><div class="num" style="font-size:16pt">1,400<small style="font-size:10pt">語</small></div><p style="font-size:9.5pt">絵と例句つき</p></div>
+        <div class="card" style="padding:3mm 3.4mm"><div class="num" style="font-size:16pt">56<small style="font-size:10pt">通</small></div><p style="font-size:9.5pt">物語の手紙</p></div>
+        <div class="card" style="padding:3mm 3.4mm"><div class="num" style="font-size:16pt">790<small style="font-size:10pt">枚超</small></div><p style="font-size:9.5pt">紙芝居の絵</p></div>
+        <div class="card" style="padding:3mm 3.4mm"><div class="num" style="font-size:16pt;letter-spacing:-.03em">約400<small style="font-size:10pt">件</small></div><p style="font-size:9.5pt">自動テスト</p></div>
+      </div>
+      <div class="card" style="padding:3.6mm 4mm"><h3 style="font-size:12pt">次の作品に引き継ぐもの</h3><ul style="padding-left:4mm"><li style="font-size:10pt">覚えかけが、日をおいて戻ってくる仕組み</li><li style="font-size:10pt">物語・紙芝居・町の絵</li><li style="font-size:10pt">曲と効果音を鳴らす仕組み</li><li style="font-size:10pt">スマートフォンで動く、自作の土台</li></ul></div>
+    </div>
+  </div>
+  <p class="note foot">実際のゲーム画面。プレイ動画（8分43秒）の URL は応募フォームに記入。</p>
+  <span class="no">10</span>
+</section>
+
+<section class="page night">
+  <h2>物語：言葉の次に、声を取り戻す<small>STORY / WORLD</small></h2><div class="rule"></div>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:2.4mm;margin-bottom:6mm">{{区}}</div>
+  <div class="grid2" style="gap:5mm">
+    <div class="card"><h3>舞台：霧の港町ヨスガ</h3><p>前作『霧晴れ郵便局』で、町に手紙の言葉が戻った。けれど、20年の霧のあいだ声をひそめて暮らした人たちは、大きな声で話すことも、歌うことも忘れていた。</p></div>
+    <div class="card"><h3>主人公：新人パーソナリティ</h3><p>時計塔のてっぺんに、20年使われていない放送室がある。相棒は、鳴き声の大きなフクロウ「フウロウ」。毎晩ひとつ、短い放送を町へ送る。</p></div>
+    <div class="card"><h3>相手：静けさの魔物「しじま」</h3><p>声を吸いこんで大きくなる、静けさの魔物。声が届くと、<span class="nb">吸いこんだ音</span>がほどけて、町の人の忘れていた歌や話が戻ってくる。</p></div>
+    <div class="card"><h3>30夜の放送と、最後の公開放送</h3><p>ひと晩ごとに、声が届いた家の窓が開く。放送は時計塔から6つの区へ広がり、最後の夜は、町じゅうの人が歌いに来る公開放送になる。</p></div>
+  </div>
+  <span class="no">11</span>
+</section>
+
+<section class="page">
+  <h2>作り方と、声を読み取る技術<small>TECHNOLOGY</small></h2><div class="rule"></div>
+  <div class="row" style="gap:9mm">
+    <div class="grow"><table>
+      <tr><th style="width:33mm">土台</th><td>前作で自作した HTML・JavaScript の仕組み。ゲームエンジンは使わない。Capacitor でスマートフォンのアプリに包む</td></tr>
+      <tr><th>声の高さ</th><td>マイクの音を約0.04秒ずつ区切り、波がくり返す間隔から計算する（YIN法）</td></tr>
+      <tr><th>間と大きさ</th><td>声の大きさの変化から、だまっていた長さと、話した長さを読む</td></tr>
+      <tr><th>録音</th><td><b>録音も計算も端末の中だけで行い、外へ送らない。</b>録音はいつでも消せる</td></tr>
+      <tr><th>手本の声</th><td>歌い手・声優に収録を依頼する。合成した声は使わない</td></tr>
+      <tr><th>絵</th><td>前作の町の絵を引き継ぐ。新しい絵は画像生成AIで下絵を作り、主な10点はイラストレーターに依頼する</td></tr>
+    </table></div>
+    <div style="width:98mm" class="col">
+      <div class="card"><h3>声の高さの読み取りは、もう試しました</h3>
+        <div style="display:flex;gap:8mm;margin:2mm 0 3mm"><div><div class="num">95<small>%</small></div><p style="font-size:10.5pt">が、半音の10分の1<br>以内のずれ</p></div><div><div class="num">0<small>件</small></div><p style="font-size:10.5pt">半音の半分を超える<br>読みまちがい</p></div></div>
+        <p style="font-size:11pt">母音5つとハミングを、低い声から高い声まで8つの高さで合成し、雑音の強さを3段階に変えて、7,200回読み取らせた結果。</p>
+        <p class="note">合成した声での確認。人の声と実機での確認は、試作で行う。</p></div>
+      <div class="card"><h3>いちばん難しいところ</h3><p style="font-size:11pt">声の高さも、部屋の音も、マイクの癖も、人と機種によって違うこと。最初の夜に「楽に出せる高さ」を測って合わせ、展示会でさまざまな人に試してもらって直す。機種の少ない iPhone から先に仕上げる。</p></div>
+    </div>
+  </div>
+  <span class="no">12</span>
+</section>
+
+<section class="page">
+  <h2>AIの使いどころと、人がすること<small>AI AND PEOPLE</small></h2><div class="rule"></div>
+  <p class="lead">作業を速くするためにAIを使い、浮いた時間を、人に会って試すことに使います。</p>
+  <div class="row" style="gap:8mm;align-items:stretch;margin-top:3mm">
+    <div class="card" style="padding:7mm 8mm;width:108mm"><h3 style="font-size:16pt;color:var(--ink);margin-bottom:3mm">AIに手伝わせること</h3><table class="wide">
+      <tr><th style="width:26mm">コード</th><td>下書きと、自動テスト</td></tr>
+      <tr><th>絵</th><td>下絵と、背景の一部</td></tr>
+      <tr><th>文章</th><td>お便りと歌詞の案、読みやすさの点検</td></tr>
+      <tr><th>宣伝</th><td>短い動画と画像の下書き</td></tr>
+    </table><p style="margin-top:7mm;font-size:11pt">遊んでいる人の声や話を、AIに送ったり、AIに採点させたりはしません。</p></div>
+    <div class="card grow" style="padding:7mm 8mm;border:.8mm solid var(--seal)"><h3 style="font-size:16pt;margin-bottom:3mm">人がすること</h3><table class="wide">
+      <tr><th style="width:44mm">申請者</th><td>遊びの設計、物語の筋、すべての採否、端末での確認</td></tr>
+      <tr><th>ボイストレーナー</th><td>発声と歌の課題の順番、のどに無理のない長さ</td></tr>
+      <tr><th>話し方の講師</th><td>話の型、聞き方の課題</td></tr>
+      <tr><th>歌い手・声優</th><td>手本の歌と語り</td></tr>
+      <tr><th>イラストレーター</th><td>主な絵10点</td></tr>
+      <tr><th>遊ぶ人・聞く人</th><td>面白いか、伝わったかの判定</td></tr>
+    </table></div>
+  </div>
+  <p class="note foot">前作『霧晴れ郵便局』も、個人制作でAIを道具として使っています（コード・絵・文章・曲の下書き。遊びの設計、物語の筋、採否は申請者）。</p>
+  <span class="no">13</span>
+</section>
+
+<section class="page">
+  <h2>スケジュールと体制<small>SCHEDULE / TEAM</small></h2><div class="rule"></div>
+  <div class="row" style="gap:2.5mm;align-items:stretch">{{予定}}</div>
+  <div class="grid3" style="margin-top:8mm">
+    <div class="card"><h3>体制</h3><p>{{氏名}}（個人制作）。監修・収録・主な絵は、それぞれの専門の人に依頼する。</p></div>
+    <div class="card"><h3>遅れたときの決め方</h3><p>声と歌の番組を先に仕上げる。物語は、30夜を20夜に減らしても終わる構成にする。踊るゲームの試作は、配信が終わってから始める。</p></div>
+    <div class="card"><h3>年齢区分</h3><p>全年齢（CERO A 相当を想定）。広告・通信・月額課金はなし。</p></div>
+  </div>
+  <span class="no">14</span>
+</section>
+
+<section class="page">
+  <h2>助成金の使いみち<small>BUDGET</small></h2><div class="rule" style="margin-bottom:4mm"></div>
+  <table style="table-layout:fixed;font-size:11.5pt"><colgroup><col style="width:38mm"><col style="width:33mm"><col style="width:101mm"><col></colgroup><thead><tr><th>費目</th><th>金額</th><th>内容</th><th>これで実現すること</th></tr></thead>{{予算}}</table>
+  <div class="card" style="margin-top:6mm;padding:4mm 6mm"><h3>助成期間の終わりに残るもの</h3><p>App Store と Google Play で、だれでも遊べる『霧晴れ放送局（仮題）』。30人のテストの結果。次の「体で踊るゲーム」の試作。</p></div>
+  <span class="no">15</span>
+</section>
+
+<section class="page night">
+  <h2>このあと：人の力が戻る町を、3つの作品で<small>SERIES</small></h2><div class="rule"></div>
+  <div class="grid3" style="gap:6mm">
+    <div><div style="height:68mm;border-radius:3mm;overflow:hidden;border:.6mm solid #f8efdb55"><img src="../../proposal/img/key.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 74%"></div><h3 style="color:var(--gold);margin:4mm 0 1mm">1　言葉を取り戻す</h3><p style="font-size:15pt;font-weight:bold;margin-bottom:1mm">霧晴れ郵便局</p><p style="font-size:11.5pt">英単語をなぞって、手紙を届ける。<br>最初からエンディングまで遊べる。</p></div>
+    <div><div style="height:68mm;border-radius:3mm;overflow:hidden;border:1mm solid var(--gold)"><img src="img/cover.jpg" style="width:100%;height:100%;object-fit:cover;object-position:92% 50%"></div><h3 style="color:var(--gold);margin:4mm 0 1mm">2　声と話を取り戻す　<span style="background:var(--seal);color:#fff;border-radius:5mm;padding:.6mm 3mm;font-size:9.5pt">今回の申請</span></h3><p style="font-size:15pt;font-weight:bold;margin-bottom:1mm">霧晴れ放送局（仮題）</p><p style="font-size:11.5pt">歌う・話す・聞き出す。<br>毎晩5分の放送で、町の霧を晴らす。</p></div>
+    <div><div style="height:68mm;border-radius:3mm;overflow:hidden;border:.6mm solid #f8efdb55;position:relative;background:radial-gradient(ellipse 75% 100% at 50% 100%,#ffd98a,#f2b84b 38%,#b5532f 72%,#4a2430)">{{影}}</div><h3 style="color:var(--gold);margin:4mm 0 1mm">3　踊りを取り戻す</h3><p style="font-size:15pt;font-weight:bold;margin-bottom:1mm">霧晴れ舞踏会（仮題）</p><p style="font-size:11.5pt">体の動きが、影絵になって踊る。映像は端末の中だけで影に変え、残さない。助成期間の最後に試作する。</p></div>
+  </div>
+  <div style="margin-top:9mm;border-left:1.2mm solid var(--gold);padding:1mm 0 1mm 6mm"><p style="font-size:15pt;font-weight:bold;margin-bottom:2mm">「この港の舞台に演者が立つことは、もうないでしょう。」</p><p style="font-size:12pt">前作で、町を去る会社が残した手紙の一行です。その舞台に、もう一度、歌う人、話す人、踊る人が立つまでを作ります。<br>遊んだ人が、画面の外でも、少し大きな声で歌い、人と話したくなるゲームにします。</p></div>
+  <span class="no">16</span>
+</section>
+
+</body>
+</html>

@@ -13,7 +13,7 @@ def split_run(m):
     return ''.join(out)
 
 # 引数で別の docx（個人欄を記入したもの）を渡すと、その隣に PDF を作る
-PATH = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '助成申請書_霧晴れ郵便局.docx')
+PATH = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '助成申請書_霧晴れ放送局.docx')
 OUT, SRC = os.path.split(PATH)
 tmp = tempfile.mkdtemp()
 copy = os.path.join(tmp, SRC)

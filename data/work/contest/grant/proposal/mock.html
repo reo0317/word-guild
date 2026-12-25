@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>霧晴れ放送局（仮） 画面イメージ</title>
+<!-- 企画書に載せる画面イメージ。動くゲームではない。shoot.mjs で img/ に絵として書き出す。 -->
+<style>
+  :root { --ink: #1b2440; --paper: #f8efdb; --seal: #c8462f; --gold: #f2b84b; --fog: #b9c8d2; --line: #d8c9a8; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #777; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px; font-family: "BIZ UDPGothic", sans-serif; color: var(--ink); word-break: auto-phrase; line-break: strict; }
+  .s { width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--ink); }
+  .s > * { position: absolute; }
+  .bg { inset: 0; background-repeat: no-repeat; }
+  .top { left: 14px; right: 14px; top: 14px; height: 40px; border-radius: 20px; background: #1b2440e6; border: 1.5px solid #f8efdb66; color: var(--paper); display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: 13px; font-weight: bold; }
+  .top i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--gold); } .top i.on { background: var(--gold); } .top span { margin-right: auto; }
+  h1 { left: 0; right: 0; text-align: center; color: var(--paper); font-size: 27px; letter-spacing: .08em; text-shadow: 0 2px 0 #0008, 0 0 14px #1b2440; }
+  .sub { left: 0; right: 0; text-align: center; color: var(--paper); font-size: 13.5px; text-shadow: 0 1px 3px #000b; }
+  .card { background: var(--paper); border-radius: 16px; border: 2px solid var(--ink); box-shadow: 0 3px 0 #0005; }
+  .hint { left: 24px; right: 24px; text-align: center; color: var(--paper); font-size: 14px; line-height: 1.65; text-wrap: balance; }
+  .mic { width: 76px; height: 76px; border-radius: 50%; background: var(--seal); border: 3px solid var(--paper); display: grid; place-items: center; left: 157px; box-shadow: 0 0 0 9px #c8462f44, 0 0 0 18px #c8462f22; }
+  svg { display: block; } text { font-family: "BIZ UDPGothic"; }
+</style></head><body>
+
+<div class="s" id="tune">
+  <div class="bg" style="background-image:url(../../../../../products/word-guild/art/ward-6-lit.webp);background-size:1290px 860px;background-position:-900px 36px;background-color:#26375c"></div>
+  <div class="bg" style="background:linear-gradient(#26375c 0,#26375c00 110px,#0000 43%,#1b2440 52%),radial-gradient(150px 140px at 240px 236px,#0000 45%,#c9d6dee0 100%)"></div>
+  <div class="bg" style="background:radial-gradient(230px 70px at 30px 230px,#eef3f5cc,#0000 70%),radial-gradient(200px 50px at 390px 372px,#eef3f5aa,#0000 70%)"></div>
+  <div class="top"><span>今夜の放送　第14夜</span><i class="on"></i><i></i><i></i></div>
+  <h1 style="top:74px">チューニング</h1>
+  <div class="card" style="left:22px;top:318px;padding:9px 15px;font-size:15px;border-radius:18px 18px 18px 4px">……だれか、<b>きこえますか</b></div>
+  <svg id="dial" style="left:0;top:400px" width="390" height="270" viewBox="0 0 390 270"></svg>
+  <svg id="wave" style="left:0;top:672px" width="390" height="70"></svg>
+  <div class="mic" style="top:668px"><svg width="34" height="40" viewBox="0 0 34 40"><g fill="none" stroke="#f8efdb" stroke-width="3" stroke-linecap="round"><rect x="10" y="2" width="14" height="22" rx="7" fill="#f8efdb"/><path d="M4 18a13 13 0 0 0 26 0M17 31v7M10 38h14"/></g></svg></div>
+  <div class="hint" style="top:776px">小さな声で「んー」。針が光に入ったら、そのまま。</div>
+</div>
+
+<div class="s" id="song">
+  <div class="bg" style="background:linear-gradient(#141c36,#2c4470 58%,#1b2440 74%)"></div>
+  <svg id="slope" style="left:0;top:0" width="390" height="600" viewBox="0 0 390 600"></svg>
+  <div class="top"><span>今夜の放送　第14夜</span><i class="on"></i><i class="on"></i><i></i></div>
+  <h1 style="top:74px">夜のうた</h1><div class="sub" style="top:114px">声の高さで、坂道の街灯をともす</div>
+  <div class="card" style="left:20px;right:20px;top:588px;padding:15px 10px;text-align:center;font-size:21px;font-weight:bold;letter-spacing:.06em"><span style="color:var(--seal)">あかりが　ひとつ　と</span><span style="color:#9a917f">もるたび</span></div>
+  <div class="mic" style="top:680px"><svg width="34" height="40" viewBox="0 0 34 40"><g fill="none" stroke="#f8efdb" stroke-width="3" stroke-linecap="round"><rect x="10" y="2" width="14" height="22" rx="7" fill="#f8efdb"/><path d="M4 18a13 13 0 0 0 26 0M17 31v7M10 38h14"/></g></svg></div>
+  <div class="hint" style="top:786px">外した音は、あしたの放送に早めに戻ってくる。</div>
+</div>
+
+<div class="s" id="talk">
+  <div class="bg" style="background-image:url(../../../../../products/word-guild/art/post-office-lit.webp);background-size:1266px 844px;background-position:-330px 0;filter:brightness(.42) saturate(.8)"></div>
+  <div class="top"><span>今夜の放送　第14夜</span><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <h1 style="top:70px">おたよりトーク</h1>
+  <div class="card" style="left:20px;right:20px;top:120px;padding:15px 17px 16px;background:#fdf8ea">
+    <div style="font-size:12.5px;color:#7a6f58;margin-bottom:7px">ラジオネーム　坂の上のパン屋さん</div>
+    <div style="font-size:19px;font-weight:bold;line-height:1.55;padding-right:56px">最近、ひとりで笑ってしまったことは？</div>
+    <svg style="position:absolute;right:13px;top:13px" width="46" height="54"><rect x="1.5" y="1.5" width="43" height="51" fill="#c8462f" stroke="#f8efdb" stroke-width="3" stroke-dasharray="4 3"/><text x="23" y="34" text-anchor="middle" fill="#f8efdb" font-size="19" font-weight="bold">ヨ</text></svg>
+  </div>
+  <div id="cards" style="left:20px;right:20px;top:252px;display:flex;gap:9px"></div>
+  <svg style="left:115px;top:372px" width="160" height="160" viewBox="0 0 160 160"><circle cx="80" cy="80" r="68" fill="#1b2440e0" stroke="#f8efdb44" stroke-width="10"/><circle cx="80" cy="80" r="68" fill="none" stroke="#f2b84b" stroke-width="10" stroke-linecap="round" stroke-dasharray="299 428" transform="rotate(-90 80 80)"/><text x="80" y="92" text-anchor="middle" font-size="42" font-weight="bold" fill="#f8efdb">0:42</text><text x="80" y="116" text-anchor="middle" font-size="12.5" fill="#f8efdb">60秒まで</text></svg>
+  <div style="left:20px;right:20px;top:556px;height:262px;border-radius:22px;background:#f2b84b;border:3px solid var(--paper)">
+    <svg id="finger" style="position:absolute;left:97px;top:18px" width="150" height="140" viewBox="0 0 150 140"></svg>
+    <div style="position:absolute;left:14px;right:14px;top:166px;text-align:center;font-size:17px;font-weight:bold;line-height:1.55">聞く人：もっと聞きたいあいだ、<br>ここに指を置く</div>
+    <div style="position:absolute;left:0;right:0;top:225px;text-align:center;font-size:13.5px">笑ったら、ぽんとたたく</div>
+  </div>
+</div>
+
+<div class="s" id="solo">
+  <div class="bg" style="background:linear-gradient(#141c36,#24365e 46%,#3b557f 70%)"></div>
+  <svg id="town" style="left:0;top:430px" width="390" height="414" viewBox="0 0 390 414"></svg>
+  <div class="top"><span>今夜の放送　第14夜</span><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <h1 style="top:70px">おたよりトーク</h1>
+  <div class="card" style="left:20px;right:20px;top:120px;padding:15px 17px 16px;background:#fdf8ea">
+    <div style="font-size:12.5px;color:#7a6f58;margin-bottom:7px">ラジオネーム　坂の上のパン屋さん</div>
+    <div style="font-size:19px;font-weight:bold;line-height:1.55;padding-right:56px">最近、ひとりで笑ってしまったことは？</div>
+    <svg style="position:absolute;right:13px;top:13px" width="46" height="54"><rect x="1.5" y="1.5" width="43" height="51" fill="#c8462f" stroke="#f8efdb" stroke-width="3" stroke-dasharray="4 3"/><text x="23" y="34" text-anchor="middle" fill="#f8efdb" font-size="19" font-weight="bold">ヨ</text></svg>
+  </div>
+  <div id="cards2" style="left:20px;right:20px;top:252px;display:flex;gap:9px"></div>
+  <svg id="voice" style="left:20px;top:356px" width="350" height="112" viewBox="0 0 350 112"></svg>
+  <img src="../../../../../products/word-guild/art/fuurou-hoot.webp" style="left:196px;top:486px;width:196px">
+  <div class="card" style="left:34px;top:500px;padding:10px 20px;font-size:23px;font-weight:bold;border-radius:20px 20px 4px 20px">ホウ！</div>
+  <div style="left:0;right:0;top:716px;height:128px;background:#1b2440"></div>
+  <div class="hint" style="top:738px;font-size:16px;font-weight:bold">ひと呼吸あけると、フウロウが相づちを打つ</div>
+  <div class="hint" style="top:798px;font-size:13px">だまりすぎると、しじまが寄ってくる</div>
+</div>
+
+<div class="s" id="result">
+  <div class="bg" style="background:var(--paper)"></div>
+  <div class="top"><span>おたよりトーク　ふり返り</span></div>
+  <h1 style="top:80px;color:var(--ink);text-shadow:none;font-size:24px">どこで引きこまれた？</h1>
+  <svg id="chart" style="left:14px;top:132px" width="362" height="300" viewBox="0 0 362 300"></svg>
+  <div class="card" style="left:20px;right:20px;top:452px;padding:15px 17px;font-size:15px;line-height:1.75"><b style="color:var(--seal)">0:38　カモメの話</b><br>オチの前に1.2秒ためた。<br>そのあと、4人が笑った。</div>
+  <div class="card" style="left:20px;right:20px;top:570px;padding:15px 17px;font-size:15px;line-height:1.75"><b style="color:var(--seal)">0:17　寄り道</b><br>場所の説明が続いて、3人の指が離れた。</div>
+  <div style="left:20px;right:20px;top:684px;border-radius:16px;background:var(--ink);color:var(--paper);padding:15px 17px;font-size:15.5px;line-height:1.7"><b style="color:var(--gold)">あしたの課題</b><br>寄り道は1つだけにして、早めにオチへ。</div>
+  <div class="sub" style="top:796px;color:var(--ink);text-shadow:none;font-size:14px;font-weight:bold">▶　自分の話を聞き直す</div>
+</div>
+
+<div class="s" id="guest">
+  <div class="bg" style="background:linear-gradient(#c8462f 50%,#1b2440 50%)"></div>
+  <div style="left:0;right:0;top:0;height:422px;transform:rotate(180deg);color:var(--paper);text-align:center">
+    <div style="position:absolute;left:0;right:0;top:34px;font-size:14px;font-weight:bold">ゲスト（話す人）</div>
+    <div style="position:absolute;left:85px;top:76px;width:220px;height:220px;border-radius:50%;background:var(--gold);border:6px solid var(--paper);color:var(--ink);display:grid;place-content:center;font-size:24px;font-weight:bold;line-height:1.5;box-shadow:0 0 0 12px #f8efdb33">もっと<br>話したく<br>なった</div>
+    <div style="position:absolute;left:20px;right:20px;top:326px;font-size:15px;line-height:1.6">そう思った質問のあとに、押す</div>
+  </div>
+  <div style="left:0;right:0;top:422px;height:422px;color:var(--paper);text-align:center">
+    <div style="position:absolute;left:0;right:0;top:30px;font-size:14px;font-weight:bold">パーソナリティ（聞く人）</div>
+    <div class="card" style="position:absolute;left:22px;right:22px;top:66px;padding:17px 16px;color:var(--ink)"><div style="font-size:13px;color:var(--seal);font-weight:bold;margin-bottom:6px">ひみつの目標</div><div style="font-size:19px;font-weight:bold;line-height:1.6">相手が子どものころ好きだった場所を、聞き出す</div></div>
+    <div style="position:absolute;left:22px;right:22px;top:214px;display:flex;gap:10px;justify-content:center" id="asks"></div>
+    <div style="position:absolute;left:22px;right:22px;top:316px;font-size:14.5px;line-height:1.7;text-wrap:balance">「はい・いいえ」で終わらない聞き方をすると、話が広がる</div>
+  </div>
+</div>
+
+<div class="s" id="compare">
+  <div class="bg" style="background-image:url(../../../../../products/word-guild/art/ward-1-lit.webp);background-size:1266px 844px;background-position:-420px 0;filter:brightness(.5)"></div>
+  <div class="top"><span>今夜の放送　第14夜</span><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <h1 style="top:76px">聞き比べ</h1><div class="sub" style="top:116px">いちばんのお手本は、前の自分</div>
+  <div class="card" style="left:20px;right:20px;top:154px;height:198px;padding:15px 17px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">最初の放送</b><span style="font-size:13px;color:#7a6f58">第1夜</span></div><svg id="v1" width="312" height="104" style="margin-top:8px"></svg><div style="font-size:14px;margin-top:7px">まっすぐ伸びた時間　<b style="font-size:20px">1.8</b> 秒</div></div>
+  <div class="card" style="left:20px;right:20px;top:370px;height:198px;padding:15px 17px;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold),0 0 30px #f2b84b99"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px;color:var(--seal)">今夜の放送</b><span style="font-size:13px;color:#7a6f58">第14夜</span></div><svg id="v2" width="312" height="104" style="margin-top:8px"></svg><div style="font-size:14px;margin-top:7px">まっすぐ伸びた時間　<b style="font-size:20px;color:var(--seal)">4.6</b> 秒</div></div>
+  <div class="card" style="left:20px;right:20px;top:596px;padding:18px 17px;font-size:15.5px;line-height:1.75;background:#1b2440ee;color:var(--paper);border-color:#f8efdb88"><b style="color:var(--gold)">今夜、声が届いた家：3軒</b><br>花屋の2階の窓が、7日ぶりに開いた。<br>「あの歌、母がよく歌っていました」</div>
+  <div class="mic" style="top:750px;width:150px;left:120px;height:52px;border-radius:26px;box-shadow:none;color:var(--paper);font-weight:bold;font-size:16px">今夜はここまで</div>
+</div>
+
+<script>
+const P = Math.PI, at = (cx, cy, r, d) => [cx + r * Math.sin(d * P / 180), cy - r * Math.cos(d * P / 180)];
+const arc = (cx, cy, r, a, b) => { const [x, y] = at(cx, cy, r, a), [u, v] = at(cx, cy, r, b); return `M${x} ${y}A${r} ${r} 0 0 1 ${u} ${v}`; };
+{ // ダイヤル
+  const cx = 195, cy = 236, r = 172; let s = `<path d="${arc(cx, cy, r, -78, 78)}" fill="none" stroke="#f8efdb" stroke-width="3"/>`;
+  s += `<path d="${arc(cx, cy, r - 17, 15, 33)}" fill="none" stroke="#f2b84b55" stroke-width="58"/><path d="${arc(cx, cy, r - 17, 17, 31)}" fill="none" stroke="#f2b84b" stroke-width="34"/>`;
+  for (let d = -78; d <= 78; d += 6) { const big = Math.round((d + 78) / 6) % 5 === 0, [x, y] = at(cx, cy, r, d), [u, v] = at(cx, cy, r - (big ? 26 : 14), d); s += `<path d="M${x} ${y}L${u} ${v}" stroke="#f8efdb" stroke-width="${big ? 4 : 2}"/>`; }
+  const [nx, ny] = at(cx, cy, r + 8, 24); s += `<path d="M${cx} ${cy}L${nx} ${ny}" stroke="#c8462f" stroke-width="7" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="17" fill="#c8462f" stroke="#f8efdb" stroke-width="4"/>`;
+  s += `<text x="24" y="262" fill="#f8efdb" font-size="15">低い</text><text x="336" y="262" fill="#f8efdb" font-size="15">高い</text>`;
+  s += `<text x="142" y="168" text-anchor="middle" fill="#f8efdb" font-size="50" font-weight="bold">2.4</text><text x="142" y="192" text-anchor="middle" fill="#f8efdb" font-size="13">秒（3秒で霧が晴れる）</text>`;
+  document.querySelector('#dial').innerHTML = s;
+  let w = ''; for (let i = 0; i < 39; i++) { const x = 10 + i * 9.7; if (x > 142 && x < 248) continue; const h = 6 + 34 * Math.abs(Math.sin(i * .9)) * Math.exp(-(((i - 19) / 16) ** 2)); w += `<path d="M${x} ${35 - h / 2}v${h}" stroke="#f2b84b" stroke-width="4" stroke-linecap="round"/>`; }
+  document.querySelector('#wave').innerHTML = w;
+}
+{ // 坂道の歌：街灯の高さが音の高さ
+  const notes = [[34, 372], [80, 338], [126, 338], [172, 288], [218, 240], [264, 268], [310, 220], [356, 252]], now = 5, miss = 2, foot = 74; let s = '';
+  for (let i = 0; i < 46; i++) { const x = (i * 83) % 390, y = 60 + (i * 47) % 190; s += `<circle cx="${x}" cy="${y}" r="${i % 5 ? 1 : 1.8}" fill="#f8efdb" opacity="${.35 + (i % 4) * .15}"/>`; }
+  const curve = (pts, dy) => pts.reduce((d, [x, y], i) => { if (!i) return `M${x} ${y + dy}`; const [a, b] = pts[i - 1], m = (a + x) / 2; return d + `C${m} ${b + dy} ${m} ${y + dy} ${x} ${y + dy}`; }, '');
+  const ground = [[-10, 386], ...notes, [400, 262]];
+  const houses = [[8, 58, 70], [60, 50, 96], [108, 54, 74], [152, 46, 104], [196, 54, 82], [244, 50, 98], [292, 48, 78], [336, 60, 92]];
+  const groundY = x => { for (let i = 1; i < ground.length; i++) if (x <= ground[i][0]) { const [a, b] = ground[i - 1], [c, d] = ground[i], t = (x - a) / (c - a), k = t * t * (3 - 2 * t); return b + (d - b) * k + foot; } return 330; };
+  houses.forEach(([x, w, h], i) => { const y = groundY(x + w / 2) - h * .55; s += `<path d="M${x} 600V${y}l${w / 2} -22l${w / 2} 22V600z" fill="#101830"/><path d="M${x - 4} ${y + 2}l${w / 2 + 4} -26l${w / 2 + 4} 26" fill="none" stroke="#7c2f2a" stroke-width="6"/>`; for (const [a, b] of [[.28, 16], [.66, 16]]) s += `<rect x="${x + w * a - 6}" y="${y + b}" width="12" height="15" fill="${(i * 3 + b + a * 10 | 0) % 3 ? '#f2b84b' : '#33456b'}"/>`; });
+  s += `<path d="${curve(ground, foot)}V600H-10z" fill="#d9c7a0"/><path d="${curve(ground, foot)}" fill="none" stroke="#1b2440" stroke-width="4"/>`;
+  for (let r = 0; r < 5; r++) for (let x = -10 + r % 2 * 18; x < 400; x += 36) { const y = groundY(Math.max(-9, Math.min(399, x))) + 16 + r * 24; s += `<rect x="${x}" y="${y}" width="28" height="15" rx="5" fill="#c3ae83"/>`; }
+  notes.forEach(([x, y], i) => { const lit = i < now && i !== miss; if (lit || i === now) s += `<circle cx="${x}" cy="${y}" r="${i === now ? 40 : 32}" fill="#f2b84b" opacity="${i === now ? .38 : .26}"/>`; s += `<path d="M${x} ${y + 10}v${foot - 8}" stroke="#0d142a" stroke-width="5"/><path d="M${x - 9} ${y + 11}l3 -21h12l3 21z" fill="${lit || i === now ? '#ffdf8d' : '#5b6885'}" stroke="#0d142a" stroke-width="3"/><path d="M${x - 11} ${y - 10}h22l-11 -10z" fill="#0d142a"/>`; });
+  const sung = notes.slice(0, now + 1).map(([x, y], i) => [x, i === miss ? y + 27 : y]);
+  s += `<path d="${curve(sung, 0)}" fill="none" stroke="#fff3cf" stroke-width="9" opacity=".35" stroke-linecap="round"/><path d="${curve(sung, 0)}" fill="none" stroke="#f2b84b" stroke-width="4.5" stroke-linecap="round"/>`;
+  const [mx, my] = sung[miss]; s += `<circle cx="${mx}" cy="${my}" r="6" fill="#c8462f" stroke="#fff" stroke-width="2"/><g transform="translate(${mx - 48} ${my + 16})"><rect width="96" height="28" rx="14" fill="#c8462f"/><text x="48" y="19" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="bold">すこし低い</text></g>`;
+  const [hx, hy] = sung[now]; s += `<circle cx="${hx}" cy="${hy}" r="9" fill="#fff" stroke="#c8462f" stroke-width="4"/><g transform="translate(${hx - 38} ${hy - 72})"><rect width="82" height="28" rx="14" fill="#f8efdb"/><text x="41" y="19" text-anchor="middle" fill="#1b2440" font-size="13.5" font-weight="bold">ぴったり</text></g>`;
+  document.querySelector('#slope').innerHTML = s;
+}
+document.querySelector('#cards').innerHTML = document.querySelector('#cards2').innerHTML = [['出だし', '昨日'], ['寄り道', 'カモメ'], ['オチ', '言いそびれた']].map(([a, b], i) => `<div class="card" style="flex:${i === 2 ? 1.35 : 1};padding:10px 4px 13px;text-align:center"><div style="font-size:12px;color:#fff;background:${['#3d5a80', '#5a7d5a', '#c8462f'][i]};border-radius:9px;display:inline-block;padding:2px 10px;margin-bottom:8px">${a}</div><div style="font-size:${i === 2 ? 17 : 19}px;font-weight:bold;white-space:nowrap">${b}</div></div>`).join('');
+{ // 話した声の帯。色のついた空きが「間」
+  let s = '<rect width="350" height="112" rx="16" fill="#1b2440cc" stroke="#f8efdb55" stroke-width="1.5"/>'; const gaps = [[78, 100], [168, 186], [250, 296]];
+  for (let x = 16; x < 250; x += 6) { if (gaps.some(([a, b]) => x > a && x < b)) continue; const h = 8 + 34 * Math.abs(Math.sin(x * .13) * Math.cos(x * .047 + 1)); s += `<path d="M${x} ${46 - h / 2}v${h}" stroke="#f8efdb" stroke-width="3.4" stroke-linecap="round"/>`; }
+  for (const [a, b] of gaps) s += `<rect x="${a}" y="18" width="${b - a}" height="56" rx="8" fill="#f2b84b" opacity="${b === 296 ? 1 : .55}"/>`;
+  s += '<text x="273" y="51" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b2440">1.2秒</text><path d="M296 12v68" stroke="#c8462f" stroke-width="3.5"/><text x="16" y="98" font-size="13" fill="#f8efdb">黄色のところが、あけた「間」</text><text x="334" y="98" text-anchor="end" font-size="15" font-weight="bold" fill="#f2b84b">0:42</text>';
+  document.querySelector('#voice').innerHTML = s;
+  let t = ''; [[-6, 60, 150], [50, 54, 196], [100, 58, 164], [154, 50, 210], [200, 56, 176], [252, 52, 206], [300, 50, 168], [346, 52, 192]].forEach(([x, w, h], i) => { const y = 300 - h; t += `<path d="M${x} 300V${y}l${w / 2} -24l${w / 2} 24V300z" fill="#111a33"/><path d="M${x - 4} ${y + 2}l${w / 2 + 4} -28l${w / 2 + 4} 28" fill="none" stroke="#7c2f2a" stroke-width="6"/>`; for (let r = 0; r < 3; r++) for (const c of [.28, .68]) { const lit = (i * 5 + r * 3 + c * 10 | 0) % 4 > 1 || i < 3 && r < 2; t += `<rect x="${x + w * c - 7}" y="${y + 18 + r * 34}" width="14" height="18" fill="${lit ? '#ffd36e' : '#2b3c63'}"/>`; } });
+  document.querySelector('#town').innerHTML = t;
+}
+{ let s = '<clipPath id="round"><circle cx="75" cy="72" r="64"/></clipPath><circle cx="75" cy="72" r="66" fill="#fff6dc"/><g clip-path="url(#round)">'; for (let i = 0; i < 6; i++) { const r = 8 + i * 8.5; s += `<path d="M${75 - r * .78} ${76 + r * .95}V${72}a${r * .78} ${r} 0 0 1 ${r * 1.56} 0v${r * (i % 2 ? .8 : 1.05)}" fill="none" stroke="#c8462f" stroke-width="4.2" stroke-linecap="round"/>`; } document.querySelector('#finger').innerHTML = s + '</g>'; }
+{ // 聞き手の波：指を置いていた人の数（5人まで）
+  const y0 = 246, x0 = 34, w = 312, h = 36, X = t => x0 + t / 60 * w, Y = n => y0 - n * h;
+  const steps = [[0, 2], [3, 4], [6, 5], [11, 4], [14, 3], [16, 2], [24, 3], [29, 4], [36, 5], [47, 4], [51, 5], [60, 5]];
+  let d = `M${x0} ${y0}`; steps.forEach(([t, n], i) => { if (i) d += `L${X(t)} ${Y(steps[i - 1][1])}`; d += `L${X(t)} ${Y(n)}`; }); d += `L${X(60)} ${y0}z`;
+  let s = `<rect x="0" y="0" width="362" height="300" rx="16" fill="#fffaf0" stroke="#1b2440" stroke-width="2"/><text x="16" y="28" font-size="13" fill="#7a6f58">指を置いていた人（聞いた人 5人）</text>`;
+  for (let n = 1; n <= 5; n++) s += `<path d="M${x0} ${Y(n)}h${w}" stroke="#d8c9a8" stroke-width="1"/><text x="${x0 - 9}" y="${Y(n) + 4}" text-anchor="end" font-size="12" fill="#7a6f58">${n}</text>`;
+  s += `<path d="${d}" fill="#f2b84b" stroke="#1b2440" stroke-width="2.5" stroke-linejoin="round"/>`;
+  for (const t of [0, 20, 40, 60]) s += `<text x="${X(t)}" y="${y0 + 22}" text-anchor="${t ? t === 60 ? 'end' : 'middle' : 'start'}" font-size="13" fill="#1b2440">${t === 60 ? '1:00' : '0:' + String(t).padStart(2, '0')}</text>`;
+  const face = (x, y) => `<g transform="translate(${x} ${y})"><circle r="11" fill="#c8462f" stroke="#fffaf0" stroke-width="2"/><path d="M-4 -2h0M4 -2h0M-5 2q5 6 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`;
+  for (const [t, k] of [[38, 0], [39.6, 1], [41.2, 0], [42.8, 1], [54, 0]]) s += face(X(t), Y(5) + 22 + k * 24);
+  s += `<path d="M${X(20)} ${Y(2) + 24}v-16m-6 6l6 -7l6 7" stroke="#1b2440" stroke-width="2.4" fill="none" stroke-linecap="round"/><text x="${X(20)}" y="${Y(2) + 43}" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b2440">3人が離れた</text>`;
+  s += `<text x="346" y="28" text-anchor="end" font-size="13" fill="#c8462f" font-weight="bold">● 笑った</text>`; document.querySelector('#chart').innerHTML = s;
+}
+document.querySelector('#asks').innerHTML = [['質問1', '広がらず', 0], ['質問2', '★ 話したい', 1], ['質問3', 'のこり', 2]].map(([a, b, k]) => `<div style="width:106px;height:78px;border-radius:14px;border:2px solid ${k === 1 ? 'var(--gold)' : '#f8efdb77'};background:${k === 1 ? '#f2b84b22' : 'transparent'};display:grid;place-content:center;font-size:15px;font-weight:bold;line-height:1.5">${a}<span style="font-size:13px;font-weight:${k === 1 ? 'bold' : 'normal'};color:${k === 1 ? 'var(--gold)' : '#f8efdb99'}">${b}</span></div>`).join('');
+{ const draw = (id, f, c) => { let d = ''; for (let x = 0; x <= 312; x += 3) d += `${x ? 'L' : 'M'}${x} ${52 + f(x)}`; document.querySelector(id).innerHTML = `<rect x="0" y="40" width="312" height="24" rx="12" fill="#f2b84b55"/><path d="M0 52H312" stroke="#b9a77d" stroke-width="1.5" stroke-dasharray="5 5"/><path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`; };
+  draw('#v1', x => 30 * Math.sin(x / 31) * (.55 + .5 * Math.sin(x / 83 + 1)) + 9 * Math.sin(x / 9.3), '#6d7a94'); draw('#v2', x => 4.5 * Math.sin(x / 11) + 16 * Math.exp(-x / 22), '#c8462f'); }
+</script>
+</body></html>

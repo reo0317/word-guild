@@ -6,7 +6,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 top = subprocess.run(['git', '-C', here, 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip()
 if (out + '/').startswith(top + '/'): sys.exit('出力先がリポジトリの中です。個人情報を公開してしまうので止めました。')
 P = json.load(open(src, encoding='utf8'))
-NAME = '助成申請書_霧晴れ郵便局.docx'
+NAME = '助成申請書_霧晴れ放送局.docx'
 base = sys.argv[3] if len(sys.argv) > 3 else os.path.join(here, NAME) # 3つめの引数：個人欄が空の申請書
 with zipfile.ZipFile(base) as z: files = {i: z.read(i) for i in z.infolist()}
 key = next(i for i in files if i.filename == 'word/document.xml')
