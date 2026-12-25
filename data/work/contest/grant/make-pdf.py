@@ -24,6 +24,16 @@ with zipfile.ZipFile(PATH) as a, zipfile.ZipFile(copy, 'w', zipfile.ZIP_DEFLATED
             s = x.decode('utf8')
             s = s.replace('HGSｺﾞｼｯｸE', 'BIZ UDPゴシック')
             s = re.sub(r'(<w:r(?: [^>]*)?>)(<w:rPr>(?:(?!</w:rPr>).)*</w:rPr>)(?:<w:lastRenderedPageBreak/>)?<w:t(?: [^>]*)?>([^<]*)</w:t></w:r>', split_run, s)
+            # LibreOffice は文字枠と表題で、様式の行送り（18pt）を使わずに詰める。写しの中だけ、行送りを書き込む。
+            line = lambda n: (lambda m: re.sub('<w:pPr>', f'<w:pPr><w:spacing w:line="{n}" w:lineRule="exact"/>', re.sub('<w:spacing [^>]*w:line=[^>]*/>', '', m.group(0)), count=1))
+            s = re.sub('<w:txbxContent>.*?</w:txbxContent>', lambda m: re.sub('<w:pPr>(?:(?!</w:pPr>).)*</w:pPr>', line(345), m.group(0)), s, flags=re.S)
+            # 表題と、大きな字の空行は2行ぶんの高さになる（公式の PDF と同じ）
+            def tall(m):
+                t = ''.join(re.findall('<w:t(?: [^>]*)?>([^<]*)', m.group(0)))
+                n = 'before="190"' if t == '助 成 申 請 書' else 'after="430"' if not t and '<w:sz w:val="28"/>' in m.group(0) else ''
+                return m.group(0).replace('<w:pPr>', f'<w:pPr><w:spacing w:{n}/>', 1) if n else m.group(0)
+            end = s.find('<w:tbl>')
+            if end > 0: s = re.sub('<w:p (?:(?!<w:p ).)*?</w:p>', tall, s[:end], flags=re.S) + s[end:]
             x = s.encode('utf8')
         b.writestr(i, x)
 subprocess.run(['soffice', '--headless', '--convert-to', 'pdf', '--outdir', OUT, copy], check=True, capture_output=True, timeout=90)
