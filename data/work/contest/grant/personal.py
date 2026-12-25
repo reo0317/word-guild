@@ -6,7 +6,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 top = subprocess.run(['git', '-C', here, 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip()
 if (out + '/').startswith(top + '/'): sys.exit('出力先がリポジトリの中です。個人情報を公開してしまうので止めました。')
 P = json.load(open(src, encoding='utf8'))
-NAME = '助成申請書_霧晴れ放送局.docx'
+NAME = '助成申請書_霧晴れ郵便局.docx'
 base = sys.argv[3] if len(sys.argv) > 3 else os.path.join(here, NAME) # 3つめの引数：個人欄が空の申請書
 with zipfile.ZipFile(base) as z: files = {i: z.read(i) for i in z.infolist()}
 key = next(i for i in files if i.filename == 'word/document.xml')
@@ -31,6 +31,8 @@ i0 = next(k for k, t in enumerate(ts) if '年' in t.group(1)); i1 = next(k for k
 for k in range(i1, i0 - 1, -1):
     t = ts[k]; head = head[:t.start()] + (f'<w:t>{y}年 {m}月 {d}日</w:t>' if k == i0 else '<w:t></w:t>') + head[t.end():]
 s = s[:a] + head + s[b:]
+# 旅費の出発地
+s = sub('自宅から会場', f'{esc(P["from"])}から会場', 1, s)
 # 生年月日
 y, m, d = P['birth']
 s = sub(r'<w:t(?: [^>]*)?>年　　 月　　日</w:t>', f'<w:t xml:space="preserve">{y}年 {m}月 {d}日</w:t>', 2, s)
