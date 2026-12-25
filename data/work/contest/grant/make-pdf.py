@@ -36,5 +36,5 @@ with zipfile.ZipFile(PATH) as a, zipfile.ZipFile(copy, 'w', zipfile.ZIP_DEFLATED
             if end > 0: s = re.sub('<w:p (?:(?!<w:p ).)*?</w:p>', tall, s[:end], flags=re.S) + s[end:]
             x = s.encode('utf8')
         b.writestr(i, x)
-subprocess.run(['soffice', '--headless', '--convert-to', 'pdf', '--outdir', OUT, copy], check=True, capture_output=True, timeout=90)
+subprocess.run(['soffice', f'-env:UserInstallation=file://{tmp}/profile', '--headless', '--convert-to', 'pdf', '--outdir', OUT, copy], check=True, capture_output=True, timeout=90)
 shutil.rmtree(tmp)

@@ -31,6 +31,8 @@
   .step { display: flex; flex-direction: column; align-items: center; gap: 3mm; flex: 1; }
   .step { min-width: 0; }
   .step .phone { width: 48mm; }
+  .step .crop { width: 58mm; height: 99mm; }
+  .crop img { height: 100%; object-fit: cover; }
   .step b { text-align: center; }
   .step b { font-size: 12.5pt; }
   .step .n { width: 9mm; height: 9mm; border-radius: 50%; background: var(--seal); color: #fff; display: grid; place-items: center; font-weight: bold; }
@@ -39,11 +41,17 @@
   table.info { border-collapse: collapse; width: 100%; font-size: 11pt; }
   table.info th, table.info td { border-bottom: .3mm solid #b9ab90; padding: 2.2mm 3mm; text-align: left; vertical-align: top; line-height: 1.6; }
   table.info th { width: 52mm; color: var(--seal); font-weight: bold; white-space: nowrap; }
-  table.ai { border-collapse: collapse; width: 100%; font-size: 9.2pt; }
-  table.ai th, table.ai td { border: .3mm solid #b9ab90; padding: 1.6mm 2.4mm; text-align: left; vertical-align: top; line-height: 1.5; }
+  table.ai { border-collapse: collapse; width: 100%; font-size: 9.2pt; table-layout: fixed; }
+  table.ai th, table.ai td { border: .3mm solid #b9ab90; padding: 1.2mm 2.4mm; text-align: left; vertical-align: top; line-height: 1.45; }
   table.ai th { background: var(--ink); color: var(--paper); }
   ol { margin: 0; padding-left: 6mm; } ol li { font-size: 11pt; line-height: 1.7; margin-bottom: 1.5mm; }
   .small { font-size: 9.5pt; }
+  .m { white-space: nowrap; }
+  .own li { font-size: 9.6pt; line-height: 1.5; margin-bottom: .8mm; break-inside: avoid; }
+  .time { display: flex; margin: 1mm 0 3mm; }
+  .time div { flex: 1; border-top: 1mm solid var(--ink); padding: 3mm 4mm 0 0; font-size: 11pt; line-height: 1.6; position: relative; }
+  .time div::before { content: ''; position: absolute; left: 0; top: -2.4mm; width: 3.8mm; height: 3.8mm; border-radius: 50%; background: var(--seal); }
+  .time b { display: block; font-size: 13.5pt; color: var(--seal); }
 </style>
 </head>
 <body>
@@ -83,14 +91,14 @@
 
 <section class="page">
   <h2>遊びの流れ<small>GAME CYCLE</small></h2><div class="rule"></div>
-  <div class="row" style="align-items:flex-start;flex:1">
-    <div class="step"><span class="n">1</span><div class="phone"><img src="img/board-trace.jpg"></div><b>お題を見て、盤面をなぞる</b><p style="font-size:10pt;text-align:center">日本語のお題に合う英単語を、7×6の文字盤で縦横になぞる。ふつうは1枚に3語、1回の配達は4枚。</p></div>
+  <div class="row" style="align-items:flex-start;flex:1;gap:2.5mm">
+    <div class="step"><span class="n">1</span><div class="phone crop"><img src="img/board-trace.jpg" style="object-position:50% 90%"></div><b>お題を見て、盤面をなぞる</b><p style="font-size:10pt;text-align:center">お題は「良い」。GOOD を思い出し、となり合う <span class="m">G・O・O・D</span> を指でつなぐ。ふつうは1枚に3語、4枚で1回の配達（約3分）。</p></div>
     <span class="arrow">▶</span>
-    <div class="step"><span class="n">2</span><div class="phone"><img src="img/result.jpg"></div><b>紙魚が切手になり、手紙に言葉が戻る</b><p style="font-size:10pt;text-align:center">自力で解いた語の紙魚は切手になる。取り戻した語が英文の手紙の中に戻る。</p></div>
+    <div class="step"><span class="n">2</span><div class="phone crop"><img src="img/result.jpg" style="object-position:50% 10%"></div><b>取り戻した言葉が、手紙に戻る</b><p style="font-size:10pt;text-align:center">手紙の Every year, good people… に、いまの good が戻る。自力で解いた語の紙魚は、切手になる。</p></div>
     <span class="arrow">▶</span>
-    <div class="step"><span class="n">3</span><div class="phone"><img src="img/kami-color.jpg"></div><b>1通が届くと、紙芝居と次の家</b><p style="font-size:10pt;text-align:center">手紙が届いた先の出来事を紙芝居で見る。地図の坂を一軒ずつ上っていく。</p></div>
+    <div class="step"><span class="n">3</span><div class="phone crop"><img src="img/kami-color.jpg" style="object-position:50% 12%"></div><b>25語そろうと、1通が届く</b><p style="font-size:10pt;text-align:center">配達を重ねて言葉がそろうと、手紙が届く。届けた先の出来事を紙芝居で見て、次の家へ坂を上る。</p></div>
     <span class="arrow">▶</span>
-    <div class="step"><span class="n">4</span><div class="phone"><img src="img/map-v2.jpg"></div><b>日をおいて、紙魚が戻ってくる</b><p style="font-size:10pt;text-align:center">覚えかけの語は、忘れかけたころにまた出る。その日最初の「霧の配達」で取り戻すと霧が晴れる。</p></div>
+    <div class="step"><span class="n">4</span><div class="phone crop"><img src="img/map-v2.jpg" style="object-position:50% 30%"></div><b>日をおいて、紙魚が戻ってくる</b><p style="font-size:10pt;text-align:center">覚えかけの語は、忘れかけたころにまた出る。たまると町に霧が出て、その日最初の配達で取り戻すと晴れる。</p></div>
   </div>
   <span class="no">3</span>
 </section>
@@ -113,18 +121,16 @@
 
 <section class="page">
   <h2>セールスポイントと新しいところ<small>SELLING POINTS / ORIGINALITY</small></h2><div class="rule"></div>
-  <div class="row" style="flex:1">
-    <div class="grow" style="display:flex;flex-direction:column;gap:4mm">
-      <div class="card"><h3>単語を「覚える」のではなく、手紙に「戻す」</h3><p>正解した語は単語帳に並ぶのではなく、霧で消えた手紙の文の中に戻る。読める行が増えるたびに、宛先の人の事情や町の謎が見えてくる。単語はいつも文の中で出会う。</p></div>
-      <div class="card"><h3>1語に1体の紙魚、自力で解くと切手に</h3><p>1,400語のすべてに、その語の意味を絵にした紙魚がいる（say は口を開け、price は値札を持つ）。ヒントなしで解くと紙魚が切手になり、絵を見れば意味を思い出せる。夜にだけ来る「まれびと」280体（1,400語とは別の語）も。</p></div>
-      <div class="card"><h3>綴りを自分で作る、3語が隠れた文字盤</h3><p>選択肢から選ばず、日本語から綴りを指でなぞって作る。行き過ぎたら戻れば取り消せる。ふつうは1枚に3語の道が隠れ、ほかの文字はまぎらわしい並び。綴りを思い出す力そのものが、パズルの手ごたえになる。</p></div>
+  <div class="row">
+    <div class="grow" style="display:flex;flex-direction:column;gap:3.5mm">
+      <div class="card"><h3>単語を「覚える」のではなく、手紙に「戻す」</h3><p style="margin:0">正解した語は単語帳に並ぶのではなく、霧で消えた手紙の文の中に戻る。読める行が増えるたびに、宛先の人の事情や町の謎が見えてくる。単語はいつも文の中で出会う。</p></div>
+      <div class="card"><h3>1語に1体の紙魚、自力で解くと切手に</h3><p style="margin:0">1,400語のすべてに、その語の意味を絵にした紙魚がいる。ヒントなしで解くと紙魚が切手になり、絵を見れば意味を思い出せる。夜にだけ来る「まれびと」280体（1,400語とは別の語）も。</p></div>
+      <div class="card"><h3>綴りを自分で作る、3語が隠れた文字盤</h3><p style="margin:0">選択肢から選ばず、日本語から綴りを指でなぞって作る。行き過ぎたら戻れば取り消せる。ふつうは1枚に3語の道が隠れ、ほかの文字はまぎらわしい並び。綴りを思い出す力そのものが、パズルの手ごたえになる。</p></div>
     </div>
-    <div style="width:118mm;display:flex;flex-direction:column;gap:4mm">
-      <img src="img/monsters.jpg" style="width:100%;border-radius:3mm;border:.4mm solid #b9ab90">
-      <p class="small">上段：ふつうの語の紙魚／下段：夜にだけ来る「まれびと」</p>
-      <div class="phone" style="width:56mm;align-self:center"><img src="img/album.jpg"></div>
-    </div>
+    <div class="phone crop" style="width:58mm;height:97mm"><img src="img/album.jpg" style="object-position:50% 0"></div>
   </div>
+  <img src="img/monsters-v2.jpg" style="width:100%;display:block;border-radius:3mm;border:.4mm solid #b9ab90;margin-top:6mm">
+  <p class="small" style="margin:1.5mm 0 0">左：ふつうの語の紙魚（say は口を開け、price は値札を持つ）／右：夜にだけ来る「まれびと」</p>
   <span class="no">5</span>
 </section>
 
@@ -189,7 +195,9 @@
     <div class="card"><div class="num">約400<small>件</small></div><p>自動テストで盤面・保存・物語の整合を毎回確認</p></div>
     <div class="card"><div class="num">約3<small>分</small></div><p>ふつうの配達（4盤面・12語）</p></div>
   </div>
-  <div class="card"><h3>白紙卿に挑むまでの時間（試算）</h3><p>全1,400語を取り戻して、6区の門を開けるまで：1日3回の配達で約7〜9か月（約640〜800回。1回約3分で32〜40時間）、1日4回なら約5か月<span style="white-space:nowrap">（約550〜670回）</span>。自動プレイで、ヒントなしの正解を85%と仮定した試算。残りの15%でヒントだけを使う場合から、「おしえて」を使う場合までの幅で、人の実測ではない。英単語を身につけるための長い旅として、毎日少しずつ遊ぶ設計。</p></div>
+  <div class="card"><h3 style="margin-bottom:4.5mm">1回約3分の配達を重ねて、手紙が1通ずつ読めるようになる</h3>
+    <div class="time"><div><b>1日目</b>3回目の配達（合わせて<br>約10分）で1通目が届く</div><div><b>約10日</b>6通を届けて、<br>1つ目の門が開く</div><div><b>約3か月</b>26通を届けて、<br>3つ目の門が開く</div><div><b>約7〜9か月</b>56通を届けて、<br>灯台で白紙卿と対決</div></div>
+    <p class="small" style="margin:0">1日3回の配達を続けた場合の試算（約640〜800回、32〜40時間）。1日4回なら約5か月。ふだんの配達は復習9語と新しい3語で、1つ目の門のあとは4〜5日に1通届く。ヒントなしの正解を85%と仮定した自動プレイの値で、人の実測ではない。試遊で、復習の量と物語の進む速さを確かめて調整する。</p></div>
   <span class="no">9</span>
 </section>
 
@@ -255,16 +263,17 @@
 <section class="page">
   <h2>AIの利用<small>AI TOOLS / MODELS / USAGE</small></h2><div class="rule"></div>
   <p class="small" style="margin-bottom:3mm">個人制作。AIを道具として使い、遊びの仕様・物語の筋・絵の採否は制作者が決めた。使用時期：2026年11月から同年12月まで（以後の制作も同じ方針で申告します）。</p>
+  <div class="card" style="padding:3mm 5mm;margin-bottom:3mm"><h3 style="font-size:12pt;margin-bottom:1mm">制作者が決めたことの例</h3><ul style="columns:2;column-gap:8mm;font-size:9.6pt" class="own"><li>物語で引っぱるより、遊びそのもので「続きをやりたい」と思えることを中心に置く</li><li>一度に多く増やしても覚えられないので、ふだんは復習9語と新しい3語</li><li>復習がたまった日は、最初の1回だけをすべて復習にし、届けたら霧が晴れる</li><li>なぞっている途中で時間が来たら、枠を赤くして1秒だけ待つ</li><li>震えるのは、攻撃してくる紙魚だけにする。白紙卿には専用の攻撃の動きをつける</li><li>タイトルの描き直しと配達の曲の編曲は、前と比べて、元のほうを選ぶ</li></ul></div>
   <table class="ai">
-    <tr><th style="width:44mm">使った箇所</th><th style="width:70mm">AIツール・モデル（バージョン）</th><th>使い方と人が行ったこと</th></tr>
-    <tr><td>ゲームのコード</td><td>Claude Code（Anthropic：Claude Opus 5.5、Opus 5.6、Sonnet 5.5、Haiku 5.5）／Codex CLI（OpenAI：gpt-6.1-sol、gpt-6.2-sol）</td><td>仕様を伝えてコードを書かせ、制作者が動作を確認して修正を指示</td></tr>
-    <tr><td>企画・遊びの設計の相談</td><td>Claude（Fable 5.2、Opus 5.5）</td><td>案出しと整理。題名・遊び・物語の方向と採否は制作者</td></tr>
-    <tr><td>絵（背景・人物・紙魚・まれびと・白紙卿・紙芝居の部品・タイトル絵）</td><td>OpenAI の画像生成（Codex CLI 経由：gpt-6-astra、gpt-6.1-terra、gpt-6.2-astra）</td><td>絵の指示・選定・破綻の指摘。切り抜き・合成・位置合わせは自作スクリプト。特定の作家・作品の画風の指定はしていない</td></tr>
-    <tr><td>紙芝居の絵コンテ</td><td>Codex CLI（gpt-6.1-sol、gpt-6.2-sol）、Claude（Opus 5.5）</td><td>見せ方の決まりは制作者が決定</td></tr>
-    <tr><td>物語の英文・和訳</td><td>Claude（Opus 5.5）が執筆、gpt-6.1-sol が点検、gpt-6-astra と Claude（Opus 5.6）が修正</td><td>物語の筋と人物は制作者が決定</td></tr>
-    <tr><td>語の和訳・品詞・例句</td><td>Claude（Haiku 5.5 ほか）、gpt-6-luna で照合</td><td>語の選び方は制作者が決定</td></tr>
-    <tr><td>曲（5曲）・効果音</td><td>Claude（Opus 5.5 が主題、Opus 5.6 が3曲の編曲とまれびとの曲）が音符と音の合成をプログラムで記述</td><td>音を直接作る生成AI（音楽・音声）は不使用。録音素材と合成で音にした。注文と採否は制作者</td></tr>
-    <tr><td>品質の評価、応募書類の下書き、プレイ動画の収録と編集</td><td>Codex CLI（gpt-6.3-astra）、Claude（Opus 5.6）</td><td>問題点の洗い出しと作業の補助。プレイ動画は、本作の実際の画面と音を自動操作で収録したもの。採否は制作者</td></tr>
+    <tr><th style="width:55mm">使った箇所</th><th style="width:98mm">AIツール・モデル（バージョン）</th><th>使い方と人が行ったこと</th></tr>
+    <tr><td>ゲームのコード</td><td>Claude Code（Anthropic：Claude <span class="m">Opus 5.5</span>、<span class="m">Opus 5.6</span>、<span class="m">Sonnet 5.5</span>、<span class="m">Haiku 5.5</span>）／Codex CLI（OpenAI：<span class="m">gpt-6.1-sol</span>、<span class="m">gpt-6.2-sol</span>）</td><td>仕様を伝えてコードを書かせ、制作者が動作を確認して修正を指示</td></tr>
+    <tr><td>企画・遊びの設計の相談</td><td>Claude（<span class="m">Fable 5.2</span>、<span class="m">Opus 5.5</span>）</td><td>案出しと整理。題名・遊び・物語の方向と採否は制作者</td></tr>
+    <tr><td>絵（背景・人物・紙魚・まれびと・白紙卿・紙芝居の部品・タイトル絵）</td><td>OpenAI の画像生成（Codex CLI 経由：<span class="m">gpt-6-astra</span>、<span class="m">gpt-6.1-terra</span>、<span class="m">gpt-6.2-astra</span>）</td><td>絵の指示・選定・破綻の指摘。切り抜き・合成・位置合わせは自作スクリプト。特定の作家・作品の画風の指定はしていない</td></tr>
+    <tr><td>紙芝居の絵コンテ</td><td>Codex CLI（<span class="m">gpt-6.1-sol</span>、<span class="m">gpt-6.2-sol</span>）、Claude（<span class="m">Opus 5.5</span>）</td><td>見せ方の決まりは制作者が決定</td></tr>
+    <tr><td>物語の英文・和訳</td><td>Claude（<span class="m">Opus 5.5</span>）が執筆、<span class="m">gpt-6.1-sol</span> が点検、<span class="m">gpt-6-astra</span> と Claude（<span class="m">Opus 5.6</span>）が修正</td><td>物語の筋と人物は制作者が決定</td></tr>
+    <tr><td>語の和訳・品詞・例句</td><td>Claude（<span class="m">Haiku 5.5 ほか</span>）、<span class="m">gpt-6-luna</span> で照合</td><td>語の選び方は制作者が決定</td></tr>
+    <tr><td>曲（5曲）・効果音</td><td>Claude（<span class="m">Opus 5.5</span> が主題、<span class="m">Opus 5.6</span> が3曲の編曲とまれびとの曲）が音符と音の合成をプログラムで記述</td><td>音を直接作る生成AI（音楽・音声）は不使用。録音素材と合成で音にした。注文と採否は制作者</td></tr>
+    <tr><td>品質の評価、応募書類の下書き、プレイ動画の収録と編集</td><td>Codex CLI（<span class="m">gpt-6.3-astra</span>）、Claude（<span class="m">Opus 5.6</span>）</td><td>問題点の洗い出しと作業の補助。プレイ動画は、本作の実際の画面と音を自動操作で収録したもの。採否は制作者</td></tr>
     <tr><td>英語の読みあげ・声</td><td>使用なし（端末の音声合成）</td><td>録音・音声生成AIは不使用。実在の人物の声は使っていない</td></tr>
   </table>
   <p class="small" style="margin-top:3mm">商品化の際は、ガイドラインに沿って必要な箇所を手作業で描き直し・書き直しする。</p>
