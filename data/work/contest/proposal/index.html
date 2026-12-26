@@ -262,7 +262,7 @@
 
 <section class="page">
   <h2>AIの利用<small>AI TOOLS / MODELS / USAGE</small></h2><div class="rule"></div>
-  <p class="small" style="margin-bottom:3mm">個人制作。AIを道具として使い、遊びの仕様・物語の筋・絵の採否は制作者が決めた。使用時期：2026年11月から同年12月まで（以後の制作も同じ方針で申告します）。</p>
+  <p class="small" style="margin-bottom:3mm">個人制作。AIを道具として使い、ゲームの仕様、物語の流れと見せ方、UIの指定、絵の採否は制作者が決めた。使用時期：2026年11月から同年12月まで（以後の制作も同じ方針で申告します）。</p>
   <div class="card" style="padding:3mm 5mm;margin-bottom:3mm"><h3 style="font-size:12pt;margin-bottom:1mm">制作者が決めたことの例</h3><ul style="columns:2;column-gap:8mm;font-size:9.6pt" class="own"><li>物語で引っぱるより、遊びそのもので「続きをやりたい」と思えることを中心に置く</li><li>一度に多く増やしても覚えられないので、ふだんは復習9語と新しい3語</li><li>復習がたまった日は、最初の1回だけをすべて復習にし、届けたら霧が晴れる</li><li>なぞっている途中で時間が来たら、枠を赤くして1秒だけ待つ</li><li>震えるのは、攻撃してくる紙魚だけにする。白紙卿には専用の攻撃の動きをつける</li><li>タイトルの描き直しと配達の曲の編曲は、前と比べて、元のほうを選ぶ</li></ul></div>
   <table class="ai">
     <tr><th style="width:55mm">使った箇所</th><th style="width:98mm">AIツール・モデル（バージョン）</th><th>使い方と人が行ったこと</th></tr>
@@ -270,7 +270,7 @@
     <tr><td>企画・遊びの設計の相談</td><td>Claude（<span class="m">Fable 5.2</span>、<span class="m">Opus 5.5</span>）</td><td>案出しと整理。題名・遊び・物語の方向と採否は制作者が決定</td></tr>
     <tr><td>絵（背景・人物・紙魚・まれびと・白紙卿・紙芝居の部品・タイトル絵）</td><td>OpenAI の画像生成（Codex CLI 経由：<span class="m">gpt-6-astra</span>、<span class="m">gpt-6.1-terra</span>、<span class="m">gpt-6.2-astra</span>）</td><td>絵の指示・選定・破綻の指摘。切り抜き・合成・位置合わせは自作スクリプト。特定の作家・作品の画風の指定はしていない</td></tr>
     <tr><td>紙芝居の絵コンテ</td><td>Codex CLI（<span class="m">gpt-6.1-sol</span>、<span class="m">gpt-6.2-sol</span>）、Claude（<span class="m">Opus 5.5</span>）</td><td>見せ方の決まりは制作者が決定</td></tr>
-    <tr><td>物語の英文・和訳</td><td>Claude（<span class="m">Opus 5.5</span>）が執筆、<span class="m">gpt-6.1-sol</span> が点検、<span class="m">gpt-6-astra</span> と Claude（<span class="m">Opus 5.6</span>）が修正</td><td>物語の筋と人物は制作者が決定</td></tr>
+    <tr><td>物語の案・英文・和訳</td><td>Claude（<span class="m">Opus 5.5</span>）が案を出して執筆、<span class="m">gpt-6.1-sol</span> が点検、<span class="m">gpt-6-astra</span> と Claude（<span class="m">Opus 5.6</span>）が修正</td><td>物語の流れと見せ方を指示し、話の採否は制作者が決定</td></tr>
     <tr><td>語の和訳・品詞・例句</td><td>Claude（<span class="m">Haiku 5.5 ほか</span>）、<span class="m">gpt-6-luna</span> で照合</td><td>語の選び方は制作者が決定</td></tr>
     <tr><td>曲（5曲）・効果音</td><td>Claude（<span class="m">Opus 5.5</span> が主題、<span class="m">Opus 5.6</span> が3曲の編曲とまれびとの曲）が音符と音の合成をプログラムで記述</td><td>音を直接作る生成AI（音楽・音声）は不使用。録音素材と合成で音にした。注文と採否は制作者</td></tr>
     <tr><td>品質の評価、応募書類の下書き、プレイ動画の収録と編集</td><td>Codex CLI（<span class="m">gpt-6.3-astra</span>）、Claude（<span class="m">Opus 5.6</span>）</td><td>問題点の洗い出しと作業の補助。プレイ動画は、本作の実際の画面と音を自動操作で収録したもの。採否は制作者</td></tr>
@@ -283,16 +283,16 @@
 <section class="page">
   <h2>開発スケジュール・体制・レーティング<small>SCHEDULE / TEAM / RATING</small></h2><div class="rule"></div>
   <div class="row" style="flex:1">
-    <div class="grow card"><h3>完成までの想定スケジュール</h3><table class="info">
+    <div class="grow" style="display:flex;flex-direction:column;gap:5mm"><div class="card"><h3>完成までの想定スケジュール</h3><table class="info">
       <tr><th>2026年11月〜12月</th><td>本編・物語56通・白紙卿・エンディングまで制作（現在）</td></tr>
       <tr><th>2027年1月〜3月</th><td>iPhone アプリ化と TestFlight 配布。実機での通しプレイと調整。初見の人の試遊と改善</td></tr>
       <tr><th>2027年4月〜6月</th><td>絵の手直し（AI生成箇所の手作業での加筆・再構成）、音・演出の磨き</td></tr>
       <tr><th>2027年7月以降</th><td>App Store で配信。最初の区を無料、続きを買い切り（月額課金なし）</td></tr>
     </table></div>
+      <div class="card"><h3>このあとの展開</h3><p>単語セットと物語を差しかえれば、英検・中学英語・ほかの言語にも広げられる。</p></div></div>
     <div style="width:92mm;display:flex;flex-direction:column;gap:5mm">
-      <div class="card"><h3>開発体制</h3><p>個人（Reo）。企画・判断・確認は制作者、制作作業はAIツールを使用。商品化に向けて、絵の仕上げは外部の協力も検討。</p></div>
-      <div class="card"><h3>レーティング</h3><p>全年齢（CERO A 相当を想定）。暴力表現は、紙の魔物の攻撃でハートが減り、倒すと切手になる程度。広告・通信なし。販売は買い切りのみで、月額課金やくじ引き型の課金はない。</p></div>
-      <div class="card"><h3>このあとの展開</h3><p>単語セットと物語を差しかえれば、英検・中学英語・ほかの言語にも広げられる。</p></div>
+      <div class="card"><h3>開発体制</h3><p style="margin-bottom:1.5mm">個人（Reo）。作業はAIに分担させる。</p><ul style="margin-bottom:1.5mm"><li><b>制作者</b>：ゲームの仕様、物語の流れと見せ方、UIの指定、絵の採否、遊んでみての直感レビュー</li><li><b>Claude</b>：攻撃やなぞりの動き、画面の配置、コード、物語の案と文、曲。指示をどう形にするかの検討</li><li><b>ChatGPT（Codex）</b>：絵の生成、コーディング、デバッグ</li></ul><p style="margin:0">商品化に向けて、絵の仕上げは外部の協力も検討。</p></div>
+      <div class="card"><h3>レーティング</h3><p>全年齢（CERO A 相当を想定）。暴力表現は、紙の魔物の攻撃でハートが減る程度。広告・通信なし。販売は買い切りのみで、月額課金やくじ引き型の課金はない。</p></div>
     </div>
   </div>
   <span class="no">14</span>

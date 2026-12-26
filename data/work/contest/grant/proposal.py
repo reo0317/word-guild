@@ -31,20 +31,21 @@ r('市販アセットは不使用。', 'いまのバージョンで市販アセ�
 r('広告・通信なし。', 'ゲーム内の広告・通信なし。')
 r('すべての言葉を白紙に戻そうとする「白紙卿」。', 'すべての言葉を白紙に戻そうとする「白紙卿」。正体は、船を救ったのに「怠慢」と書かれた灯台守。')
 r('勝つと色つき紙芝居12枚の結末と、スタッフロール。クリア後は、タイトルや町の絵の灯台に灯がともり、', '勝つと、色つき紙芝居12枚の結末とスタッフロール。お礼の言葉を読むたびに、白紙卿の紙の顔が一枚ずつはがれ、20年ぶりに灯台に灯がともる。クリア後は、タイトルや町の絵の灯台も光り、')
-r('個人制作。AIを道具として使い、遊びの仕様・物語の筋・絵の採否は制作者が決めた。使用時期：2026年11月から同年12月まで（以後の制作も同じ方針で申告します）。', '人の能力を伸ばすゲームを作るための道具として使う。遊びの仕様・物語の筋・絵の採否は制作者が決めた。使用時期：2026年11月〜12月（以後も同じ方針で申告する）。')
+r('個人制作。AIを道具として使い、ゲームの仕様、物語の流れと見せ方、UIの指定、絵の採否は制作者が決めた。使用時期：2026年11月から同年12月まで（以後の制作も同じ方針で申告します）。', '人の能力を伸ばすゲームを作るための道具として使う。ゲームの仕様、物語の流れと見せ方、UIの指定、絵の採否は制作者が決めた。使用時期：2026年11月〜12月（以後も同じ方針で申告する）。')
 import budget as B
 import re
 # 「月100ドル」「10月〜12月」の途中で改行しない
-NB = lambda t: re.sub(r'月\d+ドル|\d+月〜\d+月', r'<span style="white-space:nowrap">\g<0></span>', t)
+NB = lambda t: re.sub(r'月[\d,]+(?:ドル|円)|\d+月〜\d+月', r'<span style="white-space:nowrap">\g<0></span>', t)
 rows = [(n, a, c, d) for (n, _, c, d), a in zip(B.PLAN, B.AMOUNT)]
 page(11, '''  <h2>助成金の使いみち<small>BUDGET</small></h2><div class="rule"></div>
   <p style="margin-bottom:3mm">''' + B.WHY + '''</p>
   <table class="info" style="table-layout:fixed;font-size:12.5pt"><tr><th style="width:34mm">費目</th><th style="width:28mm">金額</th><th style="width:108mm">内容</th><th style="width:auto">これで実現すること</th></tr>'''
-  + ''.join(f'<tr><th>{a}</th><td style="white-space:nowrap;font-weight:bold">{b}万円</td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in rows)
+  + ''.join(f'<tr><th>{a}</th><td style="white-space:nowrap;font-weight:bold">{b}万円</td><td>{NB(c)}</td><td>{d}</td></tr>' for a, b, c, d in rows)
   + '''<tr><th>合計</th><td style="white-space:nowrap;font-weight:bold;font-size:14pt">''' + B.TOTAL + '''万円</td><td colspan="2">数量・単価などの内訳は、助成申請書の「Ⅱ．申請助成金の支出予定」のとおり</td></tr></table>
 <div style="display:flex;gap:5mm;margin-top:5mm"><div class="card" style="flex:2.6;min-width:0"><h3>AIサービスを1年使う理由</h3><ul>''' + ''.join(f'<li>{NB(x)}。</li>' for x in B.REASON) + '''</ul></div>
-  <div class="card" style="flex:1;min-width:0"><h3>助成期間の終わりに残るもの</h3><p style="margin:0">App Store と Google Play で遊べる『霧晴れ郵便局』（最初の区は無料、続きは買い切り。ゲーム内の広告と月額課金はなし）。そして、ほかの能力を伸ばす次のゲームの、中心になる遊びを実際に操作して試せる試作。</p></div></div>''')
-r('絵の仕上げは外部の協力も検討。', '主な絵10点の描き直しは外部のイラストレーターに依頼。')
+  <div class="card" style="flex:1;min-width:0"><h3>助成期間の終わりに残るもの</h3><p style="margin:0">App Store と Google Play で配信する『霧晴れ郵便局』（最初の区は無料、続きは買い切り。ゲーム内の広告と月額課金はなし）。そして、ほかの能力を伸ばす次のゲームの、中心になる遊びを実際に操作して試せる試作。</p></div></div>''')
+r('：絵の生成、コーディング、デバッグ</li>', '：絵の生成、コーディング、デバッグ</li><li><b>Gemini</b>（これから加える）：物語の案と文</li><li><b>イラストレーター</b>（外注）：主な絵10点</li>')
+r('<p style="margin:0">商品化に向けて、絵の仕上げは外部の協力も検討。</p>', '')
 r('③ AI で作った絵の手作業での描き直し・加筆', '③ AI で作った主な絵の描き直し（イラストレーターに依頼）と加筆')
 r('100 までに残る作業：①', '<br>100 までに残る作業：<br>①'); s = re.sub(' ([②③④]) ', r'<br>\1 ', s)
 r('商品化の際は、ガイドラインに沿って必要な箇所を手作業で描き直し・書き直しする。', '配信するバージョンでは、主な絵10点を外部のイラストレーターが描き直し、残りは手作業で加筆する。')
