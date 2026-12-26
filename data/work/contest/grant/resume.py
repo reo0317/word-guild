@@ -71,6 +71,7 @@ for tb in d.tables: # 外枠を太くする
         e = OxmlElement('w:' + k)
         for a, v in (('val', 'single'), ('sz', '10'), ('space', '0'), ('color', '000000')): e.set(qn('w:' + a), v)
         b.append(e)
-    tb._tbl.tblPr.append(b)
+    tb._tbl.tblPr.insert_element_before(b, 'w:shd', 'w:tblLayout', 'w:tblCellMar', 'w:tblLook') # 規格の順番に置く
+d.settings.element.find(qn('w:zoom')).set(qn('w:percent'), '100')
 f = os.path.join(out, '履歴書.docx'); os.makedirs(out, exist_ok=True); d.save(f)
 subprocess.run(['soffice', '--headless', '--convert-to', 'pdf', '--outdir', out, f], check=True, capture_output=True, timeout=90); print(f)
