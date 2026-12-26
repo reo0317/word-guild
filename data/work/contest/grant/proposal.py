@@ -35,12 +35,12 @@ r('個人制作。AIを道具として使い、遊びの仕様・物語の筋・
 import budget as B
 rows = [(n, a, c, d) for (n, _, c, d), a in zip(B.PLAN, B.AMOUNT)]
 page(11, '''  <h2>助成金の使いみち<small>BUDGET</small></h2><div class="rule"></div>
-  <p style="margin-bottom:4mm">''' + B.WHY + '''</p>
-  <table class="info" style="table-layout:fixed''' + ('' if B.BIG else ';font-size:12.5pt') + '''"><tr><th style="width:34mm">費目</th><th style="width:28mm">金額</th><th style="width:108mm">内容</th><th style="width:auto">これで実現すること</th></tr>'''
+  <p style="margin-bottom:3mm">''' + B.WHY + '''</p>
+  <table class="info" style="table-layout:fixed;font-size:12.5pt"><tr><th style="width:34mm">費目</th><th style="width:28mm">金額</th><th style="width:108mm">内容</th><th style="width:auto">これで実現すること</th></tr>'''
   + ''.join(f'<tr><th>{a}</th><td style="white-space:nowrap;font-weight:bold">{b}万円</td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in rows)
   + '''<tr><th>合計</th><td style="white-space:nowrap;font-weight:bold;font-size:14pt">''' + B.TOTAL + '''万円</td><td colspan="2">数量・単価などの内訳は、助成申請書の「Ⅱ．申請助成金の支出予定」のとおり</td></tr></table>
-<div style="display:flex;gap:5mm;margin-top:5mm">''' + (f'<div class="card" style="flex:1.75;min-width:0"><h3>AIサービスを1年使う理由</h3><ul>{"".join(f"<li>{x}。</li>" for x in B.REASON)}</ul></div>' if B.REASON else '') + '''
-  <div class="card" style="flex:1;min-width:0"><h3>助成期間の終わりに残るもの</h3><p style="margin:0">App Store と Google Play で、だれでも遊べる『霧晴れ郵便局』（最初の区は無料、続きは買い切り。ゲーム内の広告と月額課金はなし）。そして、ほかの能力を伸ばす次のゲームの、中心になる遊びを実際に操作して試せる試作。</p></div></div>''')
+<div style="display:flex;gap:5mm;margin-top:5mm"><div class="card" style="flex:2.2;min-width:0"><h3>AIサービスを1年使う理由</h3><ul>''' + ''.join(f'<li>{x}。</li>' for x in B.REASON) + '''</ul></div>
+  <div class="card" style="flex:1;min-width:0"><h3>助成期間の終わりに残るもの</h3><p style="margin:0">App Store と Google Play で遊べる『霧晴れ郵便局』（最初の区は無料、続きは買い切り。ゲーム内の広告と月額課金はなし）。そして、ほかの能力を伸ばす次のゲームの、中心になる遊びを実際に操作して試せる試作。</p></div></div>''')
 r('絵の仕上げは外部の協力も検討。', '主な絵10点の描き直しは外部のイラストレーターに依頼。')
 r('③ AI で作った絵の手作業での描き直し・加筆', '③ AI で作った主な絵の描き直し（イラストレーターに依頼）と加筆')
 r('100 までに残る作業：①', '<br>100 までに残る作業：<br>①'); s = re.sub(' ([②③④]) ', r'<br>\1 ', s)

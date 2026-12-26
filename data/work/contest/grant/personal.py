@@ -32,7 +32,6 @@ for k in range(i1, i0 - 1, -1):
     t = ts[k]; head = head[:t.start()] + (f'<w:t>{y}年 {m}月 {d}日</w:t>' if k == i0 else '<w:t></w:t>') + head[t.end():]
 s = s[:a] + head + s[b:]
 # 旅費の出発地
-if '自宅から会場' in s: s = sub('自宅から会場', f'{esc(P["from"])}から会場', 1, s)
 # 生年月日
 y, m, d = P['birth']
 s = sub(r'<w:t(?: [^>]*)?>年　　 月　　日</w:t>', f'<w:t xml:space="preserve">{y}年 {m}月 {d}日</w:t>', 2, s)
