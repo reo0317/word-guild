@@ -39,7 +39,7 @@ export async function open({ progress = null, seed = 7, suffix = '', today = nul
       const st = document.createElement('style'); st.textContent = '@keyframes rec-tick{from{opacity:.004}to{opacity:.012}}'
       document.head.append(st); document.body.append(tick)
       const mv = e => { dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px' }
-      addEventListener('pointerdown', e => { mv(e); dot.style.display = 'block' }, true)
+      addEventListener('pointerdown', e => { if (!e.isTrusted) return; mv(e); dot.style.display = 'block' }, true) // 音を出すための合図では輪を出さない
       addEventListener('pointermove', e => { if (e.buttons) mv(e) }, true)
       for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { dot.style.display = 'none' }, true)
     })

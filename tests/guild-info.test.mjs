@@ -27,8 +27,8 @@ test('依頼・霧・明日の説明をクリックとキー操作で開き、×
     if (selector.includes('daily')) {
       assert.match(html, /毎日ひとつおまけの依頼/);
       assert.match(html, /配達を2回やりとげる　1\/2/);
-    } else if (selector.includes('fog')) assert.match(html, /12語以上たまると霧が出ます\n.*\n届け終えるとその日は霧が晴れます/);
-    else assert.match(html, /3日後 7日後 21日後と\n[^]*次の配達からまた出ます/);
+    } else if (selector.includes('fog')) assert.match(html, /12語たまると霧が出ます\n.*12語すべて復習です\n届け終えると霧が晴れて\nその日はもう出ません/);
+    else assert.match(html, /3日後に戻ってきます\n復習の日にまた自力で解けると\n次は7日後 その次は21日後です\n\n助けを借りた言葉は\n今日の復習に戻ります/);
     onClose();
     assert.deepEqual(trigger.focused, {preventScroll: true});
     for (const key of ['Enter', ' ']) {
@@ -51,14 +51,20 @@ test('設定の「遊び方と復習のしくみ」に書いた日数と語数�
   const day = result => { let state, at = 0; const gaps = []; for (const r of result) { state = grade(state, r, at); gaps.push(state.due - at); at = state.due; } return gaps; };
   assert.deepEqual(day(['clean', 'clean', 'clean']), [3, 7, 21]);
   assert.match(html, /<b>3日後<\/b> → <b>7日後<\/b> → <b>21日後<\/b>/);
+  assert.deepEqual(day(['clean', 'clean', 'clean', 'clean']).slice(2), [21, 21]); assert.match(html, /21日後のあとは21日ごと/);
   assert.deepEqual(day(['taught', 'clean', 'clean']), [0, 1, 3], 'おしえてのあとは、その日のうち → 1日後 → 3日後');
-  assert.match(html, /おしえてを使った言葉は 1日後からやり直し/);
+  assert.match(html, /おしえて<\/th><td><b>今日<\/b><br>そのあと自力で解けると <b>1日後<\/b>から/);
+  assert.deepEqual(day(['hint', 'clean', 'clean']), [0, 1, 3], 'はじめての言葉のヒントは、1日後から');
+  assert.deepEqual(day(['clean', 'hint', 'clean']), [3, 0, 7], '前に覚えた言葉のヒントは、続きの日数へ');
+  assert.match(html, /ヒント<\/th><td><b>今日<\/b><br>そのあと自力で解けると 前の続きから<br>（はじめての言葉は<b>1日後<\/b>から）/);
+  assert.equal(grade({box: 3, due: 5, seen: 1}, 'clean', 3).due, 5); assert.match(html, /復習の日より前に解いても 日は変わらない/);
   const words = JSON.parse(readFileSync(new URL('../products/word-guild/data/words.json', import.meta.url), 'utf8')).slice(0, 60);
   const progress = {words: Object.fromEntries(words.slice(0, 30).map(w => [w.id, {box: 3, due: 5, seen: 1}]))};
   const count = fog => pickSession(words, progress, 5, 12, null, fog).flat().filter(w => progress.words[w.id]).length;
-  assert.equal(count(false), 9); assert.match(html, /ふだんは復習が9語まで/);
-  assert.equal(count(true), 12); assert.match(html, /復習が12語以上たまると霧が出て すべて復習になる/);
-  assert.match(html, /正解のないまま15秒たつと攻撃される/);
+  assert.equal(count(false), 9); assert.match(html, /ふだん<\/th><td>復習の日が来た言葉は9語まで<br>残りは新しい言葉/);
+  assert.equal(count(true), 12); assert.match(html, /復習の日が来た言葉が12語たまると<br>霧が出て 12語すべて復習になる/);
+  assert.match(html, /正解のないまま15秒たつと紙魚に攻撃される<br>（13文字以上の大物は25秒）/);
+  assert.match(html, /助けを借りた言葉が 最後に3つまで出直してくる/);
 });
 
 test('次の復習の日は、期限が来ていれば今日、ほかは明日・何日後', () => {

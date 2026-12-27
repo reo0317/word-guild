@@ -14,8 +14,8 @@
 //   setSound(on)  音の切り替えを呼び出し側で保存するとき。無ければ localStorage に保存して music.setEnabled する
 //   onProgress(progress)  書き出しの日や読み込みで進捗が変わったとき
 // speak などは使わない。クレジットは library.mjs の renderCredits（戻ると設定に戻る）。
-import {INTERVALS, LIT_BOX, HEAVY_DUE, SESSION_SIZE, FRESH_MIN} from './srs.mjs';
-import {IDLE_LIMIT} from './quest.mjs';
+import {INTERVALS, LIT_BOX, MAX_BOX, HEAVY_DUE, SESSION_SIZE, FRESH_MIN, SOLO_LETTERS} from './srs.mjs';
+import {IDLE_LIMIT, IDLE_LIMIT_BIG, MAX_REVENGE} from './quest.mjs';
 import {saveProgress, emptyProgress, exportText, importText, backupProgress, STORAGE_KEY} from './store.mjs';
 import {onUpdateReady, applyUpdate} from './pwa.mjs';
 import {renderCredits} from './library.mjs';
@@ -46,17 +46,27 @@ export function summarize(progress, words) {
   return {stamps: states, quests: progress.quests, streak: progress.streak?.count ?? 0};
 }
 
-// 遊び方と復習の決まり。日数や語数はゲームの定数から出す。
+// 遊び方と復習の決まり。日数や語数はゲームの定数から出す。条件がいくつもある所は表にする。
 export function helpHtml() {
-  const days = INTERVALS.slice(LIT_BOX).map(n => `<b>${n}日後</b>`).join(' → ');
+  const after = n => `<b>${n}日後</b>`;
   const part = (title, ...lines) => `<h4>${title}</h4><p>${lines.join('<br>')}</p>`;
+  const table = (title, ...rows) => `<h4>${title}</h4><table>${rows.map(([name, ...lines]) => `<tr><th scope="row">${name}</th><td>${lines.join('<br>')}</td></tr>`).join('')}</table>`;
   return `<details class="gs-help" id="gs-help"><summary>遊び方と復習のしくみ</summary>
-    ${part('なぞる', '日本語に合う英単語を上下左右になぞる', '1マス戻ると1文字取り消せる', 'まちがえてもハートは減らない')}
-    ${part('紙魚の攻撃', `正解のないまま${IDLE_LIMIT / 1000}秒たつと攻撃される`, 'ハートが1つ減り ヒントが1つ開く', 'ハートがなくなると終わるが 解いた言葉は残る')}
-    ${part('切手と手紙', '自力で解いた言葉は切手になり 手紙に戻る', '同じ家の25語がそろうと手紙が届く')}
-    ${part('復習の日', `自力で解けるたびに ${days}`, 'ヒントやおしえてを使うと 次の配達からまた出る', 'おしえてを使った言葉は 1日後からやり直し')}
-    ${part(`配達に出る${SESSION_SIZE}語`, `ふだんは復習が${SESSION_SIZE - FRESH_MIN}語まで 残りは新しい言葉`, `復習が${HEAVY_DUE}語以上たまると霧が出て すべて復習になる`)}
-    ${part('再配達', '手紙が届いた家の25語から12語を復習する', '夜の客に会えることがある ✦の家なら必ず会える')}
+    ${part('なぞる', '日本語に合う英単語を上下左右になぞる', '1マス戻ると1文字取り消せる', '指を離すと答え合わせ 何度でもやり直せる')}
+    ${part('助けを借りる', '「ヒント」で頭文字が光る', '「おしえて」で綴りと道が見える なぞるのは自分', 'どちらも使わずに解くと「自力」', 'まちがえたあとでも自力になる')}
+    ${part('攻撃とハート', `正解のないまま${IDLE_LIMIT / 1000}秒たつと紙魚に攻撃される`, `（${SOLO_LETTERS}文字以上の大物は${IDLE_LIMIT_BIG / 1000}秒）`, 'ハートが1つ減り ヒントが1つ開く', 'このヒントも助けに数える', 'まちがえても 助けを借りても ハートは減らない', 'ハートがなくなるとその配達は終わる', '解いた言葉は残る')}
+    ${part('再戦', `助けを借りた言葉が 最後に${MAX_REVENGE}つまで出直してくる`, '自力で解けば切手になる')}
+    ${part('切手と手紙', '自力で解いた言葉は切手になり 手紙に戻る', '同じ家の25語がそろうと手紙が届く', '切手を押すと次の復習の日がわかる')}
+    ${table('次の復習の日',
+      ['自力', INTERVALS.slice(LIT_BOX).map(after).join(' → '), '復習の日にまた自力で解けると次へ進む', `${INTERVALS[MAX_BOX]}日後のあとは${INTERVALS[MAX_BOX]}日ごと`],
+      ['ヒント', '<b>今日</b>', 'そのあと自力で解けると 前の続きから', `（はじめての言葉は${after(INTERVALS[2])}から）`],
+      ['おしえて', '<b>今日</b>', `そのあと自力で解けると ${after(INTERVALS[2])}から`])}
+    <p>復習の日より前に解いても 日は変わらない<br>再戦で切手になっても 日は今日のまま<br>休んでも 切手と手紙はなくならない</p>
+    ${table(`配達に出る${SESSION_SIZE}語`,
+      ['ふだん', `復習の日が来た言葉は${SESSION_SIZE - FRESH_MIN}語まで`, '残りは新しい言葉'],
+      ['霧の日', `復習の日が来た言葉が${HEAVY_DUE}語たまると`, `霧が出て ${SESSION_SIZE}語すべて復習になる`, '届け終えると晴れて その日はもう出ない'])}
+    ${part('再配達', '手紙が届いた家の25語から12語を復習する', '復習の日が来た言葉と 苦手な言葉が先に出る', '夜の客に会えることがある', '地図に✦が出た家なら必ず会える', 'まちがえず 助けも借りず ハート5つで届けると', '家に消印がつく')}
+    ${part('区の門', '区の手紙をすべて届けると 門の配達に挑める', 'その区の苦手な言葉から12語', '解き終えると次の区へ進む')}
   </details>`;
 }
 

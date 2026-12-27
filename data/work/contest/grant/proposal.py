@@ -25,12 +25,9 @@ r('iPhone（iOS 17 以上、画面幅 375pt 以上）。縦持ち・片手', 'iP
 r('iPhone：WebView で包むネイティブアプリとして TestFlight 配布（準備中）／Windows：Electron 33', 'iPhone・Android：Capacitor でスマートフォンのアプリにする（助成期間に実施）／Windows：Electron 33')
 r('個人（Reo）', f'個人（{name}）')
 r('応募書類の下書き', '申請書類の下書き')
-r('遊ぶうちに1,400の英単語が身についていく。', '遊びながら1,400の英単語を何度も思い出す。')
 r('<th>SNSアカウント</th><td>なし', '<th>SNSアカウント</th><td>なし（助成期間に開設し、制作の様子を発信）')
 r('市販アセットは不使用。', 'いまのバージョンで市販アセットは不使用。')
 r('広告・通信なし。', 'ゲーム内の広告・通信なし。')
-r('すべての言葉を白紙に戻そうとする「白紙卿」。', 'すべての言葉を白紙に戻そうとする「白紙卿」。正体は船を救ったのに「怠慢」と書かれた灯台守。')
-r('勝つと色つき紙芝居12枚の結末とスタッフロール。クリア後はタイトルや町の絵の灯台に灯がともり、', '勝つと色つき紙芝居12枚の結末とスタッフロール。お礼の言葉を読むたびに白紙卿の紙の顔が一枚ずつはがれ、20年ぶりに灯台に灯がともる。クリア後はタイトルや町の絵の灯台も光り、')
 r('個人制作。AIを道具として使い、ゲームの仕様、物語の流れと見せ方、UIの指定、絵の採否は制作者が決めた。<br>使用時期：2026年11月から同年12月まで（以後の制作も同じ方針で申告します）。', '人の能力を伸ばすゲームを作るための道具として使う。ゲームの仕様、物語の流れと見せ方、UIの指定、絵の採否は制作者が決めた。<br>使用時期：2026年11月〜12月（以後も同じ方針で申告する）。')
 import budget as B
 import re
@@ -51,7 +48,7 @@ r('100 までに残る作業：①', '<br>100 までに残る作業：<br>①');
 r('商品化の際はガイドラインに沿って必要な箇所を手作業で描き直し・書き直しする。', f'配信するバージョンでは主な絵{B.ART_N}点を外部のイラストレーターが描き直し、ほかの絵は必要なものだけ手作業で加筆する。')
 a = s.index('<h3>完成までの想定スケジュール</h3>'); b = s.index('</table>', a)
 plan = [('2026年11月〜12月', '本編・物語56通・白紙卿・エンディングまで制作（現在）')] + [(a, b) for (a, _), b in zip(B.STEPS, B.SHORT)]
-r('単語セットと物語を差しかえれば英検・中学英語・ほかの言語にも広げられる。', '第2作は会話の流れを追うのに使うワーキングメモリ（覚えながら考える力）を伸ばすことをめざす連想ゲーム。その先は、話の面白さ、コミュニケーション、歌、声、ダンスなど、<span style="white-space:nowrap">人を感動させる能力</span>を伸ばすゲームへ展開していきたい（2ページ）。')
+r('英検や中学英語に向けた単語と手紙を新しく作り、ほかの言語への展開も検討する。', '第2作は会話の流れを追うのに使うワーキングメモリ（覚えながら考える力）を伸ばすことをめざす連想ゲーム。その先は、話の面白さ、コミュニケーション、歌、声、ダンスなど、<span style="white-space:nowrap">人を感動させる能力</span>を伸ばすゲームへ展開していきたい（2ページ）。')
 s = s[:a] + '<h3>これまでと、助成期間の予定</h3><table class="info">' + ''.join(f'<tr><th>{x}</th><td>{y}</td></tr>' for x, y in plan) + s[b:]
 # 表紙のつぎに「目的」の1ページを足して、ページ番号を送る
 want = ['第2作：ワーキングメモリ（連想ゲーム）', '話の面白さ', 'コミュニケーションのうまさ', '歌のうまさ', '声の良さ', 'ダンス']
@@ -69,7 +66,7 @@ aim = f'''<section class="page">
   </div>
   <div style="display:flex;gap:3mm;margin-bottom:5mm"><b style="align-self:center;color:var(--seal);line-height:1.5;white-space:nowrap;margin-right:1mm">めざす<br>流れ</b>{'<span class="arrow">▶</span>'.join([step('遊ぶ', '毎日の短い配達で<br>英単語を思い出す'), step('能力が伸びる', 'TOEICと一般の<br>頻出語1,400語'), step('現実の世界で活かす', '仕事や旅先の<br>英語で'), step('人を感動させる', '認められる喜びが<br>人の幸せを増やす')])}</div>
   <div style="display:flex;gap:8mm">
-    <div style="flex:1.12;min-width:0;display:flex;gap:4mm;align-items:center"><img src="img/ending-11.jpg" style="width:45mm;height:30mm;object-fit:cover;border-radius:2mm;flex:none"><div><h3 style="margin-bottom:1mm">結末も人に認められる物語</h3><p style="margin:0">船を救ったのに「怠慢」と書かれた灯台守に20年越しのお礼の手紙を届けます。</p></div></div>
+    <div style="flex:1.12;min-width:0;display:flex;gap:4mm;align-items:center"><img src="img/ending-11.jpg" style="width:45mm;height:30mm;object-fit:cover;border-radius:2mm;flex:none"><div><h3 style="margin-bottom:1mm">人に認められる物語</h3><p style="margin:0">誰にも知られなかった人の働きが、手紙を通して誰かに認められる。『霧晴れ郵便局』の物語でも同じことを描きます。</p></div></div>
     <div class="grow" style="align-self:center"><h3 style="margin-bottom:1.5mm">今後、展開していきたい能力</h3><div>{''.join(f'<span class="tag" style="font-size:11pt;padding:.8mm 3.6mm">{w}</span>' for w in want)}</div><p style="margin:1.5mm 0 0;font-size:11pt">ワーキングメモリ＝覚えながら考える力。会話の流れを追うのに使う（※2）</p></div>
   </div>
   <p style="font-size:10pt;line-height:1.6;color:#4a4233;margin:auto 14mm 0 0">※1 申請者の考え。身近な集団での尊敬・称賛は収入や学歴よりも幸福感と強く結びつくという研究がある（Anderson ほか、2012年）。<br>※2 ワーキングメモリは会話の流れを追い、交代で話すことを助ける（Rönnberg ほか、2013年）。</p>

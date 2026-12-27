@@ -187,6 +187,19 @@ test('pickSession：霧の配達は12語すべて復習、ふだんは復習9・
   assert.equal(dflt.length, 12);
 });
 
+test('pickSession：霧の配達は、大物や同じ意味の語が重なって期限の語が足りなくても、新しい語を混ぜない', () => {
+  const due = [...dueWords(9), ...bigWords(2), {id: 'same', w: 'same', ja: 'due0', pos: 'n', shelf: 1}]; // 選べるのは10語
+  const seen = freshWords(6).map(w => ({...w, id: `s${w.id}`, w: `seen${w.w}`, ja: `seen${w.ja}`}));
+  const progress = emptyProgress();
+  due.forEach(w => { progress.words[w.id] = {box: 2, due: TODAY - 1, seen: 2}; });
+  seen.forEach(w => { progress.words[w.id] = {box: 3, due: TODAY + 5, seen: 1}; });
+  const all = [...due, ...seen, ...freshWords(6)];
+  const fog = pickSession(all, progress, TODAY, 12, null, true).flat();
+  assert.equal(fog.length, 12);
+  assert.equal(fog.filter(w => isDue(progress.words[w.id], TODAY)).length, 10);
+  assert.ok(fog.every(w => progress.words[w.id]), '残りの2語は前に会った語');
+});
+
 test('isBig：13文字以上', () => {
   assert.equal(isBig({w: 'internationala'}), true);
   assert.equal(isBig({w: 'abcdefghijkl'}), false);
@@ -215,7 +228,7 @@ test('groupWords：大物の組がいちばん最後', () => {
   assert.deepEqual(sums, [...sums].sort((a, b) => a - b));
 });
 
-test('同じ訳の語は同じ配達に入らず、霧でも新出3語を含む', () => {
+test('同じ訳の語は同じ配達に入らず、ふだんの配達は新出3語を含む', () => {
   const due = dueWords(24), fresh = freshWords(5);
   fresh[1].ja = fresh[0].ja;
   const progress = emptyProgress();

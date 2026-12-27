@@ -106,8 +106,12 @@
 .gq-settings .gs-ticket[aria-pressed=true]::after{content:"✓";position:absolute;bottom:4px;left:calc(50% - 9px);width:18px;height:18px;display:grid;place-items:center;border-radius:44% 52% 45% 50%;background:#c8462f;color:#fff8e8;font-size:12px;box-shadow:0 1px 0 #7c3025}
 .gq-settings .gs-help summary{font-family:var(--serif);font-size:15px;font-weight:700;cursor:pointer;min-height:24px;align-content:center}
 .gq-settings .gs-help[open] summary{margin-bottom:8px}
-.gq-settings .gs-help h4{margin:4px 0 0;font-family:var(--serif);font-size:13px;color:var(--seal)}
+.gq-settings .gs-help h4{margin:10px 0 0;font-family:var(--serif);font-size:13px;color:var(--seal)}
 .gq-settings .gs-help[open]{gap:4px}
+.gq-settings .gs-help table{width:100%;border-collapse:collapse;margin:2px 0;font-size:12px;line-height:1.6}
+.gq-settings .gs-help th,.gq-settings .gs-help td{padding:7px 0;border-top:1px solid #d9cdb5;text-align:left;vertical-align:top}
+.gq-settings .gs-help th{width:5em;font-weight:700;white-space:nowrap}
+.gq-settings .gs-help tr:last-child>*{border-bottom:1px solid #d9cdb5}
 .gq-settings .gs-move[open]{gap:10px}
 .gq-settings .gs-move h4{margin:8px 0 0;font-family:var(--serif);font-size:14px}
 .gq-settings .gs-move summary{font-size:15px}

@@ -232,8 +232,8 @@ export function infoDialog(title, text, ovals = false) {
 export function bindInfo(view, daily) {
   const descriptions = [
     ['.gq-daily[role="button"]', '今日の依頼', '毎日ひとつおまけの依頼が出ます\n配達しながら達成すると印がつきます' + (daily ? `\n\n${DAILY_TEXT(daily)}　${Math.min(daily.count, daily.goal)}/${daily.goal}` : '')],
-    ['.gq-fog-count', '霧の配達', `復習の日が来た言葉が\n${HEAVY_DUE}語以上たまると霧が出ます\nその配達は12語すべて復習です\n届け終えるとその日は霧が晴れます`],
-    ['.gq-tomorrow', '明日戻ってくる紙魚', `自力で解けた言葉は\n${INTERVALS.slice(LIT_BOX).map(n => `${n}日後`).join(' ')}と\n間をあけて戻ってきます\n助けを借りた言葉は\n次の配達からまた出ます`],
+    ['.gq-fog-count', '霧の配達', `復習の日が来た言葉が\n${HEAVY_DUE}語たまると霧が出ます\nその配達は12語すべて復習です\n届け終えると霧が晴れて\nその日はもう出ません`],
+    ['.gq-tomorrow', '明日戻ってくる紙魚', `自力で解けた言葉は\n${INTERVALS[LIT_BOX]}日後に戻ってきます\n復習の日にまた自力で解けると\n次は${INTERVALS.slice(LIT_BOX + 1).map(n => `${n}日後`).join(' その次は')}です\n\n助けを借りた言葉は\n今日の復習に戻ります`],
   ];
   for (const [selector, title, text] of descriptions) {
     const trigger = view.querySelector(selector);
@@ -482,7 +482,7 @@ export function renderMap(view, ctx) {
   if (tower) tower.onerror = () => { tower.onerror = null; tower.src = 'art/house-48.webp'; };
 
   const fogIntro = announceFog(map.fog, ctx.storage);
-  if (fogIntro) view.insertAdjacentHTML('beforeend', infoDialog('霧が出ました', `復習の日が来た言葉が\n${HEAVY_DUE}語以上たまりました\nこの配達は12語すべて復習です\n届け終えると霧が晴れます`, true));
+  if (fogIntro) view.insertAdjacentHTML('beforeend', infoDialog('霧が出ました', `復習の日が来た言葉が\n${HEAVY_DUE}語たまりました\nこの配達は12語すべて復習です\n届け終えると霧が晴れて\nその日はもう出ません`, true));
   bindInfo(view, progress.daily);
   const $ = s => view.querySelector(s);
   $('#gq-go').onclick = () => openGate ? on.gate(openGate.ch) : on.go();

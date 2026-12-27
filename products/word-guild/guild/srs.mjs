@@ -113,15 +113,16 @@ export function pickSession(words, progress, today, size = SESSION_SIZE, rand = 
     if (dueTaken >= maxDue) break;
     if (add(word)) dueTaken++;
   }
-  const unseen = words.filter(word => !state(word)).sort(byShelfThenId);
-  unseen.forEach(add);
-  if (picked.length < size) {
-    const rest = words
-      .filter(word => state(word) && !taken.has(word))
+  const addUnseen = () => words.filter(word => !state(word)).sort(byShelfThenId).forEach(add);
+  const addSeen = () => {
+    if (picked.length >= size) return;
+    words.filter(word => state(word) && !taken.has(word))
       .sort((a, b) => Number(isDue(state(b), today)) - Number(isDue(state(a), today)) // 期限の語が残っていれば先に
-        || state(a).box - state(b).box || byShelfThenId(a, b));
-    rest.forEach(add);
-  }
+        || state(a).box - state(b).box || byShelfThenId(a, b))
+      .forEach(add);
+  };
+  // 霧の配達は12語すべて復習。大物や同じ意味の語が重なって期限の語だけで足りないときも、新しい語ではなく前に会った語で埋める
+  for (const fill of fog ? [addSeen, addUnseen] : [addUnseen, addSeen]) fill();
   return groupWords(picked, rand);
 }
 
