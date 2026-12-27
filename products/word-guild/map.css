@@ -5,7 +5,7 @@
 .gq-streak{display:flex;align-items:center;gap:5px}.gq-streak b{color:var(--seal);font-size:17px}.gq-streak small{font-size:11px;font-weight:800}
 .gq-pms{display:flex;gap:2px}
 .gq-pm{width:24px;height:24px;display:block}.gq-pm svg{width:100%;height:100%}
-.gq-pm circle{fill:none;stroke:var(--fog);stroke-width:1.6;stroke-dasharray:3 2}.gq-pm text{font:800 9px Arial,sans-serif;fill:var(--fog);stroke:none}
+.gq-pm circle{fill:none;stroke:var(--fog);stroke-width:1.6;stroke-dasharray:3 2}.gq-pm text{font:800 9px Arial,var(--sans);fill:var(--fog);stroke:none}
 .gq-pm.on circle{stroke:var(--seal);stroke-dasharray:none}.gq-pm.on text{fill:var(--seal)}
 .gq-stampcount{display:flex;align-items:baseline;gap:4px;font-size:11px;font-weight:700}.gq-stampcount .gq-tally-icon{align-self:center;display:block}.gq-stampcount b{font-size:17px;color:var(--seal)}.gq-stampcount small{font-size:11px}
 

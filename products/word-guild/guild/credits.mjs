@@ -7,10 +7,10 @@ export const CREDITS = {
   author: '© Dr. Charles Browne',
   license: {name: 'Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0）', url: 'https://creativecommons.org/licenses/by-sa/4.0/'},
   changes: [
-    'NGSL から基本語150語を選び出した。',
-    '語を章と棚に割り当てた。',
-    '日本語訳、品詞、英語の例句とその日本語訳を独自に追加した。',
+    'NGSL から基本語150語を選び出した',
+    '語を章と棚に割り当てた',
+    '日本語訳、品詞、英語の例句とその日本語訳を独自に追加した',
   ],
   assets: ['絵：生成画像をもとに制作', '曲：自作（録音素材：VSCO 2 Community Edition、Versilian Community Sample Library、ともに CC0。FluidR3_GM サウンドフォント © Frank Wen、MIT License）'],
-  note: '上の変更を含む語彙データも、CC BY-SA 4.0 で公開します。ゲームのコード、絵、音楽、音声は、このライセンスの対象外です。',
+  note: '上の変更を含む語彙データも CC BY-SA 4.0 で公開します。ゲームのコード、絵、音楽、音声はこのライセンスの対象外です',
 };

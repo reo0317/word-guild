@@ -63,7 +63,7 @@ function textures() {
 const CSS = `
 .cin{position:absolute;inset:0;z-index:900;overflow:hidden;background:${INK};color:${INK};cursor:pointer;
  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation;
- font-family:var(--serif,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif);transition:opacity .28s}
+ font-family:var(--serif);transition:opacity .28s}
 .cin.cin-fixed{position:fixed}
 .cin.cin-out{opacity:0}
 .cin *{box-sizing:border-box}
@@ -89,7 +89,7 @@ const CSS = `
 .cin-face.back{transform:rotateX(180deg);background-color:#eadfc6}
 .cin-face.back::after{content:"";position:absolute;inset:0;background:linear-gradient(#1f2a4400,#1f2a4422)}
 .cin-shade{position:absolute;inset:0;background:${INK};opacity:0}
-.cin-text{position:absolute;left:0;width:100%;padding:14px 14px 0;font-family:Georgia,"Times New Roman",serif;line-height:1.42;color:#3b4763}
+.cin-text{position:absolute;left:0;width:100%;padding:14px 14px 0;font-family:Georgia,"Times New Roman",var(--serif);line-height:1.42;color:#3b4763}
 .cin-text h4{margin:0 0 7px;padding-bottom:5px;border-bottom:1px solid #1f2a4455;font-size:.86em;font-weight:400;letter-spacing:.04em;color:${SEAL}}
 .cin-text p{margin:0 0 .45em}
 .cin-text b{color:${INK};font-weight:700}
@@ -119,9 +119,9 @@ const CSS = `
  background:radial-gradient(circle,#f2b84b66 0,#f2b84b22 40%,#f2b84b00 68%)}
 .cin-card{position:relative;z-index:5;width:min(330px,calc(100% - 44px));padding:26px 24px 24px;background-color:#fdfcf7;
  box-shadow:0 0 0 1px #1f2a4426,5px 8px 0 #0d1322aa;opacity:0;will-change:transform,opacity;pointer-events:none}
-.cin-card h3{margin:0 0 16px;font:400 10px/1 Georgia,serif;letter-spacing:.42em;text-align:center;color:#d3ccba;text-transform:uppercase}
+.cin-card h3{margin:0 0 16px;font:400 10px/1 Georgia,var(--serif);letter-spacing:.42em;text-align:center;color:#d3ccba;text-transform:uppercase}
 .cin-card ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.7vh,15px)}
-.cin-gl .en{position:relative;display:block;font:400 clamp(15px,2.25vh,18px)/1.36 Georgia,"Times New Roman",serif;color:${INK}}
+.cin-gl .en{position:relative;display:block;font:400 clamp(15px,2.25vh,18px)/1.36 Georgia,"Times New Roman",var(--serif);color:${INK}}
 .cin-gl .ja{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:#7a766a}
 .cin-gl.old .en{color:#2c3857}
 .cin-gl.empty i{display:block;height:clamp(20px,3.4vh,30px);border-bottom:1px dashed #e2dccb}

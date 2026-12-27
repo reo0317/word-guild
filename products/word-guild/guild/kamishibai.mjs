@@ -129,7 +129,7 @@ const styles = `
   .kami-close {
     width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
     border: 1px solid #e6c492; border-radius: 50%; background: #fbefda;
-    color: #362319; font: 25px/1 system-ui; cursor: pointer;
+    color: #362319; font: 25px/1 var(--sans); cursor: pointer;
   }
   .kami-frame {
     position: relative; display: block; width: 100%; aspect-ratio: ${cardAspect};
@@ -152,7 +152,7 @@ const styles = `
     position: absolute; z-index: 3; right: 12px; bottom: 12px;
     width: 34px; height: 34px; display: grid; place-items: center;
     border-radius: 50%; background: #362319; color: #fff8e6;
-    font: 20px/1 system-ui, sans-serif; pointer-events: none;
+    font: 20px/1 var(--sans); pointer-events: none;
   }
   .kami-player figure { cursor: pointer; touch-action: manipulation; }
   .kami-picture { background: #fbefda; }
@@ -161,11 +161,11 @@ const styles = `
   .kami-part { object-position: center bottom; }
   .kami-caption {
     margin: 0; padding: 12px 16px 5px; min-height: calc(4.65em + 17px);
-    font: 17px/1.55 system-ui, sans-serif; text-align: start;
+    font: 17px/1.55 var(--sans); text-align: start;
   }
-  .kami-caption:lang(en) { font: 18px/1.55 Georgia, serif; }
+  .kami-caption:lang(en) { font: 18px/1.55 Georgia, var(--serif); }
   .kami-word { font-weight: 600; border-bottom: 2px dotted currentColor; }
-  .kami-progress { padding: 4px 12px 10px; font: 12px/1.4 system-ui, sans-serif; }
+  .kami-progress { padding: 4px 12px 10px; font: 12px/1.4 var(--sans); }
 `;
 
 function makeElement(tag, className) {
@@ -362,7 +362,7 @@ export async function playKamishibai(container, { cards, sizes = {}, trim = {} }
 
   void prepare().catch(() => {
     reveal();
-    if (dialog.open) caption.textContent = '紙芝居を読み込めませんでした。';
+    if (dialog.open) caption.textContent = '紙芝居を読み込めませんでした';
   });
   return closed;
 }

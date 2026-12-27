@@ -2,7 +2,7 @@
  {
   "shelf": 1,
   "en": "A {secret}: on my first day, I put a {stamp} on an empty {envelope}. Just {deliver} the {mail}.",
-  "ja": "ひとつ秘密を。初日のわたしは、空っぽの封筒に切手を貼った。とにかく郵便を届けなさい。",
+  "ja": "ひとつ秘密を。初日のわたしは空っぽの封筒に切手を貼った。とにかく郵便を届けなさい。",
   "ids": [
    "r0005",
    "r0002",
@@ -26,7 +26,7 @@
  {
   "shelf": 3,
   "en": "The {cake} in the {kitchen} is for you, not the {guest}. I put {cheese} in your {bread} too.",
-  "ja": "台所のケーキはお客さんのじゃなくて、あなたの分。パンにはチーズもこっそり入れておいたよ。",
+  "ja": "台所のケーキはお客さんのじゃなくてあなたの分。パンにはチーズもこっそり入れておいたよ。",
   "ids": [
    "r0012",
    "r0013",
@@ -38,7 +38,7 @@
  {
   "shelf": 4,
   "en": "I made {breakfast} for Mom today. Do not tell her I put {salt}, not {sugar}, in her {bowl} of {milk}.",
-  "ja": "今日はママに朝ごはんを作ったよ。牛乳の鉢に、砂糖じゃなくて塩を入れたことは、ママには内緒にしてね。",
+  "ja": "今日はママに朝ごはんを作ったよ。牛乳の鉢に砂糖じゃなくて塩を入れたことは、ママには内緒にしてね。",
   "ids": [
    "r0018",
    "r0020",
@@ -50,7 +50,7 @@
  {
   "shelf": 5,
   "en": "My son took my {knife} to the {shore} to build a {boat}. One {wave}, and it left for the {ocean}.",
-  "ja": "息子がわたしの包丁を岸へ持ち出して、小舟を作った。波がひとつ来て、舟は大洋へ旅立ったよ。",
+  "ja": "息子がわたしの包丁を岸へ持ち出して小舟を作った。波がひとつ来て、舟は大洋へ旅立ったよ。",
   "ids": [
    "r0025",
    "r0024",
@@ -62,7 +62,7 @@
  {
   "shelf": 6,
   "en": "I keep a {ticket} home. The last {passenger} leaves the {platform} by {rail}, but my {journey} is here.",
-  "ja": "帰りの切符は、まだ取ってある。最後の乗客がホームを離れて線路の向こうへ去っても、わたしの旅はここにある。",
+  "ja": "帰りの切符はまだ取ってある。最後の乗客がホームを離れて線路の向こうへ去っても、わたしの旅はここにある。",
   "ids": [
    "r0026",
    "r0029",
@@ -86,7 +86,7 @@
  {
   "shelf": 8,
   "en": "I put a blue {button} in his {coat} {pocket}. With the remaining cloth, I made a {jacket} for Riku and a {skirt} for Mina.",
-  "ja": "あの白い上着のポケットに、青いボタンをひとつ入れておいた。余った布で、リクにはジャケットを、ミナにはスカートを作った。",
+  "ja": "あの白い上着のポケットに青いボタンをひとつ入れておいた。余った布でリクにはジャケットを、ミナにはスカートを作った。",
   "ids": [
    "r0038",
    "r0036",
@@ -98,7 +98,7 @@
  {
   "shelf": 9,
   "en": "Our {nurse} needs no label. She knows the {medicine} for every {cough}, every {pain}, and every {symptom}.",
-  "ja": "うちの看護師に札は要りません。どのせきにも、どの痛みにも、どの症状にも効く薬を、彼女は知っています。",
+  "ja": "うちの看護師に札は要りません。どのせきにもどの痛みにも、どの症状にも効く薬を彼女は知っています。",
   "ids": [
    "r0044",
    "r0041",
@@ -110,7 +110,7 @@
  {
   "shelf": 10,
   "en": "Please do not send back the blue {novel}. It is my own {fiction}: one {chapter}, some {poetry}, and an {essay} I never finished.",
-  "ja": "青い小説だけは返さないでください。あれはわたしの書いた作り話です。章がひとつと、少しの詩歌と、書きかけの随筆。",
+  "ja": "青い小説だけは返さないでください。あれはわたしの書いた作り話です。章がひとつと少しの詩歌と、書きかけの随筆。",
   "ids": [
    "r0046",
    "r0049",
@@ -134,7 +134,7 @@
  {
   "shelf": 12,
   "en": "One old review came back in ink. 'Good {coffee} and {cream}, a kind {taste}, and a {chat} that is not on the {menu}.'",
-  "ja": "古いレビューがひとつ、インクで戻ってきました。「おいしいコーヒーとクリーム、やさしい味、それに品書きに無いおしゃべり」",
+  "ja": "古いレビューがひとつインクで戻ってきました。「おいしいコーヒーとクリーム、やさしい味、それに品書きに無いおしゃべり」",
   "ids": [
    "r0056",
    "r0058",
@@ -146,7 +146,7 @@
  {
   "shelf": 13,
   "en": "No bill for the {pink} {rose}. Put this {seed} in the {grass} by your door; its {flower} will be for both shops.",
-  "ja": "桃色のバラのお代は要りません。この種を、戸口の草の中にまいてください。咲いた花は、両方の店のものです。",
+  "ja": "桃色のバラのお代は要りません。この種を戸口の草の中にまいてください。咲いた花は両方の店のものです。",
   "ids": [
    "r0065",
    "r0062",
@@ -158,7 +158,7 @@
  {
   "shelf": 14,
   "en": "Your {photograph} with Furo is above our counter. To our {delight}, he pecked a {sweet} {chocolate} {cloud}.",
-  "ja": "フウロウと一緒の写真は、店の帳場の上に飾りました。うれしいことに、あの子は甘いチョコの雲をつついていきました。",
+  "ja": "フウロウと一緒の写真は店の帳場の上に飾りました。うれしいことに、あの子は甘いチョコの雲をつついていきました。",
   "ids": [
    "r0069",
    "r0068",
@@ -170,7 +170,7 @@
  {
   "shelf": 15,
   "en": "Our {editor} did not sign, and no {reporter} or {journalist} here will. We will {broadcast} the truth in this {column} each week.",
-  "ja": "うちの編集者は契約しなかったし、ここの記者も報道人も、誰も契約しない。毎週このコラムで本当のことを伝えていく。",
+  "ja": "うちの編集者は契約しなかったし、ここの記者も報道人も誰も契約しない。毎週このコラムで本当のことを伝えていく。",
   "ids": [
    "r0072",
    "r0071",
@@ -182,7 +182,7 @@
  {
   "shelf": 16,
   "en": "That night, an old {pilot} took me to the {harbor} in his {truck}. After the {rain}, we looked up at the {moon}.",
-  "ja": "あの夜、年老いた水先人がトラックで港まで連れていってくれたの。雨のあと、ふたりで月を見ました。",
+  "ja": "あの夜、年老いた水先人がトラックで港まで連れていってくれたの。雨のあとふたりで月を見ました。",
   "ids": [
    "r0079",
    "r0076",
@@ -206,7 +206,7 @@
  {
   "shelf": 18,
   "en": "Good news: I {calculate} only two more days of {delay}. We {import} on {schedule} again, so you need not {hurry}.",
-  "ja": "よい知らせです。計算では、遅れはあと2日だけ。輸入も予定どおりに戻ったので、急がなくてかまいません。",
+  "ja": "よい知らせです。計算では遅れはあと2日だけ。輸入も予定どおりに戻ったので急がなくてかまいません。",
   "ids": [
    "r0086",
    "r0088",
@@ -218,7 +218,7 @@
  {
   "shelf": 19,
   "en": "I {suspect} more. They {declare} paper at the {border}, but we {examine} it and find no {permit} for the cape.",
-  "ja": "わたしはまだ疑っている。彼らは境で紙だと申告するが、調べてみると、岬へ行く許可証がどこにも無い。",
+  "ja": "わたしはまだ疑っている。彼らは境で紙だと申告するが、調べてみると岬へ行く許可証がどこにも無い。",
   "ids": [
    "r0093",
    "r0095",
@@ -242,7 +242,7 @@
  {
   "shelf": 21,
   "en": "Until the books return, each {wage} comes in {cash}. Goro pays the {expense} from his own {salary}; he wants no {payment} back.",
-  "ja": "帳簿が戻るまで、賃金は現金で渡します。その出費はゴローが自分の給料から払っています。返してもらう支払いは要らないそうです。",
+  "ja": "帳簿が戻るまで賃金は現金で渡します。その出費はゴローが自分の給料から払っています。返してもらう支払いは要らないそうです。",
   "ids": [
    "r0102",
    "r0103",
@@ -254,7 +254,7 @@
  {
   "shelf": 22,
   "en": "I {regret} that I kept quiet. The keeper was {honest} and {proud} of his {duty}; I {trust} you to say it for us both.",
-  "ja": "黙っていたことを悔やんでいる。灯台守は正直で、自分の務めを誇りにしていた。おれたちふたりの分まで、それを言ってくれると信じている。",
+  "ja": "黙っていたことを悔やんでいる。灯台守は正直で、自分の務めを誇りにしていた。おれたちふたりの分までそれを言ってくれると信じている。",
   "ids": [
    "r0110",
    "r0107",
@@ -278,7 +278,7 @@
  {
   "shelf": 24,
   "en": "I never told the {crew}: at the {wheel} in that {storm}, I lost hope. One small fire in the {darkness} came to {rescue} us.",
-  "ja": "乗組員には言わなかったが、あの嵐の中、舵輪を握りながら、わたしは望みを失っていた。暗闇の小さな火が、わたしたちを救いに来てくれた。",
+  "ja": "乗組員には言わなかったが、あの嵐の中、舵輪を握りながらわたしは望みを失っていた。暗闇の小さな火がわたしたちを救いに来てくれた。",
   "ids": [
    "r0116",
    "r0119",
@@ -290,7 +290,7 @@
  {
   "shelf": 25,
   "en": "Our {deficit}, not the keeper, made us {withdraw}. I could not {cancel} the plan, so I {resign}; I will not {abandon} the truth.",
-  "ja": "撤退するのは、灯台守のせいではなく、わが社の赤字のためです。計画を取り消せなかったので、わたしは辞めます。本当のことを見捨てはしません。",
+  "ja": "撤退するのは灯台守のせいではなく、わが社の赤字のためです。計画を取り消せなかったのでわたしは辞めます。本当のことを見捨てはしません。",
   "ids": [
    "r0123",
    "r0121",
@@ -302,7 +302,7 @@
  {
   "shelf": 26,
   "en": "The {mayor} will {greet} us with a {ceremony}. He does not know the {gift} is a {trap} he set himself, twenty years ago.",
-  "ja": "町長は式典でわれわれを出迎えるだろう。この贈り物が、20年前に自分で仕掛けたわなだとも知らずに。",
+  "ja": "町長は式典でわれわれを出迎えるだろう。この贈り物が20年前に自分で仕掛けたわなだとも知らずに。",
   "ids": [
    "r0126",
    "r0130",
@@ -326,7 +326,7 @@
  {
   "shelf": 28,
   "en": "I {request} an hour downstairs. The old {secretary} says the town notes are under the {commercial} papers of every {executive} and {shareholder}.",
-  "ja": "下の階で1時間ください。古くからいる秘書によれば、町の古い記録は、重役と株主の商業書類の山の下にあるそうです。",
+  "ja": "下の階で1時間ください。古くからいる秘書によれば、町の古い記録は重役と株主の商業書類の山の下にあるそうです。",
   "ids": [
    "r0140",
    "r0137",
@@ -338,7 +338,7 @@
  {
   "shelf": 29,
   "en": "Every {citizen} in each {district} may lose a {debt}. As your {leader}, I hope no one notices the {absence} of one old report.",
-  "ja": "どの地区の市民も、借金をひとつ消せます。指導者として願うのは、古い報告書がひとつ不在であることに、誰も気づかないことです。",
+  "ja": "どの地区の市民も借金をひとつ消せます。指導者として願うのは、古い報告書がひとつ不在であることに誰も気づかないことです。",
   "ids": [
    "r0142",
    "r0144",
@@ -350,7 +350,7 @@
  {
   "shelf": 30,
   "en": "We {guarantee} to {release} every {mortgage} and every {private} debt. This {agreement} also takes every note of thanks, without exception.",
-  "ja": "住宅ローンも私的な借金も、すべて解き放つことを保証します。なお、この合意は、お礼の言葉もひとつ残らず持っていきます。",
+  "ja": "住宅ローンも私的な借金も、すべて解き放つことを保証します。なお、この合意はお礼の言葉もひとつ残らず持っていきます。",
   "ids": [
    "r0149",
    "r0146",
@@ -374,7 +374,7 @@
  {
   "shelf": 32,
   "en": "I saw his {fire} from the {dark} balcony. He let his hands {burn} in an {emergency} to keep the {damage} small.",
-  "ja": "わたしは暗いバルコニーから、彼の火を見ていた。緊急事態の中、彼は手を燃やしてまで、損害を小さくとどめた。",
+  "ja": "わたしは暗いバルコニーから彼の火を見ていた。緊急事態の中、彼は手を燃やしてまで損害を小さくとどめた。",
   "ids": [
    "r0157",
    "r0158",
@@ -386,7 +386,7 @@
  {
   "shelf": 33,
   "en": "I will not {shout}, {advertise}, or ask a {lawyer}. I asked no {permission} to save them, and I want no {promotion} for it.",
-  "ja": "叫びもしないし、宣伝もしないし、弁護士も頼まない。彼らを救うのに許可は求めなかった。そのことで昇進も望まない。",
+  "ja": "叫びもしないし宣伝もしないし、弁護士も頼まない。彼らを救うのに許可は求めなかった。そのことで昇進も望まない。",
   "ids": [
    "r0165",
    "r0162",
@@ -398,7 +398,7 @@
  {
   "shelf": 34,
   "en": "Does the {device} look {familiar}? The lamp in your post {office} is the one he {invented}; no {record} says who gave it to Hatori.",
-  "ja": "その装置に見覚えはありませんか。郵便局の事務所にあるランプは、彼が発明したものです。それをハトリさんに贈ったのが誰か、どの記録にもありません。",
+  "ja": "その装置に見覚えはありませんか。郵便局の事務所にあるランプは彼が発明したものです。それをハトリさんに贈ったのが誰か、どの記録にもありません。",
   "ids": [
    "r0167",
    "r0170",
@@ -410,7 +410,7 @@
  {
   "shelf": 35,
   "en": "Before you sign a {contract}, {evaluate} it with us. Our {maintenance} team brings play {equipment} for children; Tsumugi will {dedicate} her day to you.",
-  "ja": "契約に署名する前に、わたしたちと一緒に評価してください。保守の係が子どもの遊ぶ設備を運びます。ツムギはこの日を、皆さんのために捧げます。",
+  "ja": "契約に署名する前に、わたしたちと一緒に評価してください。保守の係が子どもの遊ぶ設備を運びます。ツムギはこの日を皆さんのために捧げます。",
   "ids": [
    "r0173",
    "r0174",
@@ -422,7 +422,7 @@
  {
   "shelf": 36,
   "en": "For my {journal}: after the hearing, Mina brought {food}, and the whole room ate one {meal}. {Remind} me to hold it {weekly}.",
-  "ja": "日誌に書いておく。公聴会のあと、ミナが食べ物を持ってきて、部屋じゅうで同じ食事をした。毎週の集まりにするよう、思い出させてほしい。",
+  "ja": "日誌に書いておく。公聴会のあとミナが食べ物を持ってきて、部屋じゅうで同じ食事をした。毎週の集まりにするよう思い出させてほしい。",
   "ids": [
    "r0177",
    "r0178",
@@ -434,7 +434,7 @@
  {
   "shelf": 37,
   "en": "Mr. Blank cannot {sleep} in a dark {bedroom}. He wants a lamp each {evening} and looks at the cape each {morning} from the {hotel}.",
-  "ja": "ブランク氏は、暗い寝室では眠れない。夕方になるとランプを欲しがり、朝になるとホテルから岬を見ている。",
+  "ja": "ブランク氏は暗い寝室では眠れない。夕方になるとランプを欲しがり、朝になるとホテルから岬を見ている。",
   "ids": [
    "r0185",
    "r0181",
@@ -446,7 +446,7 @@
  {
   "shelf": 38,
   "en": "Give each old crew member a free {dinner}, a {bath}, and a {shower}. I will {repair} my old {apartment} myself for Captain Nagi.",
-  "ja": "乗組員の皆さんには、夕食と風呂とシャワーを無料で。ナギ船長のために、わたしの古い集合住宅の部屋を自分で修理します。",
+  "ja": "乗組員の皆さんには夕食と風呂とシャワーを無料で。ナギ船長のために、わたしの古い集合住宅の部屋を自分で修理します。",
   "ids": [
    "r0188",
    "r0187",
@@ -482,7 +482,7 @@
  {
   "shelf": 41,
   "en": "Our {team} wants no {charity}. A {stranger} kept a fire for our {vessel}, and our {cook} still sets a place for him.",
-  "ja": "おれたちの班は慈善など要らない。見知らぬ人が、この大型船のために火を守ってくれた。料理人は今も、その人の席を用意している。",
+  "ja": "おれたちの班は慈善など要らない。見知らぬ人がこの大型船のために火を守ってくれた。料理人は今もその人の席を用意している。",
   "ids": [
    "r0201",
    "r0202",
@@ -494,7 +494,7 @@
  {
   "shelf": 42,
   "en": "In my {dream}, the {ship} still has every {sail} up and a small fire on the cape. This last {adventure} is for that {memory}.",
-  "ja": "夢の中では、船は今も帆をすべて張っていて、岬には小さな火が見える。この最後の冒険は、その記憶のためにある。",
+  "ja": "夢の中では船は今も帆をすべて張っていて、岬には小さな火が見える。この最後の冒険はその記憶のためにある。",
   "ids": [
    "r0208",
    "r0209",
@@ -506,7 +506,7 @@
  {
   "shelf": 43,
   "en": "Last {complaint}: the {noise} in the {hall} is a child reading. Do not stop her or move the {furniture}; my room is too {quiet}.",
-  "ja": "最後の苦情をひとつ。廊下の騒音は、子どもが本を読む声だ。止めるな。家具も動かすな。わたしの部屋は静かすぎる。",
+  "ja": "最後の苦情をひとつ。廊下の騒音は子どもが本を読む声だ。止めるな。家具も動かすな。わたしの部屋は静かすぎる。",
   "ids": [
    "r0214",
    "r0211",
@@ -530,7 +530,7 @@
  {
   "shelf": 45,
   "en": "For your staff: old {currency} and {theater} tickets, under the lamp. I {deny} I left them; a man in his {prison} has no {credit}.",
-  "ja": "従業員へ。ランプの下に、古い通貨と劇場の切符を置いた。わたしが置いたことは否定する。自分の牢にいる男に、信用など無いのだから。",
+  "ja": "従業員へ。ランプの下に古い通貨と劇場の切符を置いた。わたしが置いたことは否定する。自分の牢にいる男に信用など無いのだから。",
   "ids": [
    "r0221",
    "r0222",
@@ -542,7 +542,7 @@
  {
   "shelf": 46,
   "en": "I {seal} this with the same wax as theirs. No {document} I own {weighs} more than this {paper}; you will be an {excellent} carrier.",
-  "ja": "この手紙も、あの手紙と同じ蝋で封をします。わたしの持つどの書類よりも、この紙は重い。あなたなら、優れた運び手になれる。",
+  "ja": "この手紙もあの手紙と同じ蝋で封をします。わたしの持つどの書類よりもこの紙は重い。あなたなら優れた運び手になれる。",
   "ids": [
    "r0226",
    "r0229",
@@ -554,7 +554,7 @@
  {
   "shelf": 47,
   "en": "In bad {weather}, the {path} is a {danger}. On the last {slope} of the {hill}, keep to the stones the keeper put by hand.",
-  "ja": "天気が悪いと、この小道は危険です。丘の最後の坂では、灯台守が手で置いた石の上を歩いてください。",
+  "ja": "天気が悪いとこの小道は危険です。丘の最後の坂では、灯台守が手で置いた石の上を歩いてください。",
   "ids": [
    "r0233",
    "r0231",
@@ -566,7 +566,7 @@
  {
   "shelf": 48,
   "en": "For the {account}: I fixed a {shoe} for the auditor with old {steel}. I {assure} you, no town {metal} was used.",
-  "ja": "帳簿のために記す。監査役の靴を、古い鋼で直してやった。請け合うが、町の金属は使っていない。",
+  "ja": "帳簿のために記す。監査役の靴を古い鋼で直してやった。請け合うが、町の金属は使っていない。",
   "ids": [
    "r0238",
    "r0236",
@@ -578,7 +578,7 @@
  {
   "shelf": 49,
   "en": "No money, but no {poverty} either: the {wind}, a {calm} sea, and this {tower} are my {reward}.",
-  "ja": "お金は無いが、貧しさも無い。風と、穏やかな海と、この塔が、わたしへの報いだ。",
+  "ja": "お金は無いが貧しさも無い。風と穏やかな海とこの塔が、わたしへの報いだ。",
   "ids": [
    "r0243",
    "r0241",
@@ -602,7 +602,7 @@
  {
   "shelf": 51,
   "en": "I saw a {drama} from the back {gallery}. The {audience} would {praise} a {lazy} man in a costume, but not a quiet keeper.",
-  "ja": "後ろの桟敷から劇を見たことがある。観客は、衣装を着た怠け者ならほめるのに、黙って働く灯台守はほめない。",
+  "ja": "後ろの桟敷から劇を見たことがある。観客は衣装を着た怠け者ならほめるのに、黙って働く灯台守はほめない。",
   "ids": [
    "r0254",
    "r0255",
@@ -614,7 +614,7 @@
  {
   "shelf": 52,
   "en": "I will not send an {email} or a {digital} note. I am {ashamed} of the {silver} bugs, but I cannot hide {forever}.",
-  "ja": "電子メールも、電子の書きつけも送らない。銀の紙魚たちを恥じている。それでも、永遠に隠れてはいられない。",
+  "ja": "電子メールも電子の書きつけも送らない。銀の紙魚たちを恥じている。それでも永遠に隠れてはいられない。",
   "ids": [
    "r0258",
    "r0259",
@@ -626,7 +626,7 @@
  {
   "shelf": 53,
   "en": "No {victim} here: our thanks are a {permanent} {obligation}. A lamp at each door is our {signal}, and Mina brings bread for any {hunger}.",
-  "ja": "ここに被害者はいません。お礼は、ずっと残る義務です。戸口ごとのランプが合図で、空腹の人にはミナがパンを届けます。",
+  "ja": "ここに被害者はいません。お礼はずっと残る義務です。戸口ごとのランプが合図で、空腹の人にはミナがパンを届けます。",
   "ids": [
    "r0263",
    "r0262",
@@ -638,7 +638,7 @@
  {
   "shelf": 54,
   "en": "I blamed {inflation}, {unemployment}, and my {worry} for the town. The truth: my {thirst} for power, which is a {shock} to me too.",
-  "ja": "わたしは物価上昇と失業と、町への心配のせいにしてきた。本当は、力への渇きだった。それは、わたし自身にも衝撃だ。",
+  "ja": "わたしは物価上昇と失業と町への心配のせいにしてきた。本当は力への渇きだった。それはわたし自身にも衝撃だ。",
   "ids": [
    "r0268",
    "r0269",
@@ -662,7 +662,7 @@
  {
   "shelf": 56,
   "en": "This is no {literature}; my {grammar} is slow. But thanks is a {language} you can read, so here is a {poem}: stay {healthy}, keeper.",
-  "ja": "これは文学ではありません。文法もまだおぼつかない。でも、お礼はあなたにも読める言語だから、詩をひとつ。灯台守さん、どうか健康で。",
+  "ja": "これは文学ではありません。文法もまだおぼつかない。でもお礼はあなたにも読める言語だから、詩をひとつ。灯台守さん、どうか健康で。",
   "ids": [
    "r0276",
    "r0277",

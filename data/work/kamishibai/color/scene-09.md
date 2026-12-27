@@ -4,7 +4,7 @@
 
 | # | 文 | 背景 | 人物（シート-ポーズ番号、向き、位置） | 記号 | 絵の説明 |
 |---|---|---|---|---|---|
-| 1 | 案内を貼り直すと、町の人が古いラベルを手に、列を作った。 | cbg-street | cpuppet-tsumugi-5、左向き、x=0.24<br>cpuppet-townsperson-1、左向き、x=0.52<br>cpuppet-elder-1、左向き、x=0.76 | なし | 店先に並ぶ町の人。 |
-| 2 | 薬の名前を、一枚ずつ書き写す。まちがえたら、命にかかわる。 | cbg-street | cpuppet-pharmacist-4、右向き、x=0.38 | なし | 薬剤師が手元へ筆を運ぶ。 |
-| 3 | 列の最後に、白い服の背中。ラベルは持たず、せきをひとつした。 | cbg-street（霧） | cpuppet-townsperson-1、左向き、x=0.46<br>cpuppet-blank-5、奥向き、x=0.72 | なし | 霧の中、白い外套の背中。 |
-| 4 | 「お薬なら――」声をかける前に、その人は霧の中へ消えていた。 | cbg-street（濃霧） | cpuppet-tsumugi-2、右向き、x=0.38 | なし | 濃い霧の通りで、片手を上げかけたツムギ。 |
+| 1 | 案内を貼り直すと、町の人が古いラベルを手に列を作った | cbg-street | cpuppet-tsumugi-5、左向き、x=0.24<br>cpuppet-townsperson-1、左向き、x=0.52<br>cpuppet-elder-1、左向き、x=0.76 | なし | 店先に並ぶ町の人。 |
+| 2 | 薬の名前を一枚ずつ書き写す。まちがえたら命にかかわる | cbg-street | cpuppet-pharmacist-4、右向き、x=0.38 | なし | 薬剤師が手元へ筆を運ぶ。 |
+| 3 | 列の最後に白い服の背中。ラベルは持たず、せきをひとつした | cbg-street（霧） | cpuppet-townsperson-1、左向き、x=0.46<br>cpuppet-blank-5、奥向き、x=0.72 | なし | 霧の中、白い外套の背中。 |
+| 4 | 「お薬なら――」声をかける前に、その人は霧の中へ消えていた | cbg-street（濃霧） | cpuppet-tsumugi-2、右向き、x=0.38 | なし | 濃い霧の通りで、片手を上げかけたツムギ。 |

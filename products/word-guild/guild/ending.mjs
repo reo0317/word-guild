@@ -41,7 +41,7 @@ export function rollCredits(view, title, done) {
         ${[...CREDITS.assets].map(line => `<p>${esc(line)}</p>`).join('')}
         <h2>制作</h2>
         <p>Reo</p>
-        <p class="gq-ending-thanks">遊んでくれて、ありがとう。</p>
+        <p class="gq-ending-thanks">遊んでくれてありがとう</p>
         <h2>おわり</h2>
       </div>
     </div>

@@ -22,10 +22,10 @@ import {esc, setSpeechEnabled, watchSpeechVoice, waxButton} from './dom.mjs';
 const SOUND_KEY = 'kiriharePost.sound';
 const CSS_URL = new URL('../album.css', import.meta.url).href;
 export const IMPORT_ERRORS = {
-  empty: '空です。書き出した文字列を貼り付けてください。',
-  format: '霧晴れ郵便局の記録ではありません。',
-  checksum: '途中で切れています。もう一度、全部をコピーしてください。',
-  data: '読めない内容です。',
+  empty: '空です。書き出した文字列を貼り付けてください',
+  format: '霧晴れ郵便局の記録ではありません',
+  checksum: '途中で切れています。もう一度全部をコピーしてください',
+  data: '読めない内容です',
 };
 
 function ensureCss() {
@@ -70,14 +70,14 @@ export function openSettings(container, deps = {}) {
     <section><div class="gq-switch"><h3>曲と効果音</h3><button type="button" class="gs-toggle" aria-label="曲と効果音" id="gs-sound" aria-pressed="${soundOn}"></button></div></section>
     <section class="gs-speech"><div class="gq-switch"><h3>読みあげ</h3><button type="button" class="gs-toggle" aria-label="読みあげ" id="gs-speech" aria-pressed="${progress.settings.speech !== false}">${progress.settings.speech !== false ? 'オン' : 'オフ'}</button></div>
       <p class="note" id="gs-voice" hidden></p>
-      <details><summary>声をもっと自然にするには</summary><p>iPhone の 設定 → アクセシビリティ → <span class="nb">読み上げコンテンツ</span> → 声 → English で、「拡張」や「プレミアム」の声を追加してください。</p></details>
+      <details><summary>声をもっと自然にするには</summary><p>iPhone の 設定 → アクセシビリティ → <span class="nb">読み上げコンテンツ</span> → 声 → English で「拡張」や「プレミアム」の声を追加してください</p></details>
     </section>
     ${deps.transfer && writable ? `<section class="gs-move"><h3>記録の引っ越し</h3>
-      <p class="note">遊んだ記録を文字にして写し、別の場所の「霧晴れ郵便局」に貼り付けます。</p>
+      <p class="note">遊んだ記録を文字にして写し、別の場所の「霧晴れ郵便局」に貼り付けます</p>
       <div class="row">${waxButton({label: '記録を<br>写す', id: 'gs-copy'})}${waxButton({label: '記録を<br>もらう', id: 'gs-paste'})}</div>
       <textarea id="gs-text" rows="3" hidden></textarea>
       <div id="gs-result" role="status"></div></section>` : ''}
-    <section id="gs-update" hidden><p>新しい版があります。</p><div class="row">${waxButton({label: '更新', id: 'gs-apply'})}</div></section>
+    <section id="gs-update" hidden><p>新しいバージョンがあります</p><div class="row">${waxButton({label: '更新', id: 'gs-apply'})}</div></section>
     <div class="row gs-footer"><button class="text-button" type="button" id="gs-credits">クレジット</button><button class="text-button" type="button" id="gs-back">地図へ</button></div>`;
 
   const offVoice = watchSpeechVoice(name => { $('#gs-voice').textContent = name ?? '端末の既定音声'; });
@@ -119,11 +119,11 @@ export function openSettings(container, deps = {}) {
       area.value = exportText(progress);
       try {
         await navigator.clipboard.writeText(area.value);
-        say('コピーしました。もらう側の設定で貼り付けてください。');
+        say('コピーしました。もらう側の設定で貼り付けてください');
       } catch {
         area.focus();
         area.select();
-        say('枠の文字をすべて選んで、コピーしてください。', true);
+        say('枠の文字をすべて選んでコピーしてください', true);
       }
     };
     $('#gs-paste').onclick = () => {
@@ -146,7 +146,7 @@ export function openSettings(container, deps = {}) {
         $('#gs-replace').onclick = () => {
           let saved = true;
           try { saved = storage.getItem(STORAGE_KEY) != null; } catch { /* あるものとして控えを試す */ }
-          if ((saved && !backupProgress(storage)) || !saveProgress(storage, read.progress)) { say('保存できませんでした。記録は置きかえていません。', true); return; }
+          if ((saved && !backupProgress(storage)) || !saveProgress(storage, read.progress)) { say('保存できませんでした。記録は置きかえていません', true); return; }
           for (const key of Object.keys(progress)) delete progress[key]; // 呼び出し側の参照を保ったまま中身を入れ替える
           Object.assign(progress, read.progress);
           deps.onProgress?.(progress);

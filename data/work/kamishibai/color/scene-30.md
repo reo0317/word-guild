@@ -4,7 +4,7 @@
 
 | # | 文 | 背景 | 人物（シート-ポーズ番号、向き、位置） | 記号 | 絵の説明 |
 |---|---|---|---|---|---|
-| 1 | 契約書の案を読み上げると、窓口が、しんとなった。 | cbg-town | cpuppet-kiri-2、右向き、x=0.23<br>cpuppet-tsumugi-1、左向き、x=0.52<br>cpuppet-townsperson-1、左向き、x=0.80 | なし | 紙を示すキリと、聞く二人。 |
-| 2 | 「例外なく、って……郵便局の手紙も？」「……一通、残らず」 | cbg-town | cpuppet-tsumugi-2、右向き、x=0.28<br>cpuppet-kiri-1、左向き、x=0.73 | なし | たずねるツムギと、書類を抱くキリ。 |
-| 3 | 鞄の中で、フウロウがくるりと、局のほうを向いた。 | cbg-town | cpuppet-fuurou-6、左向き、x=0.30<br>cpuppet-tsumugi-4、左向き、x=0.49 | なし | 振り返るフウロウ。 |
-| 4 | 一番下の引き出しで、あの封書は、まだだれかを待っている。 | cbg-office--bottom-drawer-open（夜） | なし | なし | 夜の局。開いた引き出しに、古い封書。 |
+| 1 | 契約書の案を読み上げると、窓口がしんとなった | cbg-town | cpuppet-kiri-2、右向き、x=0.23<br>cpuppet-tsumugi-1、左向き、x=0.52<br>cpuppet-townsperson-1、左向き、x=0.80 | なし | 紙を示すキリと、聞く二人。 |
+| 2 | 「例外なく、って……郵便局の手紙も？」「……一通残らず」 | cbg-town | cpuppet-tsumugi-2、右向き、x=0.28<br>cpuppet-kiri-1、左向き、x=0.73 | なし | たずねるツムギと、書類を抱くキリ。 |
+| 3 | 鞄の中で、フウロウがくるりと局のほうを向いた | cbg-town | cpuppet-fuurou-6、左向き、x=0.30<br>cpuppet-tsumugi-4、左向き、x=0.49 | なし | 振り返るフウロウ。 |
+| 4 | 一番下の引き出しで、あの封書はまだだれかを待っている | cbg-office--bottom-drawer-open（夜） | なし | なし | 夜の局。開いた引き出しに、古い封書。 |

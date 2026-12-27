@@ -22,10 +22,10 @@ test('依頼・霧・明日の説明をクリックとキー操作で開き、×
     assert.match(html, /method="dialog"/);
     assert.match(html, /aria-label="とじる"/);
     if (selector.includes('daily')) {
-      assert.match(html, /毎日ひとつ、おまけの依頼/);
+      assert.match(html, /毎日ひとつおまけの依頼/);
       assert.match(html, /配達を2回やりとげる　1\/2/);
-    } else if (selector.includes('fog')) assert.match(html, /届け終えると、その日は霧が晴れます/);
-    else assert.match(html, /明日戻ってくる紙魚と、その数/);
+    } else if (selector.includes('fog')) assert.match(html, /届け終えるとその日は霧が晴れます/);
+    else assert.match(html, /明日戻ってくる紙魚とその数/);
     onClose();
     assert.deepEqual(trigger.focused, {preventScroll: true});
     for (const key of ['Enter', ' ']) {

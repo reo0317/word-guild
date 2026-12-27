@@ -10,7 +10,7 @@
    "lines": [
     {
      "en": "Some {say} the fog is a gift, but I {think} you {know} the truth. It is {time} to {see} it.",
-     "ja": "霧は贈りものだ、と言う人もいる。だが君は、本当のことを知っていると思う。それを自分の目で見るときが来た。",
+     "ja": "霧は贈りものだと言う人もいる。だが君は本当のことを知っていると思う。それを自分の目で見るときが来た。",
      "ids": [
       "b0001",
       "b0003",
@@ -21,7 +21,7 @@
     },
     {
      "en": "Every {year}, {good} {people} {come} to {work} here. Few of them stay through the winter.",
-     "ja": "毎年、いい人たちがここへ働きに来る。冬を越して残る人は少ない。",
+     "ja": "毎年いい人たちがここへ働きに来る。冬を越して残る人は少ない。",
      "ids": [
       "b0008",
       "b0006",
@@ -43,7 +43,7 @@
     },
     {
      "en": "In a {day}, you will {find} a {way} to do it. Furo and all you {need} are at the {back}.",
-     "ja": "一日もすれば、やり方は見つかる。フウロウと必要なものは全部、奥にある。",
+     "ja": "一日もすればやり方は見つかる。フウロウと必要なものは全部奥にある。",
      "ids": [
       "b0018",
       "b0017",
@@ -54,7 +54,7 @@
     },
     {
      "en": "If a {child} asks what the fog {means}, {tell} the truth. {Last} rule: never {call} me about the bottom drawer.",
-     "ja": "子どもに霧のわけを聞かれたら、本当のことを話しなさい。最後の決まり：一番下の引き出しのことで、私に電話はしないこと。",
+     "ja": "子どもに霧のわけを聞かれたら本当のことを話しなさい。最後の決まり：一番下の引き出しのことで私に電話はしないこと。",
      "ids": [
       "b0023",
       "b0021",
@@ -74,7 +74,7 @@
    "lines": [
     {
      "en": "Fog brings a {change} to market {life}. The {man} at the gate has chalk, so {show} prices at your {place}.",
-     "ja": "霧のせいで、朝市の暮らしが変わる。門の係の人がチョークを持っているので、自分の売り場で値段を示すこと。",
+     "ja": "霧のせいで朝市の暮らしが変わる。門の係の人がチョークを持っているので、自分の売り場で値段を示すこと。",
      "ids": [
       "b0029",
       "b0027",
@@ -85,7 +85,7 @@
     },
     {
      "en": "{Write} prices in the {same} clear style. It may {feel} slow, but {long} lines move faster, and that is {great}.",
-     "ja": "値段は、みな同じはっきりした書き方で書くこと。手間に感じても、長い列が早く進む。それが何よりだ。",
+     "ja": "値段はみな同じはっきりした書き方で書くこと。手間に感じても長い列が早く進む。それが何よりだ。",
      "ids": [
       "b0033",
       "b0034",
@@ -96,7 +96,7 @@
     },
     {
      "en": "One more {point}: when you {leave}, clear every {part} of the path. If a stall {number} fades, {try} chalk.",
-     "ja": "もう一点。帰るときは、通路をすみずみまで片づけること。店の番号が薄れたら、チョークを使ってみること。",
+     "ja": "もう一点。帰るときは通路をすみずみまで片づけること。店の番号が薄れたらチョークを使ってみること。",
      "ids": [
       "b0040",
       "b0037",
@@ -107,7 +107,7 @@
     },
     {
      "en": "We {meet} at five to {talk}, and the market {starts} at six. The post office will {help} if you {ask}.",
-     "ja": "私たちは5時に集まって話し合い、市は6時に始まる。困ったら郵便局に頼めば、手を貸してくれる。",
+     "ja": "私たちは5時に集まって話し合い、市は6時に始まる。困ったら郵便局に頼めば手を貸してくれる。",
      "ids": [
       "b0043",
       "b0045",
@@ -118,7 +118,7 @@
     },
     {
      "en": "{Late} sellers use the area by the {school}. {Put} your {old} tags in the gate box before they {become} blank.",
-     "ja": "遅れて来た人は、学校のそばの場所を使うこと。古い値札は、白紙になる前に門の箱へ入れること。",
+     "ja": "遅れて来た人は学校のそばの場所を使うこと。古い値札は白紙になる前に門の箱へ入れること。",
      "ids": [
       "b0050",
       "b0049",
@@ -138,7 +138,7 @@
    "lines": [
     {
      "en": "A guest from the {end} of the {world} took the {highest} hotel room. He will still {live} there {next} year.",
-     "ja": "世界の果てから来たお客が、ホテルのいちばん上の部屋を取った。来年もまだ、そこに住むつもりらしい。",
+     "ja": "世界の果てから来たお客がホテルのいちばん上の部屋を取った。来年もまだそこに住むつもりらしい。",
      "ids": [
       "b0053",
       "b0055",
@@ -149,7 +149,7 @@
     },
     {
      "en": "The hotel {report} shows no {home} and no {house} number for him. No {playing} near his door this {week}.",
-     "ja": "ホテルの報告書には、あの人の自宅も番地も書かれていない。今週は、あの人の部屋の前で遊ばないこと。",
+     "ja": "ホテルの報告書にはあの人の自宅も番地も書かれていない。今週はあの人の部屋の前で遊ばないこと。",
      "ids": [
       "b0060",
       "b0058",
@@ -160,7 +160,7 @@
     },
     {
      "en": "A {woman} at the hotel {booked} deliveries for his {group}. Just in {case}, I'll bake for a {family} of ten.",
-     "ja": "ホテルの女の人が、あの人の一行のために配達を予約した。念のため、十人家族ぶんを焼いておこう。",
+     "ja": "ホテルの女の人が、あの人の一行のために配達を予約した。念のため十人家族ぶんを焼いておこう。",
      "ids": [
       "b0063",
       "b0064",
@@ -171,7 +171,7 @@
     },
     {
      "en": "I {hear} the fog ate the debt {system}, with our {big} debts. Can I {keep} this {kind} of gift?",
-     "ja": "霧がつけの仕組みを、うちの大きな借金ごと食べたそうだ。こういう贈りものを、取っておいていいのだろうか。",
+     "ja": "霧がつけの仕組みをうちの大きな借金ごと食べたそうだ。こういう贈りものを取っておいていいのだろうか。",
      "ids": [
       "b0068",
       "b0069",
@@ -182,7 +182,7 @@
     },
     {
      "en": "{Set} the clock and {begin} to {study}. If a {small} word goes blank, {follow} what your teacher says.",
-     "ja": "時計を合わせて、勉強を始めなさい。小さな単語ひとつでも白くなったら、先生の言うとおりにすること。",
+     "ja": "時計を合わせて勉強を始めなさい。小さな単語ひとつでも白くなったら、先生の言うとおりにすること。",
      "ids": [
       "b0071",
       "b0075",
@@ -202,7 +202,7 @@
    "lines": [
     {
      "en": "Mom {runs} the bakery, and I {bring} the {early} bread. Bag in {hand}, I {turn} toward the hotel.",
-     "ja": "ママがパン屋をやっているので、ぼくが朝いちばんのパンを運びます。袋を手に、ホテルのほうへ曲がります。",
+     "ja": "ママがパン屋をやっているので、ぼくが朝いちばんのパンを運びます。袋を手にホテルのほうへ曲がります。",
      "ids": [
       "b0076",
       "b0078",
@@ -213,7 +213,7 @@
     },
     {
      "en": "The fog {moved} into our {area}. In {fact}, my book is in a bad {state}, and {money} can't fix it.",
-     "ja": "霧がぼくたちの地区に移ってきました。じつは、ぼくの教科書がひどいことになっていて、お金では直せません。",
+     "ja": "霧がぼくたちの地区に移ってきました。じつはぼくの教科書がひどいことになっていて、お金では直せません。",
      "ids": [
       "b0082",
       "b0085",
@@ -224,7 +224,7 @@
     },
     {
      "en": "Last {month}, my {friend} could not {read} his own {name}. A {large} group of letters left our books like birds.",
-     "ja": "先月、友だちは自分の名前が読めませんでした。たくさんの字が、鳥みたいに教科書から出ていったんです。",
+     "ja": "先月、友だちは自分の名前が読めませんでした。たくさんの字が鳥みたいに教科書から出ていったんです。",
      "ids": [
       "b0089",
       "b0088",
@@ -235,7 +235,7 @@
     },
     {
      "en": "When I {open} my book, every {word} is gone. The {market} has another {issue}: no {order} shows who bought it.",
-     "ja": "教科書を開くと、単語が全部消えています。朝市にも別の問題があって、どの注文にも、だれが買ったのかが書いてありません。",
+     "ja": "教科書を開くと単語が全部消えています。朝市にも別の問題があって、どの注文にもだれが買ったのかが書いてありません。",
      "ids": [
       "b0091",
       "b0093",
@@ -266,7 +266,7 @@
    "lines": [
     {
      "en": "Our chalk {plan} worked until this {happened}. A man {offered} my {young} son a white card, with a strange {result}.",
-     "ja": "チョークで値段を書く案は、うまくいっていた。あることが起きるまでは。ある男が幼い息子に白いカードを差し出し、妙なことになった。",
+     "ja": "チョークで値段を書く案はうまくいっていた。あることが起きるまでは。ある男が幼い息子に白いカードを差し出し、妙なことになった。",
      "ids": [
       "b0101",
       "b0103",
@@ -277,7 +277,7 @@
     },
     {
      "en": "He did not {buy}, but {thanked} me as I {closed}. He asked me to {lead} him to the {far} cape.",
-     "ja": "男は何も買わなかったのに、店を閉めるとき私に礼を言った。そして、遠くの岬まで案内してくれと頼んだ。",
+     "ja": "男は何も買わなかったのに、店を閉めるとき私に礼を言った。そして遠くの岬まで案内してくれと頼んだ。",
      "ids": [
       "b0108",
       "b0109",
@@ -310,7 +310,7 @@
     },
     {
      "en": "He left in a white {car}, and the fog came up to {head} {level}. Please {learn} more about this {person}.",
-     "ja": "男は白い車で去り、霧が頭の高さまで上がってきた。この人のことを、もっとよく知ってほしい。",
+     "ja": "男は白い車で去り、霧が頭の高さまで上がってきた。この人のことをもっとよく知ってほしい。",
      "ids": [
       "b0122",
       "b0121",
@@ -330,7 +330,7 @@
    "lines": [
     {
      "en": "Day seven: not {bad} for a new {member} from the {city}. I am {able} to find any door at {night}.",
-     "ja": "7日目。街から来た新人の局員にしては、悪くない。夜でも、どの戸口でも見つけられるようになった。",
+     "ja": "7日目。街から来た新人の局員にしては悪くない。夜でもどの戸口でも見つけられるようになった。",
      "ids": [
       "b0127",
       "b0126",
@@ -341,7 +341,7 @@
     },
     {
      "en": "People of every {age} were in {line}. I am {sure} I can finish my {term} with Furo at my {side}.",
-     "ja": "いろんな年齢の人が列に並んだ。フウロウがそばにいれば、任期をきっと務めあげられる。",
+     "ja": "いろんな年齢の人が列に並んだ。フウロウがそばにいれば任期をきっと務めあげられる。",
      "ids": [
       "b0135",
       "b0131",
@@ -352,7 +352,7 @@
     },
     {
      "en": "The dark lighthouse comes into {view} from the {train}. In {public} places, people {speak} of it in {low} voices.",
-     "ja": "電車から、暗いままの灯台が見えてくる。人の集まる場所では、みんな声をひそめてその話をする。",
+     "ja": "電車から暗いままの灯台が見えてくる。人の集まる場所では、みんな声をひそめてその話をする。",
      "ids": [
       "b0140",
       "b0139",
@@ -363,7 +363,7 @@
     },
     {
      "en": "Blank & Co. on the stone street pays for the {local} {party}. {Parents} find a zero {price} {hard} to refuse.",
-     "ja": "石だたみ通りの白紙商会が、地元のパーティーの費用を払うという。値段がゼロでは、親たちも断りにくい。",
+     "ja": "石だたみ通りの白紙商会が地元のパーティーの費用を払うという。値段がゼロでは親たちも断りにくい。",
      "ids": [
       "b0145",
       "b0144",
@@ -405,7 +405,7 @@
     },
     {
      "en": "No one wrote back to my {fax} or my {memo}. A meeting is {logical}, so I made a {reservation} for ten {o'clock}.",
-     "ja": "わたしが送ったファックスにもメモにも、返事はありませんでした。集まって話すのが筋なので、10時に予約を取りました。",
+     "ja": "わたしが送ったファックスにもメモにも返事はありませんでした。集まって話すのが筋なので10時に予約を取りました。",
      "ids": [
       "t0009",
       "t0006",
@@ -416,7 +416,7 @@
     },
     {
      "en": "Show your {supervisor} all blank {goods}, and ask for a {refund} {sometime} this week. The fog left one word on my last letter: '{Sincerely}.'",
-     "ja": "白くなった品物は上司に見せ、今週のうちに返金を頼んでください。書きかけの手紙に霧が残してくれたのは、「敬具」のひと言だけでした。",
+     "ja": "白くなった品物は上司に見せ、今週のうちに返金を頼んでください。書きかけの手紙に霧が残してくれたのは「敬具」のひと言だけでした。",
      "ids": [
       "t0013",
       "t0015",
@@ -427,7 +427,7 @@
     },
     {
      "en": "Our {downtown} {workshop} printed a {brochure} with no words on it. Its {invoice} is blank too, so no one knows the {deadline}.",
-     "ja": "中心街の印刷ワークショップで、字のないパンフレットが刷り上がりました。請求書まで白いので、締め切りはだれにもわかりません。",
+     "ja": "中心街の印刷ワークショップで字のないパンフレットが刷り上がりました。請求書まで白いので、締め切りはだれにもわかりません。",
      "ids": [
       "t0017",
       "t0016",
@@ -438,7 +438,7 @@
     },
     {
      "en": "At {noon}, our {accountant} found a card in the {lobby}: 'We will {publish} good news soon.' No {clerk} would say who left it.",
-     "ja": "お昼の12時、会計士さんがホテルのロビーで白いカードを見つけました。「まもなく良い知らせを出版します」。だれが置いたのか、係の人は言おうとしません。",
+     "ja": "お昼の12時、会計士さんがホテルのロビーで白いカードを見つけました。「まもなく良い知らせを出版します」。だれが置いたのか係の人は言おうとしません。",
      "ids": [
       "t0021",
       "t0022",
@@ -469,7 +469,7 @@
     },
     {
      "en": "He gave money for the {cloth} and my {fare}, but took no {receipt}. A hotel {caller} says this {traveler} has lived there a year.",
-     "ja": "布の代金と、わたしの運賃までお金を出したのに、領収書は受け取らなかった。ホテルから電話してきた人によると、この旅行者はもう1年もそこに住んでいるという。",
+     "ja": "布の代金とわたしの運賃までお金を出したのに、領収書は受け取らなかった。ホテルから電話してきた人によると、この旅行者はもう1年もそこに住んでいるという。",
      "ids": [
       "t0031",
       "t0032",
@@ -480,7 +480,7 @@
     },
     {
      "en": "A {waiter} saw him on the {subway} with no {luggage}, only paper. From that, I {infer} his next {shipment} is paper, boxes of it.",
-     "ja": "ウェイターが地下鉄で見かけたそうだ。荷物はなく、持っていたのは紙だけ。次に来る荷も紙だろう。それも、箱いっぱいの。",
+     "ja": "ウェイターが地下鉄で見かけたそうだ。荷物はなく、持っていたのは紙だけ。次に来る荷も紙だろう。それも箱いっぱいの。",
      "ids": [
       "t0040",
       "t0036",
@@ -491,7 +491,7 @@
     },
     {
      "en": "He wants the {rental} rooms above the {cafeteria}, though there is no {elevator}. After he left, the {chef} found his {warranty} blank.",
-     "ja": "エレベーターもないのに、食堂の上の部屋を借りたいと言う。帰ったあと、料理長が保証書を見ると、真っ白になっていた。",
+     "ja": "エレベーターもないのに食堂の上の部屋を借りたいと言う。帰ったあと料理長が保証書を見ると、真っ白になっていた。",
      "ids": [
       "t0041",
       "t0043",
@@ -502,7 +502,7 @@
     },
     {
      "en": "If I heard {correctly}, he wants to {lease} every empty house. I will go by {bicycle} to {notify} Ms. Aoi, not the hotel {reception}.",
-     "ja": "聞きまちがいでなければ、あの人は空き家を全部借りるつもりだ。ホテルの受付ではなく、アオイさんに、自転車で知らせに行く。",
+     "ja": "聞きまちがいでなければ、あの人は空き家を全部借りるつもりだ。ホテルの受付ではなくアオイさんに自転車で知らせに行く。",
      "ids": [
       "t0047",
       "t0048",
@@ -533,7 +533,7 @@
     },
     {
      "en": "Bring old {oval} labels from your {garage}. Each is a {clue}; we must {obtain} names for our {inventory}.",
-     "ja": "車庫にある古い楕円形のラベルをお持ちください。1枚1枚が手がかりです。在庫の名前を、もう一度手に入れなければなりません。",
+     "ja": "車庫にある古い楕円形のラベルをお持ちください。1枚1枚が手がかりです。在庫の名前をもう一度手に入れなければなりません。",
      "ids": [
       "t0059",
       "t0057",
@@ -544,7 +544,7 @@
     },
     {
      "en": "To the man who said to {postpone} this: no. Your {suitcase} is on our {outdoor} bench, and its tag has no {occupation} or {destination}.",
-     "ja": "これを延期しろと言った方へ。お断りします。あなたのスーツケースは店の外のベンチにあります。荷札には、職業も行き先もありません。",
+     "ja": "これを延期しろと言った方へ。お断りします。あなたのスーツケースは店の外のベンチにあります。荷札には職業も行き先もありません。",
      "ids": [
       "t0065",
       "t0062",
@@ -555,7 +555,7 @@
     },
     {
      "en": "The doctor says it holds a {compact} {umbrella} and a {cellphone}. Its weight {contradicts} him; my {inference} is white cards, hundreds of them.",
-     "ja": "お医者さんは、中身は折りたたみ傘と携帯電話だと言います。でも、この重さは話が合いません。わたしの推理は、白いカード。それも何百枚も。",
+     "ja": "お医者さんは、中身は折りたたみ傘と携帯電話だと言います。でもこの重さは話が合いません。わたしの推理は白いカード。それも何百枚も。",
      "ids": [
       "t0070",
       "t0067",
@@ -597,7 +597,7 @@
     },
     {
      "en": "Send a {replacement} or refund us. My {coworker} says cards {precede} fog; she {dined} beside one and her {passport} went blank.",
-     "ja": "交換品を送るか、返金をお願いします。同僚は、カードが霧より先に来ると言っています。カードのそばで食事をしたら、パスポートが白紙になったそうです。",
+     "ja": "交換品を送るか返金をお願いします。同僚は、カードが霧より先に来ると言っています。カードのそばで食事をしたらパスポートが白紙になったそうです。",
      "ids": [
       "t0082",
       "t0085",
@@ -608,7 +608,7 @@
     },
     {
      "en": "This {upcoming} term, an {instructor} needs books with {explanatory} notes. Each {appliance} in my {cabinet} lost its words.",
-     "ja": "来たる学期に向けて、ある講師が解説の注釈つきの本を必要としています。わたしの戸棚の家電製品も、どれも字が消えました。",
+     "ja": "来たる学期に向けて、ある講師が解説の注釈つきの本を必要としています。わたしの戸棚の家電製品もどれも字が消えました。",
      "ids": [
       "t0086",
       "t0090",
@@ -630,7 +630,7 @@
     },
     {
      "en": "Confirm our book {assignment}; send by {airplane} and {underline} titles. My {laptop} is blank, though its {electrical} parts work.",
-     "ja": "当店への本の割り当てを確認し、航空便で送って、書名に下線を引いてください。ノートパソコンは電気の部分は動くのに、真っ白です。",
+     "ja": "当店への本の割り当てを確認し、航空便で送って書名に下線を引いてください。ノートパソコンは電気の部分は動くのに真っ白です。",
      "ids": [
       "t0100",
       "t0099",
@@ -650,7 +650,7 @@
    "lines": [
     {
      "en": "Let your past leave by the {exit}! We give every {attendee} at our {café} talk a {cruise}, {birthday} or not.",
-     "ja": "過去には出口から出ていってもらいましょう。カフェでの説明会の出席者には、誕生日であってもなくても、クルーズを差しあげます。",
+     "ja": "過去には出口から出ていってもらいましょう。カフェでの説明会の出席者には、誕生日であってもなくてもクルーズを差しあげます。",
      "ids": [
       "t0101",
       "t0102",
@@ -661,7 +661,7 @@
     },
     {
      "en": "We {recycle} debts, bills for {medication}, and receipts from the {mall} into white paper. No {comprehension} needed, and no need to {renew}.",
-     "ja": "借金も、薬の請求書も、モールの領収書も、白い紙に作り直します。理解の必要はなく、更新の必要もありません。",
+     "ja": "借金も薬の請求書もモールの領収書も、白い紙に作り直します。理解の必要はなく、更新の必要もありません。",
      "ids": [
       "t0109",
       "t0108",
@@ -714,7 +714,7 @@
    "lines": [
     {
      "en": "Bad {feedback} is gone, thanks to Blank & Co.! {Shortly}, our {calendar} will show a {donation} day with a free {snack}.",
-     "ja": "悪いフィードバックが消えた。白紙商会のおかげだ。まもなく、カレンダーに寄付の日をのせる。その日は軽食が無料だ。",
+     "ja": "悪いフィードバックが消えた。白紙商会のおかげだ。まもなくカレンダーに寄付の日をのせる。その日は軽食が無料だ。",
      "ids": [
       "t0128",
       "t0129",
@@ -725,7 +725,7 @@
     },
     {
      "en": "Review: 'Came in {hungry} from the {warehouse}; the {beverage} was --' and then white. The {provider} of our {copier} kept no copy.",
-     "ja": "レビュー：「倉庫からおなかをすかせて来た。飲み物は――」そこから先は白い。コピー機の提供業者にも、写しは残っていなかった。",
+     "ja": "レビュー：「倉庫からおなかをすかせて来た。飲み物は――」そこから先は白い。コピー機の提供業者にも写しは残っていなかった。",
      "ids": [
       "t0135",
       "t0131",
@@ -736,7 +736,7 @@
     },
     {
      "en": "A {mechanic} wrote: 'You need an {inspection}, but no one let me {inspect} a thing. My bread went to a {recipient} across the {aisle}.'",
-     "ja": "整備士さんの投稿：「検査が必要なのに、だれも何ひとつ点検させてくれなかった。わたしのパンは、通路の向こうの受取人に行ってしまった」",
+     "ja": "整備士さんの投稿：「検査が必要なのに、だれも何ひとつ点検させてくれなかった。わたしのパンは通路の向こうの受取人に行ってしまった」",
      "ids": [
       "t0140",
       "t0136",
@@ -747,7 +747,7 @@
     },
     {
      "en": "Since the {merger}, every {ingredient} list is blank; I must {rewrite} them. The {soccer} team left a {sweater}; their praise vanished too.",
-     "ja": "合併してから、材料の一覧がすべて白紙になり、書き直さなければならない。サッカーチームがセーターを忘れていった。あの子たちの褒め言葉まで消えてしまった。",
+     "ja": "合併してから材料の一覧がすべて白紙になり、書き直さなければならない。サッカーチームがセーターを忘れていった。あの子たちの褒め言葉まで消えてしまった。",
      "ids": [
       "t0141",
       "t0144",
@@ -758,7 +758,7 @@
     },
     {
      "en": "For your {convenience}, every guest is {eligible} for free bread. But the {architect} who called us her best {workplace} took us off her {itinerary}.",
-     "ja": "サービスとして、どなたにもパンを無料でお出しします。けれど、「ここがいちばん仕事がはかどる」と言ってくれた建築家さんは、旅程からうちを消してしまいました。",
+     "ja": "サービスとして、どなたにもパンを無料でお出しします。けれど「ここがいちばん仕事がはかどる」と言ってくれた建築家さんは、旅程からうちを消してしまいました。",
      "ids": [
       "t0149",
       "t0150",
@@ -778,7 +778,7 @@
    "lines": [
     {
      "en": "Invoice: ten {indoor} flowers, one {container}, and help with your {baggage}. My copy in the {drawer} has no numbers; please {dial} me.",
-     "ja": "請求書：屋内用の花10鉢、容器1つ、手荷物運びの手伝い。引き出しの控えには数字がないので、電話をください。",
+     "ja": "請求書：屋内用の花10鉢、容器1つ、手荷物運びの手伝い。引き出しの控えには数字がないので電話をください。",
      "ids": [
       "t0151",
       "t0154",
@@ -800,7 +800,7 @@
     },
     {
      "en": "Flowers: After {highway} deliveries and {overtime}, my {battery} died. My only {respondent}, a {jewelry} seller, says you never paid.",
-     "ja": "ハナ花店：高速道路を使った配達と残業のあと、電池が切れました。問い合わせへの唯一の回答者である宝飾品の売り手は、お宅は払っていないと言っています。",
+     "ja": "ハナ花店：高速道路を使った配達と残業のあと電池が切れました。問い合わせへの唯一の回答者である宝飾品の売り手は、お宅は払っていないと言っています。",
      "ids": [
       "t0161",
       "t0164",
@@ -811,7 +811,7 @@
     },
     {
      "en": "Sweets: You {skim} my letters; that {outstanding} {dessert} is what I {donate} to school. Your receipt is in your {briefcase}.",
-     "ja": "クモ菓子店：手紙をざっと読んでいますね。あの見事なデザートは学校に寄付しているものです。お宅の領収書は、お宅のブリーフケースにあります。",
+     "ja": "クモ菓子店：手紙をざっと読んでいますね。あの見事なデザートは学校に寄付しているものです。お宅の領収書はお宅のブリーフケースにあります。",
      "ids": [
       "t0168",
       "t0167",
@@ -822,7 +822,7 @@
     },
     {
      "en": "This had an {impact}: we lost the party {venue}. Blank & Co. offers an {innovative} {overnight} fix, but I will {inquire} at the post office.",
-     "ja": "これが響いて、パーティーの会場を失った。白紙商会は一晩で済む革新的な解決を持ちかけてくるが、わたしは郵便局に問い合わせることにする。",
+     "ja": "これが響いてパーティーの会場を失った。白紙商会は一晩で済む革新的な解決を持ちかけてくるが、わたしは郵便局に問い合わせることにする。",
      "ids": [
       "t0171",
       "t0175",
@@ -842,7 +842,7 @@
    "lines": [
     {
      "en": "Thank you for our {logo} and receipt, printed with a new {cartridge}. Our {advisor} put the story in a {newsletter} for every {commuter}.",
-     "ja": "領収書と店の印を取り戻してくれて、ありがとう。新しいカートリッジで刷り直しました。顧問がこの話を会報にのせて、通勤する人みんなに配っています。",
+     "ja": "領収書と店の印を取り戻してくれてありがとう。新しいカートリッジで刷り直しました。顧問がこの話を会報にのせて、通勤する人みんなに配っています。",
      "ids": [
       "t0177",
       "t0180",
@@ -853,7 +853,7 @@
     },
     {
      "en": "That {cloudy} day, a {photographer} came to see you and Furo. An {announcer} told the story, and each {shopper} now reads every {tag}.",
-     "ja": "あの曇りの日、写真家があなたとフウロウに会いに来ました。アナウンサーがこの話を伝え、今では買い物客がみんな、値札を1枚ずつ読んでいます。",
+     "ja": "あの曇りの日、写真家があなたとフウロウに会いに来ました。アナウンサーがこの話を伝え、今では買い物客がみんな値札を1枚ずつ読んでいます。",
      "ids": [
       "t0181",
       "t0182",
@@ -864,7 +864,7 @@
     },
     {
      "en": "One {aspect} is still strange. A {contractor} from Blank & Co. asked for our {password} to {download} our last {audit}.",
-     "ja": "ひとつ、まだ妙な面があります。白紙商会の請負業者が、前回の監査をダウンロードしたいから、うちのパスワードを教えてくれと言ってきたのです。",
+     "ja": "ひとつ、まだ妙な面があります。白紙商会の請負業者が、前回の監査をダウンロードしたいからうちのパスワードを教えてくれと言ってきたのです。",
      "ids": [
       "t0186",
       "t0188",
@@ -875,7 +875,7 @@
     },
     {
      "en": "I said no; our rules {prohibit} it, {bonus} or not. He went to the {terminal} by the {stadium}, as on every {weekday}.",
-     "ja": "断りました。賞与があろうとなかろうと、うちの決まりで禁止されています。あの人は、平日はいつもそうするように、競技場のそばのターミナルへ行きました。",
+     "ja": "断りました。賞与があろうとなかろうと、うちの決まりで禁止されています。あの人は平日はいつもそうするように、競技場のそばのターミナルへ行きました。",
      "ids": [
       "t0191",
       "t0195",
@@ -886,7 +886,7 @@
     },
     {
      "en": "Our {waitress} brings a {cart} of {delicious} bread. I will {supervise} staff as they write receipts in permanent {ink}.",
-     "ja": "うちのウェイトレスが、おいしいパンをカートに載せて届けます。これからは消えないインクで領収書を書くスタッフを、わたしが監督します。",
+     "ja": "うちのウェイトレスがおいしいパンをカートに載せて届けます。これからは消えないインクで領収書を書くスタッフを、わたしが監督します。",
      "ids": [
       "t0200",
       "t0196",
@@ -906,7 +906,7 @@
    "lines": [
     {
      "en": "The {cleaner} and the seller of {stationery} have signed. Blank & Co., the {developer}, is {headquartered} at the cape, where no {shuttle} goes.",
-     "ja": "清掃員も、文房具の売り手も契約した。開発者である白紙商会は、シャトルバスの通わない岬に本社を置いている。",
+     "ja": "清掃員も文房具の売り手も契約した。開発者である白紙商会は、シャトルバスの通わない岬に本社を置いている。",
      "ids": [
       "t0201",
       "t0205",
@@ -928,7 +928,7 @@
     },
     {
      "en": "An {administrative} worker says no one {authorized} the {distribution} of white cards. Still, they {commonly} come with free {refreshments}.",
-     "ja": "事務の職員によれば、白いカードの流通はだれも承認していない。それでもカードには、一般に無料の飲食物がついてくる。",
+     "ja": "事務の職員によれば、白いカードの流通はだれも承認していない。それでもカードには一般に無料の飲食物がついてくる。",
      "ids": [
       "t0212",
       "t0213",
@@ -939,7 +939,7 @@
     },
     {
      "en": "Blank & Co. people {commute} from the hotel, which can {accommodate} twenty more. Some are {annoyed} by the {affordable} white {sofa} in every office.",
-     "ja": "白紙商会の人たちはホテルから通勤していて、ホテルにはあと20人を収容できる。どの事務所にもある、手頃な白いソファーにいらだつ人もいる。",
+     "ja": "白紙商会の人たちはホテルから通勤していて、ホテルにはあと20人を収容できる。どの事務所にもある手頃な白いソファーにいらだつ人もいる。",
      "ids": [
       "t0220",
       "t0217",
@@ -950,7 +950,7 @@
     },
     {
      "en": "Ms. Aoi has the {flu} but will not sign or {quit}. She asks the {authorities} to {coordinate} a look at their {paperwork}.",
-     "ja": "アオイさんはインフルエンザにかかったが、契約もしないし、やめもしない。商会の事務書類を調べられるよう、当局に調整を求めている。",
+     "ja": "アオイさんはインフルエンザにかかったが、契約もしないしやめもしない。商会の事務書類を調べられるよう当局に調整を求めている。",
      "ids": [
       "t0225",
       "t0223",
@@ -970,7 +970,7 @@
    "lines": [
     {
      "en": "Dear Tsumugi, I did not sign, {bargain} or not. An old airplane {captain}, now their {trainer}, asked about {availability} for an {installation} here.",
-     "ja": "ツムギさんへ。お買い得品だろうと、わたしは契約しませんでした。年配の飛行機の機長で、いまは商会の指導員をしている人が、ここに設置をしたいと空き状況をたずねてきました。",
+     "ja": "ツムギさんへ。お買い得品だろうとわたしは契約しませんでした。年配の飛行機の機長でいまは商会の指導員をしている人が、ここに設置をしたいと空き状況をたずねてきました。",
      "ids": [
       "t0230",
       "t0226",
@@ -1034,7 +1034,7 @@
    "lines": [
     {
      "en": "Ten boxes came from a {worldwide} {carrier}. I {seldom} see a box with no {signature}, and no one {designated} a place for these.",
-     "ja": "世界じゅうに荷を運ぶ会社から、箱が10個届いた。差出人の署名がない箱など、めったに見ない。置き場所の指定もない。",
+     "ja": "世界じゅうに荷を運ぶ会社から箱が10個届いた。差出人の署名がない箱などめったに見ない。置き場所の指定もない。",
      "ids": [
       "t0253",
       "t0254",
@@ -1045,7 +1045,7 @@
     },
     {
      "en": "A {memorandum} demands {exclusive} use: out went the {grocery} boxes and the {photocopier}. My son lost his {homework} desk and thanked them.",
-     "ja": "この部屋を独り占めさせろ、と覚書が来た。食料品の箱も複写機も外へ出した。息子は宿題の机をなくして、礼を言っていた。",
+     "ja": "この部屋を独り占めさせろと覚書が来た。食料品の箱も複写機も外へ出した。息子は宿題の机をなくして礼を言っていた。",
      "ids": [
       "t0259",
       "t0256",
@@ -1056,7 +1056,7 @@
     },
     {
      "en": "Also in: a hotel {suite} sofa, bread the hotel {caters}, and a {dental} lamp. Tsumugi came from the {bookstore} and made a {thorough} inspection.",
-     "ja": "ほかの入荷。ホテルのスイート用のソファ、仕出しのパン、歯医者のライト。本屋から来たツムギが、箱を隅から隅まで調べていった。",
+     "ja": "ほかの入荷。ホテルのスイート用のソファ、仕出しのパン、歯医者のライト。本屋から来たツムギが箱を隅から隅まで調べていった。",
      "ids": [
       "t0261",
       "t0264",
@@ -1078,7 +1078,7 @@
     },
     {
      "en": "The {salesperson} ate {salad} on top of the {stack}. I {delegate} this investigation to Tsumugi; someone must keep the dock {productive}.",
-     "ja": "商会の販売員は、箱の山の上でサラダを食べていた。この調査はツムギに任せる。波止場は、だれかが動かさにゃならん。",
+     "ja": "商会の販売員は箱の山の上でサラダを食べていた。この調査はツムギに任せる。波止場はだれかが動かさにゃならん。",
      "ids": [
       "t0275",
       "t0272",
@@ -1098,7 +1098,7 @@
    "lines": [
     {
      "en": "Our records {omit} your names: a fog {defect}. By my {calculator}, {completion} will take a week, for your orders fell into the food {garbage}.",
-     "ja": "霧のせいで、記録からお名前が抜けています。電卓によれば、出荷が終わるまで一週間。注文書が生ごみに落ちたためです。",
+     "ja": "霧のせいで記録からお名前が抜けています。電卓によれば出荷が終わるまで一週間。注文書が生ごみに落ちたためです。",
      "ids": [
       "t0280",
       "t0278",
@@ -1109,7 +1109,7 @@
     },
     {
      "en": "In {spite} of that, your {bathroom} doors, {cab} parts, and {ladder} are safe. We read old {correspondence} to find each name.",
-     "ja": "それでも、洗面所の扉も、タクシーの部品も、はしごも無事です。昔の手紙を読み返して、お名前を一人ずつ探しています。",
+     "ja": "それでも洗面所の扉も、タクシーの部品も、はしごも無事です。昔の手紙を読み返してお名前を一人ずつ探しています。",
      "ids": [
       "t0281",
       "t0282",
@@ -1142,7 +1142,7 @@
     },
     {
      "en": "Our {basketball} client orders {annually}, but that {urgent} order must wait. It seems {illogical}, but do not {delete} our blank letters: words come back.",
-     "ja": "毎年ご注文のバスケットボールのお客様も、お急ぎのところ、お待ちください。妙な話ですが、白紙の手紙は消さないこと。言葉は、戻ってきます。",
+     "ja": "毎年ご注文のバスケットボールのお客様も、お急ぎのところお待ちください。妙な話ですが白紙の手紙は消さないこと。言葉は戻ってきます。",
      "ids": [
       "t0298",
       "t0297",
@@ -1162,7 +1162,7 @@
    "lines": [
     {
      "en": "A former train {conductor} kept the boxes in his ship {cabin}. Contents, listed {accurately}: blank paper, no {pet}, no {textbook}.",
-     "ja": "元車掌が、箱を船室で預かっていた。中身を正確に書くと、こうなる。白紙。ペットなし。教科書なし。",
+     "ja": "元車掌が箱を船室で預かっていた。中身を正確に書くとこうなる。白紙。ペットなし。教科書なし。",
      "ids": [
       "t0305",
       "t0304",
@@ -1173,7 +1173,7 @@
     },
     {
      "en": "Our {inspector} wants {confirmation}: the boxes are too light for paper. Our {intern}, here for one {semester}, noticed it first: {congratulations}!",
-     "ja": "検査官が再確認を求めている。紙にしては、箱が軽すぎるのだ。最初に気づいたのは、一学期だけの実習生。おめでとう！",
+     "ja": "検査官が再確認を求めている。紙にしては箱が軽すぎるのだ。最初に気づいたのは一学期だけの実習生。おめでとう！",
      "ids": [
       "t0306",
       "t0309",
@@ -1184,7 +1184,7 @@
     },
     {
      "en": "Still a test {taker}, she put each weight on a {graph}. Her {expertise} found one {voucher} for {utility} costs for every house.",
-     "ja": "まだ受験生の彼女は、重さをすべてグラフにした。その腕前で見つけたのが、公共料金の引換券。町じゅうの家の数だけ入っていた。",
+     "ja": "まだ受験生の彼女は重さをすべてグラフにした。その腕前で見つけたのが公共料金の引換券。町じゅうの家の数だけ入っていた。",
      "ids": [
       "t0313",
       "t0312",
@@ -1206,7 +1206,7 @@
     },
     {
      "en": "Our {polite} refusal sent him down the {sidewalk} to {sightsee}. Wear {protective} gloves with this {seller}: the cards eat the name on your badge.",
-     "ja": "丁重に断ると、男は歩道を下りて観光に行った。この販売者の箱には手袋を使うこと。カードは、名札の名前まで食べる。",
+     "ja": "丁重に断ると、男は歩道を下りて観光に行った。この販売者の箱には手袋を使うこと。カードは名札の名前まで食べる。",
      "ids": [
       "t0321",
       "t0324",
@@ -1226,7 +1226,7 @@
    "lines": [
     {
      "en": "This sign went blank, and a {cashier} in a {casual} sweater slipped on {soup}. Her {wallet} and {transit} card are now in the sea.",
-     "ja": "この掲示が白くなっていたので、普段着のセーターのレジ係がスープで滑った。財布と交通カードは、いま海の中。",
+     "ja": "この掲示が白くなっていたので、普段着のセーターのレジ係がスープで滑った。財布と交通カードはいま海の中。",
      "ids": [
       "t0329",
       "t0330",
@@ -1248,7 +1248,7 @@
     },
     {
      "en": "If this {poster} goes blank, tell the office {promptly}. No {retailer} may sell from the {bench}; ask about our night {vacancy}.",
-     "ja": "このポスターが白くなったら、すぐ事務所へ。ベンチで店を開くのは禁止。夜の見張り番は、1名あき。",
+     "ja": "このポスターが白くなったらすぐ事務所へ。ベンチで店を開くのは禁止。夜の見張り番は1名あき。",
      "ids": [
       "t0336",
       "t0337",
@@ -1259,7 +1259,7 @@
     },
     {
      "en": "{Cumulative} slips this month: three, all near the {disposal} area. For help, find the {housekeeper} or our {internship} trainee in the {directory}.",
-     "ja": "今月すべった人、合わせて3人。みんな、ごみ置き場のそば。困ったら、名簿の客室係か実習生を呼ぶこと。",
+     "ja": "今月すべった人、合わせて3人。みんなごみ置き場のそば。困ったら名簿の客室係か実習生を呼ぶこと。",
      "ids": [
       "t0341",
       "t0343",
@@ -1270,7 +1270,7 @@
     },
     {
      "en": "Tsumugi restored these words before any {prediction} said she could. Our {knowledgeable} {organizer} will do the {overdue} inspection and tell all {subscribers}.",
-     "ja": "どの予測より早く、ツムギがこの言葉を取り戻した。のびのびになっていた点検は、物知りの世話役がやり、購読者みんなに知らせる。",
+     "ja": "どの予測より早く、ツムギがこの言葉を取り戻した。のびのびになっていた点検は物知りの世話役がやり、購読者みんなに知らせる。",
      "ids": [
       "t0349",
       "t0346",
@@ -1290,7 +1290,7 @@
    "lines": [
     {
      "en": "The pay {booklet} by the air {conditioner} went blank. This will {frustrate} everyone who {enrolled} in the work {garment} plan.",
-     "ja": "空調のそばの給料の冊子が白紙になった。作業着の積み立てに入っていた者は、腹が立つだろう。",
+     "ja": "空調のそばの給料の冊子が白紙になった。作業着の積み立てに入っていた者は腹が立つだろう。",
      "ids": [
       "t0351",
       "t0352",
@@ -1301,7 +1301,7 @@
     },
     {
      "en": "Your {orientation} pay slip is still in its small {packet}. The {plumber} checked the {outlet} against every {specification}: no leak, only fog.",
-     "ja": "初日に渡した給与明細は、小袋の中で無事だ。配管工がコンセントまわりを仕様どおりに調べた。水漏れなし。霧だけだ。",
+     "ja": "初日に渡した給与明細は小袋の中で無事だ。配管工がコンセントまわりを仕様どおりに調べた。水漏れなし。霧だけだ。",
      "ids": [
       "t0356",
       "t0358",
@@ -1312,7 +1312,7 @@
     },
     {
      "en": "For no {definite} reason, every {deduction} for {auto} costs is gone. Blank & Co. calls this {economical} and will {decorate} our office in white, free.",
-     "ja": "はっきりした理由もなく、車代の天引きが全部消えた。白紙商会はそれを「経済的」と呼び、事務所をただで白く飾ると言う。",
+     "ja": "はっきりした理由もなく車代の天引きが全部消えた。白紙商会はそれを「経済的」と呼び、事務所をただで白く飾ると言う。",
      "ids": [
       "t0364",
       "t0363",
@@ -1323,7 +1323,7 @@
     },
     {
      "en": "Their {flyer} makes you a {generous} offer: your own {franchise}. Do not {interrupt} work for it; we pay {efficiently}, by hand.",
-     "ja": "あちらのちらしは気前がいい。一人に一軒、店を持たせると言う。だが、仕事の手は止めるな。給料はこちらが手渡しで、きっちり払う。",
+     "ja": "あちらのちらしは気前がいい。一人に一軒、店を持たせると言う。だが仕事の手は止めるな。給料はこちらが手渡しできっちり払う。",
      "ids": [
       "t0367",
       "t0369",
@@ -1334,7 +1334,7 @@
     },
     {
      "en": "We {reimburse} work {pants} costs. It was a {profitable} year: the {refrigerator} and the {oven} are open to all, with nothing to sign.",
-     "ja": "作業ズボンの代金は返す。今年はよくもうかった。冷蔵庫もオーブンも、みんなに開けておく。署名は、いらない。",
+     "ja": "作業ズボンの代金は返す。今年はよくもうかった。冷蔵庫もオーブンもみんなに開けておく。署名はいらない。",
      "ids": [
       "t0375",
       "t0372",
@@ -1354,7 +1354,7 @@
    "lines": [
     {
      "en": "When I was an {administrator}, this street had a {broker} and a {showroom}. A {vegetarian} ate well, and no one knew the word {cancellation}.",
-     "ja": "おれが管理をしていたころ、この通りには仲介屋も展示室もあった。野菜しか食べん客も満腹で、「取り消し」なんて言葉は、だれも知らなかった。",
+     "ja": "おれが管理をしていたころ、この通りには仲介屋も展示室もあった。野菜しか食べん客も満腹で、「取り消し」なんて言葉はだれも知らなかった。",
      "ids": [
       "t0378",
       "t0379",
@@ -1365,7 +1365,7 @@
     },
     {
      "en": "We had {realistic} hopes of a {jet} airport. This paper is {confidential}: read it {thoroughly}, then forget it came from my {trash}.",
-     "ja": "ジェット機の空港だって、夢物語じゃなかった。この紙は機密だ。すみずみまで読んだら、おれのごみ箱から出たことは忘れてくれ。",
+     "ja": "ジェット機の空港だって夢物語じゃなかった。この紙は機密だ。すみずみまで読んだら、おれのごみ箱から出たことは忘れてくれ。",
      "ids": [
       "t0383",
       "t0382",
@@ -1376,7 +1376,7 @@
     },
     {
      "en": "We were about to {automate} the dock and {finalize} a {ferry} line. Then, one {windy} night, the lighthouse oil {usage} was written as zero.",
-     "ja": "波止場を自動化し、フェリーの航路も決まるところだった。そこへ、あの風の強い夜だ。灯台の油の使用量は、ゼロと書かれた。",
+     "ja": "波止場を自動化し、フェリーの航路も決まるところだった。そこへあの風の強い夜だ。灯台の油の使用量はゼロと書かれた。",
      "ids": [
       "t0388",
       "t0390",
@@ -1387,7 +1387,7 @@
     },
     {
      "en": "At a {luncheon} {microphone}, a man said the keeper did no work. We {incurred} the costs and were {instructed} to be {loyal} and quiet.",
-     "ja": "昼食会のマイクで、ある男が「灯台守は仕事をしなかった」と言った。損はおれたちがかぶり、忠実に、静かにしていろと命じられた。",
+     "ja": "昼食会のマイクで、ある男が「灯台守は仕事をしなかった」と言った。損はおれたちがかぶり、忠実に静かにしていろと命じられた。",
      "ids": [
       "t0394",
       "t0395",
@@ -1398,7 +1398,7 @@
     },
     {
      "en": "Look at these {spacious} warehouses and the work {shortage}. I hid the {overview} of that night under my {projector}; finding it is your {accomplishment}.",
-     "ja": "この広い倉庫と、仕事の少なさを見てくれ。あの夜のあらましは、プロジェクターの下に隠してある。見つけたら、おまえさんの手柄だ。",
+     "ja": "この広い倉庫と仕事の少なさを見てくれ。あの夜のあらましはプロジェクターの下に隠してある。見つけたらおまえさんの手柄だ。",
      "ids": [
       "t0399",
       "t0398",
@@ -1418,7 +1418,7 @@
    "lines": [
     {
      "en": "{Accustomed} to bad weather, twenty men still went to the {clinic}. On my {desktop}: the testimony of one who {jogs} in his {leisure} time.",
-     "ja": "荒れた海には慣れた男たちが、20人とも診療所へ運ばれた。机のパソコンに証言が一つある。余暇に岬を走る男のものだ。",
+     "ja": "荒れた海には慣れた男たちが20人とも診療所へ運ばれた。机のパソコンに証言が一つある。余暇に岬を走る男のものだ。",
      "ids": [
       "t0401",
       "t0402",
@@ -1429,7 +1429,7 @@
     },
     {
      "en": "The {sender} sells {vacuums}; after a {nap}, he saw a small fire on the cape. No {wireless} call from the lighthouse {reinforces} his story.",
-     "ja": "証言の送り主は掃除機売り。ひと眠りしたあと、岬に小さな火を見たという。だが、灯台からの無線は1本もなく、裏づけがない。",
+     "ja": "証言の送り主は掃除機売り。ひと眠りしたあと岬に小さな火を見たという。だが灯台からの無線は1本もなく、裏づけがない。",
      "ids": [
       "t0408",
       "t0409",
@@ -1440,7 +1440,7 @@
     },
     {
      "en": "The {yearly} {cargo} is lost, but the crew show {appreciation} for the fire. The town will {cooperate}, so the fire must not {distract} us.",
-     "ja": "年に一度の大きな積み荷は沈んだ。それなのに乗組員は、火にお礼ばかり言う。町は協力すると言った。火の話に、気を取られてはならない。",
+     "ja": "年に一度の大きな積み荷は沈んだ。それなのに乗組員は火にお礼ばかり言う。町は協力すると言った。火の話に気を取られてはならない。",
      "ids": [
       "t0411",
       "t0413",
@@ -1451,7 +1451,7 @@
     },
     {
      "en": "The town cannot {furnish} {hourly} lamp reports: they are lost. Without {exemption}, we pay for the crew {laundry}, and our {dividend} is cut.",
-     "ja": "町は、1時間ごとの灯の記録を出せないという。なくしたそうだ。免除もないので、当社は乗組員の洗濯代まで払い、配当は減る。",
+     "ja": "町は1時間ごとの灯の記録を出せないという。なくしたそうだ。免除もないので当社は乗組員の洗濯代まで払い、配当は減る。",
      "ids": [
       "t0418",
       "t0419",
@@ -1462,7 +1462,7 @@
     },
     {
      "en": "No {mechanical} issue: the lamp was put out. We pay the {pharmacy}, stop {promotional} work, and send our {mandatory} {quarterly} report.",
-     "ja": "機械に故障なし。灯は、だれかに消されていた。当社は薬局に支払い、販売促進をやめ、決まりの四半期報告を出して、この件を閉じる。",
+     "ja": "機械に故障なし。灯はだれかに消されていた。当社は薬局に支払い、販売促進をやめ、決まりの四半期報告を出してこの件を閉じる。",
      "ids": [
       "t0422",
       "t0423",
@@ -1482,7 +1482,7 @@
    "lines": [
     {
      "en": "Ten at night: {residential} lights go out, {temporarily} I hope. Our {scholarship} trainee holds a {towel}, a {seeker} of light like me.",
-     "ja": "夜10時。家々の明かりが消える。一時的であってほしい。奨学金をもらっている実習生がタオルを手にしている。私と同じく、光を探す者だ。",
+     "ja": "夜10時。家々の明かりが消える。一時的であってほしい。奨学金をもらっている実習生がタオルを手にしている。私と同じく光を探す者だ。",
      "ids": [
       "t0426",
       "t0429",
@@ -1493,7 +1493,7 @@
     },
     {
      "en": "The lighthouse looks {unattended}; without it, this port is not {accessible}. We {assemble} our own lamp; any {apology} comes {afterward}.",
-     "ja": "灯台に人の気配がない。あの灯りがなければ、この港には入れない。自分たちでランプを組む。文句を言われたら、あとで謝る。",
+     "ja": "灯台に人の気配がない。あの灯りがなければこの港には入れない。自分たちでランプを組む。文句を言われたらあとで謝る。",
      "ids": [
       "t0431",
       "t0432",
@@ -1504,7 +1504,7 @@
     },
     {
      "en": "The {automatic} machinery runs; the {carpenter} and the {caterer} build our lamp by hand. In some {boardroom}, they will {classify} me as responsible.",
-     "ja": "自動の機械は動いている。大工と料理番が、手作りでランプを組む。どこかの役員室で、私は「責任者」に分類されるのだろう。",
+     "ja": "自動の機械は動いている。大工と料理番が手作りでランプを組む。どこかの役員室で、私は「責任者」に分類されるのだろう。",
      "ids": [
       "t0436",
       "t0438",
@@ -1515,7 +1515,7 @@
     },
     {
      "en": "Our lamp works: no {malfunction}, all {hardware} intact. After {consultation}, I put on {durable} {gloves}, but I cannot see where to turn.",
-     "ja": "ランプはついた。故障なし、金具も無傷。皆と相談し、丈夫な手袋をはめた。だが、どちらへ舵を切ればいいのか、見えない。",
+     "ja": "ランプはついた。故障なし、金具も無傷。皆と相談し、丈夫な手袋をはめた。だがどちらへ舵を切ればいいのか見えない。",
      "ids": [
       "t0445",
       "t0444",
@@ -1526,7 +1526,7 @@
     },
     {
      "en": "The map is {outdated}, but {patience} shows me a {postcard}-sized fire, flashing three times. No {prospective} {revision} of any report can erase that.",
-     "ja": "海図は古くて役に立たない。だが、じっと見つめていると、はがきほどの火が、岬で三度またたいた。この先どんな報告書が書き直されても、あの火は消せない。",
+     "ja": "海図は古くて役に立たない。だがじっと見つめていると、はがきほどの火が岬で三度またたいた。この先どんな報告書が書き直されても、あの火は消せない。",
      "ids": [
       "t0446",
       "t0447",
@@ -1546,7 +1546,7 @@
    "lines": [
     {
      "en": "After our last bank {withdrawal}, we leave Yosuga Port. We pay each {vendor} {strictly} on time, to the last {tomato} and {tray}.",
-     "ja": "最後の預金を引き出して、当社はヨスガ港を去ります。取引先への支払いは、トマト1個、トレイ1枚まで、期日どおりにすませます。",
+     "ja": "最後の預金を引き出して、当社はヨスガ港を去ります。取引先への支払いは、トマト1個、トレイ1枚まで期日どおりにすませます。",
      "ids": [
       "t0455",
       "t0454",
@@ -1557,7 +1557,7 @@
     },
     {
      "en": "Our {calculation} is clear: no light, no cargo. Set each {brake}, and give your {badge} to the {coordinator} {anytime} before dark.",
-     "ja": "当社の計算は明らかです。灯りがなければ、荷は来ない。車のブレーキをかけ、名札は暗くなる前に、いつでも調整役へ返してください。",
+     "ja": "当社の計算は明らかです。灯りがなければ荷は来ない。車のブレーキをかけ、名札は暗くなる前にいつでも調整役へ返してください。",
      "ids": [
       "t0459",
       "t0458",
@@ -1568,7 +1568,7 @@
     },
     {
      "en": "That night was {costly}, and the report says {inexperience} at the lighthouse. No more {excursions}, {graphic} signs, or plans to {equip} the dock.",
-     "ja": "あの夜は高くつきました。報告書は、灯台守の経験不足だとしています。小旅行も、絵の看板も、波止場の新しい設備も、すべて取りやめます。",
+     "ja": "あの夜は高くつきました。報告書は灯台守の経験不足だとしています。小旅行も絵の看板も波止場の新しい設備も、すべて取りやめます。",
      "ids": [
       "t0461",
       "t0465",
@@ -1579,7 +1579,7 @@
     },
     {
      "en": "After {lengthy} talks, we {merge} with a city group. In the {meantime}, the {librarian} keeps our papers, and no {performer} will play here again.",
-     "ja": "長い話し合いの末、当社は都会の会社と合併します。書類は当面、司書が預かります。この港の舞台に演者が立つことは、もうないでしょう。",
+     "ja": "長い話し合いの末、当社は都会の会社と合併します。書類は当面、司書が預かります。この港の舞台に演者が立つことはもうないでしょう。",
      "ids": [
       "t0466",
       "t0469",
@@ -1610,7 +1610,7 @@
    "lines": [
     {
      "en": "Box Nine: blank contracts, with an {alternate} version in {translation}. An {actress} {unfamiliar} with this town signs for them in the {adjacent} room.",
-     "ja": "9番の箱：白紙の契約書の束と、翻訳した別の版。受け取りの署名は、この町を知らない女優が、隣の部屋でします。",
+     "ja": "9番の箱：白紙の契約書の束と翻訳した別のバージョン。受け取りの署名は、この町を知らない女優が隣の部屋でします。",
      "ids": [
       "t0480",
       "t0476",
@@ -1621,7 +1621,7 @@
     },
     {
      "en": "She will {congratulate} the mayor in a white {mask}. We {escort} the box, and the {purchaser} will think it {inexpensive}.",
-     "ja": "女優は白い仮面をつけて、町長をお祝いします。箱には当社が付き添います。お買い上げの方は、安い買い物だと思うでしょう。",
+     "ja": "女優は白い仮面をつけて町長をお祝いします。箱には当社が付き添います。お買い上げの方は安い買い物だと思うでしょう。",
      "ids": [
       "t0481",
       "t0484",
@@ -1643,7 +1643,7 @@
     },
     {
      "en": "Our {spokesperson}, a {businessperson}, comes by jet, and the town pays the {airfare}. Let Mina {bake} bread; a {superior} town needs no other words.",
-     "ja": "広報担当の実業家がジェット機で参ります。運賃は町の負担です。ミナさんには、パンを焼かせておきなさい。優れた町に、ほかの言葉は要りません。",
+     "ja": "広報担当の実業家がジェット機で参ります。運賃は町の負担です。ミナさんにはパンを焼かせておきなさい。優れた町にほかの言葉は要りません。",
      "ids": [
       "t0491",
       "t0495",
@@ -1654,7 +1654,7 @@
     },
     {
      "en": "Deliver to the town office, a {kilometer} away, for {informal} talks. Words are a {faulty} {hobby}; without them, you will feel {considerably} lighter.",
-     "ja": "お届け先は1キロ先の役場。内々の話し合いのため。言葉とは、欠陥だらけの趣味です。なくせば、ずいぶん軽くなりますよ。",
+     "ja": "お届け先は1キロ先の役場。内々の話し合いのため。言葉とは欠陥だらけの趣味です。なくせばずいぶん軽くなりますよ。",
      "ids": [
       "t0500",
       "t0499",
@@ -1685,7 +1685,7 @@
     },
     {
      "en": "While we {remodel}, the {overhead} lamps stay dark. Forms are on the {rack}; the counter has {statistics} and the {portfolio} of our builder.",
-     "ja": "改築のあいだ、頭上の明かりは消えています。用紙は棚に。町の統計と、建築を受け持つ会社の作品集は、窓口にあります。",
+     "ja": "改築のあいだ頭上の明かりは消えています。用紙は棚に。町の統計と、建築を受け持つ会社の作品集は窓口にあります。",
      "ids": [
       "t0509",
       "t0506",
@@ -1718,7 +1718,7 @@
     },
     {
      "en": "Hours are {irregular} on {graduation} day. The {enthusiastic} man in white at the {icy} gate is not our staff; refuse his free {login}.",
-     "ja": "卒業式の日は、受付時間が不規則です。凍った門のそばにいる白い服の熱心な男は、職員ではありません。無料のログインは断ってください。",
+     "ja": "卒業式の日は受付時間が不規則です。凍った門のそばにいる白い服の熱心な男は職員ではありません。無料のログインは断ってください。",
      "ids": [
       "t0524",
       "t0522",
@@ -1738,7 +1738,7 @@
    "lines": [
     {
      "en": "Every record is white, from {mineral} maps to {motorcycle} papers. You are a {managerial} {planner}: new paper is a {necessity}, and so is truth.",
-     "ja": "鉱物の地図からオートバイの書類まで、記録はすべて白くなりました。室長、計画を立てるあなたに必要なのは、新しい紙と、本当のことです。",
+     "ja": "鉱物の地図からオートバイの書類まで、記録はすべて白くなりました。室長、計画を立てるあなたに必要なのは新しい紙と本当のことです。",
      "ids": [
       "t0527",
       "t0528",
@@ -1749,7 +1749,7 @@
     },
     {
      "en": "I {proofread} what is left; the {remainder} is white. Even the {statue} lost its name; our {programmer} and our {recruiter} can't recall it.",
-     "ja": "残った分は校正しましたが、あとは真っ白です。広場の像まで名前をなくしました。だれの像だったか、プログラマーも採用担当者も思い出せません。",
+     "ja": "残った分は校正しましたが、あとは真っ白です。広場の像まで名前をなくしました。だれの像だったかプログラマーも採用担当者も思い出せません。",
      "ids": [
       "t0532",
       "t0534",
@@ -1760,7 +1760,7 @@
     },
     {
      "en": "A {stockholder} wants a {vacant} building for {accessory} {assembly}, and his offer grows {steadily}. No one knows the owner's name now.",
-     "ja": "ある株主が、アクセサリーの組み立てに空き家を欲しがっています。言い値は着々と上がります。でも、持ち主の名前を、もうだれも知りません。",
+     "ja": "ある株主がアクセサリーの組み立てに空き家を欲しがっています。言い値は着々と上がります。でも持ち主の名前をもうだれも知りません。",
      "ids": [
       "t0537",
       "t0538",
@@ -1771,7 +1771,7 @@
     },
     {
      "en": "Without {certification} papers, my counter faces {closure}. I {dislike} going {downstairs}: a Blank & Co. man waits there with a {basket} of contracts.",
-     "ja": "認定の書類がないので、わたしの窓口は閉鎖されそうです。階下へは行きたくありません。白紙商会の男が、契約書のかごを抱えて待っています。",
+     "ja": "認定の書類がないので、わたしの窓口は閉鎖されそうです。階下へは行きたくありません。白紙商会の男が契約書のかごを抱えて待っています。",
      "ids": [
       "t0542",
       "t0543",
@@ -1782,7 +1782,7 @@
     },
     {
      "en": "A {jam} of cars waits to sign; I have a {headache} and am not {optimistic}. Their offer hangs on a {nail}, {expiration} date blank.",
-     "ja": "契約に来た車が渋滞しています。頭が痛く、楽観はできません。商会の提案書は釘に掛かったまま。有効期限の欄は、白紙です。",
+     "ja": "契約に来た車が渋滞しています。頭が痛く、楽観はできません。商会の提案書は釘に掛かったまま。有効期限の欄は白紙です。",
      "ids": [
       "t0548",
       "t0547",
@@ -1802,7 +1802,7 @@
    "lines": [
     {
      "en": "Our {projection} is bright, and this is no {takeover}. I, too, was a {pedestrian} from the {suburb}; ink is still on my {sleeve}.",
-     "ja": "町の予測は明るく、これは買収ではありません。わたしも、郊外から歩いて通った一人です。袖には今も、インクがついています。",
+     "ja": "町の予測は明るく、これは買収ではありません。わたしも郊外から歩いて通った一人です。袖には今もインクがついています。",
      "ids": [
       "t0552",
       "t0555",
@@ -1813,7 +1813,7 @@
     },
     {
      "en": "If you are {unsure}, come {upstairs}; a {verbal} yes is enough. Like the {wildlife} on the cape, we need no {visa} and no paper.",
-     "ja": "迷っているなら、上の階へどうぞ。口頭で「はい」と言うだけで足ります。岬の野生動物のように、私たちにはビザも紙も要りません。",
+     "ja": "迷っているなら上の階へどうぞ。口頭で「はい」と言うだけで足ります。岬の野生動物のように、私たちにはビザも紙も要りません。",
      "ids": [
       "t0556",
       "t0557",
@@ -1835,7 +1835,7 @@
     },
     {
      "en": "Mr. Blank is a {businessman}, not a man in a {costume}. He will {compensate} every seller, and our {ceiling} will be {colorful} again.",
-     "ja": "ブランク氏はビジネスマンであって、仮装した男ではありません。すべての売り手に補償し、役場の天井もまた色鮮やかになります。",
+     "ja": "ブランク氏はビジネスマンであって仮装した男ではありません。すべての売り手に補償し、役場の天井もまた色鮮やかになります。",
      "ids": [
       "t0566",
       "t0570",
@@ -1846,7 +1846,7 @@
     },
     {
      "en": "The {editorial} questions our plan's {effectiveness}; ask any {firefighter}: old paper burns like {gasoline}. We will {facilitate} a new start.",
-     "ja": "社説は、この計画の有効性を疑っています。消防士に聞いてごらんなさい。古い紙は、ガソリンのように燃えます。町の新しい出発は、わたしが後押しします。",
+     "ja": "社説はこの計画の有効性を疑っています。消防士に聞いてごらんなさい。古い紙はガソリンのように燃えます。町の新しい出発はわたしが後押しします。",
      "ids": [
       "t0571",
       "t0572",
@@ -1866,7 +1866,7 @@
    "lines": [
     {
      "en": "We may clear {inappropriate} records, on paper or the {internet}, from letters for a {landlord} to the {layout} of a {lunchtime} sign.",
-     "ja": "当社は、紙またはインターネット上の不適切な記録を消すことができる。家主あての手紙から、昼食時の看板のレイアウトまで。",
+     "ja": "当社は、紙またはインターネット上の不適切な記録を消すことができる。家主あての手紙から昼食時の看板のレイアウトまで。",
      "ids": [
       "t0576",
       "t0577",
@@ -1877,7 +1877,7 @@
     },
     {
      "en": "We {safely} erase {payroll} calculations, {pharmaceutical} records, and unpaid {premium} notices. Each blank has a {plausible} reason.",
-     "ja": "給与計算の結果、製薬の記録、未払いの保険料の通知を安全に消す。空白の一つひとつには、もっともな理由がある。",
+     "ja": "給与計算の結果、製薬の記録、未払いの保険料の通知を安全に消す。空白の一つひとつにはもっともな理由がある。",
      "ids": [
       "t0585",
       "t0581",
@@ -1930,7 +1930,7 @@
    "lines": [
     {
      "en": "The {informative} report from the {institute} questions oil costs. Shirase {fastened} his {kit} shut and called the cuts {harmful}.",
-     "ja": "機関からの情報豊富な報告は、油の費用を疑問視している。シラセ氏はキットを閉じてしっかり留め、この削減案は有害だと言った。",
+     "ja": "機関からの情報豊富な報告は油の費用を疑問視している。シラセ氏はキットを閉じてしっかり留め、この削減案は有害だと言った。",
      "ids": [
       "t0603",
       "t0604",
@@ -1941,7 +1941,7 @@
     },
     {
      "en": "We {opt} to spend oil money {locally}, on the town {parade}. The mayor, {mentor} to Deputy Tobe, {nominated} him to lead it.",
-     "ja": "油の予算は地元で、町のパレードに使うことを選ぶ。助役トベを指導してきた町長が、彼をその責任者に指名した。",
+     "ja": "油の予算は地元で町のパレードに使うことを選ぶ。助役トベを指導してきた町長が彼をその責任者に指名した。",
      "ids": [
       "t0609",
       "t0606",
@@ -1952,7 +1952,7 @@
     },
     {
      "en": "The {physician}: oil first, {postage} and {recreational} money later. Mr. Shirase will {polish} the lamp free if we {rehearse} a storm night.",
-     "ja": "医師：油が先で、郵便料金や娯楽の予算は後に。シラセ氏は、嵐の夜の予行演習をするなら、灯をただで磨くと言う。",
+     "ja": "医師：油が先で、郵便料金や娯楽の予算は後に。シラセ氏は、嵐の夜の予行演習をするなら灯をただで磨くと言う。",
      "ids": [
       "t0611",
       "t0613",
@@ -1974,7 +1974,7 @@
     },
     {
      "en": "{Accordingly}, old oil goes to {auction}, and storm rules are {unnecessary} and not {applicable}. Mr. Shirase leaves; his {apple} stays on the desk.",
-     "ja": "これに応じて、古い油はオークションに出す。嵐のときの決まりは不要で、適用しない。シラセ氏は退席した。彼のりんごは机に残ったままだった。",
+     "ja": "これに応じて古い油はオークションに出す。嵐のときの決まりは不要で、適用しない。シラセ氏は退席した。彼のりんごは机に残ったままだった。",
      "ids": [
       "t0622",
       "t0625",
@@ -1994,7 +1994,7 @@
    "lines": [
     {
      "en": "Hide this in the {basement} from {documentary} crews. From the {balcony} of the {culinary} school, I saw darkness, as planned {beforehand}.",
-     "ja": "これは地下室に隠し、ドキュメンタリーの取材班には見せるな。料理学校のバルコニーから見た。岬は事前の計画どおり、暗くなった。",
+     "ja": "これは地下室に隠し、ドキュメンタリーの取材班には見せるな。料理学校のバルコニーから見た。岬は事前の計画どおり暗くなった。",
      "ids": [
       "t0627",
       "t0630",
@@ -2005,7 +2005,7 @@
     },
     {
      "en": "The storm was {excessive}, like an {earthquake}. The Yosuga Maru lost its {elegant} goods and {generic} medicine; a {downturn} follows.",
-     "ja": "嵐は度を越していた。まるで地震だ。ヨスガ丸は、上品な品物もジェネリックの薬も失った。これから景気は落ち込むだろう。",
+     "ja": "嵐は度を越していた。まるで地震だ。ヨスガ丸は上品な品物もジェネリックの薬も失った。これから景気は落ち込むだろう。",
      "ids": [
       "t0634",
       "t0632",
@@ -2016,7 +2016,7 @@
     },
     {
      "en": "We had {jazz} here while that {mild} man burned his hands to {maximize} one small fire. No {massage} will fix them in his {lifetime}.",
-     "ja": "こちらではジャズが鳴っていた。そのあいだ、あの温和な男は手を焼きながら、小さな火を大きくしていた。あの手は、どんなマッサージでも、生涯もとには戻るまい。",
+     "ja": "こちらではジャズが鳴っていた。そのあいだ、あの温和な男は手を焼きながら小さな火を大きくしていた。あの手はどんなマッサージでも生涯もとには戻るまい。",
      "ids": [
       "t0636",
       "t0640",
@@ -2027,7 +2027,7 @@
     },
     {
      "en": "Write that the backup {plug} was out, and that he ate {pie}, never checking oil {periodically}. {Recruitment} of a keeper is {ongoing}.",
-     "ja": "報告書には、こう書け。補助灯のプラグは抜けていた。彼は定期の油の点検もせず、パイを食べていた、と。後任の灯台守は、募集中だ。",
+     "ja": "報告書にはこう書け。補助灯のプラグは抜けていた。彼は定期の油の点検もせずパイを食べていた、と。後任の灯台守は募集中だ。",
      "ids": [
       "t0644",
       "t0643",
@@ -2038,7 +2038,7 @@
     },
     {
      "en": "A {runner} found his {sock} on the cape, burned; hide it. I am the {referee}: he gets no {referral}, and his {renown} ends here.",
-     "ja": "走っていた者が、岬で彼の靴下を見つけた。焦げている。隠しておけ。審判はわたしだ。紹介状は書かない。彼の名声は、ここで終わる。",
+     "ja": "走っていた者が岬で彼の靴下を見つけた。焦げている。隠しておけ。審判はわたしだ。紹介状は書かない。彼の名声はここで終わる。",
      "ids": [
       "t0649",
       "t0650",
@@ -2058,7 +2058,7 @@
    "lines": [
     {
      "en": "Men were {aboard} that night; the ship {timetable} is still by my {vase}. People {surf} to read your report, but I get only {spam}.",
-     "ja": "あの夜、船には人が乗っていた。時刻表は、今も花瓶のそばにある。皆はネットであなたがたの報告書を読む。わたしに届くのは、迷惑メールだけだ。",
+     "ja": "あの夜、船には人が乗っていた。時刻表は今も花瓶のそばにある。皆はネットであなたがたの報告書を読む。わたしに届くのは迷惑メールだけだ。",
      "ids": [
       "t0655",
       "t0653",
@@ -2069,7 +2069,7 @@
     },
     {
      "en": "An {attorney} offered help; {alternatively}, an {advertiser} would buy my story to {amuse} people. I want no such {advancement}.",
-     "ja": "弁護士が力を貸すと言ってきた。その代わりに、話を買って客を楽しませたいという広告主もいた。わたしは、そんな出世は要らない。",
+     "ja": "弁護士が力を貸すと言ってきた。その代わりに、話を買って客を楽しませたいという広告主もいた。わたしはそんな出世は要らない。",
      "ids": [
       "t0660",
       "t0658",
@@ -2080,7 +2080,7 @@
     },
     {
      "en": "At the {checkout} by the {campus}, a child gave back my {candy}. My fire had no {authorization}, and no one will {certify} it.",
-     "ja": "キャンパスのそばのレジで、子どもがわたしのあめを返してきた。わたしの火には認可がなかった。あれを認める人は、だれもいない。",
+     "ja": "キャンパスのそばのレジで、子どもがわたしのあめを返してきた。わたしの火には認可がなかった。あれを認める人はだれもいない。",
      "ids": [
       "t0665",
       "t0662",
@@ -2091,7 +2091,7 @@
     },
     {
      "en": "It is {chemistry}: oil burns, and so does a good name. Your report has wide {circulation}, not my {consent}; every {concierge} {consistently} repeats it.",
-     "ja": "化学の話だ。油は燃える。人の名前も、よく燃える。報告書は広く出回ったが、わたしは同意していない。どのコンシェルジュも、判で押したように同じ話をする。",
+     "ja": "化学の話だ。油は燃える。人の名前もよく燃える。報告書は広く出回ったが、わたしは同意していない。どのコンシェルジュも判で押したように同じ話をする。",
      "ids": [
       "t0666",
       "t0667",
@@ -2102,7 +2102,7 @@
     },
     {
      "en": "I resign and {detach} my nameplate from the {deck}; the {cookie} box is for the next keeper. Your {descriptive} {documentation} leaves me no words.",
-     "ja": "わたしは辞職し、デッキの名札を外す。クッキーの箱は、次の灯台守に。あなたがたの詳しい書類を前に、わたしには、もう言葉がない。",
+     "ja": "わたしは辞職し、デッキの名札を外す。クッキーの箱は次の灯台守に。あなたがたの詳しい書類を前に、わたしにはもう言葉がない。",
      "ids": [
       "t0674",
       "t0672",
@@ -2122,7 +2122,7 @@
    "lines": [
     {
      "en": "{Familiarize} yourself with these notes. On the {hotline} to the mayor, Mr. Blank, the {entrepreneur}, has an {exceptional} old port {intonation}.",
-     "ja": "このメモを、よく頭に入れておいてください。町長への直通電話で聞いた起業家ブランク氏の声には、昔の港の人にしかない抑揚がありました。",
+     "ja": "このメモをよく頭に入れておいてください。町長への直通電話で聞いた起業家ブランク氏の声には、昔の港の人にしかない抑揚がありました。",
      "ids": [
       "t0678",
       "t0679",
@@ -2133,7 +2133,7 @@
     },
     {
      "en": "In my {locker} is the {patent} for a hand lamp, an {invention} of Mr. Shirase. It will {irritate} the mayor; he cannot {overlook} it.",
-     "ja": "わたしのロッカーに、手持ちランプの特許があります。発明したのは、シラセさん。町長は怒るでしょうが、見て見ぬふりはできません。",
+     "ja": "わたしのロッカーに手持ちランプの特許があります。発明したのはシラセさん。町長は怒るでしょうが、見て見ぬふりはできません。",
      "ids": [
       "t0683",
       "t0685",
@@ -2144,7 +2144,7 @@
     },
     {
      "en": "If our {preliminary} notes go up {smoothly}, good. If not, my last wages become {payable}, and I become a {sauna} {salesman}.",
-     "ja": "下書きのお知らせが、すんなり貼り出せればよし。だめなら、最後の給料をもらって、わたしはサウナの営業マンになります。",
+     "ja": "下書きのお知らせがすんなり貼り出せればよし。だめなら最後の給料をもらって、わたしはサウナの営業マンになります。",
      "ids": [
       "t0687",
       "t0690",
@@ -2155,7 +2155,7 @@
     },
     {
      "en": "I paid {tuition} to be a {translator}, not to read blank paper. The mayor is {unavailable}; a car {tows} white boxes in the {sunshine}.",
-     "ja": "授業料を払って翻訳を学んだのは、白紙を読むためじゃありません。町長は不在。日差しの中を、車が白い箱を引いてきます。",
+     "ja": "授業料を払って翻訳を学んだのは、白紙を読むためじゃありません。町長は不在。日差しの中を車が白い箱を引いてきます。",
      "ids": [
       "t0694",
       "t0693",
@@ -2166,7 +2166,7 @@
     },
     {
      "en": "Posting this is a {violation}, but the {webpage} sets contract {acceptance} for next week. It is an {ambitious} plan; please {allocate} an hour.",
-     "ja": "貼り出すのは規則違反です。でも、契約の受諾は来週だと、ウェブページに出ています。野心的な計画です。1時間、空けてください。",
+     "ja": "貼り出すのは規則違反です。でも契約の受諾は来週だとウェブページに出ています。野心的な計画です。1時間空けてください。",
      "ids": [
       "t0696",
       "t0697",
@@ -2197,7 +2197,7 @@
     },
     {
      "en": "Blank & Co. would {discontinue} every record: no {correction}, no way to {customize} it. Notes to {diagnose} you, thanks for your {dedication}: all gone.",
-     "ja": "白紙商会は、記録そのものをやめるつもりです。訂正もできず、自分に合わせることもできません。お医者さんの診断の控えも、あなたの働きへのお礼も、消えます。",
+     "ja": "白紙商会は記録そのものをやめるつもりです。訂正もできず、自分に合わせることもできません。お医者さんの診断の控えも、あなたの働きへのお礼も消えます。",
      "ids": [
       "t0710",
       "t0706",
@@ -2208,7 +2208,7 @@
     },
     {
      "en": "We would {economize}, but at what cost? We would lose {drought} plans, {firework} nights, {dishwasher} orders, even the price of an {entrée}.",
-     "ja": "たしかに節約にはなります。でも、代わりに何を払うのでしょう。干ばつへの備えも、花火の夜も、食器洗い機の注文も、主菜の値段まで失うのです。",
+     "ja": "たしかに節約にはなります。でも代わりに何を払うのでしょう。干ばつへの備えも、花火の夜も、食器洗い機の注文も、主菜の値段まで失うのです。",
      "ids": [
       "t0713",
       "t0712",
@@ -2219,7 +2219,7 @@
     },
     {
      "en": "{Ideally}, every house comes: the {gardener}, the {freight} worker, and the man who can {fry} fish in a {gallon} of oil.",
-     "ja": "理想的には、どの家からも来てください。庭師も、運送の働き手も、1ガロンの油で魚を揚げられる人も。",
+     "ja": "理想的にはどの家からも来てください。庭師も運送の働き手も、1ガロンの油で魚を揚げられる人も。",
      "ids": [
       "t0720",
       "t0719",
@@ -2230,7 +2230,7 @@
     },
     {
      "en": "Please read the {introductory} part, {ma'am}; this is not {junk}. Room may be {insufficient}, so come early; it is free, all {inclusive}.",
-     "ja": "奥様、まず導入部分を読んでください。これはがらくたではありません。会場が手狭かもしれないので、早めに来てください。すべて込みで無料です。",
+     "ja": "奥様、まず導入部分を読んでください。これはがらくたではありません。会場が手狭かもしれないので早めに来てください。すべて込みで無料です。",
      "ids": [
       "t0723",
       "t0725",
@@ -2250,7 +2250,7 @@
    "lines": [
     {
      "en": "The room is {noisy}; {pasta} arrives in a {pan}. Tsumugi delivers a {parcel}; bicycle {mileage} is high after a week of deliveries.",
-     "ja": "部屋は騒がしく、パスタが鍋ごと運ばれてくる。ツムギが小包を届ける。一週間の配達で、自転車の走行距離は大きく伸びている。",
+     "ja": "部屋は騒がしく、パスタが鍋ごと運ばれてくる。ツムギが小包を届ける。一週間の配達で自転車の走行距離は大きく伸びている。",
      "ids": [
       "t0727",
       "t0730",
@@ -2272,7 +2272,7 @@
     },
     {
      "en": "Tsumugi, in her {scarf}, speaks for the first time: 'These notes are a {reminder}, not a {rumor}. Blank paper won't {relieve} a {seaside} town.'",
-     "ja": "スカーフを巻いたツムギが、初めて発言する。「この記録はうわさではなく、思い出させるためのものです。白紙では、海辺の町は楽になりません。」",
+     "ja": "スカーフを巻いたツムギが初めて発言する。「この記録はうわさではなく、思い出させるためのものです。白紙では海辺の町は楽になりません」",
      "ids": [
       "t0739",
       "t0737",
@@ -2283,7 +2283,7 @@
     },
     {
      "en": "Goro, who came {specially}, {spills} his juice: 'Will you {subtract} my {spouse} too?' The mayor {shortens} the talk: 'Prove the keeper did his duty.'",
-     "ja": "わざわざ来たゴローが、ジュースをこぼす。「うちの女房まで、引き算して消すのか」。町長は話を短く切る。「灯台守が務めを果たしたと、証明しなさい」。",
+     "ja": "わざわざ来たゴローがジュースをこぼす。「うちの女房まで引き算して消すのか」。町長は話を短く切る。「灯台守が務めを果たしたと証明しなさい」",
      "ids": [
       "t0742",
       "t0743",
@@ -2314,7 +2314,7 @@
    "lines": [
     {
      "en": "Fog {advisory}; guest {asleep} at noon. {Authentic} bread from the {bakery} and a {carton} of milk wait outside.",
-     "ja": "霧の勧告あり。客は昼になっても眠っている。パン屋から届いた本格的なパンと牛乳の紙パックが、戸口で待っている。",
+     "ja": "霧の勧告あり。客は昼になっても眠っている。パン屋から届いた本格的なパンと牛乳の紙パックが戸口で待っている。",
      "ids": [
       "t0751",
       "t0752",
@@ -2336,7 +2336,7 @@
     },
     {
      "en": "Each {disagreement} with him is blank by the next day, to our {disappointment}. Our {courtesy} and {creativity} only {dissatisfy} him.",
-     "ja": "客ともめたことを書いても、次の日には白紙になっている。残念だ。こちらの厚意も工夫も、かえって客を不満にさせる。",
+     "ja": "客ともめたことを書いても次の日には白紙になっている。残念だ。こちらの厚意も工夫もかえって客を不満にさせる。",
      "ids": [
       "t0763",
       "t0764",
@@ -2347,7 +2347,7 @@
     },
     {
      "en": "School {faculty} found their stay {enjoyable}; their {favorable} comments vanished. Tsumugi and the {foreman} copied remaining records for the {forum}.",
-     "ja": "学校の教職員は滞在を楽しんだが、好意的な感想は消えた。ツムギと現場監督は、フォーラムのために残った記録を写した。",
+     "ja": "学校の教職員は滞在を楽しんだが、好意的な感想は消えた。ツムギと現場監督はフォーラムのために残った記録を写した。",
      "ids": [
       "t0767",
       "t0766",
@@ -2358,7 +2358,7 @@
     },
     {
      "en": "As {founder} of Blank & Co., he never needs to {fundraise}, he says. He calls poster {graphics} {hazardous}; keep a {handy} lamp.",
-     "ja": "白紙商会の創業者なので、募金を集める必要などないそうだ。ポスターの絵柄まで「危険」と呼ぶ。手近なランプを置いておくこと。",
+     "ja": "白紙商会の創業者なので募金を集める必要などないそうだ。ポスターの絵柄まで「危険」と呼ぶ。手近なランプを置いておくこと。",
      "ids": [
       "t0771",
       "t0772",
@@ -2378,7 +2378,7 @@
    "lines": [
     {
      "en": "Our booking {pad} is blank, and a {nationwide} group in {healthcare} came without a word. Their {influential} leader says it is the {humidity}.",
-     "ja": "予約のメモ帳が白紙になり、医療に携わる全国規模の団体が、何の知らせもなく着きました。影響力のある団長は、湿気のせいだと言っています。",
+     "ja": "予約のメモ帳が白紙になり、医療に携わる全国規模の団体が何の知らせもなく着きました。影響力のある団長は湿気のせいだと言っています。",
      "ids": [
       "t0780",
       "t0779",
@@ -2389,7 +2389,7 @@
     },
     {
      "en": "To {paraphrase} Hatori: read it or lose it. Send each room {placement} by {postal} letter; keep our {renter} Mr. Blank out of the {publicity}.",
-     "ja": "ハトリさんの言葉を言い換えるなら、「読まなければ、失う」。部屋の割り振りは、一つずつ郵便の手紙で知らせること。借り主のミスター・ブランクは、当館の宣伝に出さないこと。",
+     "ja": "ハトリさんの言葉を言い換えるなら「読まなければ失う」。部屋の割り振りは一つずつ郵便の手紙で知らせること。借り主のミスター・ブランクは当館の宣伝に出さないこと。",
      "ids": [
       "t0781",
       "t0782",
@@ -2400,7 +2400,7 @@
     },
     {
      "en": "The {repairperson} has {repeatedly} fixed the signs on the {restroom} by the {spa}, but the words leave {silently} each night.",
-     "ja": "修理の人が、スパのそばの化粧室の表示を何度も直してくれましたが、言葉は毎晩、音もなく消えていきます。",
+     "ja": "修理の人がスパのそばの化粧室の表示を何度も直してくれましたが、言葉は毎晩音もなく消えていきます。",
      "ids": [
       "t0786",
       "t0787",
@@ -2411,7 +2411,7 @@
     },
     {
      "en": "To {streamline} the desk, print the {spreadsheet} and use a {stapler}. The bank {teller} says white paper money is up {substantially}.",
-     "ja": "フロント業務を合理化するため、表計算シートを印刷して、ホッチキスで留めること。銀行の窓口係によると、白い紙のお金が大幅に増えているそうです。",
+     "ja": "フロント業務を合理化するため、表計算シートを印刷してホッチキスで留めること。銀行の窓口係によると、白い紙のお金が大幅に増えているそうです。",
      "ids": [
       "t0793",
       "t0791",
@@ -2422,7 +2422,7 @@
     },
     {
      "en": "Keep the {walkway} {tidy}. We need {toner} {urgently} to print the old crew names, and I will pay each {toll} for them.",
-     "ja": "通路はきれいにしておくこと。昔の乗組員の名前を印刷するため、トナーが至急必要です。あの人たちの通行料は、すべて私が払います。",
+     "ja": "通路はきれいにしておくこと。昔の乗組員の名前を印刷するためトナーが至急必要です。あの人たちの通行料はすべて私が払います。",
      "ids": [
       "t0800",
       "t0796",
@@ -2442,7 +2442,7 @@
    "lines": [
     {
      "en": "We {absorb} the cost of tours with {antiques} and coffee {beans}. We will {administer} refunds; our funds are still {ample}.",
-     "ja": "骨董品とコーヒー豆のツアーは、費用を当社がかぶります。返金もいたします。資金は、まだたっぷりあります。",
+     "ja": "骨董品とコーヒー豆のツアーは費用を当社がかぶります。返金もいたします。資金はまだたっぷりあります。",
      "ids": [
       "t0801",
       "t0804",
@@ -2464,7 +2464,7 @@
     },
     {
      "en": "{Contrary} to reports, {congestion} continues: another {contradiction}. Our ticket {distributor} found her {diploma} blank too.",
-     "ja": "報告に反して、混雑は続いています。また一つ矛盾が見つかりました。当社の切符の流通業者は、自分の卒業証書も白紙になっていたそうです。",
+     "ja": "報告に反して混雑は続いています。また一つ矛盾が見つかりました。当社の切符の流通業者は、自分の卒業証書も白紙になっていたそうです。",
      "ids": [
       "t0813",
       "t0811",
@@ -2475,7 +2475,7 @@
     },
     {
      "en": "Guests can {dive} to see {exotic} fish on our {environmentally} safe tour. No one comes, so our {energetic} guide checks the {escalator} all day.",
-     "ja": "環境にやさしいツアーでは、海に飛び込んで珍しい魚が見られます。でも、だれも来ません。元気なガイドは、一日じゅうエスカレーターを点検しています。",
+     "ja": "環境にやさしいツアーでは、海に飛び込んで珍しい魚が見られます。でもだれも来ません。元気なガイドは一日じゅうエスカレーターを点検しています。",
      "ids": [
       "t0816",
       "t0820",
@@ -2486,7 +2486,7 @@
     },
     {
      "en": "We are {hesitant} to give {guidance} or a {generalization}. But each card had {gum} on it, from a man in paper, not {fabric}.",
-     "ja": "軽々しい助言や一般論は控えます。ただ、どのカードにもガムがついていました。布ではなく、紙を着た男から来たカードです。",
+     "ja": "軽々しい助言や一般論は控えます。ただ、どのカードにもガムがついていました。布ではなく紙を着た男から来たカードです。",
      "ids": [
       "t0825",
       "t0823",
@@ -2506,7 +2506,7 @@
    "lines": [
     {
      "en": "Late trains are an {indicator} of fog; a {junior} clerk will help you {individually}. {Likewise}, please change your {lifestyle}: leave home early.",
-     "ja": "列車の遅れは、霧が近いしるしです。若手の駅員が一人ずつご案内します。皆さまも、暮らしを少し変えて、早めにお出かけください。",
+     "ja": "列車の遅れは霧が近いしるしです。若手の駅員が一人ずつご案内します。皆さまも暮らしを少し変えて早めにお出かけください。",
      "ids": [
       "t0826",
       "t0828",
@@ -2517,7 +2517,7 @@
     },
     {
      "en": "An {organizational} issue put the {orchestra} and a {physics} teacher on one train. {Morale} is low, but with that sound, the {outlook} is good.",
-     "ja": "手違いで、オーケストラと物理の先生が同じ列車に乗りました。駅員の士気は低いですが、にぎやかなので、見通しは明るいです。",
+     "ja": "手違いでオーケストラと物理の先生が同じ列車に乗りました。駅員の士気は低いですが、にぎやかなので見通しは明るいです。",
      "ids": [
       "t0833",
       "t0832",
@@ -2528,7 +2528,7 @@
     },
     {
      "en": "The timetable on the {pole} is a {puzzle}; people still give it a {reflexive} look. {Snowy} trains are late: try the hotel {steak}.",
-     "ja": "柱の時刻表は、いまやパズルです。それでも皆さん、つい見てしまいます。雪をかぶった列車は遅れています。ホテルのステーキをどうぞ。",
+     "ja": "柱の時刻表はいまやパズルです。それでも皆さんつい見てしまいます。雪をかぶった列車は遅れています。ホテルのステーキをどうぞ。",
      "ids": [
       "t0836",
       "t0837",
@@ -2539,7 +2539,7 @@
     },
     {
      "en": "With {telecommunication} down, red {stickers} show late trains. This is {uncomfortable}, so a quiet room is a free {amenity}; we post {timely} news.",
-     "ja": "通信が止まっているので、遅れは赤いステッカーで示します。ご不便なので、静かな部屋を無料で用意しました。知らせは、そのつど貼り出します。",
+     "ja": "通信が止まっているので、遅れは赤いステッカーで示します。ご不便なので静かな部屋を無料で用意しました。知らせはそのつど貼り出します。",
      "ids": [
       "t0842",
       "t0841",
@@ -2550,7 +2550,7 @@
     },
     {
      "en": "Yosuga Maru crew: a {barbecue} will {await} you at the hotel, {approximate} time eight. {Beginners} in {biology}: meet at the gate.",
-     "ja": "ヨスガ丸の乗組員の皆さま：ホテルでバーベキューがお待ちしています。開始はおよそ8時。生物学の初心者の皆さんは、門に集まってください。",
+     "ja": "ヨスガ丸の乗組員の皆さま：ホテルでバーベキューがお待ちしています。開始はおよそ8時。生物学の初心者の皆さんは門に集まってください。",
      "ids": [
       "t0848",
       "t0847",
@@ -2570,7 +2570,7 @@
    "lines": [
     {
      "en": "Hatori, as {chairperson} of our {charitable} crew group, I need help. My {checkup} went well; I have my {blanket} and {cooler}.",
-     "ja": "ハトリへ。慈善活動をする乗組員の会の議長として、頼みがある。健康診断は合格だった。毛布とクーラーボックスも、もう積んだ。",
+     "ja": "ハトリへ。慈善活動をする乗組員の会の議長として頼みがある。健康診断は合格だった。毛布とクーラーボックスももう積んだ。",
      "ids": [
       "t0852",
       "t0853",
@@ -2581,7 +2581,7 @@
     },
     {
      "en": "My car {dealership} stands by the {crane}. A stranger told my {dependable} crew to {dispose} of letters and {disconnect} their phones.",
-     "ja": "私の自動車販売店はクレーンのそばにある。見知らぬ男が、信頼できる乗組員たちに手紙を処分し、電話の接続を切るよう言った。",
+     "ja": "私の自動車販売店はクレーンのそばにある。見知らぬ男が、信頼できる乗組員たちに手紙を処分し電話の接続を切るよう言った。",
      "ids": [
       "t0857",
       "t0856",
@@ -2603,7 +2603,7 @@
     },
     {
      "en": "My men work {internationally}, so a {messenger} like Tsumugi is {invaluable}. My {habitual} place for crew names is a {paperback}.",
-     "ja": "皆いまは世界各地で働いているから、ツムギのような配達員は何より貴重だ。乗組員の名前は、いつものように、ペーパーバックにはさんである。",
+     "ja": "皆いまは世界各地で働いているから、ツムギのような配達員は何より貴重だ。乗組員の名前はいつものようにペーパーバックにはさんである。",
      "ids": [
       "t0867",
       "t0869",
@@ -2614,7 +2614,7 @@
     },
     {
      "en": "{Reproduce} vanished invitations; {staple} names onto copies; my {rebate} covers costs. {Spray} them with wax before the damage {recurs}.",
-     "ja": "消えた招待状を複製し、名前を書いた紙を写しにホチキスで留めてほしい。費用は私の割戻金で払う。被害が再発する前に、蝋を吹きつけてくれ。",
+     "ja": "消えた招待状を複製し、名前を書いた紙を写しにホチキスで留めてほしい。費用は私の割戻金で払う。被害が再発する前に蝋を吹きつけてくれ。",
      "ids": [
       "t0873",
       "t0875",
@@ -2634,7 +2634,7 @@
    "lines": [
     {
      "en": "I was a {teen} that night; I still see that {stripe} of light. No {strategic} offer can {tempt} me; my {timer} is set.",
-     "ja": "あの夜、おれは十代だった。一本のしまのような光が、今も目に浮かぶ。どんなうまい誘いにも乗らない。タイマーは、もう合わせた。",
+     "ja": "あの夜、おれは十代だった。一本のしまのような光が今も目に浮かぶ。どんなうまい誘いにも乗らない。タイマーはもう合わせた。",
      "ids": [
       "t0878",
       "t0877",
@@ -2645,7 +2645,7 @@
     },
     {
      "en": "I will {vacate} my room for a week and {wisely} bring little to {unload}. A {whale} came {unusually} near: a good sign.",
-     "ja": "一週間、部屋を引き払う。荷降ろしが楽なよう、持ち物は賢く減らした。クジラが、いつになく近くまで来た。いいしるしだ。",
+     "ja": "一週間、部屋を引き払う。荷降ろしが楽なよう持ち物は賢く減らした。クジラがいつになく近くまで来た。いいしるしだ。",
      "ids": [
       "t0883",
       "t0885",
@@ -2656,7 +2656,7 @@
     },
     {
      "en": "Once an {amateur}, I now draw {architectural} plans for an {ambassador}. One last thing to {attain}: thank the man who let me start {anew}.",
-     "ja": "素人だったおれも、今は大使の家の設計図を描く。最後に果たしたいことが一つ。新しく始めさせてくれたあの人に、礼を言うことだ。",
+     "ja": "素人だったおれも今は大使の家の設計図を描く。最後に果たしたいことが一つ。新しく始めさせてくれたあの人に礼を言うことだ。",
      "ids": [
       "t0886",
       "t0889",
@@ -2667,7 +2667,7 @@
     },
     {
      "en": "I have the {blueprint} of our deck light {circuit}, with its one {bug}. Be {cautious}: a man in white gave my son a {balloon}.",
-     "ja": "甲板の灯の回路の設計図を、今も持っている。バグが一つある、あの図だ。気をつけて。白い服の男が、息子に風船をくれた。",
+     "ja": "甲板の灯の回路の設計図を今も持っている。バグが一つある、あの図だ。気をつけて。白い服の男が息子に風船をくれた。",
      "ids": [
       "t0892",
       "t0895",
@@ -2678,7 +2678,7 @@
     },
     {
      "en": "As a {counselor}, I {convey} hope: that broken power {cord} never stopped him. {Commerce} is slow, but I will come and {clap}.",
-     "ja": "カウンセラーとして、希望を伝えたい。電源コードが切れても、あの人はやめなかった。商売は不景気だが、拍手をしに行く。",
+     "ja": "カウンセラーとして希望を伝えたい。電源コードが切れてもあの人はやめなかった。商売は不景気だが、拍手をしに行く。",
      "ids": [
       "t0900",
       "t0898",
@@ -2698,7 +2698,7 @@
    "lines": [
     {
      "en": "Take payment by direct {debit}; fix your {delicate} doors. Your {dependence} on words is a {distraction}; {downsize} your staff.",
-     "ja": "支払いは口座からの引き落としで。壊れやすい戸を直せ。君たちの言葉への依存は、気を散らすだけだ。人員を削減したまえ。",
+     "ja": "支払いは口座からの引き落としで。壊れやすい戸を直せ。君たちの言葉への依存は気を散らすだけだ。人員を削減したまえ。",
      "ids": [
       "t0901",
       "t0902",
@@ -2709,7 +2709,7 @@
     },
     {
      "en": "The crew downstairs have feet like an {elephant} and too much {enthusiasm}. A boat {enthusiast} comes to my door; your {flexibility} is {evident}.",
-     "ja": "階下の乗組員たちは象のような足で、熱意がありすぎる。船の愛好家が、私の戸口まで来る。君たちの柔軟さは、よくわかった。",
+     "ja": "階下の乗組員たちは象のような足で、熱意がありすぎる。船の愛好家が私の戸口まで来る。君たちの柔軟さはよくわかった。",
      "ids": [
       "t0906",
       "t0907",
@@ -2720,7 +2720,7 @@
     },
     {
      "en": "People on {flextime} use the {hallway}, and the {generator} runs all night. {Fortunately}, I can stand that, but not talk of a {freighter}.",
-     "ja": "フレックス制の人たちが廊下を使い、発電機が夜通し動いている。幸い、それには耐えられる。だが、貨物船の話には耐えられない。",
+     "ja": "フレックス制の人たちが廊下を使い、発電機が夜通し動いている。幸いそれには耐えられる。だが貨物船の話には耐えられない。",
      "ids": [
       "t0911",
       "t0915",
@@ -2731,7 +2731,7 @@
     },
     {
      "en": "No {hamburger}. Every {homeowner} holds my card, so it is {imperative} guests do not {inflate} an old story into a {hazard}.",
-     "ja": "ハンバーガーは要らない。家の持ち主はみな私のカードを持っている。だから、客たちが古い話を膨らませて危険なものにしないことが、絶対に必要だ。",
+     "ja": "ハンバーガーは要らない。家の持ち主はみな私のカードを持っている。だから客たちが古い話を膨らませて危険なものにしないことが絶対に必要だ。",
      "ids": [
       "t0916",
       "t0918",
@@ -2742,7 +2742,7 @@
     },
     {
      "en": "I once had to {memorize} a report about myself. No {lecturer} or {merchant} can {insert} truth into it, so words are not {meaningful}.",
-     "ja": "私はかつて、自分について書かれた報告書を暗記させられた。講演者にも商店主にも、そこへ真実を差し込むことはできない。だから、言葉に意味などない。",
+     "ja": "私はかつて自分について書かれた報告書を暗記させられた。講演者にも商店主にも、そこへ真実を差し込むことはできない。だから言葉に意味などない。",
      "ids": [
       "t0924",
       "t0922",
@@ -2762,7 +2762,7 @@
    "lines": [
     {
      "en": "Our {petition} needs no {modification}: each {occupant} heard Nagi describe carrying oil uphill. I helped {oversee} the meeting; Sora did not {overcharge}.",
-     "ja": "請願に修正は要りません。滞在者の全員が、灯台守が油を坂の上へ運んだ話を、ナギ船長から聞きました。会の進行はわたしが手伝い、ソラさんは高い料金を取りませんでした。",
+     "ja": "請願に修正は要りません。滞在者の全員が、灯台守が油を坂の上へ運んだ話をナギ船長から聞きました。会の進行はわたしが手伝い、ソラさんは高い料金を取りませんでした。",
      "ids": [
       "t0930",
       "t0926",
@@ -2773,7 +2773,7 @@
     },
     {
      "en": "Children ate {popcorn} on {pillows} beside {pottery} lamps. Aoi will {publicize} the testimony; Kiri recorded it {professionally}: the keeper lit the fire.",
-     "ja": "子どもたちは陶器のランプのそばで、枕に座ってポップコーンを食べました。アオイさんが証言を広めます。キリさんはプロらしい手際で記録しました。火をたいたのは灯台守だったのです。",
+     "ja": "子どもたちは陶器のランプのそばで枕に座ってポップコーンを食べました。アオイさんが証言を広めます。キリさんはプロらしい手際で記録しました。火をたいたのは灯台守だったのです。",
      "ids": [
       "t0932",
       "t0931",
@@ -2784,7 +2784,7 @@
     },
     {
      "en": "\"To {redecorate} parade floats, officials cut {refinery} orders; no {ray} remained.\" Kiri clicked to {refresh} the record; his {refundable} ticket could wait.",
-     "ja": "「パレードの山車を飾るため、役人たちは製油所への注文を減らした。光は、一筋も残らなかった」。キリさんは記録を読み込み直しました。払い戻しのきく切符のことは、後回しです。",
+     "ja": "「パレードの山車を飾るため、役人たちは製油所への注文を減らした。光は一筋も残らなかった」。キリさんは記録を読み込み直しました。払い戻しのきく切符のことは後回しです。",
      "ids": [
       "t0937",
       "t0938",
@@ -2795,7 +2795,7 @@
     },
     {
      "en": "\"That winter, even the {sewer} froze, and {reluctant} children had to {skate}. His {reliability} never failed: he carried oil without {reimbursement}.\"",
-     "ja": "「あの冬は下水まで凍り、気乗りしない子どもたちも、スケートで歩くしかなかった。それでも、彼は頼りになった。払い戻しもないのに、自分で油を運んだのだ」。",
+     "ja": "「あの冬は下水まで凍り、気乗りしない子どもたちもスケートで歩くしかなかった。それでも彼は頼りになった。払い戻しもないのに自分で油を運んだのだ」",
      "ids": [
       "t0944",
       "t0943",
@@ -2826,7 +2826,7 @@
    "lines": [
     {
      "en": "Before the {thunderstorm}, {waive} my bill or accept {unused} paper. Do not {transmit} my name; no {transmission} is safe.",
-     "ja": "雷雨の前に、勘定を免除するか、未使用の紙を受け取ってくれ。私の名前を送信しないこと。安全な伝送手段などない。",
+     "ja": "雷雨の前に、勘定を免除するか未使用の紙を受け取ってくれ。私の名前を送信しないこと。安全な伝送手段などない。",
      "ids": [
       "t0951",
       "t0955",
@@ -2837,7 +2837,7 @@
     },
     {
      "en": "Give the {baker} these {yen} for her bread. {Additionally}, you gave me no {affirmative} word, so I will not {activate} your card.",
-     "ja": "このお金をパン屋に渡してくれ。パンの代金だ。それから、君は私に一度も「はい」と言わなかった。だから、君のカードは有効にしない。",
+     "ja": "このお金をパン屋に渡してくれ。パンの代金だ。それから、君は私に一度も「はい」と言わなかった。だから君のカードは有効にしない。",
      "ids": [
       "t0960",
       "t0956",
@@ -2848,7 +2848,7 @@
     },
     {
      "en": "You {brainstorm} with the post office, but that {collaboration} will not open my {cage}. Then the {cinema} and each {condominium} go blank.",
-     "ja": "君たちは郵便局と知恵を出し合っているが、その協働で私の檻は開かない。そうして、映画館も、どのマンションも白紙になる。",
+     "ja": "君たちは郵便局と知恵を出し合っているが、その協働で私の檻は開かない。そうして映画館もどのマンションも白紙になる。",
      "ids": [
       "t0961",
       "t0964",
@@ -2870,7 +2870,7 @@
     },
     {
      "en": "Do not {dispatch} anyone to the cape; its one {drawback} is a {dull} table without her bread. Divide it {evenly} and live {economically}.",
-     "ja": "岬へは、だれもよこすな。あそこの欠点は一つ、彼女のパンのない退屈な食卓だ。パンは均等に分けて、つつましく暮らすがいい。",
+     "ja": "岬へはだれもよこすな。あそこの欠点は一つ、彼女のパンのない退屈な食卓だ。パンは均等に分けてつつましく暮らすがいい。",
      "ids": [
       "t0971",
       "t0972",
@@ -2890,7 +2890,7 @@
    "lines": [
     {
      "en": "{Exclusively} for you: this is no {farewell}, despite my {fatigue}. I kept silent for twenty {fiscal} years; your {excellence} ended that.",
-     "ja": "君だけに書く。疲れてはいるが、別れの手紙ではない。わたしは20年間、黙っていた。それを終わらせたのは、君の見事な働きだ。",
+     "ja": "君だけに書く。疲れてはいるが別れの手紙ではない。わたしは20年間黙っていた。それを終わらせたのは君の見事な働きだ。",
      "ids": [
       "t0977",
       "t0978",
@@ -2901,7 +2901,7 @@
     },
     {
      "en": "The crew wrote thanks on a {flour} bag: nine {grams}, the one letter our {fleet} never delivered. I {formally} sealed it; then came {fog}.",
-     "ja": "乗組員は、小麦粉の袋にお礼を書いた。重さ9グラム。うちの局が、ただ一通、届けられなかった手紙だ。正式に封をした晩、霧が来た。",
+     "ja": "乗組員は小麦粉の袋にお礼を書いた。重さ9グラム。うちの局がただ一通、届けられなかった手紙だ。正式に封をした晩、霧が来た。",
      "ids": [
       "t0982",
       "t0985",
@@ -2912,7 +2912,7 @@
     },
     {
      "en": "It is in the bottom drawer by the {heater}, under the {handbook}. Wear a {helmet}, but no {headphones}: lost {hikers} may call you.",
-     "ja": "一番下の引き出し、ヒーターのわき、手引きの下だ。ヘルメットをかぶり、ヘッドホンは外しなさい。霧に迷った人が、呼ぶかもしれない。",
+     "ja": "一番下の引き出し、ヒーターのわき、手引きの下だ。ヘルメットをかぶり、ヘッドホンは外しなさい。霧に迷った人が呼ぶかもしれない。",
      "ids": [
       "t0988",
       "t0986",
@@ -2923,7 +2923,7 @@
     },
     {
      "en": "{Loyalty} to Shirase kept me quiet: he wanted no words. Under my {lighter}, Furo hatched {loudly} from that wax, {homeless} beside our {microwave}.",
-     "ja": "「言葉はもう要らない」と言ったシラセに、わたしは忠実すぎた。フウロウは、ライターで溶かしたあの蝋から、大声で生まれた。電子レンジのわきの、家のない鳥だ。",
+     "ja": "「言葉はもう要らない」と言ったシラセに、わたしは忠実すぎた。フウロウは、ライターで溶かしたあの蝋から大声で生まれた。電子レンジのわきの、家のない鳥だ。",
      "ids": [
       "t0994",
       "t0992",
@@ -2934,7 +2934,7 @@
     },
     {
      "en": "Let no one {misidentify} him again. Put on a {neat} {outfit}: by my {nomination}, you {officially} carry the one letter I could not.",
-     "ja": "もうだれにも、あの人を見誤らせてはいけない。身なりを整えなさい。わたしの推薦だ。わたしに届けられなかった一通を、君が正式に届けるのだ。",
+     "ja": "もうだれにもあの人を見誤らせてはいけない。身なりを整えなさい。わたしの推薦だ。わたしに届けられなかった一通を、君が正式に届けるのだ。",
      "ids": [
       "t0996",
       "t0997",
@@ -2965,7 +2965,7 @@
     },
     {
      "en": "The crew {reunion} will {resume}, with {seafood}, when you return. New lamps won't {revolutionize} the path, but may {reassure} you.",
-     "ja": "乗組員の同窓会は、あなたが戻ったら、魚介のごちそうで再開します。新しい街灯で道は変わりませんが、少しは心強いはずです。",
+     "ja": "乗組員の同窓会は、あなたが戻ったら魚介のごちそうで再開します。新しい街灯で道は変わりませんが、少しは心強いはずです。",
      "ids": [
       "t1008",
       "t1007",
@@ -2976,7 +2976,7 @@
     },
     {
      "en": "Red stones {signify} danger; visitors cannot {sue} over weather cancellations. Ships {steer} offshore; enjoy {superb} views during booked {slots}.",
-     "ja": "赤い石は危険のしるしです。天気で中止になっても、訴えることはできません。船は沖へ舵を取ります。ご予約の時間に、見事な眺めをどうぞ。",
+     "ja": "赤い石は危険のしるしです。天気で中止になっても訴えることはできません。船は沖へ舵を取ります。ご予約の時間に見事な眺めをどうぞ。",
      "ids": [
       "t1011",
       "t1014",
@@ -2987,7 +2987,7 @@
     },
     {
      "en": "{Traditionally} the lamp is on by six; no work is {underway}. Nights bring a {violin}, then a {tremendous}, {unpleasant} tearing of paper.",
-     "ja": "昔からの習わしでは、灯は6時までにともります。今は、だれもともしません。夜になるとバイオリンが聞こえ、そのあと、紙を破るすさまじく不快な音がします。",
+     "ja": "昔からの習わしでは灯は6時までにともります。今はだれもともしません。夜になるとバイオリンが聞こえ、そのあと紙を破るすさまじく不快な音がします。",
      "ids": [
       "t1016",
       "t1018",
@@ -2998,7 +2998,7 @@
     },
     {
      "en": "A lamp is {advisable}, as no {adapter} works up there. The lighthouse {archive} is {worthwhile}, and the clinic {ward} is open all night.",
-     "ja": "明かりを持って行くのが賢明です。上では、どのアダプターも使えません。灯台の保存庫は見る価値があります。診療所の病室は、夜通しあいています。",
+     "ja": "明かりを持って行くのが賢明です。上ではどのアダプターも使えません。灯台の保存庫は見る価値があります。診療所の病室は夜通しあいています。",
      "ids": [
       "t1024",
       "t1023",
@@ -3018,7 +3018,7 @@
    "lines": [
     {
      "en": "The town {auditor} came up in office {attire} and {athletic} shoes. I gave my {assurance}: the {artistic} old lamp works.",
-     "ja": "町の監査人が、仕事着に運動靴という格好で上がってきた。私は、芸術的な古い灯は正常に動くと確約した。",
+     "ja": "町の監査人が仕事着に運動靴という格好で上がってきた。私は、芸術的な古い灯は正常に動くと確約した。",
      "ids": [
       "t1030",
       "t1029",
@@ -3029,7 +3029,7 @@
     },
     {
      "en": "He talked of {bankruptcy} and will {circulate} a plan to buy oil in {bulk}. He even checked my {butter} to the {centimeter}.",
-     "ja": "彼は破産の話をして、油を大口で買う計画を回覧するという。私のバターまで、1センチ単位で確かめていった。",
+     "ja": "彼は破産の話をして、油を大口で買う計画を回覧するという。私のバターまで1センチ単位で確かめていった。",
      "ids": [
       "t1031",
       "t1035",
@@ -3051,7 +3051,7 @@
     },
     {
      "en": "In a fire, {evacuate} by the ladder {embedded} in the tower. At night: a {cushion}, a {dose} of cough medicine, the fog {drum}.",
-     "ja": "火事のときは、塔に埋め込んだはしごで避難すること。夜：クッション、せき止めの薬1回分、霧のときに打つ太鼓。",
+     "ja": "火事のときは塔に埋め込んだはしごで避難すること。夜：クッション、せき止めの薬1回分、霧のときに打つ太鼓。",
      "ids": [
       "t1045",
       "t1044",
@@ -3062,7 +3062,7 @@
     },
     {
      "en": "The {extinguisher} has a {flaw}; {expedite} a new one. Oil prices {fluctuate}, but my {familiarity} with this sea says the lamp stays on.",
-     "ja": "消火器に不具合あり。新しいものを急ぐこと。油の値段は変動する。だが、この海をよく知る私には、灯はともし続けられるとわかる。",
+     "ja": "消火器に不具合あり。新しいものを急ぐこと。油の値段は変動する。だがこの海をよく知る私には、灯はともし続けられるとわかる。",
      "ids": [
       "t1047",
       "t1049",
@@ -3082,7 +3082,7 @@
    "lines": [
     {
      "en": "My lamp is more {fluent} than I, even in a {hurricane}. {Honestly}, I {housekeep} its room and think of its {hygiene} before mine.",
-     "ja": "私の灯は、ハリケーンの中でさえ、私より流暢に話す。正直に言うと、灯の部屋を清掃管理していて、自分より先に灯の衛生を考えてしまう。",
+     "ja": "私の灯は、ハリケーンの中でさえ私より流暢に話す。正直に言うと、灯の部屋を清掃管理していて、自分より先に灯の衛生を考えてしまう。",
      "ids": [
       "t1051",
       "t1054",
@@ -3104,7 +3104,7 @@
     },
     {
      "en": "Big or {needy}, every ship sees my lamp: its {merit}. I {overpay} at the market, but Mom likes her {lightweight} new {necklace}.",
-     "ja": "大きな船にも困窮した船にも、私の灯は見える。それがこの灯の優れた点だ。市場ではつい払い過ぎるが、母は軽い新しいネックレスを気に入ってくれた。",
+     "ja": "大きな船にも困窮した船にも私の灯は見える。それがこの灯の優れた点だ。市場ではつい払い過ぎるが、母は軽い新しいネックレスを気に入ってくれた。",
      "ids": [
       "t1064",
       "t1062",
@@ -3146,7 +3146,7 @@
    "lines": [
     {
      "en": "A {rider} brought the order: lamp out, no more oil {salespeople}. I put on {rubber} gloves, left my {rug}, and went to {retrieve} oil.",
-     "ja": "馬で来た使いが、命令を持ってきた。灯を消せ、油売りはもう来ない、と。わたしはゴム手袋をはめ、敷物を離れ、残った油を取りに行った。",
+     "ja": "馬で来た使いが命令を持ってきた。灯を消せ、油売りはもう来ない、と。わたしはゴム手袋をはめ、敷物を離れ、残った油を取りに行った。",
      "ids": [
       "t1077",
       "t1080",
@@ -3157,7 +3157,7 @@
     },
     {
      "en": "The wind changed {sharply}; under the {stereo}, a ship was calling. My {similarity} to a {spectator} ended there; I'll explain {someday}.",
-     "ja": "風が急に変わった。ステレオの音の下で、船が呼んでいた。観客のように眺めている時間は、そこで終わった。いつか、わけを話そう。",
+     "ja": "風が急に変わった。ステレオの音の下で船が呼んでいた。観客のように眺めている時間はそこで終わった。いつかわけを話そう。",
      "ids": [
       "t1081",
       "t1085",
@@ -3168,7 +3168,7 @@
     },
     {
      "en": "In the {storeroom}: tables, {tasty} bread, and two {suspicious} empty cans. No one would {subsidize} oil, but tables made a {terrific} fire.",
-     "ja": "物置には、テーブルと、うまいパンと、なぜか空の、怪しい油の缶が2つ。油代はだれも出してくれない。だが、テーブルはすばらしくよく燃えた。",
+     "ja": "物置には、テーブルと、うまいパンと、なぜか空の怪しい油の缶が2つ。油代はだれも出してくれない。だがテーブルはすばらしくよく燃えた。",
      "ids": [
       "t1086",
       "t1089",
@@ -3179,7 +3179,7 @@
     },
     {
      "en": "The last cans were {underground}, still {unpaid}. {Whoever} reads this: my {volleyball} days carried them up; by dawn, I needed a {wheelchair}.",
-     "ja": "最後の油の缶は、地下にあった。代金は未払いのままだ。これを読む人へ。バレーボールで鍛えた体が、それを上まで運んだ。夜明けには、車いすが要るほどだった。",
+     "ja": "最後の油の缶は地下にあった。代金は未払いのままだ。これを読む人へ。バレーボールで鍛えた体がそれを上まで運んだ。夜明けには車いすが要るほどだった。",
      "ids": [
       "t1091",
       "t1092",
@@ -3190,7 +3190,7 @@
     },
     {
      "en": "The fire took my {wool} coat: an {appetizer}. {Anyhow}, I hid the light three times, with {accuracy}; the ship turned, and every {wrinkle} burned.",
-     "ja": "火はまず、羊毛の上着を前菜に食べた。とにかく、わたしは正確に三度、光をさえぎった。船は向きを変えた。上着は、しわの一本まで燃えた。",
+     "ja": "火はまず羊毛の上着を前菜に食べた。とにかくわたしは正確に三度、光をさえぎった。船は向きを変えた。上着はしわの一本まで燃えた。",
      "ids": [
       "t1096",
       "t1100",
@@ -3210,7 +3210,7 @@
    "lines": [
     {
      "en": "In the {ballroom}, Mr. Tobe called the cut {beneficial}: an {audition} for mayor. No {arc} of light now; my {backpack} waits.",
-     "ja": "宴会場で、トベ氏は削減を有益だと言った。町長になるためのオーディションだ。光の弧はもうない。私のリュックが待っている。",
+     "ja": "宴会場でトベ氏は削減を有益だと言った。町長になるためのオーディションだ。光の弧はもうない。私のリュックが待っている。",
      "ids": [
       "t1104",
       "t1105",
@@ -3232,7 +3232,7 @@
     },
     {
      "en": "I sold {continental} goods on {consignment}, then worked at a {circus}. No {compliment} came; the paper keeps {copyright} on the word lazy.",
-     "ja": "大陸の品を委託で売り、そのあとはサーカスで働いた。ほめ言葉は、どこにもなかった。「怠け者」という言葉の著作権は、あの新聞が持っている。",
+     "ja": "大陸の品を委託で売り、そのあとはサーカスで働いた。ほめ言葉はどこにもなかった。「怠け者」という言葉の著作権はあの新聞が持っている。",
      "ids": [
       "t1114",
       "t1113",
@@ -3243,7 +3243,7 @@
     },
     {
      "en": "The {departmental} report followed me to the {countryside} to {devastate} me. On {desperate} nights, I wanted to {demolish} the town office.",
-     "ja": "部門の報告書は、私を壊滅させようと、田園地帯まで追ってきた。絶望に駆られる夜には、役場を取り壊したいと思った。",
+     "ja": "部門の報告書は、私を壊滅させようと田園地帯まで追ってきた。絶望に駆られる夜には役場を取り壊したいと思った。",
      "ids": [
       "t1118",
       "t1116",
@@ -3254,7 +3254,7 @@
     },
     {
      "en": "I tore its {diagnostic} {diagram}; each word was hard as {diamond}. The scraps hatched a silver bug to {disable} words that {disgusted} me.",
-     "ja": "報告書の図表を破いた。言葉は一つひとつ、ダイヤモンドのように硬かった。その切れ端から銀の虫がかえり、わたしを苦しめる言葉を、動けなくしていった。",
+     "ja": "報告書の図表を破いた。言葉は一つひとつダイヤモンドのように硬かった。その切れ端から銀の虫がかえり、わたしを苦しめる言葉を動けなくしていった。",
      "ids": [
       "t1121",
       "t1122",
@@ -3274,7 +3274,7 @@
    "lines": [
     {
      "en": "The {doorman} says paper will {elevate} this letter, so I won't send it {electronically}. Our {engagement}: you, me, and a {donut}, one day.",
-     "ja": "ドアマンは、紙に書けば手紙の格が上がると言う。だから、電子では送らない。約束しよう。いつか君たちとわたしと、ドーナツを1個はさんで話す。",
+     "ja": "ドアマンは、紙に書けば手紙の格が上がると言う。だから電子では送らない。約束しよう。いつか君たちとわたしと、ドーナツを1個はさんで話す。",
      "ids": [
       "t1127",
       "t1129",
@@ -3285,7 +3285,7 @@
     },
     {
      "en": "I {foster} silver bugs that eat words without a {fork}. {Enrollment} in Blank & Co. costs not one {euro}; who will {forbid} it?",
-     "ja": "わたしは、銀の虫を育てている。フォークもなしに、言葉を食べる虫だ。白紙商会への登録は、1ユーロもかからない。だれが止められる？",
+     "ja": "わたしは銀の虫を育てている。フォークもなしに言葉を食べる虫だ。白紙商会への登録は1ユーロもかからない。だれが止められる？",
      "ids": [
       "t1135",
       "t1134",
@@ -3296,7 +3296,7 @@
     },
     {
      "en": "I was {hardworking}, no {hacker}; those years were no {getaway}. {Gossip} spreads faster than truth, and I grew {impatient}.",
-     "ja": "わたしは、まじめに働いた。ハッカーではないし、あの年月は休暇でもなかった。うわさは、真実より速く広まる。わたしは、待ちきれなくなった。",
+     "ja": "わたしはまじめに働いた。ハッカーではないし、あの年月は休暇でもなかった。うわさは真実より速く広まる。わたしは待ちきれなくなった。",
      "ids": [
       "t1139",
       "t1138",
@@ -3307,7 +3307,7 @@
     },
     {
      "en": "No {indirect} words, no {interpreter}; my reasons are {irrelevant}. A child in {jeans} at the {intersection} asked my name, and I had none.",
-     "ja": "遠回しな言葉も、通訳も要らない。わたしの言い分など、もう関係ない。交差点で、ジーンズの子に名前を聞かれた。答えられる名前が、なかった。",
+     "ja": "遠回しな言葉も通訳も要らない。わたしの言い分などもう関係ない。交差点でジーンズの子に名前を聞かれた。答えられる名前がなかった。",
      "ids": [
       "t1141",
       "t1142",
@@ -3318,7 +3318,7 @@
     },
     {
      "en": "Your {journalism} made a {monument} of blame; only a beach {lifeguard} thanked me. I tear the {letterhead}; the {modem} goes dark.",
-     "ja": "新聞は、非難の記念碑を建てた。礼を言ってくれたのは、浜辺の監視員ひとりだけだ。便箋を破る。モデムの灯が、消える。",
+     "ja": "新聞は非難の記念碑を建てた。礼を言ってくれたのは浜辺の監視員ひとりだけだ。便箋を破る。モデムの灯が消える。",
      "ids": [
       "t1146",
       "t1150",
@@ -3338,7 +3338,7 @@
    "lines": [
     {
      "en": "Please {oblige}: this form will {obligate} you to end our contracts. Each small {occurrence} was a {mosquito}, until our town was not {operational}.",
-     "ja": "お受け取りください。この届けで、商会には契約を終わらせる義務が生じます。小さな白紙は、はじめは蚊ほどのことでした。気づけば、町が止まっていました。",
+     "ja": "お受け取りください。この届けで、商会には契約を終わらせる義務が生じます。小さな白紙は、はじめは蚊ほどのことでした。気づけば町が止まっていました。",
      "ids": [
       "t1153",
       "t1152",
@@ -3349,7 +3349,7 @@
     },
     {
      "en": "A {paralegal} checked this form in the {outage}. Blank papers {overcrowd} our tables; even {pepper} cans are {partially} blank.",
-     "ja": "停電のあいだに、弁護士助手がこの用紙を確かめてくれた。白紙がテーブルの上にあふれている。こしょうの缶の表示まで、一部が消えている。",
+     "ja": "停電のあいだに弁護士助手がこの用紙を確かめてくれた。白紙がテーブルの上にあふれている。こしょうの缶の表示まで一部が消えている。",
      "ids": [
       "t1158",
       "t1156",
@@ -3360,7 +3360,7 @@
     },
     {
      "en": "We keep our debts and our thanks {permanently}. People who {plow}, {railway} men, and Riku in a {raincoat} signed; send any {query} here.",
-     "ja": "私たちは、つけも感謝も、ずっと残しておく。畑を耕す人も、鉄道の人も、レインコートのリクも署名した。質問はこちらへ。",
+     "ja": "私たちはつけも感謝もずっと残しておく。畑を耕す人も鉄道の人も、レインコートのリクも署名した。質問はこちらへ。",
      "ids": [
       "t1161",
       "t1162",
@@ -3371,7 +3371,7 @@
     },
     {
      "en": "Blank paper offered {relaxation}, but we will not {reconsider}. We will {redesign} our signs and practice each word: {repetition}, then {rehearsal}.",
-     "ja": "白紙は、気楽でした。でも、考え直しはしません。看板を作り直し、一語ずつ声に出して稽古します。くり返して、くり返して、それからリハーサル。",
+     "ja": "白紙は気楽でした。でも考え直しはしません。看板を作り直し、一語ずつ声に出して稽古します。くり返して、くり返して、それからリハーサル。",
      "ids": [
       "t1169",
       "t1166",
@@ -3382,7 +3382,7 @@
     },
     {
      "en": "This is {serial} number one, signed at the {salon}. We need no {retreat} to decide: even by {satellite}, our {scenery} is back.",
-     "ja": "この届けは、通し番号1番。美容院で署名しました。決めるのに、合宿は要りません。衛星から見ても、わたしたちの景色は戻っています。",
+     "ja": "この届けは通し番号1番。美容院で署名しました。決めるのに合宿は要りません。衛星から見ても、わたしたちの景色は戻っています。",
      "ids": [
       "t1175",
       "t1172",
@@ -3413,7 +3413,7 @@
     },
     {
      "en": "Once a {stockbroker}, I loved the {thrill} of cuts. {Thirsty}, I signed the report on a {tablecloth}, on clean {tile}, far from the cape.",
-     "ja": "株の仲買人だったわたしは、削ることのスリルが好きでした。のどの渇いた夜、岬から遠い、きれいなタイルの上で、テーブルクロスに広げた報告書に署名しました。",
+     "ja": "株の仲買人だったわたしは、削ることのスリルが好きでした。のどの渇いた夜、岬から遠いきれいなタイルの上で、テーブルクロスに広げた報告書に署名しました。",
      "ids": [
       "t1181",
       "t1184",
@@ -3424,7 +3424,7 @@
     },
     {
      "en": "Shirase shipped {toiletry} sets and {tuna} through a {tropical} port. I made him {unemployed}; his company now uses 'Blank' as its {trademark}.",
-     "ja": "シラセさんは熱帯の港で、洗面用品やマグロの荷を送って暮らしました。わたしが、職を奪ったのです。彼の会社は今、「白紙」を商標にしています。",
+     "ja": "シラセさんは熱帯の港で、洗面用品やマグロの荷を送って暮らしました。わたしが職を奪ったのです。彼の会社は今「白紙」を商標にしています。",
      "ids": [
       "t1186",
       "t1189",
@@ -3435,7 +3435,7 @@
     },
     {
      "en": "A broken {wristwatch} {validates} the story of Captain Nagi. I {abide} by your vote, and show my {willingness} with my own {vanilla} bread.",
-     "ja": "壊れた腕時計が、ナギ船長の話を裏づけています。わたしは採決に従います。その気持ちのしるしに、自分で焼いたバニラのパンを配ります。",
+     "ja": "壊れた腕時計がナギ船長の話を裏づけています。わたしは採決に従います。その気持ちのしるしに、自分で焼いたバニラのパンを配ります。",
      "ids": [
       "t1194",
       "t1191",
@@ -3446,7 +3446,7 @@
     },
     {
      "en": "Blank cards erased {automotive} records, {allergy} notes, and {bacteria} tests. I am {apprehensive} but will {actively} fix every record.",
-     "ja": "白いカードは、車の記録も、アレルギーの控えも、細菌検査の結果も消しました。こわい気持ちはあります。それでも一つ残らず、わたしが進んで直します。",
+     "ja": "白いカードは車の記録も、アレルギーの控えも、細菌検査の結果も消しました。こわい気持ちはあります。それでも一つ残らずわたしが進んで直します。",
      "ids": [
       "t1199",
       "t1197",
@@ -3466,7 +3466,7 @@
    "lines": [
     {
      "en": "Keeper, a {by-law} put out your {bulb}, not your fire. Twenty men {cheer} you: in that {complication}, you {broadened} our idea of duty.",
-     "ja": "灯台守さま。決まりが消したのは電球で、あなたの火ではありません。わたしたち20人は、あなたに声援を送ります。あの夜、あなたは「務め」という言葉の意味を広げてくれました。",
+     "ja": "灯台守さま。決まりが消したのは電球で、あなたの火ではありません。わたしたち20人はあなたに声援を送ります。あの夜、あなたは「務め」という言葉の意味を広げてくれました。",
      "ids": [
       "t1203",
       "t1202",
@@ -3477,7 +3477,7 @@
     },
     {
      "en": "No {decoration} here: in {daytime}, we saw how close we came. Our lives changed {drastically}; we will never {discard} your {considerate} gift.",
-     "ja": "飾った言葉は使いません。日が昇って、岩がどれほど近かったかを知りました。あの夜から、人生は大きく変わりました。あなたの思いやりを、決して捨てません。",
+     "ja": "飾った言葉は使いません。日が昇って、岩がどれほど近かったかを知りました。あの夜から人生は大きく変わりました。あなたの思いやりを決して捨てません。",
      "ids": [
       "t1208",
       "t1207",
@@ -3488,7 +3488,7 @@
     },
     {
      "en": "No one may {erase} this {factual} note. Our cook, an old {explorer}, lost his {footwear}, but your fire stayed like a {fixture}.",
-     "ja": "これは、事実を書いた手紙です。だれにも消させません。料理番は年季の入った探検家で、靴をなくしました。でも、あなたの火は、据えつけたように動きませんでした。",
+     "ja": "これは事実を書いた手紙です。だれにも消させません。料理番は年季の入った探検家で、靴をなくしました。でもあなたの火は据えつけたように動きませんでした。",
      "ids": [
       "t1211",
       "t1213",
@@ -3499,7 +3499,7 @@
     },
     {
      "en": "We {hereby} thank you without {hesitation}, from the school {gymnasium}, over {homemade} soup. No story {genre} is big enough for you.",
-     "ja": "ここに、ためらいなくお礼を申し上げます。学校の体育館で、手作りのスープを前に書いています。あなたの話が入りきる物語のジャンルは、どこにもありません。",
+     "ja": "ここにためらいなくお礼を申し上げます。学校の体育館で、手作りのスープを前に書いています。あなたの話が入りきる物語のジャンルはどこにもありません。",
      "ids": [
       "t1218",
       "t1219",
@@ -3510,7 +3510,7 @@
     },
     {
      "en": "Our captain has an {inspiration}: your story at every {induction}. We read {incoming} letters {intently} for your answer; thank this town for its {hospitality}.",
-     "ja": "船長がひらめきました。新人が入るたびに、あなたの話をするのです。わたしたちは届く手紙をじっと読んで、あなたの返事を待っています。町のもてなしにも、お礼を。",
+     "ja": "船長がひらめきました。新人が入るたびにあなたの話をするのです。わたしたちは届く手紙をじっと読んで、あなたの返事を待っています。町のもてなしにもお礼を。",
      "ids": [
       "t1224",
       "t1223",
@@ -3530,7 +3530,7 @@
    "lines": [
     {
      "en": "Words are back on the {mower}, the {sedan}, the {sunscreen}, even the {nutrition} labels. Mr. Shirase, this is no {restatement} of that report.",
-     "ja": "芝刈り機にも、車にも、日焼け止めにも、栄養の表示にまで、言葉が戻りました。シラセさん、これは、あの報告書の言い直しではありません。",
+     "ja": "芝刈り機にも車にも日焼け止めにも、栄養の表示にまで言葉が戻りました。シラセさん、これはあの報告書の言い直しではありません。",
      "ids": [
       "t1226",
       "t1229",
@@ -3541,7 +3541,7 @@
     },
     {
      "en": "Riku reads his {workbook} loudly, like a {contestant}. Aoi has a full {bookcase} again, even dull books on {wellness} and {cleanliness}.",
-     "ja": "リクは練習帳を、大会の出場者みたいに大声で読んでいます。アオイさんの本棚も、いっぱいになりました。健康や清潔の、退屈な本まで全部です。",
+     "ja": "リクは練習帳を大会の出場者みたいに大声で読んでいます。アオイさんの本棚もいっぱいになりました。健康や清潔の退屈な本まで全部です。",
      "ids": [
       "t1232",
       "t1235",
@@ -3552,7 +3552,7 @@
     },
     {
      "en": "My {inefficient} drafts use ink by the {liter}. I tried {healthful} bread, {ethics}, even the {recession}, but only thanks remained.",
-     "ja": "わたしの下書きは効率が悪くて、インクを何リットルも使いました。体にいいパンのこと、倫理のこと、不況のことまで書いてみました。最後に残ったのは、お礼だけでした。",
+     "ja": "わたしの下書きは効率が悪くて、インクを何リットルも使いました。体にいいパンのこと、倫理のこと、不況のことまで書いてみました。最後に残ったのはお礼だけでした。",
      "ids": [
       "t1238",
       "t1239",
@@ -3563,7 +3563,7 @@
     },
     {
      "en": "That {unreliable} report cannot erase the {acclaim} of twenty men. Your {chronic} cough may {deteriorate}, so my {timeline} says: deliver this tomorrow.",
-     "ja": "あの当てにならない報告書に、20人の称賛は消せません。長引くせきが、悪くなる前に。わたしの予定表には、「明日、届ける」とあります。",
+     "ja": "あの当てにならない報告書に20人の称賛は消せません。長引くせきが悪くなる前に。わたしの予定表には「明日届ける」とあります。",
      "ids": [
       "t1242",
       "t1243",
@@ -3574,7 +3574,7 @@
     },
     {
      "en": "I {resemble} you: I {violate} {unauthorized} orders. {Unplug} that {videoconference} and open the door: I bring two letters, theirs and mine.",
-     "ja": "わたしは、あなたに似ています。筋の通らない命令には従いません。ビデオ会議のコンセントを抜いて、戸を開けてください。手紙を二通、持って行きます。乗組員のと、わたしのです。",
+     "ja": "わたしはあなたに似ています。筋の通らない命令には従いません。ビデオ会議のコンセントを抜いて、戸を開けてください。手紙を二通持って行きます。乗組員のと、わたしのです。",
      "ids": [
       "t1246",
       "t1248",
@@ -3590,32 +3590,32 @@
   {
    "ch": 1,
    "en": "Words are heavy.",
-   "ja": "言葉は重い。"
+   "ja": "言葉は重い"
   },
   {
    "ch": 2,
    "en": "A bill, a complaint, a promise: you carry them all.",
-   "ja": "請求書、苦情、約束。君はそのすべてを背負っている。"
+   "ja": "請求書、苦情、約束。君はそのすべてを背負っている"
   },
   {
    "ch": 3,
    "en": "I once carried one sentence for twenty years.",
-   "ja": "私はかつて、たった一つの文を二十年背負った。"
+   "ja": "私はかつて、たった一つの文を二十年背負った"
   },
   {
    "ch": 4,
    "en": "It said that I had failed.",
-   "ja": "そこには、私がしくじったと書いてあった。"
+   "ja": "そこには私がしくじったと書いてあった"
   },
   {
    "ch": 5,
    "en": "So I made a town where nothing is written.",
-   "ja": "だから私は、何も書かれていない町をつくった。"
+   "ja": "だから私は何も書かれていない町をつくった"
   },
   {
    "ch": 6,
    "en": "If you still have a letter for me, come to the light.",
-   "ja": "それでも私あての手紙があるのなら、灯りのところへ来なさい。"
+   "ja": "それでも私あての手紙があるのなら灯りのところへ来なさい"
   }
  ]
 }

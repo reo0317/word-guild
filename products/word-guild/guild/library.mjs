@@ -9,7 +9,7 @@ export function renderCredits(view, {onBack}) {
   view.innerHTML = `
     <p class="eyebrow">クレジット</p>
     <div class="gq-credits-body">
-      <p>この語彙データは、次の語彙リストをもとに作成しています。</p>
+      <p>この語彙データは次の語彙リストをもとに作成しています</p>
       <ul>${CREDITS.lists.map(list => `<li>${esc(list.name)}<br>${link(list)}</li>`).join('')}</ul>
       <p>著作者：${esc(CREDITS.author)}</p>
       <p>ライセンス：${esc(CREDITS.license.name)}<br>${link(CREDITS.license)}</p>

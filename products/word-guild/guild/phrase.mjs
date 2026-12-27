@@ -19,7 +19,7 @@ const HEADS = new Set(`この その あの どの これ それ あれ どれ �
 かすかに かすか あかり ともる ともす ともった かばん ふた いくつ いくら どうか どうぞ どうして どちら こちら そちら あちら`.split(/\s+/));
 // 「の」「を」「は」などのあとに来ても、前から離さない語。これ以外の2字以上のひらがなの語は、助詞のあとなら新しい文節にする。
 const FOLLOW = new Set(`みたい よう ような ように だけ しか まで から より ほど など くらい ぐらい ので のに こそ さえ でも には とは では ばかり かも です でし でした だっ だった
-ある いる ない なる する なく なかっ いう いっ あっ なっ あり なり たち こと とき ため ほう まま もの わけ うち つもり はず ところ もう いた いて した して され させ られ れる られる ます まし ませ たい たく って とか なら だろ だろう たら たり ながら とたん よね かな かしら のだ んだ について として によって`.split(/\s+/));
+ある いる ない なる する なく なかっ いう いっ あっ なっ あり なり たち こと とき ため ほう まま もの わけ うち つもり はず ところ もう いた いて した して され させ られ れる られる ます まし ませ たい たく って とか なら だろ だろう たら たり ながら とたん よね かな かしら のだ んだ について として によって えった`.split(/\s+/));
 const PARTICLE = /^(の|を|が|は|も|に|へ|で|と|や)$/;
 // 動詞をつなげた言い方（読み終える、貼り直す）の後ろがわ。
 const SECOND = /^(終|直|返|上|下|出|込|忘|写|続|始|合|切|付|替|取|抜|越|去|残|はじめ|おわ|つづけ|だし|こん|回)/;
@@ -56,7 +56,7 @@ export function phrases(text) {
       else if (HAN.test(last.slice(-1)) && HAN.test(token[0])) glue = true; // 漢字の続きは複合語とみなす
       else if (KATA.test(last) && KATA.test(token)) glue = true;
       else if (KATA.test(last) && TAILS.test(token)) glue = true;
-      else if (/^(お|ご|第|約|全|各|毎|再|新|旧|元|前|今|白|小|大)$/.test(last)) glue = true;
+      else if (/^(お|ご|第|約|全|各|毎|再|新|旧|元|前|今|白|小|大|ひと|ふた)$/.test(last)) glue = true;
     }
     // 閉じかっこのすぐ後の「と」「って」「の」などは前につなげる
     if (out.length && /[」』）】〉》〕…―]$/.test(last) && KANA.test(token) && !HEADS.has(token)) glue = true;
@@ -72,46 +72,70 @@ export function phraseBreaks(text) {
   return parts.length > 1 ? parts.join(ZW) : text;
 }
 
-// 字幕を、文と読点の切れ目で分ける。戻り値は「文ごとの、読点までのかたまり」。
-export function clauses(text) {
-  const sentences = [];
-  let start = 0;
-  let depth = 0;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    const next = text[i + 1] ?? '';
-    if ('「『'.includes(c)) depth++;
-    if ('」』'.includes(c)) depth--;
-    const stop = '。！？'.includes(c) && !/[。！？」』]/.test(next);
-    const quoted = c === '」' && depth === 0 && !/[、。！？とがをはにのもでっや]/.test(next);
-    if (next && (stop || quoted)) { sentences.push(text.slice(start, i + 1)); start = i + 1; }
-  }
-  sentences.push(text.slice(start));
-  return sentences.map(sentence => {
-    const parts = [];
-    for (const part of sentence.trim().match(/[^、]*、|[^、]+$/g) ?? []) {
-      // 「なのに、」「これ」のような短いかたまりだけを、行に残さない
-      const tail = part.replace(/[「」『』。！？]/g, '');
-      if (parts.length && (parts[parts.length - 1].length <= 4 || tail.length <= 3 || /^って/.test(part))) parts[parts.length - 1] += part;
-      else parts.push(part);
-    }
-    return parts;
-  }).filter(parts => parts.length);
+// 字幕の改行を決める。max は1行に入る字数。
+// 文と読点の切れ目をいちばんに選び、次に「は」「が」「て」のあとで分ける。
+const END = /[、。]$/;
+const SENTENCE = /[。！？]\s*$/;
+const QUOTED = /[。！？」』]\s*$/;
+const size = line => Array.from(line.replace(END, '')).reduce((sum, c) => sum + (/[ -~]/.test(c) ? .6 : 1), 0);
+
+// 文節のあとで行を変えるときの、読みにくさ。
+const BREAKS = [
+  [QUOTED, 0],
+  [/、$/, .5],
+  [/[…―]$/, 1],
+  [/(?:[はがもて]|んで|いで|から|ので|のに|ながら|たら|なら|ると|れば)$/, 2],
+  [/[をにへとで]$/, 3],
+  [/[のいなうくぐすつぬぶむるた]$/, 15], // 「紙の｜上に」のように、次の語にかかっている
+  [/./, 4],
+];
+
+function lineCost(parts, start, end, max) {
+  const line = parts.slice(start, end);
+  const text = line.join('');
+  const width = size(text);
+  if (width > max && line.length > 1) return Infinity;
+  const inside = line.slice(0, -1);
+  const last = parts[end - 1];
+  const next = parts[end] ?? '';
+  const whole = (!start || QUOTED.test(parts[start - 1])) && (!next || QUOTED.test(last));
+  const cost = BREAKS.find(([tail]) => tail.test(last))[1];
+  const quote = text.lastIndexOf('「');
+  return 5 // 行は少ないほうがよい
+    + (!next ? 0 : next[0] === '「' ? Math.min(cost, 2) : cost)
+    + (/に$/.test(last) && /^(?:向か|出し|なっ|なる|し[てた])/.test(next) ? 4 : 0) // 「声に｜出して」と離さない
+    + (width <= 4 && line.length < parts.length ? 3 : 0) // 「なのに、」だけの行を作らない
+    + inside.filter(part => SENTENCE.test(part)).length * (whole ? 1 : 7) // 途中で切れた文を、別の文と同じ行に置かない
+    + inside.filter(part => /」$/.test(part)).length
+    + (quote > 0 && !text.includes('」', quote) ? 5 : 0) // 行の途中で始めたせりふを、次の行へまたがせない
+    + 1.5 * (1 - Math.min(1, width / max)) ** 2; // 行の長さをそろえる
 }
 
-// 絵本のように、文と読点の切れ目で行を変える字幕を作る。
+export function captionLines(text, max = 20) {
+  const parts = phrases(text);
+  const best = [{cost: 0, lines: []}]; // best[n]：はじめの n 文節の、いちばん読みやすい分け方
+  for (let end = 1; end <= parts.length; end++) {
+    for (let start = 0; start < end; start++) {
+      const {cost: before, lines} = best[start];
+      const cost = before + lineCost(parts, start, end, max) + (lines.length >= 3 ? 20 : 0); // 字幕の枠は3行ぶん
+      if (!best[end] || cost < best[end].cost) best[end] = {cost, lines: [...lines, parts.slice(start, end).join('')]};
+    }
+  }
+  return best[parts.length].lines;
+}
+
+// 字幕を出す。行の終わりの読点と句点は、改行がその代わりになるので画面には出さない。
 export function setCaption(element, text) {
-  const sentences = clauses(text);
-  if (sentences.flat().length < 2) { element.textContent = text; return; }
-  const block = children => {
+  const style = globalThis.getComputedStyle?.(element);
+  const width = style ? element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) : 0;
+  const lines = captionLines(text, width > 0 ? width / parseFloat(style.fontSize) : undefined).map(line => line.trim().replace(END, ''));
+  if (lines.length < 2) { element.textContent = lines[0]; return; }
+  element.replaceChildren(...lines.map(line => {
     const span = document.createElement('span');
     span.className = 'phrase-line';
-    span.append(...children);
+    span.textContent = line;
     return span;
-  };
-  element.replaceChildren(...sentences.map(parts => (
-    block(parts.length > 1 ? parts.map(part => block([part])) : parts)
-  )));
+  }));
 }
 
 const SKIP = 'script,style,textarea,input,select,svg,pre,code,[data-raw]';

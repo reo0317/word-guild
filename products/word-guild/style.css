@@ -2,15 +2,17 @@
 :root{--ink:#1f2a44;--paper:#f3ead8;--seal:#c8462f;--fog:#9fb3bf;--lamp:#f2b84b;
  --paper-2:#e6d9bd;--paper-hi:#fbf6ea;--fog-lt:#dde5e8;--lamp-lt:#fbe6b4;
  --pos-v:#b8452c;--pos-n:#3f7a47;--pos-a:#2f6a9a;--pos-o:#7a766a;
- --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif}
+ /* 日本語の書体名を先に書く。serif や system-ui だけだと、端末によって中国語の字形になる */
+ --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP","BIZ UDPMincho",serif;
+ --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Noto Sans JP","Noto Sans CJK JP","BIZ UDPGothic",system-ui,sans-serif}
 *{box-sizing:border-box}
 /* 折り返し：切れ目は phrase.mjs が入れる。語の途中では折らず、1〜2字だけの行を残さない */
 .phrased body{word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wrap:pretty}
 .phrased :is(h1,h2,h3,button,small){text-wrap:balance}
 .nb{white-space:nowrap}
-.phrase-line{display:inline-block}
+.phrase-line{display:block}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
-body{position:fixed;inset:0;background:var(--ink);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI",system-ui,sans-serif}
+body{position:fixed;inset:0;background:var(--ink);color:var(--ink);font-family:var(--sans)}
 main{position:relative;max-width:480px;margin:auto;height:100%;height:100dvh;padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 8px);display:flex;flex-direction:column;gap:6px}
 h1,h2,h3,p{margin:0}p{font-size:14px}
 button{font:inherit;font-weight:700;color:var(--ink);background:var(--paper-2);border:2px solid var(--ink);border-radius:10px;padding:10px;cursor:pointer;box-shadow:0 3px 0 var(--ink);letter-spacing:.03em;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -74,8 +76,8 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 :is(.gq-arena,.gq-stamps) .stamp .in{position:relative;background:var(--paper);outline:1px solid var(--ln);outline-offset:-2px;padding:3px 2px 2px;overflow:hidden}
 :is(.gq-arena,.gq-stamps) .stamp .pic{position:relative;aspect-ratio:1/1}
 :is(.gq-arena,.gq-stamps) .stamp .pic svg{position:absolute;inset:0;width:100%;height:100%}
-:is(.gq-arena,.gq-stamps) .stamp .val{position:absolute;left:3px;top:2px;font:700 9px/1 system-ui;color:var(--ln);z-index:2}
-:is(.gq-arena,.gq-stamps) .stamp .lbl{font:700 9px/1.2 Arial,system-ui,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden}
+:is(.gq-arena,.gq-stamps) .stamp .val{position:absolute;left:3px;top:2px;font:700 9px/1 var(--sans);color:var(--ln);z-index:2}
+:is(.gq-arena,.gq-stamps) .stamp .lbl{font:700 9px/1.2 Arial,var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden}
 :is(.gq-arena,.gq-stamps) .stamp.s-shadow .in{background:#e2d8c0}
 :is(.gq-arena,.gq-stamps) .stamp.s-shadow{--fr:#d8ceb6;--ln:#9a937f}
 :is(.gq-arena,.gq-stamps) .stamp.s-gold::before{background:linear-gradient(135deg,#f3d366,#c9961c 55%,#f0cf5c)}
@@ -97,10 +99,10 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 /* 1語＝1体。3体が横に並ぶ。大物は横2体ぶん。 */
 .gq-mon{position:relative;flex:0 0 33.3%;height:100%;display:flex;justify-content:center;align-items:flex-end}.gq-mon.big{flex-basis:66.6%}
 .gq-mon-body .chara{display:block;width:100%;height:100%}
-.gq-mon-val{position:absolute;left:-2px;top:-7px;color:var(--ink);min-width:16px;padding:0 3px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);font:800 10px/14px Arial,system-ui,sans-serif;text-align:center;z-index:2}
+.gq-mon-val{position:absolute;left:-2px;top:-7px;color:var(--ink);min-width:16px;padding:0 3px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);font:800 10px/14px Arial,var(--sans);text-align:center;z-index:2}
 .gq-mon.big .gq-mon-val{left:24%;top:2%}
 .gq-mon-sweat{display:none;position:absolute;right:6%;top:4%;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#6fb3d8;border:1.5px solid var(--ink);box-sizing:border-box}.gq-mon.hinted .gq-mon-sweat{display:block}.gq-mon.big .gq-mon-sweat{right:26%}
-.gq-mon.angry .gq-mon-body::after{content:"!";position:absolute;right:12%;top:8%;width:clamp(12px,18cqw,18px);aspect-ratio:1;border-radius:50%;background:var(--seal);color:var(--paper);font:900 clamp(10px,13cqw,13px)/1 Arial,sans-serif;display:grid;place-items:center;border:1.5px solid var(--ink);box-sizing:border-box;z-index:2}
+.gq-mon.angry .gq-mon-body::after{content:"!";position:absolute;right:12%;top:8%;width:clamp(12px,18cqw,18px);aspect-ratio:1;border-radius:50%;background:var(--seal);color:var(--paper);font:900 clamp(10px,13cqw,13px)/1 Arial,var(--sans);display:grid;place-items:center;border:1.5px solid var(--ink);box-sizing:border-box;z-index:2}
 .gq-mon.big.angry .gq-mon-body::after{right:31%}
 .gq-mon.solved .gq-mon-body::after{display:none}
 .gq-mon-live{position:relative;width:100%;height:100%;transform-origin:50% 92%}
@@ -216,7 +218,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .gq-clue-main{display:flex;flex-direction:column;align-items:center;min-width:0}
 .gq-clue-main b{font-size:12px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .gq-clue-main small{font-size:10px;color:var(--pos-o);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.gq-spell{letter-spacing:0;font-family:Arial,system-ui,sans-serif;white-space:nowrap}
+.gq-spell{letter-spacing:0;font-family:Arial,var(--sans);white-space:nowrap}
 .gq-clue-main b.gq-spell{display:block;-webkit-line-clamp:unset;font-size:12px;overflow-wrap:anywhere;white-space:normal}
 .gq-dots{display:flex;gap:2px;flex-shrink:0;justify-content:center}.gq-count{font-size:11px;font-weight:700;color:var(--fog);letter-spacing:.02em;line-height:1}.gq-dots i{width:6px;height:6px;border-radius:50%;background:var(--fog)}
 .gq-check{color:var(--seal);font-weight:900;font-size:15px;line-height:1}
@@ -227,7 +229,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .gq-boardrow{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;gap:2px;container-type:size}
 .gq-board{--bp:5px;position:relative;flex:0 0 auto;width:min(100%,calc(100cqh * 7 / 6));min-width:0;align-self:center;aspect-ratio:7/6;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:2px;padding:var(--bp) calc(var(--bp) + 1px);background:var(--ink);border:2px solid var(--ink);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;overflow:hidden}
 .gq-cell{position:relative;min-width:0;min-height:0;padding:0;color:var(--ink);background:var(--paper);border:0;border-bottom:3px solid var(--fog);border-radius:6px;box-shadow:none;touch-action:none;transition:background .06s}
-.gq-cell .letter{position:relative;z-index:2;display:block;font:800 clamp(16px,5.4vw,24px)/1 Arial,system-ui,sans-serif}
+.gq-cell .letter{position:relative;z-index:2;display:block;font:800 clamp(16px,5.4vw,24px)/1 Arial,var(--sans)}
 .gq-seals{position:absolute;inset:var(--bp);width:calc(100% - var(--bp)*2);height:calc(100% - var(--bp)*2);z-index:1;pointer-events:none;overflow:visible}
 
 /* 丸いボタン・封蝋のボタン・荷札。横長の四角は使わない。 */
@@ -281,7 +283,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .gq-stamps.mini .gq-stamp-cell.wide{grid-column:auto}
 .gq-stamps.mini .stamp .pic{aspect-ratio:auto;min-height:0}
 .gq-stamps.mini .stamp.big .pic svg{left:0;width:100%}
-.gq-stamp-cell .mk{position:absolute;right:-1px;top:-3px;z-index:4;min-width:16px;height:16px;padding:0 3px;border-radius:8px;border:1.5px solid var(--ink);background:var(--seal);color:var(--paper);font:900 10px/13px system-ui;text-align:center}
+.gq-stamp-cell .mk{position:absolute;right:-1px;top:-3px;z-index:4;min-width:16px;height:16px;padding:0 3px;border-radius:8px;border:1.5px solid var(--ink);background:var(--seal);color:var(--paper);font:900 10px/13px var(--sans);text-align:center}
 .gq-stamp-cell .mk.up{background:var(--lamp);color:var(--ink)}.gq-stamp-cell .mk.gold{background:#f0c23c;color:var(--ink)}
 .gq-stamp-cell.fled{opacity:.75}.gq-stamp-cell .again{display:block;font-size:11px;font-weight:900;color:var(--pos-o);text-align:center;margin-top:1px;line-height:1}.gq-stamp-cell .stamp{cursor:pointer}.gq-stamps .empty{grid-column:1/-1;text-align:center;color:var(--pos-o)}
 .gq-cap{min-height:18px;margin-top:2px;font-size:12px;font-weight:700;text-align:center;color:var(--ink)}
@@ -300,7 +302,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .gq-detail{margin-top:6px}.gq-detail summary{font-size:12px;text-align:center;text-decoration:underline;cursor:pointer;padding:4px}
 .gq-results{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}
 .gq-results li{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) auto 62px;align-items:center;gap:6px;padding:6px 8px;border-radius:8px;background:var(--paper-hi);border:1px solid var(--fog);font-size:13px}
-.gq-results li b{font-family:Arial,system-ui,sans-serif;letter-spacing:.05em;font-size:14px}.gq-results .gq-ja{color:var(--pos-o);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gq-results li b{font-family:Arial,var(--sans);letter-spacing:.05em;font-size:14px}.gq-results .gq-ja{color:var(--pos-o);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gq-results li.long{grid-template-columns:minmax(0,1fr) auto 62px;grid-template-areas:'w s e' 'j j j'}.gq-results li.long b{grid-area:w}.gq-results li.long .gq-ja{grid-area:j}.gq-results li.long .gq-stars{grid-area:s}.gq-results li.long em{grid-area:e}
 .gq-stars{color:var(--lamp);font-size:10px;letter-spacing:0;white-space:nowrap;text-shadow:0 0 1px var(--ink)}
 .gq-results em{font-style:normal;font-size:11px;font-weight:800;text-align:center;padding:2px 0;border-radius:6px;background:var(--fog-lt)}
@@ -315,9 +317,9 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .gq-book-shelf{margin:0 6px 6px;border-color:var(--fog)}.gq-book-shelf summary{font-size:12px}
 .gq-entries{list-style:none;margin:0;padding:0 6px 6px;display:grid;gap:4px}
 .gq-entry{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:2px 6px;padding:6px 8px;text-align:left;font-size:13px;font-weight:500;background:var(--paper);border:1px solid var(--fog);border-radius:8px;box-shadow:none}
-.gq-entry b{font-family:Arial,system-ui,sans-serif;letter-spacing:.04em;font-size:14px;overflow-wrap:anywhere}.gq-entry .gq-ja{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--pos-o)}
+.gq-entry b{font-family:Arial,var(--sans);letter-spacing:.04em;font-size:14px;overflow-wrap:anywhere}.gq-entry .gq-ja{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--pos-o)}
 .gq-entry:not(.met){opacity:.65}
-.gq-ex{grid-column:1/-1;font-size:12px;font-family:Arial,system-ui,sans-serif}.gq-ex small{display:block;font-family:inherit;font-size:11px;color:var(--pos-o)}
+.gq-ex{grid-column:1/-1;font-size:12px;font-family:Arial,var(--sans)}.gq-ex small{display:block;font-family:inherit;font-size:11px;color:var(--pos-o)}
 .gq-credits-body{padding:0 6px;font-size:13px;line-height:1.6}.gq-credits-body ul{margin:0;padding-left:20px}.gq-credits-body h3{margin:4px 0 0;font-size:13px;color:var(--seal)}.gq-credits-body a{color:var(--pos-a);overflow-wrap:anywhere}.gq-credits-body p{font-size:13px}
 
 @keyframes gq-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -462,7 +464,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 #kp-start{grid-column:1/-1}
 .kp-foot #kp-sound,.kp-foot #kp-speech{border:2px solid var(--ink);border-radius:50%;width:64px;height:64px;min-width:0;padding:0;display:grid;place-items:center;align-content:center;gap:1px;background:var(--paper);color:var(--ink);box-shadow:0 3px 0 var(--ink);text-decoration:none}
 .kp-foot #kp-sound svg,.kp-foot #kp-speech svg{width:26px;height:26px}
-.kp-foot #kp-sound small,.kp-foot #kp-speech small{font:700 10px/1 system-ui,sans-serif}
+.kp-foot #kp-sound small,.kp-foot #kp-speech small{font:700 10px/1 var(--sans)}
 .kp-foot [aria-pressed="false"]{opacity:.75}
 
 /* 途中から見る（審査・試遊用）：場面を切手から選ぶ */
@@ -538,7 +540,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .gq-boss-seals i {
   display:grid; place-items:center; width:18px; height:18px; border:1px solid #f3d69c;
   border-radius:48% 42% 47% 43%; background:#241f2a9c; color:var(--paper);
-  font:normal 11px/1 system-ui;
+  font:normal 11px/1 var(--sans);
 }
 .gq-boss-seals i.fresh {animation:gq-seal-press .3s calc(var(--hit,0ms) + 60ms) cubic-bezier(.2,1.5,.4,1) both}
 @keyframes gq-seal-press {from{opacity:0;transform:scale(3) rotate(-24deg)}to{opacity:1;transform:none}}

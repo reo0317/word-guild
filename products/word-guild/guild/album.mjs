@@ -295,7 +295,7 @@ export function openAlbum(container, deps = {}) {
   container.innerHTML = '<p class="gq-loading">切手帳をひらいています…</p>';
   load(deps).then(({words, tags, story, scenes, kami, rares, postscript}) => { if (!closed) start(words, tags, story, scenes, kami, rares, postscript); }, () => {
     if (closed) return;
-    container.innerHTML = '<p class="gq-warn">切手帳を読み込めません。</p>';
+    container.innerHTML = '<p class="gq-warn">切手帳を読み込めません</p>';
     addBack();
   });
   return handle;

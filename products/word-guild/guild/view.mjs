@@ -26,7 +26,7 @@ import {createFx, fogCurtain, hitAfter} from './fx.mjs';
 
 const POS_LABEL = {v: '動', n: '名', a: '形', o: '他'}; // 色の意味を文字でも示す
 const RESULT_LABEL = {known: '知ってた', correct: '正解', hint: 'ヒント', taught: '教わった', missed: '未回答'};
-const COACH = 'ヒントなしで、日本語に合う英単語をなぞろう';
+const COACH = 'ヒントなしで日本語に合う英単語をなぞろう';
 const CRUMBLE_MS = 560; // 撃破 → 盤面が崩れる
 const AFTER_HIT_MS = 820; // 最後の文字が当たってから、次の盤面まで（切手が押され、数へ飛ぶ）
 const FINALE_MS = 1700;   // 白紙卿の最後の一撃から、結末まで
@@ -294,7 +294,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
   // ---------- 地図 ----------
 
   function mapNotice(today) {
-    if (updateReady) return {text: '新しい版があります　', label: '更新', act: 'update'};
+    if (updateReady) return {text: '新しいバージョンがあります　', label: '更新', act: 'update'};
     return null;
   }
 
@@ -335,7 +335,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
       face: faceOf, tsumugi: artFile('tsumugi'),
       letterOf: shelf => letterAt(shelf, progress, today), hereLine: hereLine(map),
       notice: mapNotice(today),
-      warn: saveFailed ? '保存できません。この起動中はプレイできます。' : '',
+      warn: saveFailed ? '保存できません。この起動中はプレイできます' : '',
       on: {
         go: () => startQuest(),
         lighthouse: openLighthouse,
@@ -458,7 +458,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
       ? groupWords(gateWords(words, progress, gate), Math.random)
       : pickSession(accessibleWords(words, map), progress, today, SESSION_SIZE, Math.random, fogRun);
     if (boss && !groups.length) {
-      void paperPresentation('<h2>灯台</h2><p>各区の言葉を取り戻してから来てください。</p>');
+      void paperPresentation('<h2>灯台</h2><p>各区の言葉を取り戻してから来てください</p>');
       return;
     }
     const ward = opts.arrival ? opts.arrival[0].ch : returning ? words.find(word => word.shelf === opts.shelf)?.ch ?? 1 : gate ?? map.here?.ch ?? 1;
@@ -1323,7 +1323,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
     view.className = `gq gq-result${outcome.retreated ? ' quiet' : ''}`;
     view.innerHTML = `
       <div class="gq-result-head">${artBox(outcome.retreated ? 'tsumugi' : 'tsumugiJoy')}<h2 class="gq-title">${boss ? (outcome.retreated ? '押し戻された' : '対決に勝った！') : outcome.retreated ? 'おつかれさま' : '配達完了！'}</h2>${outcome.sealed ? '<span class="gq-return-seal" aria-label="無傷の消印">〒</span>' : ''}${artBox(outcome.retreated ? 'fuurou' : 'fuurouStamp', 'art-owl')}</div>
-      ${letterLeft ? `<p class="gq-letter-left">この手紙、あと<b>${letterLeft}</b>語で届く</p>` : ''}
+      ${letterLeft ? `<p class="gq-letter-left">あと<b>${letterLeft}</b>語で手紙が届く</p>` : ''}
       <div class="gq-res-scroll" id="gq-res">
         ${lvStart ? `<section class="gq-res-sec gq-letter-sec" style="--d:.05s">
           <div id="gq-paper">${letterHtml(lvStart, paperOpts(lvStart))}</div>
@@ -1341,7 +1341,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
             ${outcome.streakUp ? `<span class="gq-daily"><b>${outcome.streak}</b>日連続</span>` : ''}
             ${tomorrow.length ? `<span class="gq-tomorrow" role="button" tabindex="0" aria-label="明日戻ってくる紙魚 ${tomorrow.length} 匹"><small>明日</small><span class="gq-faces">${tomorrowFaces}</span><b>${tomorrow.length}</b></span>` : ''}
           </div>
-          ${saveFailed ? '<p class="gq-warn">保存できません。この起動中はプレイできます。</p>' : ''}
+          ${saveFailed ? '<p class="gq-warn">保存できません。この起動中はプレイできます</p>' : ''}
           <details class="gq-detail"><summary>語の一覧</summary><ul class="gq-results" aria-label="今回の語">${outcome.entries.map(resultRow).join('')}</ul></details>
         </section>
       </div>
