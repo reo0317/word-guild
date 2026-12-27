@@ -11,11 +11,11 @@ await p.setContent(`<style>*{box-sizing:border-box;margin:0}html,body{background
 #fr{position:fixed;left:320px;top:34px;width:474px;height:1012px;border:7px solid #f3ead8;border-radius:30px;box-shadow:0 14px 40px #0008}
 #t{position:fixed;left:900px;top:0;width:940px;height:1080px;display:flex;flex-direction:column;justify-content:center;text-shadow:0 2px 6px #0009}
 #n{font-size:28px;letter-spacing:.12em;color:#f2b84b;margin-bottom:20px}h1{font-size:68px;line-height:1.25;letter-spacing:.03em;font-weight:700}
-h1:after{content:"";display:block;width:120px;height:7px;border-radius:4px;background:#d64a31;margin:28px 0 30px}p{font-size:39px;line-height:1.7}
+h1:after{content:"";display:block;width:120px;height:7px;border-radius:4px;background:#d64a31;margin:28px 0 30px}p{font-size:39px;line-height:1.6}p+p{margin-top:22px}
 .big h1{font-size:104px}.note{font-size:26px;color:#c9d3d9;margin-top:34px}</style><div id=bg><i></i></div><div id=fr></div><div id=t></div>`)
 await p.waitForTimeout(500)
 for (const [i, c] of parts.entries()) {
-  await p.evaluate(c => { const t = document.querySelector('#t'); t.className = c.big ? 'big' : ''; t.innerHTML = `<div id=n>${c.no ?? ''}</div><h1>${c.head}</h1><p>${c.text.replaceAll('\n', '<br>')}</p>${c.note ? `<p class=note>${c.note}</p>` : ''}` }, c)
+  await p.evaluate(c => { const t = document.querySelector('#t'); t.className = c.big ? 'big' : ''; t.innerHTML = `<div id=n>${c.no ?? ''}</div><h1>${c.head}</h1>${c.text.split('\n\n').map(s => `<p>${s.replaceAll('\n', '<br>')}</p>`).join('')}${c.note ? `<p class=note>${c.note.replaceAll('\n', '<br>')}</p>` : ''}` }, c)
   await p.screenshot({ path: `${out}/card-${i}.png`, omitBackground: true })
 }
 await b.close()
