@@ -41,13 +41,16 @@ CUTS = [
  ('5　夜の再配達', 's5', 0.0, 12.0, '読み終えた家へ\nもう一度', '届け終えた手紙も終わりではない\n\n再配達で言葉を確かめる', ''),
  ('5　夜の再配達', 's5', 'nightResult-19', 'nightResult+8', '夜の盤面とまれびと', '再配達の最後に\n夜の盤面が開くことがある\n\n1,400語とは別の言葉を持つ珍しい客', ''),
 
- ('6　白紙卿', 's7', 0.0, 'battle', '灯台の扉', 'すべての手紙を届け終えると\n灯台への道が開く', ''),
- ('6　白紙卿', 's7', 'battle', 'slam-4', '盤面が白紙になる', '時間がたつと\n文字が1つずつ消えていく', ''),
- ('6　白紙卿', 's7', 'slam-4', 'idle+0.5', '時間切れの白紙', '白い紙を集めて盤面へ叩きつける\n\nハートが1つ減る', ''),
- ('6　白紙卿', 's7', 'tense-0.5', 'broke+2.4', '技を言葉で破る', '紙を集めている間に正しくなぞれば\n紙は散って攻撃は来ない', ''),
- ('6　白紙卿', 's7', 'broke+2.4', 'won', '覚えた言葉が\n武器になる', '消えたマスもなぞれる\n\n綴りを覚えていれば必ず解ける', ''),
- ('6　白紙卿', 's7', 'won', 'credits', '結末', '白紙卿の正体と最後の一通\n\n（この先は物語の結末です）', ''),
- ('6　白紙卿', 's7', 'credits', 'end', '霧晴れ郵便局', 'なぞって届ける英単語', ''),
+ # 白紙卿は長く見せない：対決は約30秒、結末は12枚の札のうち6枚だけ
+ ('6　白紙卿', 's7', 'door-1.9', 'door', '灯台で待つ白紙卿', '手紙をすべて届けると\n灯台への道が開く', ''),
+ ('6　白紙卿', 's7', 'battle-2.6', 'battle+1.5', '灯台で待つ白紙卿', '手紙をすべて届けると\n灯台への道が開く', ''),
+ ('6　白紙卿', 's7', 'slam-7.6', 'slam+2.4', '盤面が白紙になる', '時間がたつと文字が消え\n白い紙を叩きつけてくる', ''),
+ ('6　白紙卿', 's7', 'tense-0.1', 'broke+2.0', '覚えた言葉で破る', '消えたマスもなぞれる\n\n綴りを覚えていれば解ける', ''),
+ ('6　白紙卿', 's7', 'won-10.5', 'won', '覚えた言葉で破る', '消えたマスもなぞれる\n\n綴りを覚えていれば解ける', ''),
+ ('6　白紙卿', 's7', 'won', 'won+4.15', '結末', '20年越しのお礼の手紙を届ける\n\n（ここから物語の結末です）', ''),
+ ('6　白紙卿', 's7', 'won+12.67', 'won+29.54', '結末', '20年越しのお礼の手紙を届ける\n\n（ここから物語の結末です）', ''),
+ ('6　白紙卿', 's7', 'won+42.24', 'won+46.46', '結末', '20年越しのお礼の手紙を届ける\n\n（ここから物語の結末です）', ''),
+ ('6　白紙卿', 's7', 'credits-2.7', 'credits+10.8', '霧晴れ郵便局', 'なぞって届ける英単語', ''),
 ]
 
 data = {s: json.load(open(f'{C}/{s}/frames.json')) for s in {c[1] for c in CUTS}}
@@ -70,7 +73,7 @@ run = lambda a: subprocess.run(['ffmpeg', '-y', '-v', 'error', *a], check=True)
 def part(i):
     ch, seg, a, b, *_ = cuts[i]; d = data[seg]; fr = d['frames']; t0 = fr[0]['t']
     n = round((b - a) * FPS); dur = n / FPS
-    if ONLY and seg != ONLY and os.path.exists(f'{P}/{i}.mp4') and (not ch or os.path.exists(f'{P}/{i}.wav')): return dur
+    keep = ONLY and seg != ONLY and os.path.exists(f'{P}/{i}.mp4')
     first = max((k for k, f in enumerate(fr) if f['t'] - t0 <= a), default=0)
     sel = [f for k, f in enumerate(fr) if k >= first and f['t'] - t0 <= b]
     with open(f'{P}/{i}.ffconcat', 'w') as fh:
@@ -82,14 +85,20 @@ def part(i):
     starts = i == 0 or cuts[i - 1][0] != ch or not ch       # 章の頭と終わりだけ暗転する
     ends = i == len(cuts) - 1 or (cuts[i + 1][0] != ch and bool(ch))
     fade = (f',fade=t=in:st=0:d={.12 if not ch else .4}' if starts else '') + (f',fade=t=out:st={dur - .4}:d=0.4' if ends else '')
-    run(['-f', 'concat', '-safe', '0', '-i', f'{P}/{i}.ffconcat', '-loop', '1', '-framerate', str(FPS), '-i', f'{P}/card-{i}.png', '-filter_complex',
+    if not keep: run(['-f', 'concat', '-safe', '0', '-i', f'{P}/{i}.ffconcat', '-loop', '1', '-framerate', str(FPS), '-i', f'{P}/card-{i}.png', '-filter_complex',
          f'[0:v]fps={FPS},scale=462:1000:flags=lanczos,pad=1920:1080:326:40:color=0x1f2a44,setsar=1[g];[g][1:v]overlay=shortest=0:format=auto{fade},format=yuv420p[v]',
          '-map', '[v]', '-frames:v', str(n), '-threads', '2', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-video_track_timescale', '15360', f'{P}/{i}.mp4'])
-    # 音：同じ場面が続く所はそのままつなぎ、飛ぶ所だけ短くぼかす
-    off = a - (d['audioT'] - t0)
-    joined = lambda x, y: x >= 0 and y < len(cuts) and cuts[x][0] == cuts[y][0] and cuts[x][1] == cuts[y][1] and abs(cuts[x][3] - cuts[y][2]) < .01
-    fi = '' if joined(i - 1, i) else ',afade=t=in:st=0:d=0.25'; fo = '' if joined(i, i + 1) else f',afade=t=out:st={dur - .35}:d=0.35'
-    if ch: run(['-i', f'{C}/{seg}/audio.webm', '-af', f'aresample=48000:async=1:first_pts=0,atrim={max(0, off):.4f}:{max(0, off) + dur:.4f},asetpts=PTS-STARTPTS,apad=whole_dur={dur:.5f},atrim=0:{dur:.5f}{fi}{fo}', '-ac', '2', '-ar', '48000', f'{P}/{i}.wav'])
+    # 音：続く所はそのまま。同じ収録の中で飛ぶ所は、前の音の続きを消しながら次の音を重ねる。章の頭と終わりは静かに入って静かに終わる
+    zero = d['audioT'] - t0; X = .4
+    same = lambda x, y: x >= 0 and y < len(cuts) and cuts[x][:2] == cuts[y][:2]
+    joined = lambda x, y: same(x, y) and abs(cuts[x][3] - cuts[y][2]) < .01
+    src = lambda u, v: f'aresample=48000:async=1:first_pts=0,atrim={max(0, u - zero):.4f}:{max(0, u - zero) + v - u:.4f},asetpts=PTS-STARTPTS'
+    fi = '' if joined(i - 1, i) else f',afade=t=in:st=0:d={X if same(i - 1, i) else .25}'; fo = '' if same(i, i + 1) else f',afade=t=out:st={dur - .35}:d=0.35'
+    main = f'{src(a, a + dur)},apad=whole_dur={dur:.5f},atrim=0:{dur:.5f}{fi}{fo}'; wav = ['-ac', '2', '-ar', '48000', f'{P}/{i}.wav']; au = f'{C}/{seg}/audio.webm'
+    if ch and same(i - 1, i) and not joined(i - 1, i):
+        e = cuts[i - 1][3]
+        run(['-i', au, '-i', au, '-filter_complex', f'[0:a]{main}[m];[1:a]{src(e, e + X)},afade=t=out:st=0:d={X}[t];[m][t]amix=inputs=2:duration=first:normalize=0[o]', '-map', '[o]', *wav])
+    elif ch: run(['-i', au, '-af', main, *wav])
     return dur
 with ThreadPoolExecutor(2) as ex: durs = list(ex.map(part, range(len(cuts))))
 

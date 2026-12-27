@@ -144,7 +144,7 @@ gap = docx.text.paragraph.Paragraph(gap, d); gap.paragraph_format.line_spacing =
 cell = d.tables[6].rows[0].cells[0]
 def note(line, size=9, align=None):
     p = cell.add_paragraph(); p.alignment = align; r = p.add_run(line); r.font.size = Pt(size); r.font.name = 'BIZ UDPゴシック'; r._element.rPr.rFonts.set(qn('w:eastAsia'), 'BIZ UDPゴシック')
-for line in ('', '活動実績：『霧晴れ郵便局』の現在のバージョン（英単語なぞりパズルゲーム、個人制作、2026年）', '1,400語・物語の手紙56通・紙芝居の絵790枚超。最初の配達からエンディングまで通して遊べます（iPhone の Safari で動作。Windows バージョンも作成済み）。', 'プレイ動画（約9分、YouTube 限定公開）の URL は応募フォームに書きます。', ''):
+for line in ('', '活動実績：『霧晴れ郵便局』の現在のバージョン（英単語なぞりパズルゲーム、個人制作、2026年）', '1,400語・物語の手紙56通・紙芝居の絵790枚超。最初の配達からエンディングまで通して遊べます（iPhone の Safari で動作。Windows バージョンも作成済み）。', 'プレイ動画（YouTube 限定公開）の URL は応募フォームに書きます。', ''):
     for part in wrap(line, room(d.tables[6], 0)) or ['']: note(part)
 def shots(names, w, h, gap, mm): # 実際のゲーム画面を1枚に並べて貼る
     im = Image.new('RGB', (len(names) * w + (len(names) - 1) * gap, h), 'white')
