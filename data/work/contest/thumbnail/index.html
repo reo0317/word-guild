@@ -1,0 +1,51 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>プレイ動画のサムネイル</title>
+<!-- YouTube のサムネイル。1920×1080 で組み、make.mjs が 3840×2160 で書き出す。
+     絵はタイトル画面のツムギ、盤面と封蝋はゲームと同じ色と形。お題「霧」の答え FOG は、ゲームの1,400語に入っている。
+     右下は YouTube が再生時間を重ねるので、大事なものを置かない。 -->
+<style>
+:root{--ink:#1f2a44;--paper:#f3ead8;--hi:#fffaf0;--seal:#c8462f;--fog:#9fb3bf;--lamp:#f2b84b;--kv:url(../../../../products/word-guild/art/key-visual-lit.webp)}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#c3ccd6;font-family:"BIZ UDPGothic",sans-serif;color:var(--ink)}
+.sky,.glow,.art,.mist{position:absolute;inset:0;background-repeat:no-repeat}
+.sky{background-image:var(--kv);background-size:1920px auto}
+.glow{background:radial-gradient(760px 560px at 1960px -60px,#fde3a2 0,#fbe6b4a0 45%,transparent 100%),radial-gradient(1000px 600px at 1420px 380px,#e9eef180 0,#e4eaee50 55%,transparent 100%)}
+.art{right:auto;width:1000px;background-image:var(--kv);background-size:1000px auto;background-position:0 -622px;filter:saturate(1.12) contrast(1.05);mask:linear-gradient(104deg,#000 70%,#000000b0 80%,transparent 94%),linear-gradient(90deg,#000 86%,#000000a0 93%,transparent 100%);mask-composite:intersect}
+.mist{background:
+ radial-gradient(330px 170px at 930px 1080px,#eef2f4 0,#e9eef1c8 45%,transparent 100%),
+ radial-gradient(240px 160px at 985px 890px,#eef2f4d0 0,#e9eef190 50%,transparent 100%),
+ radial-gradient(190px 230px at 1010px 620px,#e9eef1b0 0,#e9eef170 50%,transparent 100%),
+ radial-gradient(150px 260px at 1012px 190px,#e4eaeec0 0,#e4eaee70 50%,transparent 100%),
+ radial-gradient(700px 190px at 1480px 1100px,#f1f4f5 0,#e9eef1a0 50%,transparent 100%)}
+.type{position:absolute;inset:0;width:1920px;height:1080px;z-index:2}
+.type text{stroke-linejoin:round;paint-order:stroke}
+.type .t{font:700 266px "Noto Serif CJK JP",serif;letter-spacing:5.3px}.type .s{font:700 62px "BIZ UDPGothic",sans-serif;letter-spacing:.5px}
+.type .edge{fill:var(--hi);stroke:var(--hi);stroke-width:47px}.type .s.edge{stroke-width:22px}
+.type .ink{fill:var(--ink);stroke:var(--ink);stroke-width:4px}.type .s.ink{stroke-width:0}
+.board{position:absolute;left:1040px;top:734px;display:grid;grid-template-columns:repeat(4,136px);grid-auto-rows:136px;gap:7px;padding:14px;background:var(--ink);border-radius:26px;transform:rotate(-2.5deg);box-shadow:0 12px 26px #1f2a4450}
+.board i{position:relative;display:grid;place-items:center;background:var(--paper);border-bottom:8px solid var(--fog);border-radius:15px;font:800 88px/1 Arial,sans-serif}
+.board i.on{background:var(--lamp);border-bottom-color:var(--seal)}
+.board b{position:relative;z-index:2}
+.board svg{position:absolute;inset:14px;z-index:1;overflow:visible}
+.wax{position:absolute;left:1672px;top:712px;width:214px;height:214px;transform:rotate(8deg);filter:drop-shadow(0 8px 12px #1f2a4455)}
+.wax svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wax polygon{fill:var(--seal);stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}.wax circle{fill:none;stroke:#ffffff66;stroke-width:1.8}
+.wax span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 45px/1.16 "BIZ UDPGothic",sans-serif;color:var(--hi)}
+</style></head><body>
+<div class="sky"></div><div class="glow"></div><div class="art"></div><div class="mist"></div>
+<svg class="type" viewBox="0 0 1920 1080">
+<!-- ふちどりを一度ぼかしてから切り直し、字と字の細いすき間を埋める。残る島は path で埋める -->
+<filter id="close" x="0" y="0" width="1920" height="1080" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="8"/><feComponentTransfer><feFuncA type="linear" slope="18" intercept="-6.6"/></feComponentTransfer></filter>
+<g filter="url(#close)">
+<text class="t edge" x="1026" y="266">霧晴れ</text>
+<text class="t edge" x="1026" y="541">郵便局</text>
+<path fill="#fffaf0" d="M1268 259h128v88h-128zM1546 265h72v66h-72zM1545 352h45v157h-45zM1270 369h42v58h-42zM1455 294h26v21h-26zM1560 166h28v36h-28z"/>
+</g>
+<g filter="url(#close)"><text class="s edge" x="1038" y="672">なぞって届ける英単語パズル</text></g>
+<text class="t ink" x="1026" y="266">霧晴れ</text>
+<text class="t ink" x="1026" y="541">郵便局</text>
+<text class="s ink" x="1038" y="672">なぞって届ける英単語パズル</text>
+</svg>
+<div class="board"><i class="on"><b>F</b></i><i class="on"><b>O</b></i><i><b>T</b></i><i><b>L</b></i><i><b>S</b></i><i class="on"><b>G</b></i><i><b>N</b></i><i><b>E</b></i>
+<svg><path d="M68 64H211V207" fill="none" stroke="#e0782d" stroke-opacity=".8" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="wax"><svg viewBox="-50 -50 100 100"><polygon points="46.00,0.00 46.61,1.63 47.10,3.29 47.41,4.98 47.50,6.68 47.34,8.35 46.92,9.97 46.26,11.53 45.39,13.01 44.36,14.41 43.23,15.73 42.06,16.99 40.91,18.22 39.84,19.43 38.88,20.67 38.04,21.96 37.34,23.33 36.75,24.79 36.23,26.32 35.74,27.93 35.24,29.57 34.66,31.21 33.96,32.80 33.12,34.29 32.10,35.65 30.90,36.82 29.53,37.80 28.02,38.57 26.40,39.14 24.72,39.55 23.00,39.84 21.30,40.05 19.63,40.25 18.03,40.49 16.49,40.83 15.02,41.28 13.61,41.88 12.22,42.61 10.83,43.45 9.43,44.37 7.99,45.30 6.49,46.19 4.94,46.96 3.33,47.56 1.67,47.94 0.00,48.07 -1.67,47.94 -3.33,47.56 -4.94,46.96 -6.49,46.19 -7.99,45.30 -9.43,44.37 -10.83,43.45 -12.22,42.61 -13.61,41.88 -15.02,41.28 -16.49,40.83 -18.03,40.49 -19.63,40.25 -21.30,40.05 -23.00,39.84 -24.72,39.55 -26.40,39.14 -28.02,38.57 -29.53,37.80 -30.90,36.82 -32.10,35.65 -33.12,34.29 -33.96,32.80 -34.66,31.21 -35.24,29.57 -35.74,27.93 -36.23,26.32 -36.75,24.79 -37.34,23.33 -38.04,21.96 -38.88,20.67 -39.84,19.43 -40.91,18.22 -42.06,16.99 -43.23,15.73 -44.36,14.41 -45.39,13.01 -46.26,11.53 -46.92,9.97 -47.34,8.35 -47.50,6.68 -47.41,4.98 -47.10,3.29 -46.61,1.63 -46.00,0.00 -45.33,-1.58 -44.67,-3.12 -44.08,-4.63 -43.60,-6.13 -43.26,-7.63 -43.07,-9.15 -43.01,-10.72 -43.05,-12.34 -43.14,-14.02 -43.23,-15.73 -43.24,-17.47 -43.13,-19.20 -42.85,-20.90 -42.35,-22.52 -41.63,-24.04 -40.68,-25.42 -39.52,-26.66 -38.20,-27.75 -36.75,-28.71 -35.24,-29.57 -33.71,-30.35 -32.21,-31.11 -30.79,-31.88 -29.46,-32.72 -28.24,-33.65 -27.11,-34.70 -26.05,-35.86 -25.04,-37.13 -24.04,-38.47 -23.00,-39.84 -21.90,-41.18 -20.70,-42.44 -19.39,-43.55 -17.97,-44.48 -16.44,-45.17 -14.82,-45.62 -13.14,-45.83 -11.42,-45.81 -9.70,-45.62 -7.99,-45.30 -6.31,-44.92 -4.68,-44.54 -3.09,-44.22 -1.54,-44.00 -0.00,-43.93 1.54,-44.00 3.09,-44.22 4.68,-44.54 6.31,-44.92 7.99,-45.30 9.70,-45.62 11.42,-45.81 13.14,-45.83 14.82,-45.62 16.44,-45.17 17.97,-44.48 19.39,-43.55 20.70,-42.44 21.90,-41.18 23.00,-39.84 24.04,-38.47 25.04,-37.13 26.05,-35.86 27.11,-34.70 28.24,-33.65 29.46,-32.72 30.79,-31.88 32.21,-31.11 33.71,-30.35 35.24,-29.57 36.75,-28.71 38.20,-27.75 39.52,-26.66 40.68,-25.42 41.63,-24.04 42.35,-22.52 42.85,-20.90 43.13,-19.20 43.24,-17.47 43.23,-15.73 43.14,-14.02 43.05,-12.34 43.01,-10.72 43.07,-9.15 43.26,-7.63 43.60,-6.13 44.08,-4.63 44.67,-3.12 45.33,-1.58"/><circle r="38"/></svg><span>プレイ<br>動画</span></div>
+</body></html>
