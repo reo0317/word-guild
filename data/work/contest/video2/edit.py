@@ -100,5 +100,5 @@ wavs = [f'{P}/intro.wav'] + [f'{P}/{i}.wav' for i, c in enumerate(cuts) if c[0]]
 open(P + '/v.txt', 'w').write(''.join(f"file '{P}/{i}.mp4'\n" for i in range(len(cuts))))
 open(P + '/a.txt', 'w').write(''.join(f"file '{w}'\n" for w in wavs))
 run(['-f', 'concat', '-safe', '0', '-i', P + '/v.txt', '-f', 'concat', '-safe', '0', '-i', P + '/a.txt', '-map', '0:v', '-map', '1:a',
-     '-c:v', 'copy', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT])
+     '-c:v', 'copy', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.8:level=disabled', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT])
 print('映像', round(sum(durs), 2)); print(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,duration:format=duration,size', '-of', 'csv=p=0', OUT], capture_output=True, text=True).stdout)
