@@ -125,7 +125,8 @@
 
 /* 本文は全行を表示し、通常サイズの切手を操作の左に重ねる。 */
 .gq-pop-letter{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
-.gq-pop-footer{display:flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto}
+.gq-pop-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;flex:0 0 auto}
+.gq-pop-note{flex:1 0 100%;margin:0;text-align:center;font-size:12px;line-height:1.5}
 .gq-pop-footer > .gq-night-shadows{position:relative;display:block;flex:0 0 108px;height:100px;margin:0}
 .gq-pop .gq-night-shadows .stamp{position:absolute;top:8px;left:2px;width:56px;transform:rotate(-12deg);transform-origin:50% 85%}
 .gq-pop .gq-night-shadows .stamp:nth-child(2){left:14px;top:5px;transform:rotate(-6deg)}

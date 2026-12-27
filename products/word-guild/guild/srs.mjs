@@ -38,6 +38,13 @@ export function isDue(state, today) {
   return Boolean(state) && state.due <= today;
 }
 
+// 次に復習に出る日の言い方。まだ答えていない語は空。
+export function reviewDay(state, today) {
+  if (!state?.box) return '';
+  const days = state.due - today;
+  return days <= 0 ? '今日' : days === 1 ? '明日' : `${days}日後`;
+}
+
 export function dueCount(words, progress, today) {
   return words.filter(word => isDue(progress.words[word.id], today)).length;
 }

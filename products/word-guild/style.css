@@ -285,6 +285,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .gq-stamps.mini .stamp.big .pic svg{left:0;width:100%}
 .gq-stamp-cell .mk{position:absolute;right:-1px;top:-3px;z-index:4;min-width:16px;height:16px;padding:0 3px;border-radius:8px;border:1.5px solid var(--ink);background:var(--seal);color:var(--paper);font:900 10px/13px var(--sans);text-align:center}
 .gq-stamp-cell .mk.up{background:var(--lamp);color:var(--ink)}.gq-stamp-cell .mk.gold{background:#f0c23c;color:var(--ink)}
+.gq-again-note{margin:0;text-align:center;font-size:12px}.gq-again-note b{color:var(--pos-o)}
 .gq-stamp-cell.fled{opacity:.75}.gq-stamp-cell .again{display:block;font-size:11px;font-weight:900;color:var(--pos-o);text-align:center;margin-top:1px;line-height:1}.gq-stamp-cell .stamp{cursor:pointer}.gq-stamps .empty{grid-column:1/-1;text-align:center;color:var(--pos-o)}
 .gq-cap{min-height:18px;margin-top:2px;font-size:12px;font-weight:700;text-align:center;color:var(--ink)}
 .gq-page{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;width:min(150px,50%);margin:0 auto}

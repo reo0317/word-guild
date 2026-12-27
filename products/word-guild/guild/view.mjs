@@ -7,7 +7,7 @@ import {loadWords} from './words.mjs';
 import {bossUnlocked, pickBossBoards} from './boss.mjs';
 import {loadEnding, rollCredits} from './ending.mjs';
 import {Quest, HEARTS} from './quest.mjs';
-import {pickSession, pickReturn, groupWords, fitsGroup, todayNumber, SESSION_SIZE} from './srs.mjs';
+import {pickSession, pickReturn, groupWords, fitsGroup, todayNumber, reviewDay, SESSION_SIZE} from './srs.mjs';
 import {emptyProgress, loadProgress, saveProgress, validateProgress, savePending, clearPending, adoptPending, serializeProgress, STORAGE_KEY} from './store.mjs';
 import {COLS, spelling} from './board.mjs';
 import {visitors} from './rare.mjs';
@@ -26,7 +26,7 @@ import {createFx, fogCurtain, hitAfter} from './fx.mjs';
 
 const POS_LABEL = {v: '動', n: '名', a: '形', o: '他'}; // 色の意味を文字でも示す
 const RESULT_LABEL = {known: '知ってた', correct: '正解', hint: 'ヒント', taught: '教わった', missed: '未回答'};
-const COACH = 'ヒントなしで日本語に合う英単語をなぞろう';
+const COACH = '日本語に合う英単語を上下左右になぞろう';
 const CRUMBLE_MS = 560; // 撃破 → 盤面が崩れる
 const AFTER_HIT_MS = 820; // 最後の文字が当たってから、次の盤面まで（切手が押され、数へ飛ぶ）
 const FINALE_MS = 1700;   // 白紙卿の最後の一撃から、結末まで
@@ -247,7 +247,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
     const word = byId.get(id);
     if (!word) return () => {};
     return showStampZoom(host, {
-      word, spec: specFor(word), state: stampState(prog.words[id]), box: prog.words[id]?.box ?? 0,
+      word, spec: specFor(word), state: stampState(prog.words[id]), box: prog.words[id]?.box ?? 0, next: reviewDay(prog.words[id], todayNumber()),
       base: '', met: true, say: speak, lineHtml: wordLineHtml(letter, id, {face: faceOf}), onClose,
     });
   }
@@ -268,7 +268,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
     pop.setAttribute('role', 'dialog');
     pop.setAttribute('aria-modal', 'true');
     pop.innerHTML = `<div class="gq-pop-card"><div class="gq-pop-letter">${letterHtml(letter, {face: faceOf, shadowLines: shadowLinesOf(letter), lit: lamp?.lit === lamp?.total, signed: true, movie: Boolean(lamp?.done && letterCards(kami, shelf))})}${ps ? postscriptHtml(ps) : ''}</div>
-      <div class="gq-pop-footer">${lamp?.done ? `<div class="gq-night-shadows" aria-label="まれびとの切手">${nightStamps}</div>` : ''}
+      <div class="gq-pop-footer">${lamp?.done ? '<p class="gq-pop-note">この家の25語から12語を復習できます<br>夜の客に会えることもあります</p>' : ''}${lamp?.done ? `<div class="gq-night-shadows" aria-label="まれびとの切手">${nightStamps}</div>` : ''}
       <div class="gq-pop-acts">${lamp?.done ? waxButton({label: '再配達', id: 'gq-return', cls: 'return'}) : ''}${fab({icon: 'close', label: 'とじる', caption: false, attrs: 'data-act="close"'})}</div></div></div>`;
     const close = () => { pop.remove(); if (popEl === pop) popEl = null; };
     pop.onclick = event => {
@@ -653,7 +653,9 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
         paintBoard();
       } else if (event.type === 'attack') {
         const target = event.word ? monOf(event.word.id) : null;
-        const attackText = event.hearts === 0 && quest.isBoss ? '霧に押し戻された' : 'こうげき！ ♥ −1';
+        // 攻撃した紙魚の語は、ヒントが1段開く（ヒントを使ったのと同じ扱い）
+        const opened = ['', '頭文字が光った', '答えの道が見えた'][quest.slots.find(slot => slot.word.id === event.word?.id)?.hint ?? 0];
+        const attackText = event.hearts > 0 ? `こうげき！ ♥ −1　${opened}` : quest.isBoss ? '霧に押し戻された' : 'こうげき！ ♥ −1';
         const land = () => {
           sfx('attack');
           pulse($('#gq-board'), 'shake');
@@ -817,7 +819,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
     line.classList.toggle('is-message', !trace.text);
     if (trace.text) line.textContent = trace.text;
     else if (picking) line.textContent = `${picking === 'hint' ? 'ヒント' : 'おしえて'} ▾ ${quest.isBoss ? 'お題' : '紙魚'}をタップ`;
-    else line.textContent = message || '↑ ↓ ← →';
+    else line.textContent = message || (quest.isRevenge ? '自力で解けば切手になる' : '↑ ↓ ← →');
     $('#gq-hint').setAttribute('aria-pressed', picking === 'hint');
     $('#gq-teach').setAttribute('aria-pressed', picking === 'teach');
     const canHelp = quest.phase === 'battle' && quest.unsolved.length > 0;
@@ -1279,7 +1281,8 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
         else if (was !== now) mark = now === 'gold' ? '<span class="mk gold">金</span>' : '<span class="mk up">↑</span>';
         if (mark) changedByShelf.set(entry.word.shelf, (changedByShelf.get(entry.word.shelf) ?? 0) + 1);
       }
-      zoomInfo[i] = {word: entry.word, state: now, box: (entry.rare ? quest.progress.rares : quest.progress.words)?.[entry.word.id]?.box ?? 0};
+      zoomInfo[i] = {word: entry.word, state: now, box: (entry.rare ? quest.progress.rares : quest.progress.words)?.[entry.word.id]?.box ?? 0,
+        next: reviewDay((entry.rare ? quest.progress.rares : quest.progress.words)?.[entry.word.id], today)};
       const html = stampHtml(entry.word, specFor(entry.word), {state: now, ward: entry.word.ch});
       return `<li class="gq-stamp-cell${fled ? ' fled' : ''}${entry.big ? ' wide' : ''}" style="--i:${i}" data-i="${i}">${html}${mark}${fled ? '<small class="again" aria-hidden="true">↺</small>' : ''}</li>`;
     });
@@ -1323,7 +1326,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
     view.className = `gq gq-result${outcome.retreated ? ' quiet' : ''}`;
     view.innerHTML = `
       <div class="gq-result-head">${artBox(outcome.retreated ? 'tsumugi' : 'tsumugiJoy')}<h2 class="gq-title">${boss ? (outcome.retreated ? '押し戻された' : '対決に勝った！') : outcome.retreated ? 'おつかれさま' : '配達完了！'}</h2>${outcome.sealed ? '<span class="gq-return-seal" aria-label="無傷の消印">〒</span>' : ''}${artBox(outcome.retreated ? 'fuurou' : 'fuurouStamp', 'art-owl')}</div>
-      ${letterLeft ? `<p class="gq-letter-left">あと<b>${letterLeft}</b>語で手紙が届く</p>` : ''}
+      ${letterLeft ? `<p class="gq-letter-left">自力であと<b>${letterLeft}</b>語解くと手紙が届く</p>` : ''}
       <div class="gq-res-scroll" id="gq-res">
         ${lvStart ? `<section class="gq-res-sec gq-letter-sec" style="--d:.05s">
           <div id="gq-paper">${letterHtml(lvStart, paperOpts(lvStart))}</div>
@@ -1331,6 +1334,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
         </section>` : ''}
         <section class="gq-res-sec" style="--d:${stampDelay}s">
           <ul class="gq-stamps${lvStart ? ' mini' : ''}" aria-label="今回の切手">${stamps.join('') || '<li class="empty" aria-label="答えた語はありません">－</li>'}</ul>
+          ${fledIds.size ? '<p class="gq-again-note"><b aria-hidden="true">↺</b> 切手にできなかった言葉　また出ます</p>' : ''}
         </section>
         ${lvStart ? '' : pageAndRoad(before, after, outcome, changedByShelf, stamps.length, lamps)}
         <section class="gq-res-sec gq-res-last" style="--d:${lvStart ? 0.6 : 0.1 + 0.07 * stamps.length + 2.6}s">
@@ -1367,7 +1371,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
       if (view.querySelector('.gq-zoom')) return;
       // 切手帳と同じ拡大表示。逃げた語（影のまま）も、語と訳は見せる。
       zoomClose = showStampZoom(view, {
-        word: info.word, spec: specFor(info.word), state: info.state, box: info.box,
+        word: info.word, spec: specFor(info.word), state: info.state, box: info.box, next: info.next,
         base: '', met: true, say: speak, lineHtml: info.lineHtml ?? '', onClose: () => { zoomClose = null; },
       });
     };
@@ -1382,7 +1386,7 @@ export function mountGuild({view, dev = false, setScreen, exit, music = null, st
       if (event.target.closest('.paper')) {
         handleLetterClick(event, {onWord: id => {
           const word = byId.get(id);
-          if (word) openZoom({word, state: state(id, endProgress), box: endProgress.words[id]?.box ?? 0,
+          if (word) openZoom({word, state: state(id, endProgress), box: endProgress.words[id]?.box ?? 0, next: reviewDay(endProgress.words[id], today),
             lineHtml: wordLineHtml(lvEnd, id, {face: faceOf})});
         }});
         return;

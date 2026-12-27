@@ -1,7 +1,6 @@
 import {bossUnlocked} from './boss.mjs';
 import {MAP_ART, GATE_RECTS, GATE_ARCHES} from '../art/map-art.mjs';
 import HOUSE_DOORS from '../data/house-doors.json' with {type: 'json'};
-import {isRestored} from './srs.mjs';
 import {visitors, rareStatus} from './rare.mjs';
 // 道の地図（トップの画面）。手前（下）から奥（上）へ、遠近のついた道が続く。
 // 手前が近くて大きく、奥へ行くほど小さく霧にかすむ。今いる石段は手前寄りに見える。
@@ -23,7 +22,7 @@ import {visitors, rareStatus} from './rare.mjs';
 import {esc, fab, mapButton, bindMapButtonImages, waxButton, miniHouse} from './dom.mjs';
 import {artBox, HOUSE_ART} from './art.mjs';
 import {streakNow, DAILY_TEXT} from './daily.mjs';
-import {HEAVY_DUE} from './srs.mjs';
+import {HEAVY_DUE, INTERVALS, LIT_BOX, isRestored} from './srs.mjs';
 import {WARDS} from './chara-svg.mjs';
 
 // 保存できない環境でも、同じ霧の間は案内を繰り返さない。
@@ -233,8 +232,8 @@ export function infoDialog(title, text, ovals = false) {
 export function bindInfo(view, daily) {
   const descriptions = [
     ['.gq-daily[role="button"]', '今日の依頼', '毎日ひとつおまけの依頼が出ます\n配達しながら達成すると印がつきます' + (daily ? `\n\n${DAILY_TEXT(daily)}　${Math.min(daily.count, daily.goal)}/${daily.goal}` : '')],
-    ['.gq-fog-count', '霧の配達', '戻ってきた紙魚がたまると\nその日の最初の配達に霧が出ます\n12匹すべてが前に会った言葉です\n届け終えるとその日は霧が晴れます\n楕円は霧の濃さです'],
-    ['.gq-tomorrow', '明日戻ってくる紙魚', '前に倒した紙魚は\n忘れかけたころに戻ってきます\nここに並ぶのは\n明日戻ってくる紙魚とその数です'],
+    ['.gq-fog-count', '霧の配達', `復習の日が来た言葉が\n${HEAVY_DUE}語以上たまると霧が出ます\nその配達は12語すべて復習です\n届け終えるとその日は霧が晴れます`],
+    ['.gq-tomorrow', '明日戻ってくる紙魚', `自力で解けた言葉は\n${INTERVALS.slice(LIT_BOX).map(n => `${n}日後`).join(' ')}と\n間をあけて戻ってきます\n助けを借りた言葉は\n次の配達からまた出ます`],
   ];
   for (const [selector, title, text] of descriptions) {
     const trigger = view.querySelector(selector);
@@ -483,7 +482,7 @@ export function renderMap(view, ctx) {
   if (tower) tower.onerror = () => { tower.onerror = null; tower.src = 'art/house-48.webp'; };
 
   const fogIntro = announceFog(map.fog, ctx.storage);
-  if (fogIntro) view.insertAdjacentHTML('beforeend', infoDialog('霧が出ました', '戻ってきた紙魚がたまっています\n今日最初の配達は前に会った言葉12匹\n届け終えると霧が晴れます', true));
+  if (fogIntro) view.insertAdjacentHTML('beforeend', infoDialog('霧が出ました', `復習の日が来た言葉が\n${HEAVY_DUE}語以上たまりました\nこの配達は12語すべて復習です\n届け終えると霧が晴れます`, true));
   bindInfo(view, progress.daily);
   const $ = s => view.querySelector(s);
   $('#gq-go').onclick = () => openGate ? on.gate(openGate.ch) : on.go();

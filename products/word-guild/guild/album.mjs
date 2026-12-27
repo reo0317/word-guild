@@ -8,7 +8,7 @@ import {townFile} from './art.mjs';
 //   words     語の配列（words.json）。無ければ data/words.json を読む
 //   progress  進捗（{words:{id:{box,due,...}}, gates:[…]}）。無ければ空の進捗
 //   tags      分類 {id: 'mind', …}。無ければ data/chara.json を読む（読めなくても動く）
-//   today     日番号（今は使わない）
+//   today     日番号。手紙と、次の復習の日に使う
 //   back()    戻るボタンで呼ぶ。無ければ戻るボタンを出さない
 //   speak(text) 発音。無ければ dom.mjs の speak
 //   story     物語の英文（data/story.json）。無ければ読みにいき、読めなければ通なしで開く
@@ -23,7 +23,7 @@ import {loadKami, letterCards, sceneCards, playCards} from './kami-play.mjs';
 import {CHAPTER_NAMES} from './chapters.mjs';
 import {emptyProgress} from './store.mjs';
 import {esc, speak as defaultSpeak, starsMarkup, fab, icon, ensureDefs, ensureLetterCss, letterHtml, shadowLinesOf, wordLineHtml, handleLetterClick} from './dom.mjs';
-import {todayNumber} from './srs.mjs';
+import {todayNumber, reviewDay} from './srs.mjs';
 
 const POS = {v: '動詞', n: '名詞', a: '形容詞', o: 'その他'};
 
@@ -211,8 +211,8 @@ function stampWithMark(word, spec, state, base, size) {
 }
 
 // 切手の拡大表示（切手帳と結果画面で共通）。host の中に重ねて出し、閉じる関数を返す。
-// opts: {word, spec, state, box, base, say, met（影でも語を見せるとき true）, lineHtml（その語を含む行。無ければ出さない）, onClose}
-export function showStampZoom(host, {word, spec, state, box = 0, base = BASE, say = defaultSpeak, met = state !== 'shadow', lineHtml = '', onClose}) {
+// opts: {word, spec, state, box, next（次の復習の日の言い方）, base, say, met（影でも語を見せるとき true）, lineHtml（その語を含む行。無ければ出さない）, onClose}
+export function showStampZoom(host, {word, spec, state, box = 0, next = '', base = BASE, say = defaultSpeak, met = state !== 'shadow', lineHtml = '', onClose}) {
   ensureCss();
   // 画面内に同じ ID の defs を置くと、閉じた後も Safari が削除済み定義を参照する。
   ensureDefs(charaDefs(base));
@@ -227,7 +227,7 @@ export function showStampZoom(host, {word, spec, state, box = 0, base = BASE, sa
   overlay.innerHTML = `<div class="gq-zoom-card">
     <div class="gq-zoom-stamp">${stampWithMark(word, spec, state, base, 'lg')}</div>
     ${met ? `<h2>${esc(word.w)}</h2><p class="gq-zoom-ja">${esc(word.ja)}　<small>${POS[word.pos] ?? ''}</small></p>
-      <p class="gq-stars" aria-label="習熟度 ${box}">${starsMarkup(box)}</p>${ex}${lineHtml}`
+      <p class="gq-zoom-review"><span>習熟度</span> <b class="gq-stars" aria-label="${box}">${starsMarkup(box)}</b>${next ? `<br><span>次の復習</span> <b>${next}</b>` : ''}</p>${ex}${lineHtml}`
       : '<h2>？</h2>'}
     <div class="gq-zoom-actions">${met ? fab({icon: 'speaker', label: '発音', caption: false, attrs: 'data-act="say"'}) : ''}${fab({icon: 'close', label: 'とじる', caption: false, attrs: 'data-act="close"'})}</div></div>`;
   let open = true;
@@ -440,7 +440,7 @@ export function openAlbum(container, deps = {}) {
       const word = rares.find(w => w.id === id);
       if (!word) return;
       const close = showStampZoom(container, {word, spec: charaSpec(word, tags[id] ?? '', {rare: true}),
-        state: stampState(progress.rares?.[id]), box: progress.rares?.[id]?.box ?? 0, base, say,
+        state: stampState(progress.rares?.[id]), box: progress.rares?.[id]?.box ?? 0, next: reviewDay(progress.rares?.[id], today), base, say,
         onClose: () => { const i = cleanups.indexOf(close); if (i >= 0) cleanups.splice(i, 1); }});
       cleanups.push(close);
     }
@@ -469,7 +469,7 @@ export function openAlbum(container, deps = {}) {
       const close = showStampZoom(container, {
         word, spec, base, say,
         state: stampState(progress.words?.[word.id]),
-        box: progress.words?.[word.id]?.box ?? 0,
+        box: progress.words?.[word.id]?.box ?? 0, next: reviewDay(progress.words?.[word.id], today),
         lineHtml: wordLineHtml(letter, id, {face}),
         onClose: () => { const i = cleanups.indexOf(close); if (i >= 0) cleanups.splice(i, 1); glow(id); },
       });

@@ -14,6 +14,8 @@
 //   setSound(on)  音の切り替えを呼び出し側で保存するとき。無ければ localStorage に保存して music.setEnabled する
 //   onProgress(progress)  書き出しの日や読み込みで進捗が変わったとき
 // speak などは使わない。クレジットは library.mjs の renderCredits（戻ると設定に戻る）。
+import {INTERVALS, LIT_BOX, HEAVY_DUE, SESSION_SIZE, FRESH_MIN} from './srs.mjs';
+import {IDLE_LIMIT} from './quest.mjs';
 import {saveProgress, emptyProgress, exportText, importText, backupProgress, STORAGE_KEY} from './store.mjs';
 import {onUpdateReady, applyUpdate} from './pwa.mjs';
 import {renderCredits} from './library.mjs';
@@ -42,6 +44,20 @@ export function summarize(progress, words) {
   const states = words ? words.filter(w => progress.words[w.id]?.box >= 1).length
     : Object.values(progress.words).filter(s => s?.box >= 1).length;
   return {stamps: states, quests: progress.quests, streak: progress.streak?.count ?? 0};
+}
+
+// 遊び方と復習の決まり。日数や語数はゲームの定数から出す。
+export function helpHtml() {
+  const days = INTERVALS.slice(LIT_BOX).map(n => `<b>${n}日後</b>`).join(' → ');
+  const part = (title, ...lines) => `<h4>${title}</h4><p>${lines.join('<br>')}</p>`;
+  return `<details class="gs-help" id="gs-help"><summary>遊び方と復習のしくみ</summary>
+    ${part('なぞる', '日本語に合う英単語を上下左右になぞる', '1マス戻ると1文字取り消せる', 'まちがえてもハートは減らない')}
+    ${part('紙魚の攻撃', `正解のないまま${IDLE_LIMIT / 1000}秒たつと攻撃される`, 'ハートが1つ減り ヒントが1つ開く', 'ハートがなくなると終わるが 解いた言葉は残る')}
+    ${part('切手と手紙', '自力で解いた言葉は切手になり 手紙に戻る', '同じ家の25語がそろうと手紙が届く')}
+    ${part('復習の日', `自力で解けるたびに ${days}`, 'ヒントやおしえてを使うと 次の配達からまた出る', 'おしえてを使った言葉は 1日後からやり直し')}
+    ${part(`配達に出る${SESSION_SIZE}語`, `ふだんは復習が${SESSION_SIZE - FRESH_MIN}語まで 残りは新しい言葉`, `復習が${HEAVY_DUE}語以上たまると霧が出て すべて復習になる`)}
+    ${part('再配達', '手紙が届いた家の25語から12語を復習する', '夜の客に会えることがある ✦の家なら必ず会える')}
+  </details>`;
 }
 
 export function openSettings(container, deps = {}) {
@@ -77,6 +93,7 @@ export function openSettings(container, deps = {}) {
       <div class="row">${waxButton({label: '記録を<br>写す', id: 'gs-copy'})}${waxButton({label: '記録を<br>もらう', id: 'gs-paste'})}</div>
       <textarea id="gs-text" rows="3" hidden></textarea>
       <div id="gs-result" role="status"></div></section>` : ''}
+    ${helpHtml()}
     <section id="gs-update" hidden><p>新しいバージョンがあります</p><div class="row">${waxButton({label: '更新', id: 'gs-apply'})}</div></section>
     <div class="row gs-footer"><button class="text-button" type="button" id="gs-credits">クレジット</button><button class="text-button" type="button" id="gs-back">地図へ</button></div>`;
 
