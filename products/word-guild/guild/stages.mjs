@@ -4,6 +4,9 @@ import {HEAVY_DUE, LIT_BOX, MAX_BOX, isDue, isRestored} from './srs.mjs';
 
 // step は街灯内の1始まり。lit / gold は該当語数（total と同数で点灯）。
 // tomorrow は明日期限になる全ID（期限切れは含めない）。fog は真偽値。
+// 霧は2日続けて出さない。1日1回だけの人が、毎日復習だけになって先の手紙へ進めなくなるのを防ぐ。
+const clearedLately = (day, today) => day > 0 && (day === today || day === today - 1);
+
 export function buildMap(words, progress, today) {
   const wards = [];
   const positions = [];
@@ -47,7 +50,7 @@ export function buildMap(words, progress, today) {
   const dueWords = words.filter(w => isDue(state(w), today))
     .sort((a, b) => state(a).due - state(b).due || a.shelf - b.shelf || a.id.localeCompare(b.id));
   const result = {wards, here, next, due: dueWords.slice(0, 3).map(w => w.id), dueCount: dueWords.length,
-    fog: dueWords.length >= HEAVY_DUE && progress.fogDay !== today,
+    fog: dueWords.length >= HEAVY_DUE && !clearedLately(progress.fogDay, today),
     tomorrow: words.filter(w => state(w)?.due === today + 1).map(w => w.id)};
   return result;
 }

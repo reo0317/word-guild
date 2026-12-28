@@ -558,15 +558,61 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 @keyframes gq-boss-struck {40%{transform:translate(4px,-3px) rotate(1.6deg) scale(.97)}}
 .gq-boss.gq-finale .gq-boss-portrait {animation:gq-boss-fall 1.5s calc(var(--hit,0ms) + 60ms) ease-in both}
 @keyframes gq-boss-fall {0%{transform:none;opacity:1}12%{transform:translateX(-6px) rotate(-2deg)}24%{transform:translateX(6px) rotate(2deg)}36%{transform:translateX(-5px) rotate(-2deg)}48%{transform:translateX(4px) rotate(1deg)}100%{transform:translateY(16px) scale(.93);opacity:0}}
-.gq-boss .gq-cell.whiten {animation:gq-whiten .42s ease-out}
+:is(.gq-boss,.gq-guard) .gq-cell.whiten {animation:gq-whiten .42s ease-out}
 @keyframes gq-whiten {0%{background:#c9d3da;transform:rotateX(70deg)}55%{transform:rotateX(-14deg)}100%{transform:none}}
 .gq-boss-seals i.pressed {background:var(--seal);box-shadow:inset 0 0 0 2px #752e29}
-.gq-boss .gq-cell.blank {background:#fffdf6}
+:is(.gq-boss,.gq-guard) .gq-cell.blank {background:#fffdf6}
 .gq-boss .gq-help span {color:var(--paper)}
 .gq-boss .gq-help[aria-pressed=true] span {color:var(--ink)}
-.gq-boss .gq-cell.blank.active {background:#ffefaf}
-.gq-boss .gq-cell.ink-return .letter {animation:gq-boss-ink .34s ease-out both}
+:is(.gq-boss,.gq-guard) .gq-cell.blank.active {background:#ffefaf}
+:is(.gq-boss,.gq-guard) .gq-cell.ink-return .letter {animation:gq-boss-ink .34s ease-out both}
 @keyframes gq-boss-ink {from{opacity:.1;filter:blur(4px)}to{opacity:1;filter:blur(0)}}
+
+/* ---------- 門の前（guild/gate-scene.mjs） ----------
+   門の配達は、奥に閉じた門を置く。最後の盤面では霧が立ち、紙魚のうしろに白紙卿が現れる。
+   --veil は姿を隠す霧の濃さ。先の門ほど薄く、5区でははっきり見える。
+   背の低い画面では、門を上へずらして人影を大きめに置く（アーチの下の頭と肩が、紙魚の上に見えるように）。 */
+.gq-guard-1 {--veil:.62}.gq-guard-2 {--veil:.48}.gq-guard-3 {--veil:.32}.gq-guard-4 {--veil:.14}.gq-guard-5 {--veil:0}
+#view.gq-at-gate {transition:background-color .9s}
+#view.gq-guard {background:#c9d6db}
+.gq-at-gate .gq-arena {background:#dfe8ea}
+.gq-at-gate .gq-arena-bg>img {opacity:.8}
+.gq-guard .gq-arena-bg>img {opacity:.55}
+.gq-gate-behind {position:absolute;left:50%;top:min(-7cqh,calc(28cqh - 128px));width:min(104%,430px);aspect-ratio:1;translate:-50% 0}
+.gq-gate-behind img {position:absolute}
+.gq-gate-behind .frame {inset:0;width:100%;height:100%}
+.gq-guard-man {position:absolute;left:50%;top:calc(24cqh - 25px);height:max(calc(85cqh - var(--plate-h)),calc(100px + 28cqh));aspect-ratio:1;translate:-50% 0;transform-origin:50% 80%}
+.gq-guard-man::before {content:"";position:absolute;inset:-6% -4%;background:radial-gradient(ellipse 50% 50% at 50% 50%,#eaf1f3 48%,#eaf1f300);opacity:calc(.35 + var(--veil,0) * 1.05)}
+.gq-guard-man img {position:relative;display:block;width:100%;height:100%;object-fit:contain;opacity:calc(1 - var(--veil,0));transform-origin:50% 88%;animation:gq-boss-float 3.4s ease-in-out infinite alternate}
+.gq-guard-mist {position:absolute;left:-25%;width:95%;bottom:calc(var(--plate-h) - 34px);height:44%;background:radial-gradient(ellipse,#f3f7f8 8%,#e4ecee00 70%);animation:gq-gate-drift 7s ease-in-out infinite alternate}
+.gq-guard-mist.b {left:32%;bottom:calc(var(--plate-h) - 40px);animation-direction:alternate-reverse}
+@keyframes gq-gate-drift {to{transform:translateX(12%)}}
+.gq-guard-fog {position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 28% 60%,#f3f7f8,#e4ecee 70%)}
+/* 登場：霧がひと吹き → 人影 → せりふ → 紙魚 */
+.gq-guard-in .gq-guard-fog {animation:gq-fog-clear 1.5s ease-out both}
+.gq-guard-in .gq-guard-man {animation:gq-guard-appear 1.1s .35s ease-out both}
+@keyframes gq-guard-appear {from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+.gq-guard .gq-boss-line {bottom:auto;top:10px;z-index:3;transition:opacity .4s}
+.gq-guard .gq-boss-line.out {opacity:0}
+.gq-guard-in .gq-boss-line {animation:gq-guard-line .4s .8s ease-out both}
+@keyframes gq-guard-line {from{opacity:0}to{opacity:1}}
+.gq-guard-in .gq-mons.arriving::after {display:none}
+.gq-guard-in .gq-mons.arriving .gq-mon-body {animation-delay:1.7s}
+/* 字を消す：手をひと振りする */
+.gq-guard-man.casting {animation:gq-guard-cast .46s ease-out}
+@keyframes gq-guard-cast {30%{transform:rotate(-2.6deg) scale(1.03)}62%{transform:translateY(3px) rotate(2deg) scale(1.02)}100%{transform:none}}
+/* 退場：紙になって散り、白いカードが1枚落ちる */
+.gq-guard-gone .gq-guard-man {animation:gq-guard-leave .8s ease-in both}
+@keyframes gq-guard-leave {0%{opacity:1;transform:none}25%{opacity:.9;transform:translateX(-4px) rotate(-1.4deg)}100%{opacity:0;transform:translateY(-16px) scale(1.07)}}
+.gq-guard-mist {transition:opacity 1.2s}
+.gq-guard-gone .gq-guard-mist {opacity:.35}
+.gq-guard-card {position:absolute;z-index:4;left:calc(50% - 19px);bottom:calc(var(--plate-h) + 16px);width:38px;height:25px;border:1.5px solid var(--ink);border-radius:2px;background:linear-gradient(#1f2a4433,#1f2a4433) 50% 34%/62% 1px no-repeat,linear-gradient(#1f2a4433,#1f2a4433) 50% 66%/62% 1px no-repeat,#fffdf6;box-shadow:0 2px 0 #1f2a4440;transform:rotate(-7deg)}
+.gq-guard-card {animation:gq-card-fall 1.25s ease-in-out both}
+@keyframes gq-card-fall {0%{opacity:0;transform:translate(52px,calc(var(--drop) * -1)) rotate(-42deg)}12%{opacity:1}34%{transform:translate(-34px,calc(var(--drop) * -.7)) rotate(30deg)}60%{transform:translate(26px,calc(var(--drop) * -.36)) rotate(-26deg)}82%{transform:translate(-12px,calc(var(--drop) * -.1)) rotate(12deg)}100%{transform:rotate(-7deg)}}
+/* 背の低い画面では、せりふを左の門柱に寄せて、顔を隠さない。 */
+@container (max-height:310px){.gq-guard .gq-boss-line {left:6px;top:6px;transform:none;max-width:min(39%,140px);padding:4px 8px;font-size:12px;text-align:left}}
+/* さらに低い画面では、紙魚が来るまでのあいだだけ、下の札に重ねる。 */
+@container (max-height:150px){.gq-guard .gq-boss-line {left:50%;top:auto;bottom:9px;transform:translateX(-50%);max-width:none;white-space:nowrap;text-align:center}.gq-guard:not(.gq-guard-in) .gq-boss-line {opacity:0}.gq-guard-in .gq-boss-line {animation-delay:.6s}}
 
 #view.gq-ending {position:relative;isolation:isolate;overflow:hidden;padding:0;background:#202740;color:#fff8e6}
 .gq-ending-art {position:absolute;inset:0;z-index:-2;border:0;border-radius:0}
@@ -582,15 +628,18 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .gq-ending-next.text-button {align-self:center;margin:0 0 12px;color:#fff8e6;background:#232c44e8;border:1px solid #fff8e690;border-radius:999px;padding:8px 18px}
 .gq-ending.still .gq-ending-window {overflow:auto}
 @media (prefers-reduced-motion:reduce) {
-  .gq-boss .gq-cell.ink-return .letter {animation:none}
-  .gq-boss .gq-cell.blank.hint-route {box-shadow:inset 0 0 0 3px var(--lamp)}
+  :is(.gq-boss,.gq-guard) .gq-cell.ink-return .letter {animation:none}
+  :is(.gq-boss,.gq-guard) .gq-cell.blank.hint-route {box-shadow:inset 0 0 0 3px var(--lamp)}
 }
 
 /* 動きを減らす設定：戦いの演出を止める（どの指定よりも後ろに置く） */
 @media(prefers-reduced-motion:reduce){
  .gq-fx,.gq-veil,.gq-big-band{display:none}
- .gq-mon-live,.gq-mon.tense .gq-mon-live,.gq-boss .gq-boss-portrait,.gq-boss .gq-boss-portrait.throwing>img,.gq-cell.active .letter,.gq-arena.hurt::after,.gq-hearts i.broken,.gq-boss-seals i.fresh,.gq-boss .gq-cell.whiten{animation:none}
+ .gq-mon-live,.gq-mon.tense .gq-mon-live,.gq-boss .gq-boss-portrait,.gq-boss .gq-boss-portrait.throwing>img,.gq-cell.active .letter,.gq-arena.hurt::after,.gq-hearts i.broken,.gq-boss-seals i.fresh,:is(.gq-boss,.gq-guard) .gq-cell.whiten{animation:none}
  .gq-mons.dropping .gq-mon-body{animation:none!important}
  .gq-boss.gq-finale .gq-boss-portrait,.gq-night .gq-mons::before,.gq-night .gq-arena-clip::after,.gq-night-lantern,.gq-result .gq-title,.gq-result-head .art,.gq-letter-left b{animation:none}
  .gq-boss.gq-tense .gq-boss-portrait>img{transform:none}
+ .gq-guard-man img,.gq-guard-man.casting,.gq-guard-mist,.gq-guard-card,.gq-guard-in :is(.gq-guard-fog,.gq-guard-man,.gq-boss-line){animation:none}
+ .gq-guard-gone .gq-guard-man{animation:none;opacity:0}
+ #view.gq-at-gate,.gq-guard-mist,.gq-guard .gq-boss-line{transition:none}
 }

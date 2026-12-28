@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {advanceBlanks, bossUnlocked, emptyBlanks, pickBossBoards} from '../products/word-guild/guild/boss.mjs';
+import {existsSync, readFileSync} from 'node:fs';
+import {BOSS_RULE, advanceBlanks, bossUnlocked, emptyBlanks, guardGroups, guardRule, pickBossBoards} from '../products/word-guild/guild/boss.mjs';
+import {gateFiles, gateHtml} from '../products/word-guild/guild/gate-scene.mjs';
 import {Quest, HEARTS} from '../products/word-guild/guild/quest.mjs';
 import {emptyProgress} from '../products/word-guild/guild/store.mjs';
-import {isBig} from '../products/word-guild/guild/srs.mjs';
+import {groupWords, isBig} from '../products/word-guild/guild/srs.mjs';
+import {gateWords} from '../products/word-guild/guild/stages.mjs';
 import {Trace} from '../products/word-guild/guild/trace.mjs';
 
 const words = JSON.parse(readFileSync(new URL('../products/word-guild/data/words.json', import.meta.url)));
@@ -114,4 +116,92 @@ test('対決は7枚で終わり、初勝利だけ日を保存する。撤退で�
   win(replay);
   assert.equal(replay.outcome.firstVictory, false);
   assert.equal(saved.at(-1).ending, 21);
+});
+
+// ---------- 門の前の白紙卿 ----------
+const gateQuest = (ch, options = {}) => {
+  const progress = {...makeProgress(), gates: [1, 2, 3, 4, 5, 6].filter(n => n < ch)};
+  const groups = guardGroups(groupWords(gateWords(words, progress, ch), seeded(ch)));
+  return new Quest(groups, {gate: ch, guard: guardRule(ch), progress, today: 30, rand: seeded(ch), ...options});
+};
+const clearBoard = (quest, help = false) => {
+  quest.next();
+  for (const slot of [...quest.slots]) { if (help) quest.teach(slot.word.id); quest.answer(slot.text); }
+  return quest.next();
+};
+
+test('白紙卿は1〜5区の門の最後の盤面だけに立ち、先の門ほど多くの字を消す。6区の門には出ない', () => {
+  assert.deepEqual([1, 2, 3, 4, 5].map(ch => guardRule(ch).limit), [3, 4, 5, 7, 8]);
+  assert.ok([1, 2, 3, 4, 5].every(ch => guardRule(ch).interval === 4000));
+  assert.deepEqual([null, 0, 6, 7].map(guardRule), [null, null, null, null]);
+  assert.deepEqual(BOSS_RULE, {interval: 4000, limit: 12});
+  for (const ch of [1, 2, 3, 4, 5]) {
+    const quest = gateQuest(ch);
+    while (quest.index < quest.total - 1) {
+      assert.equal(quest.isGuard, false);
+      assert.equal(quest.blankRule, null);
+      quest.next();
+      assert.ok(quest.advance(8000).every(event => event.type !== 'blank'), '白紙卿のいない盤面では字が消えない');
+      for (const slot of [...quest.slots]) quest.answer(slot.text);
+      quest.next();
+    }
+    assert.equal(quest.isGuard, true);
+    assert.equal(quest.slots.length, 3, '白紙卿の前には紙魚が3匹');
+    quest.next();
+    for (let i = 0; i < 40 && quest.phase === 'battle'; i++) { quest.idle = 0; quest.advance(4000); }
+    assert.equal(new Set(quest.blanks.cells).size, guardRule(ch).limit);
+  }
+  const last = gateQuest(6);
+  while (last.index < last.total - 1) clearBoard(last);
+  assert.equal(last.isGuard, false);
+});
+
+test('門の前でも、消えた字をそのままなぞれて、正解すると字が戻る。なぞる間は消えない', () => {
+  const quest = gateQuest(3);
+  while (!quest.isGuard) clearBoard(quest);
+  quest.next();
+  assert.deepEqual(quest.advance(3900), []);
+  assert.deepEqual(quest.advance(5000, {blanking: false}), []);
+  assert.deepEqual(quest.advance(100), [{type: 'blank'}]);
+  const slot = quest.slots[0], path = quest.paths[slot.text];
+  quest.blanks = {...quest.blanks, cells: [...path]};
+  const trace = new Trace(quest.letters);
+  trace.start(1, path[0]);
+  for (const cell of path.slice(1)) trace.add(1, cell);
+  assert.equal(quest.answer(trace.finish(1)).word, slot.word);
+  assert.deepEqual(quest.blanks, emptyBlanks());
+  assert.equal(quest.advance(quest.idleLimit).at(-1).type, 'attack', '攻撃してくるのは、いつもどおり紙魚');
+});
+
+test('助けを借りた語の再戦に白紙卿は出ない。倒しきると門が開き、開けた門にも同じように挑める', () => {
+  const quest = gateQuest(1);
+  while (!quest.isGuard) clearBoard(quest);
+  assert.equal(clearBoard(quest, true), 'entering');
+  assert.equal(quest.isRevenge, true);
+  assert.equal(quest.isGuard, false);
+  assert.equal(clearBoard(quest), 'finished');
+  assert.deepEqual(quest.progress.gates, [1]);
+  const again = gateQuest(1, {progress: quest.progress});
+  while (!again.isGuard) clearBoard(again);
+  assert.equal(clearBoard(again), 'finished');
+  assert.deepEqual(again.progress.gates, [1]);
+  assert.equal(new Quest([[words[0]]], {guard: guardRule(1)}).isGuard, false, '門の配達でなければ立たない');
+});
+
+test('3匹の組を最後へ回し、ほかの順は変えない。3匹の組が無ければそのまま', () => {
+  const [a, b, c, big] = [['a', 'a', 'a'], ['b', 'b', 'b'], ['c', 'c'], ['big']];
+  assert.deepEqual(guardGroups([a, b, c, big]), [a, c, big, b]);
+  assert.deepEqual(guardGroups([c, big]), [c, big]);
+  assert.deepEqual(guardGroups([]), []);
+});
+
+test('門の前の絵がそろい、せりふは1〜5区に1つずつある', () => {
+  for (const ch of [1, 2, 3, 4, 5, 6]) {
+    for (const file of gateFiles(ch)) assert.ok(existsSync(new URL(`../products/word-guild/${file}`, import.meta.url)), file);
+    assert.equal((gateHtml(ch).match(/<img /g) ?? []).length, 3);
+    assert.doesNotMatch(gateHtml(ch), /NaN|undefined/);
+  }
+  const story = JSON.parse(readFileSync(new URL('../products/word-guild/data/story.json', import.meta.url)));
+  assert.deepEqual(story.gate.map(line => line.ch), [1, 2, 3, 4, 5]);
+  assert.ok(story.gate.every(line => !/白紙卿|シラセ|灯台守/.test(line.ja) && !/Shirase|keeper/i.test(line.en)), '正体を先に明かさない');
 });

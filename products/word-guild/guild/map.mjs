@@ -1,4 +1,4 @@
-import {bossUnlocked} from './boss.mjs';
+import {bossUnlocked, guardRule} from './boss.mjs';
 import {MAP_ART, GATE_RECTS, GATE_ARCHES} from '../art/map-art.mjs';
 import HOUSE_DOORS from '../data/house-doors.json' with {type: 'json'};
 import {visitors, rareStatus} from './rare.mjs';
@@ -232,7 +232,7 @@ export function infoDialog(title, text, ovals = false) {
 export function bindInfo(view, daily) {
   const descriptions = [
     ['.gq-daily[role="button"]', '今日の依頼', '毎日ひとつおまけの依頼が出ます\n配達しながら達成すると印がつきます' + (daily ? `\n\n${DAILY_TEXT(daily)}　${Math.min(daily.count, daily.goal)}/${daily.goal}` : '')],
-    ['.gq-fog-count', '霧の配達', `復習の日が来た言葉が\n${HEAVY_DUE}語たまると霧が出ます\nその配達は12語すべて復習です\n届け終えると霧が晴れて\nその日はもう出ません`],
+    ['.gq-fog-count', '霧の配達', `復習の日が来た言葉が\n${HEAVY_DUE}語たまると霧が出ます\nその配達は12語すべて復習です\n届け終えると霧が晴れて\nその日と次の日は出ません`],
     ['.gq-tomorrow', '明日戻ってくる紙魚', `自力で解けた言葉は\n${INTERVALS[LIT_BOX]}日後に戻ってきます\n復習の日にまた自力で解けると\n次は${INTERVALS.slice(LIT_BOX + 1).map(n => `${n}日後`).join(' その次は')}です\n\n助けを借りた言葉は\n今日の復習に戻ります`],
   ];
   for (const [selector, title, text] of descriptions) {
@@ -364,24 +364,26 @@ export function renderMap(view, ctx) {
       const {ward} = item;
       // 次の区の名札は承認済みの位置（門の上）を保つ。
       const nextWard = item.type === 'entrance' ? map.wards[0] : map.wards[map.wards.indexOf(ward) + 1];
+      // 白紙卿が出る門（1〜5区）は、開けたあとも何度でも挑める。
+      const again = item.type === 'gate' && ward.gate === 'cleared' && Boolean(guardRule(ward.ch));
+      const tag = ward.gate === 'open' || again ? 'button' : 'div';
+      const press = ward.gate === 'open' ? `type="button" data-gate="${ward.ch}"` : again ? `type="button" data-gate-again="${ward.ch}"` : '';
       const gateTag = nextWard ? `<div class="gq-ward-tag gq-gate-tag"><b>${nextWard.ch}区</b> ${esc(nextWard.name)}</div>` : '';
       if (MAP_ART.gates.includes(ward.ch)) {
         const r = gateDoorRect(ward.ch);
         const path = gateArchPath(ward.ch);
         const archText = path && nextWard ? `<svg class="gq-gate-arch" viewBox="0 0 512 512" aria-hidden="true"><path id="gq-arch-${ward.ch}" d="${path}" fill="none"/><text><textPath href="#gq-arch-${ward.ch}" startOffset="50%" text-anchor="middle">${nextWard.ch}区 ${esc(nextWard.name)}</textPath></text></svg>` : '';
-        const tag = ward.gate === 'open' ? 'button' : 'div';
         return bb(`gq-bb-gate${far}`, item.cy, item.lat,
-          `<${tag} class="gq-gate gq-gate-art ${ward.gate}" style="--door-x:${r.x*100}%;--door-y:${r.y*100}%;--door-w:${r.width*50}%;--door-h:${r.height*100}%" aria-label="${item.type === 'entrance' ? 1 : ward.ch}区の門${ward.gate === 'cleared' ? '（通過済み）' : ''}" ${tag === 'button' ? 'type="button" data-gate="' + ward.ch + '"' : ''}>
+          `<${tag} class="gq-gate gq-gate-art ${ward.gate}${again ? ' again' : ''}" style="--door-x:${r.x*100}%;--door-y:${r.y*100}%;--door-w:${r.width*50}%;--door-h:${r.height*100}%" aria-label="${item.type === 'entrance' ? 1 : ward.ch}区の門${again ? 'にもう一度挑む' : ward.gate === 'cleared' ? '（通過済み）' : ''}" ${press}>
           <i class="gq-gate-fallback" aria-hidden="true"></i><img class="gq-gate-frame" src="art/gate-${ward.ch}${ward.ch === 6 && progress.ending != null ? '-lit' : ''}.webp" alt="" width="512" height="512">
           <img class="gq-gate-door gq-gate-door-l" src="art/gate-${ward.ch}-door-l.webp" alt="">
           <img class="gq-gate-door gq-gate-door-r" src="art/gate-${ward.ch}-door-r.webp" alt="">
-          <i class="gq-gate-mist a"></i><i class="gq-gate-mist b"></i>${ward.gate === 'open' ? '<b class="gq-gate-card" aria-hidden="true">•</b>' : ''}${archText}</${tag}>${archText ? '' : gateTag}`);
+          <i class="gq-gate-mist a"></i><i class="gq-gate-mist b"></i>${ward.gate === 'open' ? '<b class="gq-gate-card" aria-hidden="true">•</b>' : ''}${again ? '<i class="gq-gate-hit l"></i><i class="gq-gate-hit r"></i><i class="gq-gate-hit t"></i><i class="gq-gate-pinned"></i>' : ''}${archText}</${tag}>${archText ? '' : gateTag}`);
       }
       const label = {hidden: '', open: `${ward.ch}区`, cleared: '✓'}[ward.gate];
-      const tag = ward.gate === 'open' ? 'button' : 'div';
       return bb(`gq-bb-gate${far}`, item.cy, item.lat,
-        `<${tag} ${tag === 'button' ? 'type="button" data-gate="' + ward.ch + '"' : ''} class="gq-gate ${ward.gate}"
-        ${ward.gate === 'open' ? `aria-label="${ward.ch}区の門へ"` : ''}><i aria-hidden="true"></i>${label ? `<span>${label}</span>` : ''}</${tag}>${gateTag}`);
+        `<${tag} ${press} class="gq-gate ${ward.gate}${again ? ' again' : ''}"
+        ${ward.gate === 'open' ? `aria-label="${ward.ch}区の門へ"` : again ? `aria-label="${ward.ch}区の門にもう一度挑む"` : ''}><i aria-hidden="true"></i>${label ? `<span>${label}</span>` : ''}</${tag}>${gateTag}`);
     }
     return '';
   }).join('');
@@ -482,7 +484,7 @@ export function renderMap(view, ctx) {
   if (tower) tower.onerror = () => { tower.onerror = null; tower.src = 'art/house-48.webp'; };
 
   const fogIntro = announceFog(map.fog, ctx.storage);
-  if (fogIntro) view.insertAdjacentHTML('beforeend', infoDialog('霧が出ました', `復習の日が来た言葉が\n${HEAVY_DUE}語たまりました\nこの配達は12語すべて復習です\n届け終えると霧が晴れて\nその日はもう出ません`, true));
+  if (fogIntro) view.insertAdjacentHTML('beforeend', infoDialog('霧が出ました', `復習の日が来た言葉が\n${HEAVY_DUE}語たまりました\nこの配達は12語すべて復習です\n届け終えると霧が晴れて\nその日と次の日は出ません`, true));
   bindInfo(view, progress.daily);
   const $ = s => view.querySelector(s);
   $('#gq-go').onclick = () => openGate ? on.gate(openGate.ch) : on.go();
@@ -492,6 +494,7 @@ export function renderMap(view, ctx) {
   $('#gq-title').onclick = () => on.title();
   if ($('#gq-notice')) $('#gq-notice').onclick = () => on.notice(ctx.notice.act);
   view.querySelectorAll('[data-gate]').forEach(button => { button.onclick = () => on.gate(Number(button.dataset.gate)); });
+  view.querySelectorAll('[data-gate-again]').forEach(button => { button.onclick = () => on.gateAgain(Number(button.dataset.gateAgain)); });
   view.querySelectorAll('button[data-shelf]').forEach(button => { button.onclick = () => on.lamp(Number(button.dataset.shelf)); });
 
   // ---------- 遠近の投影 ----------

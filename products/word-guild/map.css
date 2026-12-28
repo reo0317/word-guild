@@ -237,6 +237,18 @@
 
 /* 入口の門は常に通行できる装飾。 */
 .gq-gate-art.cleared{cursor:default}
+/* 開けた門：門柱とアーチと、留めてある白いカードだけが押せる（扉の向こうの家は、いつもどおり押せる）。 */
+.gq-gate-art.again{pointer-events:none}
+.gq-gate-hit,.gq-gate-pinned{position:absolute;pointer-events:auto;cursor:pointer}
+.gq-gate-hit.l{left:0;top:26%;bottom:8%;width:var(--door-x)}
+.gq-gate-hit.r{right:0;top:26%;bottom:8%;left:calc(var(--door-x) + var(--door-w) * 2)}
+.gq-gate-hit.t{left:18%;right:18%;top:10%;height:calc(var(--door-y) - 10%)}
+.gq-gate-pinned{left:calc(var(--door-x) + var(--door-w) * 2 + 2%);top:50%;width:25px;height:33px;border:2px solid var(--ink);border-radius:2px;transform-origin:50% 0;
+  background:linear-gradient(#1f2a4440,#1f2a4440) 50% 46%/60% 1.5px no-repeat,linear-gradient(#1f2a4440,#1f2a4440) 50% 72%/60% 1.5px no-repeat,#fffdf6;box-shadow:0 2px 0 #1f2a4455;
+  transform:rotate(5deg);animation:gq-card-sway 2.6s ease-in-out infinite alternate}
+.gq-gate-pinned::before{content:"";position:absolute;left:50%;top:-7px;width:9px;height:9px;margin-left:-6.5px;border:2px solid var(--ink);border-radius:50%;background:var(--seal)}
+@keyframes gq-card-sway{from{transform:rotate(-3deg)}to{transform:rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.gq-gate-pinned{animation:none}}
 
 .gq-top-block.gq-boss-door {
   pointer-events:auto; min-height:0; padding:0; border:0; border-radius:20%;

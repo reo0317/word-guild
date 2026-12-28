@@ -27,7 +27,7 @@ test('依頼・霧・明日の説明をクリックとキー操作で開き、×
     if (selector.includes('daily')) {
       assert.match(html, /毎日ひとつおまけの依頼/);
       assert.match(html, /配達を2回やりとげる　1\/2/);
-    } else if (selector.includes('fog')) assert.match(html, /12語たまると霧が出ます\n.*12語すべて復習です\n届け終えると霧が晴れて\nその日はもう出ません/);
+    } else if (selector.includes('fog')) assert.match(html, /12語たまると霧が出ます\n.*12語すべて復習です\n届け終えると霧が晴れて\nその日と次の日は出ません/);
     else assert.match(html, /3日後に戻ってきます\n復習の日にまた自力で解けると\n次は7日後 その次は21日後です\n\n助けを借りた言葉は\n今日の復習に戻ります/);
     onClose();
     assert.deepEqual(trigger.focused, {preventScroll: true});
@@ -62,7 +62,7 @@ test('設定の「遊び方と復習のしくみ」に書いた日数と語数�
   const progress = {words: Object.fromEntries(words.slice(0, 30).map(w => [w.id, {box: 3, due: 5, seen: 1}]))};
   const count = fog => pickSession(words, progress, 5, 12, null, fog).flat().filter(w => progress.words[w.id]).length;
   assert.equal(count(false), 9); assert.match(html, /ふだん<\/th><td>復習の日が来た言葉は9語まで<br>残りは新しい言葉/);
-  assert.equal(count(true), 12); assert.match(html, /復習の日が来た言葉が12語たまると<br>霧が出て 12語すべて復習になる/);
+  assert.equal(count(true), 12); assert.match(html, /復習の日が来た言葉が12語たまると<br>霧が出て 12語すべて復習になる<br>届け終えると晴れて その日と次の日は出ない/);
   assert.match(html, /正解のないまま15秒たつと紙魚に攻撃される<br>（13文字以上の大物は25秒）/);
   assert.match(html, /助けを借りた言葉が 最後に3つまで出直してくる/);
 });

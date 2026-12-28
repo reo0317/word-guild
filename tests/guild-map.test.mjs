@@ -416,6 +416,30 @@ test('門が開いた地図の封蝋から門の配達へ進む', () => {
   } finally { globalThis.requestAnimationFrame = old; }
 });
 
+test('開けた1〜5区の門は押すと再戦へ。まだの門・6区の門・入口の門は押せない', () => {
+  const old = globalThis.requestAnimationFrame;
+  globalThis.requestAnimationFrame = () => 1;
+  try {
+    let chosen = null, buttons = [];
+    const view = {innerHTML:'', querySelector:() => ({style:{},addEventListener(){},setAttribute(){}}), querySelectorAll(selector) {
+      if (selector !== '[data-gate-again]') return [];
+      return buttons = [...this.innerHTML.matchAll(/<button[^>]*data-gate-again="(\d)"/g)].map(match => ({dataset:{gateAgain:match[1]}}));
+    }};
+    const progress = {words:{},gates:[1,2,3,4,5,6]};
+    const map = buildMap(words,progress,20000);
+    map.wards.forEach(ward => { ward.gate = 'cleared'; });
+    const show = () => renderMap(view,{map,progress,today:20000,total:1400,face:()=>'',tsumugi:'',letterOf:()=>null,on:{gateAgain:n=>chosen=n}});
+    show();
+    assert.deepEqual(buttons.map(button => button.dataset.gateAgain).sort(), ['1','2','3','4','5']);
+    buttons.find(button => button.dataset.gateAgain === '4').onclick();
+    assert.equal(chosen, 4);
+    assert.match(view.innerHTML, /aria-label="4区の門にもう一度挑む"/);
+    assert.match(view.innerHTML, /<div class="gq-gate gq-gate-art cleared"[^>]*aria-label="6区の門（通過済み）"/);
+    map.wards.forEach(ward => { ward.gate = 'hidden'; });
+    show();
+    assert.deepEqual(buttons, []);
+  } finally { globalThis.requestAnimationFrame = old; }
+});
 
 test('霧の案内は再描画・保存後も一度だけで、晴れたら次の霧で案内する', () => {
   const data = new Map();

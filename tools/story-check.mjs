@@ -74,11 +74,18 @@ export function checkStory(story, words, allow, {partial = false} = {}) {
   }
   for (const [id, count] of seen) if (!byId.has(id) || count !== 1) add('story', `${id}: 出現${count}回`);
   if (!partial) for (const w of words) if (!seen.has(w.id)) add('story', `${w.id}: 未出現`);
-  const blank = story.blank;
-  if (!partial || blank !== undefined) {
-    if (!Array.isArray(blank) || blank.length !== 6) add('blank', '6行が必要');
-    for (const [i, line] of (Array.isArray(blank) ? blank : []).entries()) {
-      if (line.ch !== i + 1 || typeof line.en !== 'string' || !line.en.trim() || /[{}]/u.test(line.en) || /[^\x00-\x7f\p{L}\p{N}\s]/u.test(line.en) || typeof line.ja !== 'string' || !line.ja.trim()) add(`blank ${i + 1}`, 'ch/en/ja が不正');
+  // 白紙卿の言葉：カードの6行（blank）と、1〜5区の門の前のせりふ（gate）。
+  for (const [key, count] of [['blank', 6], ['gate', 5]]) {
+    const lines = story[key];
+    if (partial && lines === undefined) continue;
+    if (!Array.isArray(lines) || lines.length !== count) add(key, `${count}行が必要`);
+    for (const [i, line] of (Array.isArray(lines) ? lines : []).entries()) {
+      if (line.ch !== i + 1 || typeof line.en !== 'string' || !line.en.trim() || /[{}]/u.test(line.en) || /[^\x00-\x7f\p{L}\p{N}\s]/u.test(line.en) || typeof line.ja !== 'string' || !line.ja.trim()) { add(`${key} ${i + 1}`, 'ch/en/ja が不正'); continue; }
+      // せりふは、その門までに出会った語と基本語だけで書く
+      if (key === 'gate') for (const token of tokens(line.en)) {
+        const known = token.toLowerCase();
+        if (!accepted.has(known) && !(vocabulary.get(known) <= line.ch)) add(`gate ${i + 1}`, `まだ習っていない語 ${token}`);
+      }
     }
   }
   return {issues, reports};

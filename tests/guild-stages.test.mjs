@@ -55,7 +55,7 @@ test('切手と街灯：保存状態で通過し、習熟度3で点灯・5で金
   }
 });
 
-test('戻り霧：11匹では晴れ、12匹から霧（霧の配達を終えた日は晴れ）。期限順の顔3つと明日期限の全ID', () => {
+test('戻り霧：11匹では晴れ、12匹から霧（霧の配達を終えた日と次の日は晴れ）。期限順の顔3つと明日期限の全ID', () => {
   for (const n of [0, 11, 12, 21]) {
     const p = progressFor(words.slice(0, n), 1, today);
     p.words[words[30].id] = {box: 3, seen: 1, due: today + 1};
@@ -65,6 +65,9 @@ test('戻り霧：11匹では晴れ、12匹から霧（霧の配達を終えた�
     assert.equal(m.dueCount, n);
     assert.equal(m.fog, n >= 12);
     assert.equal(map({...p, fogDay: today}).fog, false);
+    assert.equal(map({...p, fogDay: today - 1}).fog, false, '晴らした次の日は、12匹以上いても出ない');
+    assert.equal(map({...p, fogDay: today - 2}).fog, n >= 12);
+    assert.equal(map({...p, fogDay: today + 1}).fog, n >= 12, '端末の日付を戻しても、霧が出なくなったままにはならない');
     assert.deepEqual(m.tomorrow, [words[30].id]);
     assert.equal(m.due.length, Math.min(3, n));
     if (n) assert.equal(m.due[0], words[n - 1].id);

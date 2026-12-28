@@ -237,6 +237,13 @@ export function createFx({reduced = () => false, rand = Math.random, document: d
     wake();
   }
 
+  // 紙を1枚、手もとからマスへ飛ばす（門の前の白紙卿）。貼りついたら onHit。
+  function toss(from, to, onHit = () => {}) {
+    if (!from || !to || !ctx || reduced()) { onHit(); return; }
+    flights.push({from, to, sheet: Math.min(to.w ?? 40, to.h ?? 40), side: from.x < to.x ? -1 : 1, start: now(), hit: onHit});
+    wake();
+  }
+
   function draw(time, dt) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1;
@@ -284,6 +291,11 @@ export function createFx({reduced = () => false, rand = Math.random, document: d
       const k = (time - f.start) / FLIGHT_MS;
       if (k >= 1) { landed.push(f); return false; }
       if (k < 0) return true;
+      if (f.sheet) {
+        const at = flightPoint(f.from, f.to, k, f.side);
+        drawPaper(at.x, at.y, lerp(f.sheet * .5, f.sheet * 1.1, k), f.side * (1 - k) * 5, (1 - k) * 8, '#fffdf6', 1);
+        return true;
+      }
       for (let tail = 3; tail >= 0; tail--) {     // 後ろに3つ、薄い影を引く
         const kt = k - tail * .055;
         if (kt < 0) continue;
@@ -333,7 +345,7 @@ export function createFx({reduced = () => false, rand = Math.random, document: d
     if (ctx) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); }
   }
 
-  return {attach, measure, center, burst, storm, shower, gather, release, slam, throwLetters, clear, get charging() { return Boolean(charge); }, get busy() { return Boolean(raf); }, get count() { return parts.length; }};
+  return {attach, measure, center, burst, storm, shower, gather, release, slam, throwLetters, toss, clear, get charging() { return Boolean(charge); }, get busy() { return Boolean(raf); }, get count() { return parts.length; }};
 }
 
 // 霧の幕。左右から霧が寄って画面を隠し、隠れているあいだに画面をかえ、霧が分かれて晴れる。

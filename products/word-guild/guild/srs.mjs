@@ -10,7 +10,7 @@ export const NEW_PER_SESSION = 5;
 export const GROUP_SIZE = 3;
 export const GROUP_LETTERS = 30;
 export const SOLO_LETTERS = 13; // この文字数以上の語は1語だけの盤面
-export const HEAVY_DUE = 12; // 期限の語がこれ以上たまったら、その日の最初の配達に霧が出る（12語すべて復習）
+export const HEAVY_DUE = 12; // 期限の語がこれ以上たまったら、その日の最初の配達に霧が出る（12語すべて復習）。晴らした日と次の日は出ない
 export const FRESH_MIN = 3; // 霧の配達以外は、新しい語を少なくとも3語入れる
 export const LIT_BOX = 3; // 棚が灯る習熟度
 

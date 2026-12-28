@@ -3,7 +3,7 @@ import {generateBoard, matchWord, spelling} from './board.mjs';
 import {grade, gradeReturn, isDue, isBig, isRestored, fitsGroup, groupWords} from './srs.mjs';
 import {applyOutcome, streakNow} from './daily.mjs';
 import {rollRare} from './rare.mjs';
-import {advanceBlanks, emptyBlanks} from './boss.mjs';
+import {BOSS_RULE, advanceBlanks, emptyBlanks} from './boss.mjs';
 import {emptyProgress} from './store.mjs';
 
 export const HEARTS = 5;
@@ -20,7 +20,7 @@ const REVENGE_ORDER = {taught: 0, hint: 1};
 // phase: entering（入場中） / battle / defeated（撃破の演出中） / finished
 export class Quest {
   // groups は pickSession の戻り値（語オブジェクトの組の配列）。
-  constructor(groups, {rand = Math.random, progress = emptyProgress(), today = 0, save = () => {}, latest = () => null, fog = false, gate = null, mode = 'normal', shelf = null, rares = [], map = null, tutorial = false} = {}) {
+  constructor(groups, {rand = Math.random, progress = emptyProgress(), today = 0, save = () => {}, latest = () => null, fog = false, gate = null, guard = null, mode = 'normal', shelf = null, rares = [], map = null, tutorial = false} = {}) {
     this.groups = groups;
     this.tutorial = tutorial;
     this.mode = mode;
@@ -43,6 +43,7 @@ export class Quest {
     this.fog = fog; // 霧の配達。届け終えるとその日の霧が晴れる
     this.latest = latest; // 別タブで進んだ最新の進捗（無ければ null）
     this.gate = mode !== 'return' && Number.isInteger(gate) && gate >= 1 && gate <= 6 ? gate : null;
+    this.guard = this.gate !== null ? guard : null; // 門の前の白紙卿が字を消す決まり（boss.mjs の guardRule）
     this.hearts = HEARTS;
     this.restoredIds = new Set(); // 今回ヒントなしで答えた語（再戦を含む）
     this.results = new Map(); // id → 'clean' | 'hint' | 'taught'（最初の結果）
@@ -55,6 +56,10 @@ export class Quest {
   get isBoss() { return this.mode === 'boss'; }
   get total() { return this.groups.length; }
   get isRevenge() { return !this.isNight && this.index >= this.total; }
+  // 白紙卿が門の前に立つ盤面：門の配達の最後の1枚だけ。再戦には出ない。
+  get isGuard() { return Boolean(this.guard) && this.index === this.total - 1; }
+  // この盤面で字を消す決まり。消されない盤面では null。
+  get blankRule() { return this.isBoss ? BOSS_RULE : this.isGuard ? this.guard : null; }
   // 互換のため残す（非推奨）。
   get enemy() { return this.isRevenge ? REVENGE_ENEMY : ENEMIES[Math.min(this.index, ENEMIES.length - 1)]; }
   get isBig() { return this.slots.length === 1 && isBig(this.slots[0].word); }
@@ -72,7 +77,7 @@ export class Quest {
     this.paths = board.paths;
     this.idle = 0;
     this.waited = false;
-    if (this.isBoss) this.blanks = emptyBlanks();
+    this.blanks = emptyBlanks();
     this.phase = 'entering';
   }
 
@@ -141,7 +146,7 @@ export class Quest {
     }
     this.idle = 0;
     this.waited = false;
-    if (this.isBoss) this.blanks = emptyBlanks();
+    this.blanks = emptyBlanks();
     const cleared = this.unsolved.length === 0;
     if (cleared) this.phase = 'defeated';
     return {word: slot.word, text: slot.text, cleared};
@@ -164,9 +169,9 @@ export class Quest {
   advance(ms, {blanking = true, tracing = false} = {}) {
     const events = [];
     if ((this.tutorial && this.results.size === 0) || this.phase !== 'battle' || !(ms > 0)) return events;
-    if (this.isBoss && blanking) {
+    if (this.blankRule && blanking) {
       const previous = this.blanks.cells;
-      this.blanks = advanceBlanks(this.blanks, ms, this.letters.length, this.rand);
+      this.blanks = advanceBlanks(this.blanks, ms, this.letters.length, this.rand, this.blankRule);
       if (this.blanks.cells !== previous) events.push({type: 'blank'});
     }
     this.idle += ms;

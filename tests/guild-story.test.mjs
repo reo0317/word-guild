@@ -47,12 +47,12 @@ test('物語：id 索引と表示形を保持した半角34字までの切り抜
 function fixture(){
  const ws=Array.from({length:1400},(_,i)=>({id:`x${i}`,w:`token${i}`,shelf:Math.floor(i/25)+1,ch:i<150?1:Math.floor((i-150)/250)+2}));
  const letters=Array.from({length:56},(_,i)=>({shelf:i+1,ch:ws[i*25].ch,kind:'memo',from:'A',to:'B',lines:Array.from({length:5},(_,j)=>{const group=ws.slice(i*25+j*5,i*25+j*5+5);return {en:group.map(w=>`{${w.w}}`).join(' ')+' a a a a a a a.',ja:'訳',ids:group.map(w=>w.id)};})}));
- return {ws,s:{v:1,letters,blank:Array.from({length:6},(_,i)=>({ch:i+1,en:'Words are heavy.',ja:'訳'}))},a:{words:['a'],names:[]}};
+ return {ws,s:{v:1,letters,blank:Array.from({length:6},(_,i)=>({ch:i+1,en:'Words are heavy.',ja:'訳'})),gate:Array.from({length:5},(_,i)=>({ch:i+1,en:'A token0.',ja:'訳'}))},a:{words:['a'],names:[]}};
 }
 test('物語検査：56通280行1400語を全件検査、欠落・重複・割当・活用・語数・許可語・記号・訳',()=>{
  const {ws,s,a}=fixture();
  assert.deepEqual(checkStory(s,ws,a).issues,[]);
- for(const mutate of [s=>s.letters.pop(),s=>s.letters[0].shelf=2,s=>s.blank.pop(),s=>s.letters[0].lines.pop(),s=>s.letters[0].lines[0].ids[0]='bad',s=>s.letters[0].lines[0].en='{said}',s=>s.letters[0].lines[0].ja='',s=>s.letters[0].lines[0].en+=' forbidden。']){
+ for(const mutate of [s=>s.letters.pop(),s=>s.letters[0].shelf=2,s=>s.blank.pop(),s=>s.gate.pop(),s=>s.gate[0].en='A token200.',s=>s.letters[0].lines.pop(),s=>s.letters[0].lines[0].ids[0]='bad',s=>s.letters[0].lines[0].en='{said}',s=>s.letters[0].lines[0].ja='',s=>s.letters[0].lines[0].en+=' forbidden。']){
   const copy=structuredClone(s);mutate(copy);assert.ok(checkStory(copy,ws,a).issues.length);
  }
 });

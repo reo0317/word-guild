@@ -3617,5 +3617,32 @@
    "en": "If you still have a letter for me, come to the light.",
    "ja": "それでも私あての手紙があるのなら灯りのところへ来なさい"
   }
+ ],
+ "gate": [
+  {
+   "ch": 1,
+   "en": "No words, no tears.",
+   "ja": "言葉がなければ涙もない"
+  },
+  {
+   "ch": 2,
+   "en": "Put the bag down. It looks heavy.",
+   "ja": "かばんを下ろしなさい 重そうだ"
+  },
+  {
+   "ch": 3,
+   "en": "Some boxes should stay closed.",
+   "ja": "開けないほうがいい箱もある"
+  },
+  {
+   "ch": 4,
+   "en": "So you have read my name.",
+   "ja": "私の名を読んだのか"
+  },
+  {
+   "ch": 5,
+   "en": "Go home. The light is out.",
+   "ja": "帰りなさい 灯はもう消えた"
+  }
  ]
 }
