@@ -1,6 +1,6 @@
 # 申請書の個人欄を埋める。個人情報はこのリポジトリに置かない（公開のため）。
 # 使い方：python3 personal.py <個人情報.json> <出力先フォルダー（リポジトリの外）>
-import json, os, re, subprocess, sys, zipfile
+import copy, json, os, re, subprocess, sys, zipfile
 src, out = sys.argv[1], os.path.abspath(sys.argv[2])
 here = os.path.dirname(os.path.abspath(__file__))
 top = subprocess.run(['git', '-C', here, 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip()
@@ -58,4 +58,14 @@ con = t.rows[3].cells[2].paragraphs
 put(con[1], '同上')
 tel = next(p for p in con if 'TEL' in p.text); put(tel, f'（TEL）{P["tel"] or "　" * 14}　（FAX）{P["fax"]}', clear=True)
 mail = next(p for p in con if 'E-mail' in p.text); put(mail, f'（E-mail）{P["mail"]}', clear=True)
+
+# プレイ動画の URL。限定公開なので、このリポジトリには書かず、個人情報のファイルから入れる（押すと開くリンクにする）
+if P.get('video'):
+    from docx.oxml.ns import qn
+    from docx.opc.constants import RELATIONSHIP_TYPE
+    LATER = 'の URL は応募フォームに書きます。'; link = doc.part.relate_to(P['video'], RELATIONSHIP_TYPE.HYPERLINK, is_external=True); n = 0
+    for r in [r for r in doc.element.body.iter(qn('w:r')) if LATER in ''.join(t.text or '' for t in r.findall(qn('w:t')))]:
+        text = r.find(qn('w:t')); url = copy.deepcopy(r); text.text = text.text.replace(LATER, '：'); url.find(qn('w:t')).text = P['video']
+        a = parse_xml(f'<w:hyperlink {NS} xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:id="{link}" w:history="1"/>'); a.append(url); r.addnext(a); n += 1
+    if n != 2: sys.exit(f'動画の URL を書く所が {n} か所（2 のはず）')
 os.makedirs(out, exist_ok=True); doc.save(os.path.join(out, NAME)); print(os.path.join(out, NAME))

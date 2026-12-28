@@ -4,7 +4,7 @@ import json, os, re, subprocess, sys
 src, out = sys.argv[1], os.path.abspath(sys.argv[2]); here = os.path.dirname(os.path.abspath(__file__))
 top = subprocess.run(['git', '-C', here, 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip()
 if (out + '/').startswith(top + '/'): sys.exit('出力先がリポジトリの中です。個人情報を公開してしまうので止めました。')
-name = json.load(open(src, encoding='utf8'))['name']; base = os.path.join(here, '..', 'proposal'); os.makedirs(out + '/pages', exist_ok=True)
+me = json.load(open(src, encoding='utf8')); name = me['name']; base = os.path.join(here, '..', 'proposal'); os.makedirs(out + '/pages', exist_ok=True)
 s = open(os.path.join(base, 'index.html'), encoding='utf8').read()
 def r(a, b):
     global s
@@ -25,7 +25,8 @@ r('iPhone（iOS 17 以上、画面幅 375pt 以上）。縦持ち・片手', 'iP
 r('iPhone：WebView で包むネイティブアプリとして TestFlight 配布（準備中）／Windows：Electron 33', 'iPhone・Android：Capacitor でスマートフォンのアプリにする（助成期間に実施）／Windows：Electron 33')
 r('個人（Reo）', f'個人（{name}）')
 r('応募書類の下書き', '申請書類の下書き')
-r('<th>SNSアカウント</th><td>なし', '<th>SNSアカウント</th><td>なし（助成期間に開設し、制作の様子を発信）')
+r('<th>SNSアカウント</th><td>YouTube「霧笛舎」（@mutekisha）</td></tr>', '<th>SNSアカウント</th><td>YouTube「霧笛舎」（@mutekisha）。ほかの SNS は助成期間に開設</td></tr>'
+  + (f'<tr><th>プレイ動画</th><td><a href="{me["video"]}" style="color:inherit">{me["video"]}</a>（YouTube 限定公開）</td></tr>' if me.get('video') else ''))
 r('市販アセットは不使用。', 'いまのバージョンで市販アセットは不使用。')
 r('広告・通信なし。', 'ゲーム内の広告・通信なし。')
 r('個人制作。AIを道具として使い、ゲームの仕様、物語の流れと見せ方、UIの指定、絵の採否は制作者が決めた。<br>使用時期：2026年11月から同年12月まで（以後の制作も同じ方針で申告します）。', '人の能力を伸ばすゲームを作るための道具として使う。ゲームの仕様、物語の流れと見せ方、UIの指定、絵の採否は制作者が決めた。<br>使用時期：2026年11月〜12月（以後も同じ方針で申告する）。')
